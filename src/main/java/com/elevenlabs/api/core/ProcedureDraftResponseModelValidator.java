@@ -50,6 +50,11 @@ public class ProcedureDraftResponseModelValidator
           .required()
           .validate(procedureDraftResponseModel.getContent())
       )
+      .add(
+        new ProcedureVisibilityOutputValidator("visibility")
+          .optional()
+          .validate(procedureDraftResponseModel.getVisibility().orElse(null))
+      )
       .aggregate();
   }
 }

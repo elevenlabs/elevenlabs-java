@@ -33,6 +33,7 @@ class GptImage25FlareRequestTest {
       .quality(GptImage25FlareRequestQuality.LOW)
       .aspectRatio(GptImage25FlareRequestAspectRatio.AUTO)
       .resolution(GptImage25FlareRequestResolution._1_K)
+      .background(GptImage25FlareRequestBackground.TRANSPARENT)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     GptImage25FlareRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -59,6 +60,7 @@ class GptImage25FlareRequestTest {
       .quality(GptImage25FlareRequestQuality.LOW)
       .aspectRatio(GptImage25FlareRequestAspectRatio.AUTO)
       .resolution(GptImage25FlareRequestResolution._1_K)
+      .background(GptImage25FlareRequestBackground.TRANSPARENT)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     GptImage25FlareRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -79,6 +81,7 @@ class GptImage25FlareRequestTest {
       .quality(GptImage25FlareRequestQuality.LOW)
       .aspectRatio(GptImage25FlareRequestAspectRatio.AUTO)
       .resolution(GptImage25FlareRequestResolution._1_K)
+      .background(GptImage25FlareRequestBackground.TRANSPARENT)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     GptImage25FlareRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -103,6 +106,7 @@ class GptImage25FlareRequestTest {
       .quality(GptImage25FlareRequestQuality.LOW)
       .aspectRatio(GptImage25FlareRequestAspectRatio.AUTO)
       .resolution(GptImage25FlareRequestResolution._1_K)
+      .background(GptImage25FlareRequestBackground.TRANSPARENT)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     GptImage25FlareRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -129,6 +133,7 @@ class GptImage25FlareRequestTest {
       )
       .aspectRatio(GptImage25FlareRequestAspectRatio.AUTO)
       .resolution(GptImage25FlareRequestResolution._1_K)
+      .background(GptImage25FlareRequestBackground.TRANSPARENT)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     GptImage25FlareRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -155,6 +160,7 @@ class GptImage25FlareRequestTest {
       )
       .quality(GptImage25FlareRequestQuality.LOW)
       .resolution(GptImage25FlareRequestResolution._1_K)
+      .background(GptImage25FlareRequestBackground.TRANSPARENT)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     GptImage25FlareRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -181,6 +187,34 @@ class GptImage25FlareRequestTest {
       )
       .quality(GptImage25FlareRequestQuality.LOW)
       .aspectRatio(GptImage25FlareRequestAspectRatio.AUTO)
+      .background(GptImage25FlareRequestBackground.TRANSPARENT)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    GptImage25FlareRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      GptImage25FlareRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_background() throws Exception {
+    GptImage25FlareRequest value = GptImage25FlareRequest.builder()
+      .prompt("test-value")
+      .webhook(WebhookTarget.all(WebhookTargetAll.builder().build()))
+      .images(
+        java.util.List.of(
+          ImageReference.generation(
+            GenerationReference.builder().generationId("test-value").build()
+          )
+        )
+      )
+      .mask(
+        ImageReference.generation(GenerationReference.builder().generationId("test-value").build())
+      )
+      .quality(GptImage25FlareRequestQuality.LOW)
+      .aspectRatio(GptImage25FlareRequestAspectRatio.AUTO)
+      .resolution(GptImage25FlareRequestResolution._1_K)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     GptImage25FlareRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(

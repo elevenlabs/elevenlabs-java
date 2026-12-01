@@ -72,6 +72,7 @@ class GetAgentEmbedResponseModelTest {
           .endConfirmationEnabled(true)
           .mobileFullscreen(true)
           .transcriptSpeechSyncEnabled(true)
+          .layout(WidgetLayout.DEFAULT)
           .supportedLanguageOverrides(java.util.List.of("test-value"))
           .languagePresets(java.util.Map.of("key", WidgetLanguagePresetResponse.builder().build()))
           .textOnly(true)

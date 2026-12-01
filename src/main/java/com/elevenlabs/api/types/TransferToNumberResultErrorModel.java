@@ -28,12 +28,14 @@ public final class TransferToNumberResultErrorModel {
   private final Optional<TransferToNumberResultErrorModelStatus> status;
   private final String error;
   private final Optional<String> details;
+  private final Optional<String> conferenceTransferSipCallId;
   private final Map<String, Object> additionalProperties;
 
   private TransferToNumberResultErrorModel(Builder builder) {
     this.status = builder.status;
     this.error = builder.error;
     this.details = builder.details;
+    this.conferenceTransferSipCallId = builder.conferenceTransferSipCallId;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -58,6 +60,17 @@ public final class TransferToNumberResultErrorModel {
     return details;
   }
 
+  @JsonIgnore
+  public Optional<String> getConferenceTransferSipCallId() {
+    return conferenceTransferSipCallId == null ? Optional.empty() : conferenceTransferSipCallId;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("conference_transfer_sip_call_id")
+  private Optional<String> _getConferenceTransferSipCallId() {
+    return conferenceTransferSipCallId;
+  }
+
   @JsonProperty("result_type")
   public String getResultType() {
     return "transfer_to_number_error";
@@ -76,13 +89,14 @@ public final class TransferToNumberResultErrorModel {
     return (
       Objects.equals(status, that.status) &&
       Objects.equals(error, that.error) &&
-      Objects.equals(details, that.details)
+      Objects.equals(details, that.details) &&
+      Objects.equals(conferenceTransferSipCallId, that.conferenceTransferSipCallId)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.status, this.error, this.details);
+    return Objects.hash(this.status, this.error, this.details, this.conferenceTransferSipCallId);
   }
 
   @java.lang.Override
@@ -116,6 +130,12 @@ public final class TransferToNumberResultErrorModel {
     _FinalStage details(String details);
 
     _FinalStage details(Nullable<String> details);
+
+    _FinalStage conferenceTransferSipCallId(Optional<String> conferenceTransferSipCallId);
+
+    _FinalStage conferenceTransferSipCallId(String conferenceTransferSipCallId);
+
+    _FinalStage conferenceTransferSipCallId(Nullable<String> conferenceTransferSipCallId);
   }
 
   @JsonIgnoreProperties(value = { "result_type" }, ignoreUnknown = true)
@@ -124,6 +144,7 @@ public final class TransferToNumberResultErrorModel {
     private Optional<TransferToNumberResultErrorModelStatus> status = Optional.empty();
     private String error;
     private Optional<String> details = Optional.empty();
+    private Optional<String> conferenceTransferSipCallId = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -134,6 +155,7 @@ public final class TransferToNumberResultErrorModel {
       status(other.getStatus());
       error(other.getError());
       details(other.getDetails());
+      conferenceTransferSipCallId(other.getConferenceTransferSipCallId());
       return this;
     }
 
@@ -178,6 +200,31 @@ public final class TransferToNumberResultErrorModel {
         this.details = Optional.empty();
       } else {
         this.details = Optional.of(details.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "conference_transfer_sip_call_id", nulls = Nulls.SKIP)
+    public _FinalStage conferenceTransferSipCallId(Optional<String> conferenceTransferSipCallId) {
+      this.conferenceTransferSipCallId = conferenceTransferSipCallId;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage conferenceTransferSipCallId(String conferenceTransferSipCallId) {
+      this.conferenceTransferSipCallId = Optional.ofNullable(conferenceTransferSipCallId);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage conferenceTransferSipCallId(Nullable<String> conferenceTransferSipCallId) {
+      if (conferenceTransferSipCallId.isNull()) {
+        this.conferenceTransferSipCallId = null;
+      } else if (conferenceTransferSipCallId.isEmpty()) {
+        this.conferenceTransferSipCallId = Optional.empty();
+      } else {
+        this.conferenceTransferSipCallId = Optional.of(conferenceTransferSipCallId.get());
       }
       return this;
     }

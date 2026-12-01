@@ -52,6 +52,11 @@ public class ProcedureAtVersionResponseModelValidator
           .required()
           .validate(procedureAtVersionResponseModel.getContent())
       )
+      .add(
+        new ProcedureVisibilityOutputValidator("visibility")
+          .optional()
+          .validate(procedureAtVersionResponseModel.getVisibility().orElse(null))
+      )
       .aggregate();
   }
 }

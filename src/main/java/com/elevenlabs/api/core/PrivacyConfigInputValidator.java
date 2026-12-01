@@ -41,6 +41,11 @@ public class PrivacyConfigInputValidator extends AbstractModelValidator<PrivacyC
           .optional()
           .validate(privacyConfigInput.getConversationHistoryRedaction().orElse(null))
       )
+      .add(
+        new UserMemorySettingsInputValidator("userMemory")
+          .optional()
+          .validate(privacyConfigInput.getUserMemory().orElse(null))
+      )
       .aggregate();
   }
 }

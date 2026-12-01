@@ -13,11 +13,13 @@ import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.reception.workspaces.requests.CompleteOnboardingWorkspacesRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.ListWorkspacesRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.ReceptionProvisionResellerWorkspaceRequest;
+import com.elevenlabs.api.resources.reception.workspaces.requests.UpdateResellerWorkspaceRequest;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.ProvisionResellerWorkspaceResponse;
 import com.elevenlabs.api.types.ProvisionResellerWorkspaceSubscription;
 import com.elevenlabs.api.types.ReceptionVertical;
 import com.elevenlabs.api.types.ResellerWorkspaceOnboardingResponse;
+import com.elevenlabs.api.types.ResellerWorkspaceSort;
 import com.elevenlabs.api.types.ResellerWorkspaceSubscription;
 import com.elevenlabs.api.types.ResellerWorkspaceSummary;
 import com.elevenlabs.api.types.ResellerWorkspacesResponse;
@@ -72,6 +74,7 @@ class WorkspacesClientWireTest {
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
             ResellerWorkspacesResponse.builder()
+              .total(1)
               .workspaces(
                 java.util.List.of(
                   ResellerWorkspaceSummary.builder()
@@ -92,11 +95,17 @@ class WorkspacesClientWireTest {
     );
 
     ResellerWorkspacesResponse result = client.list(
-      ListWorkspacesRequest.builder().cursor("test-value").pageSize(1).build()
+      ListWorkspacesRequest.builder()
+        .cursor("test-value")
+        .pageSize(1)
+        .search("test-value")
+        .sort(ResellerWorkspaceSort.NEWEST)
+        .build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
         ResellerWorkspacesResponse.builder()
+          .total(1)
           .workspaces(
             java.util.List.of(
               ResellerWorkspaceSummary.builder()
@@ -119,6 +128,7 @@ class WorkspacesClientWireTest {
     assertEquals("GET", recordedRequest.getMethod());
     assertEquals(true, recordedRequest.getPath().contains("cursor=test-value"));
     assertEquals(true, recordedRequest.getPath().contains("page_size=1"));
+    assertEquals(true, recordedRequest.getPath().contains("search=test-value"));
   }
 
   @Test
@@ -141,7 +151,14 @@ class WorkspacesClientWireTest {
     );
 
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
-      client.list(ListWorkspacesRequest.builder().cursor("test-value").pageSize(1).build())
+      client.list(
+        ListWorkspacesRequest.builder()
+          .cursor("test-value")
+          .pageSize(1)
+          .search("test-value")
+          .sort(ResellerWorkspaceSort.NEWEST)
+          .build()
+      )
     );
     assertEquals(422, thrown.statusCode());
   }
@@ -168,7 +185,9 @@ class WorkspacesClientWireTest {
               )
               .chargeCustomer(true)
               .hasPaymentIssue(true)
+              .ownerEmail("test-value")
               .onboardingCompletedAtUnix(1)
+              .metadata(java.util.Map.of("key", "test-value"))
               .memberResults(
                 java.util.List.of(
                   TeamInviteResult.builder()
@@ -192,6 +211,7 @@ class WorkspacesClientWireTest {
         .phoneNumber("test-value")
         .members(java.util.List.of(TeamInviteRequest.builder().email("test-value").build()))
         .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
         .idempotencyKey("test-value")
         .build()
     );
@@ -212,7 +232,9 @@ class WorkspacesClientWireTest {
           )
           .chargeCustomer(true)
           .hasPaymentIssue(true)
+          .ownerEmail("test-value")
           .onboardingCompletedAtUnix(1)
+          .metadata(java.util.Map.of("key", "test-value"))
           .memberResults(
             java.util.List.of(
               TeamInviteResult.builder()
@@ -240,6 +262,7 @@ class WorkspacesClientWireTest {
           .phoneNumber("test-value")
           .members(java.util.List.of(TeamInviteRequest.builder().email("test-value").build()))
           .completeOnboarding(true)
+          .metadata(java.util.Map.of("key", "test-value"))
           .idempotencyKey("test-value")
           .build()
       ),
@@ -278,7 +301,116 @@ class WorkspacesClientWireTest {
           .phoneNumber("test-value")
           .members(java.util.List.of(TeamInviteRequest.builder().email("test-value").build()))
           .completeOnboarding(true)
+          .metadata(java.util.Map.of("key", "test-value"))
           .idempotencyKey("test-value")
+          .build()
+      )
+    );
+    assertEquals(422, thrown.statusCode());
+  }
+
+  @Test
+  void update_sendsExpectedRequest() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(200)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            ResellerWorkspaceSummary.builder()
+              .workspaceId("test-value")
+              .businessName("test-value")
+              .receptionistCount(1)
+              .callsLast30Days(1)
+              .createdAtUnix(1)
+              .billingTier("test-value")
+              .subscription(
+                ResellerWorkspaceSubscription.builder()
+                  .tierId("test-value")
+                  .billingPeriodEndUnix(1)
+                  .build()
+              )
+              .chargeCustomer(true)
+              .hasPaymentIssue(true)
+              .ownerEmail("test-value")
+              .onboardingCompletedAtUnix(1)
+              .metadata(java.util.Map.of("key", "test-value"))
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    ResellerWorkspaceSummary result = client.update(
+      "test-value",
+      UpdateResellerWorkspaceRequest.builder()
+        .metadata(java.util.Map.of("key", "test-value"))
+        .build()
+    );
+    assertEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        ResellerWorkspaceSummary.builder()
+          .workspaceId("test-value")
+          .businessName("test-value")
+          .receptionistCount(1)
+          .callsLast30Days(1)
+          .createdAtUnix(1)
+          .billingTier("test-value")
+          .subscription(
+            ResellerWorkspaceSubscription.builder()
+              .tierId("test-value")
+              .billingPeriodEndUnix(1)
+              .build()
+          )
+          .chargeCustomer(true)
+          .hasPaymentIssue(true)
+          .ownerEmail("test-value")
+          .onboardingCompletedAtUnix(1)
+          .metadata(java.util.Map.of("key", "test-value"))
+          .build()
+      ),
+      ObjectMappers.JSON_MAPPER.writeValueAsString(result)
+    );
+
+    RecordedRequest recordedRequest = server.takeRequest();
+    assertEquals("PATCH", recordedRequest.getMethod());
+    assertEquals(
+      true,
+      recordedRequest.getPath().contains("/v1/reception/reseller/workspaces/test-value")
+    );
+    assertJsonEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        UpdateResellerWorkspaceRequest.builder()
+          .metadata(java.util.Map.of("key", "test-value"))
+          .build()
+      ),
+      recordedRequest.getBody().readUtf8()
+    );
+  }
+
+  @Test
+  void update_throwsOnErrorResponse() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(422)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            HttpValidationError.builder()
+              .detail(
+                java.util.List.of(
+                  ValidationError.builder().msg("test-value").type("test-value").build()
+                )
+              )
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
+      client.update(
+        "test-value",
+        UpdateResellerWorkspaceRequest.builder()
+          .metadata(java.util.Map.of("key", "test-value"))
           .build()
       )
     );

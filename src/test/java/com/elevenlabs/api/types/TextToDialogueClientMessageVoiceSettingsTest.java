@@ -18,7 +18,11 @@ class TextToDialogueClientMessageVoiceSettingsTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     TextToDialogueClientMessageVoiceSettings value =
-      TextToDialogueClientMessageVoiceSettings.builder().stability(0d).build();
+      TextToDialogueClientMessageVoiceSettings.builder()
+        .stability(0d)
+        .similarity(0d)
+        .cloneStrength(0d)
+        .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TextToDialogueClientMessageVoiceSettings roundTripped = ObjectMappers.JSON_MAPPER.readValue(
       json,
@@ -30,7 +34,31 @@ class TextToDialogueClientMessageVoiceSettingsTest {
   @Test
   void roundTrips_omit_stability() throws Exception {
     TextToDialogueClientMessageVoiceSettings value =
-      TextToDialogueClientMessageVoiceSettings.builder().build();
+      TextToDialogueClientMessageVoiceSettings.builder().similarity(0d).cloneStrength(0d).build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TextToDialogueClientMessageVoiceSettings roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TextToDialogueClientMessageVoiceSettings.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_similarity() throws Exception {
+    TextToDialogueClientMessageVoiceSettings value =
+      TextToDialogueClientMessageVoiceSettings.builder().stability(0d).cloneStrength(0d).build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TextToDialogueClientMessageVoiceSettings roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TextToDialogueClientMessageVoiceSettings.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_cloneStrength() throws Exception {
+    TextToDialogueClientMessageVoiceSettings value =
+      TextToDialogueClientMessageVoiceSettings.builder().stability(0d).similarity(0d).build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TextToDialogueClientMessageVoiceSettings roundTripped = ObjectMappers.JSON_MAPPER.readValue(
       json,

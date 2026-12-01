@@ -50,6 +50,11 @@ public class PatchConvAiSettingsRequestValidator
           .optional()
           .validate(patchConvAiSettingsRequest.getConversationEmbeddingRetentionDays().orElse(null))
       )
+      .add(
+        new WorkspaceUserMemorySettingsValidator("userMemory")
+          .optional()
+          .validate(patchConvAiSettingsRequest.getUserMemory().orElse(null))
+      )
       .aggregate();
   }
 }

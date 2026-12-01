@@ -29,6 +29,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -46,6 +47,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -75,6 +77,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -92,6 +95,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -121,6 +125,7 @@ class AgentBranchSummaryTest {
       .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -138,6 +143,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -178,6 +184,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -219,6 +226,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -249,6 +257,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -256,6 +265,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -286,6 +296,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -302,6 +313,7 @@ class AgentBranchSummaryTest {
           .build()
       )
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -332,6 +344,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -348,6 +361,7 @@ class AgentBranchSummaryTest {
           .build()
       )
       .currentLivePercentage(1d)
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -378,6 +392,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -395,6 +410,104 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId((String) null)
+      .baseBranchId("test-value")
+      .draftExists(true)
+      .draftCreatedAt(1)
+      .draftIsBehindTip(true)
+      .calls7D(1)
+      .commitsAhead(1)
+      .commitsBehind(1)
+      .mergedIntoBranchId("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    AgentBranchSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      AgentBranchSummary.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_baseBranchId() throws Exception {
+    AgentBranchSummary value = AgentBranchSummary.builder()
+      .id("test-value")
+      .name("test-value")
+      .agentId("test-value")
+      .description("test-value")
+      .createdAt(1)
+      .lastCommittedAt(1)
+      .isArchived(true)
+      .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
+      .autoRebase(true)
+      .syncStatus(
+        BranchSyncStatus.builder()
+          .branchId("test-value")
+          .lastAttempt(
+            AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
+          )
+          .build()
+      )
+      .accessInfo(
+        ResourceAccessInfo.builder()
+          .isCreator(true)
+          .creatorName("test-value")
+          .creatorEmail("test-value")
+          .role(ResourceAccessInfoRole.ADMIN)
+          .anonymousAccessLevelOverride(ResourceAccessInfoAnonymousAccessLevelOverride.ADMIN)
+          .accessSource(ResourceAccessInfoAccessSource.CREATOR)
+          .build()
+      )
+      .currentLivePercentage(1d)
+      .parentBranchId("test-value")
+      .draftExists(true)
+      .draftCreatedAt(1)
+      .draftIsBehindTip(true)
+      .calls7D(1)
+      .commitsAhead(1)
+      .commitsBehind(1)
+      .mergedIntoBranchId("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    AgentBranchSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      AgentBranchSummary.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_baseBranchId() throws Exception {
+    AgentBranchSummary value = AgentBranchSummary.builder()
+      .id("test-value")
+      .name("test-value")
+      .agentId("test-value")
+      .description("test-value")
+      .createdAt(1)
+      .lastCommittedAt(1)
+      .isArchived(true)
+      .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
+      .autoRebase(true)
+      .syncStatus(
+        BranchSyncStatus.builder()
+          .branchId("test-value")
+          .lastAttempt(
+            AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
+          )
+          .build()
+      )
+      .accessInfo(
+        ResourceAccessInfo.builder()
+          .isCreator(true)
+          .creatorName("test-value")
+          .creatorEmail("test-value")
+          .role(ResourceAccessInfoRole.ADMIN)
+          .anonymousAccessLevelOverride(ResourceAccessInfoAnonymousAccessLevelOverride.ADMIN)
+          .accessSource(ResourceAccessInfoAccessSource.CREATOR)
+          .build()
+      )
+      .currentLivePercentage(1d)
+      .parentBranchId("test-value")
+      .baseBranchId((String) null)
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -425,6 +538,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -442,6 +556,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
       .calls7D(1)
@@ -471,6 +586,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -488,6 +604,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftIsBehindTip(true)
       .calls7D(1)
@@ -517,6 +634,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -534,6 +652,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt((Integer) null)
       .draftIsBehindTip(true)
@@ -564,6 +683,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -581,6 +701,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .calls7D(1)
@@ -610,6 +731,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -627,6 +749,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -656,6 +779,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -673,6 +797,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -702,6 +827,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -719,6 +845,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -749,6 +876,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -766,6 +894,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -795,6 +924,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -812,6 +942,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -842,6 +973,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -859,6 +991,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)
@@ -888,6 +1021,7 @@ class AgentBranchSummaryTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -905,6 +1039,7 @@ class AgentBranchSummaryTest {
       )
       .currentLivePercentage(1d)
       .parentBranchId("test-value")
+      .baseBranchId("test-value")
       .draftExists(true)
       .draftCreatedAt(1)
       .draftIsBehindTip(true)

@@ -17,6 +17,7 @@ import com.elevenlabs.api.resources.audioeffects.AudioEffectsClient;
 import com.elevenlabs.api.resources.audioisolation.AudioIsolationClient;
 import com.elevenlabs.api.resources.audionative.AudioNativeClient;
 import com.elevenlabs.api.resources.contentprovenance.ContentProvenanceClient;
+import com.elevenlabs.api.resources.customersupport.CustomerSupportClient;
 import com.elevenlabs.api.resources.dubbing.DubbingClient;
 import com.elevenlabs.api.resources.environments.EnvironmentsClient;
 import com.elevenlabs.api.resources.environmentvariables.EnvironmentVariablesClient;
@@ -84,6 +85,7 @@ public class ElevenlabsApiClient implements AutoCloseable {
   private final MusicClient musicClient;
   private final TokensClient tokensClient;
   private final ForcedAlignmentClient forcedAlignmentClient;
+  private final CustomerSupportClient customerSupportClient;
   private final SpeechEngineClient speechEngineClient;
   private final EnvironmentVariablesClient environmentVariablesClient;
   private final EnvironmentsClient environmentsClient;
@@ -175,6 +177,7 @@ public class ElevenlabsApiClient implements AutoCloseable {
     this.musicClient = new MusicClient(httpClient, config, clientOptions);
     this.tokensClient = new TokensClient(httpClient, config, clientOptions);
     this.forcedAlignmentClient = new ForcedAlignmentClient(httpClient, config, clientOptions);
+    this.customerSupportClient = new CustomerSupportClient(httpClient, config, clientOptions);
     this.speechEngineClient = new SpeechEngineClient(httpClient, config, clientOptions);
     this.environmentVariablesClient = new EnvironmentVariablesClient(
       httpClient,
@@ -376,6 +379,11 @@ public class ElevenlabsApiClient implements AutoCloseable {
   /** Returns the top-level ForcedAlignmentClient. */
   public ForcedAlignmentClient forcedAlignment() {
     return this.forcedAlignmentClient;
+  }
+
+  /** Returns the top-level CustomerSupportClient. */
+  public CustomerSupportClient customerSupport() {
+    return this.customerSupportClient;
   }
 
   /** Returns the top-level SpeechEngineClient. */

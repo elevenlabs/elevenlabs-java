@@ -43,6 +43,13 @@ public class ListBranchesRequestValidator extends AbstractModelValidator<ListBra
           .optional()
           .validate(requestParameters.getLimit().orElse(null))
       )
+      .add(
+        new NumericValidator<Integer>("page")
+          .min(1)
+          .max(1000000)
+          .optional()
+          .validate(requestParameters.getPage().orElse(null))
+      )
       .aggregate();
   }
 }

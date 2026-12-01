@@ -21,6 +21,7 @@ class TransferToNumberResultErrorModelTest {
       .error("test-value")
       .status(TransferToNumberResultErrorModelStatus.ERROR)
       .details("test-value")
+      .conferenceTransferSipCallId("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TransferToNumberResultErrorModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -35,6 +36,7 @@ class TransferToNumberResultErrorModelTest {
     TransferToNumberResultErrorModel value = TransferToNumberResultErrorModel.builder()
       .error("test-value")
       .details("test-value")
+      .conferenceTransferSipCallId("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TransferToNumberResultErrorModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -49,6 +51,7 @@ class TransferToNumberResultErrorModelTest {
     TransferToNumberResultErrorModel value = TransferToNumberResultErrorModel.builder()
       .error("test-value")
       .status(TransferToNumberResultErrorModelStatus.ERROR)
+      .conferenceTransferSipCallId("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TransferToNumberResultErrorModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -64,6 +67,38 @@ class TransferToNumberResultErrorModelTest {
       .error("test-value")
       .status(TransferToNumberResultErrorModelStatus.ERROR)
       .details((String) null)
+      .conferenceTransferSipCallId("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TransferToNumberResultErrorModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TransferToNumberResultErrorModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_conferenceTransferSipCallId() throws Exception {
+    TransferToNumberResultErrorModel value = TransferToNumberResultErrorModel.builder()
+      .error("test-value")
+      .status(TransferToNumberResultErrorModelStatus.ERROR)
+      .details("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TransferToNumberResultErrorModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TransferToNumberResultErrorModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_conferenceTransferSipCallId() throws Exception {
+    TransferToNumberResultErrorModel value = TransferToNumberResultErrorModel.builder()
+      .error("test-value")
+      .status(TransferToNumberResultErrorModelStatus.ERROR)
+      .details("test-value")
+      .conferenceTransferSipCallId((String) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TransferToNumberResultErrorModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(

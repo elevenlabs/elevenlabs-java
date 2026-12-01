@@ -20,6 +20,44 @@ class ResellerWorkspaceSubscriptionTest {
     ResellerWorkspaceSubscription value = ResellerWorkspaceSubscription.builder()
       .tierId("test-value")
       .billingPeriodEndUnix(1)
+      .subscriptionPriceUsd(1d)
+      .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+      .cancelAtUnix(1)
+      .pendingDowngradeTier("test-value")
+      .pendingDowngradeAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerWorkspaceSubscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerWorkspaceSubscription.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_subscriptionPriceUsd() throws Exception {
+    ResellerWorkspaceSubscription value = ResellerWorkspaceSubscription.builder()
+      .tierId("test-value")
+      .billingPeriodEndUnix(1)
+      .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+      .cancelAtUnix(1)
+      .pendingDowngradeTier("test-value")
+      .pendingDowngradeAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerWorkspaceSubscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerWorkspaceSubscription.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_subscriptionPriceUsd() throws Exception {
+    ResellerWorkspaceSubscription value = ResellerWorkspaceSubscription.builder()
+      .tierId("test-value")
+      .billingPeriodEndUnix(1)
+      .subscriptionPriceUsd((Double) null)
       .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
       .cancelAtUnix(1)
       .pendingDowngradeTier("test-value")
@@ -38,6 +76,7 @@ class ResellerWorkspaceSubscriptionTest {
     ResellerWorkspaceSubscription value = ResellerWorkspaceSubscription.builder()
       .tierId("test-value")
       .billingPeriodEndUnix(1)
+      .subscriptionPriceUsd(1d)
       .billingPeriod((ResellerWorkspaceSubscriptionBillingPeriod) null)
       .cancelAtUnix(1)
       .pendingDowngradeTier("test-value")
@@ -56,6 +95,7 @@ class ResellerWorkspaceSubscriptionTest {
     ResellerWorkspaceSubscription value = ResellerWorkspaceSubscription.builder()
       .tierId("test-value")
       .billingPeriodEndUnix(1)
+      .subscriptionPriceUsd(1d)
       .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
       .pendingDowngradeTier("test-value")
       .pendingDowngradeAtUnix(1)
@@ -73,6 +113,7 @@ class ResellerWorkspaceSubscriptionTest {
     ResellerWorkspaceSubscription value = ResellerWorkspaceSubscription.builder()
       .tierId("test-value")
       .billingPeriodEndUnix(1)
+      .subscriptionPriceUsd(1d)
       .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
       .cancelAtUnix((Integer) null)
       .pendingDowngradeTier("test-value")
@@ -91,6 +132,7 @@ class ResellerWorkspaceSubscriptionTest {
     ResellerWorkspaceSubscription value = ResellerWorkspaceSubscription.builder()
       .tierId("test-value")
       .billingPeriodEndUnix(1)
+      .subscriptionPriceUsd(1d)
       .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
       .cancelAtUnix(1)
       .pendingDowngradeAtUnix(1)
@@ -108,6 +150,7 @@ class ResellerWorkspaceSubscriptionTest {
     ResellerWorkspaceSubscription value = ResellerWorkspaceSubscription.builder()
       .tierId("test-value")
       .billingPeriodEndUnix(1)
+      .subscriptionPriceUsd(1d)
       .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
       .cancelAtUnix(1)
       .pendingDowngradeTier((String) null)
@@ -126,6 +169,7 @@ class ResellerWorkspaceSubscriptionTest {
     ResellerWorkspaceSubscription value = ResellerWorkspaceSubscription.builder()
       .tierId("test-value")
       .billingPeriodEndUnix(1)
+      .subscriptionPriceUsd(1d)
       .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
       .cancelAtUnix(1)
       .pendingDowngradeTier("test-value")
@@ -143,6 +187,7 @@ class ResellerWorkspaceSubscriptionTest {
     ResellerWorkspaceSubscription value = ResellerWorkspaceSubscription.builder()
       .tierId("test-value")
       .billingPeriodEndUnix(1)
+      .subscriptionPriceUsd(1d)
       .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
       .cancelAtUnix(1)
       .pendingDowngradeTier("test-value")

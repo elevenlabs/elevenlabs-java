@@ -789,6 +789,22 @@ public class AsyncSpeechToTextClient {
       );
     }
     if (
+      requestParameters
+        .getBodySpeechToTextV1SpeechToTextPost()
+        .getInferSpeakerNames()
+        .orElse(null) !=
+      null
+    ) {
+      multipartBodyBuilder.addFormDataPart(
+        "infer_speaker_names",
+        requestParameters
+          .getBodySpeechToTextV1SpeechToTextPost()
+          .getInferSpeakerNames()
+          .orElse(null)
+          .toString()
+      );
+    }
+    if (
       requestParameters.getBodySpeechToTextV1SpeechToTextPost().getEntityRedaction().orElse(null) !=
       null
     ) {

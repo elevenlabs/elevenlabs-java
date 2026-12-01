@@ -18,16 +18,14 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '11'
+          java-version: '17'
+          cache: 'gradle'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '8.14.3'
-          cache-provider: basic
+      - name: Make gradlew executable
+        run: chmod +x gradlew
 
       - name: Compile
-        run: gradle --no-daemon compileJava
+        run: ./gradlew --no-daemon compileJava
 
   test:
     needs: [compile]
@@ -41,16 +39,14 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '11'
+          java-version: '17'
+          cache: 'gradle'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '8.14.3'
-          cache-provider: basic
+      - name: Make gradlew executable
+        run: chmod +x gradlew
 
       - name: Test
-        run: gradle --no-daemon test
+        run: ./gradlew --no-daemon test
       - name: Verify tests were actually collected
         # Generated tests are expected here, so their absence is a failure rather than a silent
         # skip: a regression in the emitters would otherwise leave the Test step green with zero

@@ -33,6 +33,7 @@ import org.jetbrains.annotations.NotNull;
 public final class ResellerWorkspaceSubscription {
 
   private final String tierId;
+  private final Optional<Double> subscriptionPriceUsd;
   private final ResellerWorkspaceSubscriptionBillingPeriod billingPeriod;
   private final int billingPeriodEndUnix;
   private final Optional<Integer> cancelAtUnix;
@@ -42,6 +43,7 @@ public final class ResellerWorkspaceSubscription {
 
   private ResellerWorkspaceSubscription(Builder builder) {
     this.tierId = builder.tierId;
+    this.subscriptionPriceUsd = builder.subscriptionPriceUsd;
     this.billingPeriod = builder.billingPeriod;
     this.billingPeriodEndUnix = builder.billingPeriodEndUnix;
     this.cancelAtUnix = builder.cancelAtUnix;
@@ -53,6 +55,20 @@ public final class ResellerWorkspaceSubscription {
   @JsonProperty("tier_id")
   public String getTierId() {
     return tierId;
+  }
+
+  /**
+   * @return Price frozen at grant for the current billing cadence, not the live catalog price.
+   */
+  @JsonIgnore
+  public Optional<Double> getSubscriptionPriceUsd() {
+    return subscriptionPriceUsd == null ? Optional.empty() : subscriptionPriceUsd;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("subscription_price_usd")
+  private Optional<Double> _getSubscriptionPriceUsd() {
+    return subscriptionPriceUsd;
   }
 
   /**
@@ -126,6 +142,7 @@ public final class ResellerWorkspaceSubscription {
     ResellerWorkspaceSubscription that = (ResellerWorkspaceSubscription) other;
     return (
       Objects.equals(tierId, that.tierId) &&
+      Objects.equals(subscriptionPriceUsd, that.subscriptionPriceUsd) &&
       Objects.equals(billingPeriod, that.billingPeriod) &&
       Objects.equals(billingPeriodEndUnix, that.billingPeriodEndUnix) &&
       Objects.equals(cancelAtUnix, that.cancelAtUnix) &&
@@ -138,6 +155,7 @@ public final class ResellerWorkspaceSubscription {
   public int hashCode() {
     return Objects.hash(
       this.tierId,
+      this.subscriptionPriceUsd,
       this.billingPeriod,
       this.billingPeriodEndUnix,
       this.cancelAtUnix,
@@ -175,6 +193,12 @@ public final class ResellerWorkspaceSubscription {
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+    _FinalStage subscriptionPriceUsd(Optional<Double> subscriptionPriceUsd);
+
+    _FinalStage subscriptionPriceUsd(Double subscriptionPriceUsd);
+
+    _FinalStage subscriptionPriceUsd(Nullable<Double> subscriptionPriceUsd);
+
     _FinalStage billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod billingPeriod);
 
     _FinalStage cancelAtUnix(Optional<Integer> cancelAtUnix);
@@ -200,6 +224,7 @@ public final class ResellerWorkspaceSubscription {
   public static final class Builder implements TierIdStage, BillingPeriodEndUnixStage, _FinalStage {
 
     private String tierId;
+    private Optional<Double> subscriptionPriceUsd = Optional.empty();
     private ResellerWorkspaceSubscriptionBillingPeriod billingPeriod;
     private int billingPeriodEndUnix;
     private Optional<Integer> cancelAtUnix = Optional.empty();
@@ -213,6 +238,7 @@ public final class ResellerWorkspaceSubscription {
 
     public Builder from(ResellerWorkspaceSubscription other) {
       tierId(other.getTierId());
+      subscriptionPriceUsd(other.getSubscriptionPriceUsd());
       billingPeriod(other.getBillingPeriod());
       billingPeriodEndUnix(other.getBillingPeriodEndUnix());
       cancelAtUnix(other.getCancelAtUnix());
@@ -232,6 +258,31 @@ public final class ResellerWorkspaceSubscription {
     @JsonSetter("billing_period_end_unix")
     public _FinalStage billingPeriodEndUnix(int billingPeriodEndUnix) {
       this.billingPeriodEndUnix = billingPeriodEndUnix;
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "subscription_price_usd", nulls = Nulls.SKIP)
+    public _FinalStage subscriptionPriceUsd(Optional<Double> subscriptionPriceUsd) {
+      this.subscriptionPriceUsd = subscriptionPriceUsd;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage subscriptionPriceUsd(Double subscriptionPriceUsd) {
+      this.subscriptionPriceUsd = Optional.ofNullable(subscriptionPriceUsd);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage subscriptionPriceUsd(Nullable<Double> subscriptionPriceUsd) {
+      if (subscriptionPriceUsd.isNull()) {
+        this.subscriptionPriceUsd = null;
+      } else if (subscriptionPriceUsd.isEmpty()) {
+        this.subscriptionPriceUsd = Optional.empty();
+      } else {
+        this.subscriptionPriceUsd = Optional.of(subscriptionPriceUsd.get());
+      }
       return this;
     }
 

@@ -88,6 +88,7 @@ class SpeechEngineResponseTest {
         ConversationConfigOutput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -106,6 +107,7 @@ class SpeechEngineResponseTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsOutput.builder().build())
           .build()
       )
       .callLimits(
@@ -222,6 +224,7 @@ class SpeechEngineResponseTest {
         ConversationConfigOutput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -240,6 +243,7 @@ class SpeechEngineResponseTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsOutput.builder().build())
           .build()
       )
       .callLimits(

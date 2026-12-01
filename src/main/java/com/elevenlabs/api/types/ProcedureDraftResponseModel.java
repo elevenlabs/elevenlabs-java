@@ -28,9 +28,10 @@ public final class ProcedureDraftResponseModel {
   private final String procedureId;
   private final String name;
   private final String content;
-  private final Optional<ProcedureType> type;
+  private final ProcedureType type;
   private final Optional<String> trigger;
   private final Optional<String> folderParentId;
+  private final Optional<ProcedureVisibilityOutput> visibility;
   private final Map<String, Object> additionalProperties;
 
   private ProcedureDraftResponseModel(Builder builder) {
@@ -40,6 +41,7 @@ public final class ProcedureDraftResponseModel {
     this.type = builder.type;
     this.trigger = builder.trigger;
     this.folderParentId = builder.folderParentId;
+    this.visibility = builder.visibility;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -68,7 +70,7 @@ public final class ProcedureDraftResponseModel {
   }
 
   @JsonProperty("type")
-  public Optional<ProcedureType> getType() {
+  public ProcedureType getType() {
     return type;
   }
 
@@ -94,6 +96,14 @@ public final class ProcedureDraftResponseModel {
     return folderParentId;
   }
 
+  /**
+   * @return The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
+   */
+  @JsonProperty("visibility")
+  public Optional<ProcedureVisibilityOutput> getVisibility() {
+    return visibility;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -110,7 +120,8 @@ public final class ProcedureDraftResponseModel {
       Objects.equals(content, that.content) &&
       Objects.equals(type, that.type) &&
       Objects.equals(trigger, that.trigger) &&
-      Objects.equals(folderParentId, that.folderParentId)
+      Objects.equals(folderParentId, that.folderParentId) &&
+      Objects.equals(visibility, that.visibility)
     );
   }
 
@@ -122,7 +133,8 @@ public final class ProcedureDraftResponseModel {
       this.content,
       this.type,
       this.trigger,
-      this.folderParentId
+      this.folderParentId,
+      this.visibility
     );
   }
 
@@ -155,7 +167,11 @@ public final class ProcedureDraftResponseModel {
     /**
      * Procedure content
      */
-    _FinalStage content(@NotNull String content);
+    TypeStage content(@NotNull String content);
+  }
+
+  public interface TypeStage {
+    _FinalStage type(@NotNull ProcedureType type);
   }
 
   public interface _FinalStage {
@@ -164,10 +180,6 @@ public final class ProcedureDraftResponseModel {
     _FinalStage additionalProperty(String key, Object value);
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-    _FinalStage type(Optional<ProcedureType> type);
-
-    _FinalStage type(ProcedureType type);
 
     _FinalStage trigger(Optional<String> trigger);
 
@@ -178,18 +190,23 @@ public final class ProcedureDraftResponseModel {
     _FinalStage folderParentId(String folderParentId);
 
     _FinalStage folderParentId(Nullable<String> folderParentId);
+
+    _FinalStage visibility(Optional<ProcedureVisibilityOutput> visibility);
+
+    _FinalStage visibility(ProcedureVisibilityOutput visibility);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
   public static final class Builder
-    implements ProcedureIdStage, NameStage, ContentStage, _FinalStage {
+    implements ProcedureIdStage, NameStage, ContentStage, TypeStage, _FinalStage {
 
     private String procedureId;
     private String name;
     private String content;
-    private Optional<ProcedureType> type = Optional.empty();
+    private ProcedureType type;
     private Optional<String> trigger = Optional.empty();
     private Optional<String> folderParentId = Optional.empty();
+    private Optional<ProcedureVisibilityOutput> visibility = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -203,6 +220,7 @@ public final class ProcedureDraftResponseModel {
       type(other.getType());
       trigger(other.getTrigger());
       folderParentId(other.getFolderParentId());
+      visibility(other.getVisibility());
       return this;
     }
 
@@ -222,21 +240,15 @@ public final class ProcedureDraftResponseModel {
 
     @java.lang.Override
     @JsonSetter("content")
-    public _FinalStage content(@NotNull String content) {
+    public TypeStage content(@NotNull String content) {
       this.content = Objects.requireNonNull(content, "content must not be null");
       return this;
     }
 
     @java.lang.Override
-    @JsonSetter(value = "type", nulls = Nulls.SKIP)
-    public _FinalStage type(Optional<ProcedureType> type) {
-      this.type = type;
-      return this;
-    }
-
-    @java.lang.Override
-    public _FinalStage type(ProcedureType type) {
-      this.type = Optional.ofNullable(type);
+    @JsonSetter("type")
+    public _FinalStage type(@NotNull ProcedureType type) {
+      this.type = Objects.requireNonNull(type, "type must not be null");
       return this;
     }
 
@@ -275,6 +287,19 @@ public final class ProcedureDraftResponseModel {
       } else {
         this.folderParentId = Optional.of(folderParentId.get());
       }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "visibility", nulls = Nulls.SKIP)
+    public _FinalStage visibility(Optional<ProcedureVisibilityOutput> visibility) {
+      this.visibility = visibility;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage visibility(ProcedureVisibilityOutput visibility) {
+      this.visibility = Optional.ofNullable(visibility);
       return this;
     }
 

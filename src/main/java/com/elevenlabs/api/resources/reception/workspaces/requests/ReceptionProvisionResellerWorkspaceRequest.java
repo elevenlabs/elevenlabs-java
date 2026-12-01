@@ -36,6 +36,7 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
   private final Optional<String> phoneNumber;
   private final Optional<List<TeamInviteRequest>> members;
   private final Optional<Boolean> completeOnboarding;
+  private final Optional<Map<String, String>> metadata;
   private final Optional<String> idempotencyKey;
   private final Map<String, Object> additionalProperties;
 
@@ -47,6 +48,7 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
     this.phoneNumber = builder.phoneNumber;
     this.members = builder.members;
     this.completeOnboarding = builder.completeOnboarding;
+    this.metadata = builder.metadata;
     this.idempotencyKey = builder.idempotencyKey;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -123,6 +125,14 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
   }
 
   /**
+   * @return Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without <code>.</code> or <code>$</code>, and values of up to 500 characters. Not shown to the workspace's members.
+   */
+  @JsonProperty("metadata")
+  public Optional<Map<String, String>> getMetadata() {
+    return metadata;
+  }
+
+  /**
    * @return Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 <code>idempotency_key_in_progress</code>; a different body with the same key gets 400 <code>idempotency_key_reused</code>. A request that fails is not saved, so it can be retried with the same key.
    */
   @JsonIgnore
@@ -155,6 +165,7 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
       Objects.equals(phoneNumber, that.phoneNumber) &&
       Objects.equals(members, that.members) &&
       Objects.equals(completeOnboarding, that.completeOnboarding) &&
+      Objects.equals(metadata, that.metadata) &&
       Objects.equals(idempotencyKey, that.idempotencyKey)
     );
   }
@@ -169,6 +180,7 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
       this.phoneNumber,
       this.members,
       this.completeOnboarding,
+      this.metadata,
       this.idempotencyKey
     );
   }
@@ -225,6 +237,10 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
 
     _FinalStage completeOnboarding(Boolean completeOnboarding);
 
+    _FinalStage metadata(Optional<Map<String, String>> metadata);
+
+    _FinalStage metadata(Map<String, String> metadata);
+
     _FinalStage idempotencyKey(Optional<String> idempotencyKey);
 
     _FinalStage idempotencyKey(String idempotencyKey);
@@ -242,6 +258,7 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
     private Optional<String> phoneNumber = Optional.empty();
     private Optional<List<TeamInviteRequest>> members = Optional.empty();
     private Optional<Boolean> completeOnboarding = Optional.empty();
+    private Optional<Map<String, String>> metadata = Optional.empty();
     private Optional<String> idempotencyKey = Optional.empty();
 
     @JsonAnySetter
@@ -257,6 +274,7 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
       phoneNumber(other.getPhoneNumber());
       members(other.getMembers());
       completeOnboarding(other.getCompleteOnboarding());
+      metadata(other.getMetadata());
       idempotencyKey(other.getIdempotencyKey());
       return this;
     }
@@ -379,6 +397,19 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
     @java.lang.Override
     public _FinalStage completeOnboarding(Boolean completeOnboarding) {
       this.completeOnboarding = Optional.ofNullable(completeOnboarding);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "metadata", nulls = Nulls.SKIP)
+    public _FinalStage metadata(Optional<Map<String, String>> metadata) {
+      this.metadata = metadata;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage metadata(Map<String, String> metadata) {
+      this.metadata = Optional.ofNullable(metadata);
       return this;
     }
 

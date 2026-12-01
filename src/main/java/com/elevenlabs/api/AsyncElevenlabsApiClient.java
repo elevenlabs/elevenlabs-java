@@ -17,6 +17,7 @@ import com.elevenlabs.api.resources.audioeffects.AsyncAudioEffectsClient;
 import com.elevenlabs.api.resources.audioisolation.AsyncAudioIsolationClient;
 import com.elevenlabs.api.resources.audionative.AsyncAudioNativeClient;
 import com.elevenlabs.api.resources.contentprovenance.AsyncContentProvenanceClient;
+import com.elevenlabs.api.resources.customersupport.AsyncCustomerSupportClient;
 import com.elevenlabs.api.resources.dubbing.AsyncDubbingClient;
 import com.elevenlabs.api.resources.environments.AsyncEnvironmentsClient;
 import com.elevenlabs.api.resources.environmentvariables.AsyncEnvironmentVariablesClient;
@@ -84,6 +85,7 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
   private final AsyncMusicClient musicClient;
   private final AsyncTokensClient tokensClient;
   private final AsyncForcedAlignmentClient forcedAlignmentClient;
+  private final AsyncCustomerSupportClient customerSupportClient;
   private final AsyncSpeechEngineClient speechEngineClient;
   private final AsyncEnvironmentVariablesClient environmentVariablesClient;
   private final AsyncEnvironmentsClient environmentsClient;
@@ -183,6 +185,7 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
     this.musicClient = new AsyncMusicClient(httpClient, config, clientOptions);
     this.tokensClient = new AsyncTokensClient(httpClient, config, clientOptions);
     this.forcedAlignmentClient = new AsyncForcedAlignmentClient(httpClient, config, clientOptions);
+    this.customerSupportClient = new AsyncCustomerSupportClient(httpClient, config, clientOptions);
     this.speechEngineClient = new AsyncSpeechEngineClient(httpClient, config, clientOptions);
     this.environmentVariablesClient = new AsyncEnvironmentVariablesClient(
       httpClient,
@@ -384,6 +387,11 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
   /** Returns the top-level AsyncForcedAlignmentClient. */
   public AsyncForcedAlignmentClient forcedAlignment() {
     return this.forcedAlignmentClient;
+  }
+
+  /** Returns the top-level AsyncCustomerSupportClient. */
+  public AsyncCustomerSupportClient customerSupport() {
+    return this.customerSupportClient;
   }
 
   /** Returns the top-level AsyncSpeechEngineClient. */

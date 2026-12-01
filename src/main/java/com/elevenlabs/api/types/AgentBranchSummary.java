@@ -38,6 +38,7 @@ public final class AgentBranchSummary {
   private final Optional<ResourceAccessInfo> accessInfo;
   private final Optional<Double> currentLivePercentage;
   private final Optional<String> parentBranchId;
+  private final Optional<String> baseBranchId;
   private final Optional<Boolean> draftExists;
   private final Optional<Integer> draftCreatedAt;
   private final Optional<Boolean> draftIsBehindTip;
@@ -61,6 +62,7 @@ public final class AgentBranchSummary {
     this.accessInfo = builder.accessInfo;
     this.currentLivePercentage = builder.currentLivePercentage;
     this.parentBranchId = builder.parentBranchId;
+    this.baseBranchId = builder.baseBranchId;
     this.draftExists = builder.draftExists;
     this.draftCreatedAt = builder.draftCreatedAt;
     this.draftIsBehindTip = builder.draftIsBehindTip;
@@ -117,7 +119,7 @@ public final class AgentBranchSummary {
   }
 
   /**
-   * @return Set while the branch is kept in sync with another branch (Main today), pulling in its new versions automatically. Null when it is not synced.
+   * @return Set while the branch is kept in sync with another branch: automatically (<code>auto_rebase</code>), or with a chosen branch other than main. Null otherwise.
    */
   @JsonIgnore
   public Optional<BranchSyncStatus> getSyncStatus() {
@@ -161,6 +163,20 @@ public final class AgentBranchSummary {
   }
 
   /**
+   * @return ID of the branch <code>commits_ahead</code> and <code>commits_behind</code> compare against: the branch it was created from, or the branch it is kept in sync with while <code>auto_rebase</code> is on (main when that branch is archived). Null for main itself.
+   */
+  @JsonIgnore
+  public Optional<String> getBaseBranchId() {
+    return baseBranchId == null ? Optional.empty() : baseBranchId;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("base_branch_id")
+  private Optional<String> _getBaseBranchId() {
+    return baseBranchId;
+  }
+
+  /**
    * @return Whether a draft exists for the branch
    */
   @JsonProperty("draft_exists")
@@ -199,7 +215,7 @@ public final class AgentBranchSummary {
   }
 
   /**
-   * @return Number of commits on this branch not yet on main, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
+   * @return Number of commits on this branch not yet on its base branch: the branch it was created from, or the branch it is kept in sync with while <code>auto_rebase</code> is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
    */
   @JsonIgnore
   public Optional<Integer> getCommitsAhead() {
@@ -213,7 +229,7 @@ public final class AgentBranchSummary {
   }
 
   /**
-   * @return Number of commits on main not yet incorporated into this branch, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
+   * @return Number of commits on its base branch not yet incorporated into this branch. The base branch is the branch it was created from, or the branch it is kept in sync with while <code>auto_rebase</code> is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
    */
   @JsonIgnore
   public Optional<Integer> getCommitsBehind() {
@@ -264,6 +280,7 @@ public final class AgentBranchSummary {
       Objects.equals(accessInfo, that.accessInfo) &&
       Objects.equals(currentLivePercentage, that.currentLivePercentage) &&
       Objects.equals(parentBranchId, that.parentBranchId) &&
+      Objects.equals(baseBranchId, that.baseBranchId) &&
       Objects.equals(draftExists, that.draftExists) &&
       Objects.equals(draftCreatedAt, that.draftCreatedAt) &&
       Objects.equals(draftIsBehindTip, that.draftIsBehindTip) &&
@@ -290,6 +307,7 @@ public final class AgentBranchSummary {
       this.accessInfo,
       this.currentLivePercentage,
       this.parentBranchId,
+      this.baseBranchId,
       this.draftExists,
       this.draftCreatedAt,
       this.draftIsBehindTip,
@@ -374,6 +392,12 @@ public final class AgentBranchSummary {
 
     _FinalStage parentBranchId(Nullable<String> parentBranchId);
 
+    _FinalStage baseBranchId(Optional<String> baseBranchId);
+
+    _FinalStage baseBranchId(String baseBranchId);
+
+    _FinalStage baseBranchId(Nullable<String> baseBranchId);
+
     _FinalStage draftExists(Optional<Boolean> draftExists);
 
     _FinalStage draftExists(Boolean draftExists);
@@ -436,6 +460,7 @@ public final class AgentBranchSummary {
     private Optional<ResourceAccessInfo> accessInfo = Optional.empty();
     private Optional<Double> currentLivePercentage = Optional.empty();
     private Optional<String> parentBranchId = Optional.empty();
+    private Optional<String> baseBranchId = Optional.empty();
     private Optional<Boolean> draftExists = Optional.empty();
     private Optional<Integer> draftCreatedAt = Optional.empty();
     private Optional<Boolean> draftIsBehindTip = Optional.empty();
@@ -463,6 +488,7 @@ public final class AgentBranchSummary {
       accessInfo(other.getAccessInfo());
       currentLivePercentage(other.getCurrentLivePercentage());
       parentBranchId(other.getParentBranchId());
+      baseBranchId(other.getBaseBranchId());
       draftExists(other.getDraftExists());
       draftCreatedAt(other.getDraftCreatedAt());
       draftIsBehindTip(other.getDraftIsBehindTip());
@@ -620,6 +646,31 @@ public final class AgentBranchSummary {
         this.parentBranchId = Optional.empty();
       } else {
         this.parentBranchId = Optional.of(parentBranchId.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "base_branch_id", nulls = Nulls.SKIP)
+    public _FinalStage baseBranchId(Optional<String> baseBranchId) {
+      this.baseBranchId = baseBranchId;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage baseBranchId(String baseBranchId) {
+      this.baseBranchId = Optional.ofNullable(baseBranchId);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage baseBranchId(Nullable<String> baseBranchId) {
+      if (baseBranchId.isNull()) {
+        this.baseBranchId = null;
+      } else if (baseBranchId.isEmpty()) {
+        this.baseBranchId = Optional.empty();
+      } else {
+        this.baseBranchId = Optional.of(baseBranchId.get());
       }
       return this;
     }

@@ -76,6 +76,21 @@ class SubscribeEventTest {
   @Test
   void roundTrips_branch_of3() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
+      AgentSpeaker.builder()
+        .agentSpeakerEvent(
+          AgentSpeakerAgentSpeakerEvent.builder().voiceId("test-value").eventId(1).build()
+        )
+        .type(AgentSpeakerType.AGENT_SPEAKER)
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SubscribeEvent roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SubscribeEvent.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_of4() throws Exception {
+    SubscribeEvent value = SubscribeEvent.of(
       McpToolCall.builder()
         .mcpToolCall(
           McpToolCallMcpToolCall.of(
@@ -95,7 +110,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of4() throws Exception {
+  void roundTrips_branch_of5() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       ClientError.builder()
         .errorEvent(ClientErrorErrorEvent.builder().code(1).errorName("test-value").build())
@@ -108,7 +123,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of5() throws Exception {
+  void roundTrips_branch_of6() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       GuardrailTriggered.builder()
         .guardrailTriggeredEvent(
@@ -123,7 +138,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of6() throws Exception {
+  void roundTrips_branch_of7() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       ConversationUserTranscript.builder()
         .userTranscriptionEvent(
@@ -141,7 +156,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of7() throws Exception {
+  void roundTrips_branch_of8() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       ConversationAgentResponse.builder()
         .agentResponseEvent(
@@ -160,7 +175,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of8() throws Exception {
+  void roundTrips_branch_of9() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       QueueStatus.builder()
         .queueStatusEvent(
@@ -177,7 +192,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of9() throws Exception {
+  void roundTrips_branch_of10() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       AgentResponseCorrection.builder()
         .agentResponseCorrectionEvent(
@@ -197,7 +212,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of10() throws Exception {
+  void roundTrips_branch_of11() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       AgentResponseMetadata.builder()
         .agentResponseMetadataEvent(
@@ -212,7 +227,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of11() throws Exception {
+  void roundTrips_branch_of12() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       AudioResponse.builder()
         .audioEvent(AudioResponseAudioEvent.builder().audioBase64("test-value").eventId(1).build())
@@ -225,7 +240,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of12() throws Exception {
+  void roundTrips_branch_of13() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       Interruption.builder()
         .interruptionEvent(InterruptionInterruptionEvent.builder().eventId(1).build())
@@ -238,7 +253,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of13() throws Exception {
+  void roundTrips_branch_of14() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       VadScore.builder()
         .vadScoreEvent(VadScoreVadScoreEvent.builder().vadScore(1d).build())
@@ -251,7 +266,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of14() throws Exception {
+  void roundTrips_branch_of15() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       AgentChatResponsePart.builder()
         .textResponsePart(
@@ -271,7 +286,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of15() throws Exception {
+  void roundTrips_branch_of16() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       ClientToolCall.builder()
         .clientToolCall(
@@ -291,7 +306,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of16() throws Exception {
+  void roundTrips_branch_of17() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       AgentToolResponse.builder()
         .agentToolResponse(
@@ -313,7 +328,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of17() throws Exception {
+  void roundTrips_branch_of18() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       AgentToolResponseFullPayload.builder()
         .agentToolResponseFullPayload(
@@ -336,7 +351,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of18() throws Exception {
+  void roundTrips_branch_of19() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       AgentToolRequest.builder()
         .agentToolRequest(
@@ -360,7 +375,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of19() throws Exception {
+  void roundTrips_branch_of20() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       ConversationPing.builder()
         .pingEvent(ConversationPingPingEvent.builder().eventId(1).build())
@@ -373,7 +388,7 @@ class SubscribeEventTest {
   }
 
   @Test
-  void roundTrips_branch_of20() throws Exception {
+  void roundTrips_branch_of21() throws Exception {
     SubscribeEvent value = SubscribeEvent.of(
       McpConnectionStatus.builder()
         .mcpConnectionStatus(McpConnectionStatusMcpConnectionStatus.builder().build())

@@ -21,10 +21,17 @@ class ProcedureAtVersionResponseModelTest {
       .procedureId("test-value")
       .name("test-value")
       .content("test-value")
-      .versionId("test-value")
       .type(ProcedureType.FREE_FORM)
+      .versionId("test-value")
       .trigger("test-value")
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureAtVersionResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -43,6 +50,13 @@ class ProcedureAtVersionResponseModelTest {
       .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureAtVersionResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -58,28 +72,17 @@ class ProcedureAtVersionResponseModelTest {
       .procedureId("test-value")
       .name("test-value")
       .content("test-value")
-      .versionId((String) null)
       .type(ProcedureType.FREE_FORM)
+      .versionId((String) null)
       .trigger("test-value")
       .folderParentId("test-value")
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ProcedureAtVersionResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ProcedureAtVersionResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_type() throws Exception {
-    ProcedureAtVersionResponseModel value = ProcedureAtVersionResponseModel.builder()
-      .procedureId("test-value")
-      .name("test-value")
-      .content("test-value")
-      .versionId("test-value")
-      .trigger("test-value")
-      .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureAtVersionResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -95,9 +98,16 @@ class ProcedureAtVersionResponseModelTest {
       .procedureId("test-value")
       .name("test-value")
       .content("test-value")
-      .versionId("test-value")
       .type(ProcedureType.FREE_FORM)
+      .versionId("test-value")
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureAtVersionResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -113,9 +123,16 @@ class ProcedureAtVersionResponseModelTest {
       .procedureId("test-value")
       .name("test-value")
       .content("test-value")
-      .versionId("test-value")
       .type(ProcedureType.FREE_FORM)
+      .versionId("test-value")
       .trigger("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureAtVersionResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -131,10 +148,36 @@ class ProcedureAtVersionResponseModelTest {
       .procedureId("test-value")
       .name("test-value")
       .content("test-value")
-      .versionId("test-value")
       .type(ProcedureType.FREE_FORM)
+      .versionId("test-value")
       .trigger("test-value")
       .folderParentId((String) null)
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ProcedureAtVersionResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ProcedureAtVersionResponseModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_visibility() throws Exception {
+    ProcedureAtVersionResponseModel value = ProcedureAtVersionResponseModel.builder()
+      .procedureId("test-value")
+      .name("test-value")
+      .content("test-value")
+      .type(ProcedureType.FREE_FORM)
+      .versionId("test-value")
+      .trigger("test-value")
+      .folderParentId("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureAtVersionResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(

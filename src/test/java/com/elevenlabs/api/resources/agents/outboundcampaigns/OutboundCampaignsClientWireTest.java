@@ -106,7 +106,7 @@ class OutboundCampaignsClientWireTest {
                         PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
                       )
                     )
-                    .status(CampaignStatus.ACTIVE)
+                    .status(CampaignStatus.DRAFT)
                     .policy(
                       CampaignPolicySnapshot.builder()
                         .timezone("test-value")
@@ -141,7 +141,7 @@ class OutboundCampaignsClientWireTest {
     CampaignPageResponse result = client.list(
       ListOutboundCampaignsRequest.builder()
         .pageSize(1)
-        .status(java.util.List.of(CampaignStatus.ACTIVE))
+        .status(java.util.List.of(CampaignStatus.DRAFT))
         .agentId("test-value")
         .channel(OutboundChannel.PHONE)
         .mode(ListOutboundCampaignsRequestMode.VOICE)
@@ -164,7 +164,7 @@ class OutboundCampaignsClientWireTest {
                     PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
                   )
                 )
-                .status(CampaignStatus.ACTIVE)
+                .status(CampaignStatus.DRAFT)
                 .policy(
                   CampaignPolicySnapshot.builder()
                     .timezone("test-value")
@@ -222,7 +222,7 @@ class OutboundCampaignsClientWireTest {
       client.list(
         ListOutboundCampaignsRequest.builder()
           .pageSize(1)
-          .status(java.util.List.of(CampaignStatus.ACTIVE))
+          .status(java.util.List.of(CampaignStatus.DRAFT))
           .agentId("test-value")
           .channel(OutboundChannel.PHONE)
           .mode(ListOutboundCampaignsRequestMode.VOICE)
@@ -362,7 +362,7 @@ class OutboundCampaignsClientWireTest {
                       PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
                     )
                   )
-                  .status(CampaignStatus.ACTIVE)
+                  .status(CampaignStatus.DRAFT)
                   .policy(
                     CampaignPolicySnapshot.builder()
                       .timezone("test-value")
@@ -427,7 +427,7 @@ class OutboundCampaignsClientWireTest {
                   PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
                 )
               )
-              .status(CampaignStatus.ACTIVE)
+              .status(CampaignStatus.DRAFT)
               .policy(
                 CampaignPolicySnapshot.builder()
                   .timezone("test-value")
@@ -541,7 +541,7 @@ class OutboundCampaignsClientWireTest {
                   PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
                 )
               )
-              .status(CampaignStatus.ACTIVE)
+              .status(CampaignStatus.DRAFT)
               .policy(
                 CampaignPolicySnapshot.builder()
                   .timezone("test-value")
@@ -585,7 +585,7 @@ class OutboundCampaignsClientWireTest {
               PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
             )
           )
-          .status(CampaignStatus.ACTIVE)
+          .status(CampaignStatus.DRAFT)
           .policy(
             CampaignPolicySnapshot.builder()
               .timezone("test-value")
@@ -827,7 +827,7 @@ class OutboundCampaignsClientWireTest {
                   PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
                 )
               )
-              .status(CampaignStatus.ACTIVE)
+              .status(CampaignStatus.DRAFT)
               .policy(
                 CampaignPolicySnapshot.builder()
                   .timezone("test-value")
@@ -871,7 +871,7 @@ class OutboundCampaignsClientWireTest {
               PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
             )
           )
-          .status(CampaignStatus.ACTIVE)
+          .status(CampaignStatus.DRAFT)
           .policy(
             CampaignPolicySnapshot.builder()
               .timezone("test-value")
@@ -948,7 +948,7 @@ class OutboundCampaignsClientWireTest {
                   PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
                 )
               )
-              .status(CampaignStatus.ACTIVE)
+              .status(CampaignStatus.DRAFT)
               .policy(
                 CampaignPolicySnapshot.builder()
                   .timezone("test-value")
@@ -992,7 +992,7 @@ class OutboundCampaignsClientWireTest {
               PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
             )
           )
-          .status(CampaignStatus.ACTIVE)
+          .status(CampaignStatus.DRAFT)
           .policy(
             CampaignPolicySnapshot.builder()
               .timezone("test-value")
@@ -1071,7 +1071,7 @@ class OutboundCampaignsClientWireTest {
                   PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
                 )
               )
-              .status(CampaignStatus.ACTIVE)
+              .status(CampaignStatus.DRAFT)
               .policy(
                 CampaignPolicySnapshot.builder()
                   .timezone("test-value")
@@ -1115,7 +1115,7 @@ class OutboundCampaignsClientWireTest {
               PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
             )
           )
-          .status(CampaignStatus.ACTIVE)
+          .status(CampaignStatus.DRAFT)
           .policy(
             CampaignPolicySnapshot.builder()
               .timezone("test-value")

@@ -3,6 +3,7 @@
  */
 package com.elevenlabs.api.core;
 
+import com.elevenlabs.api.core.NumericValidator;
 import com.elevenlabs.api.core.Violation;
 import com.elevenlabs.api.core.ViolationAggregator;
 import com.elevenlabs.api.types.ConversationConfigInput;
@@ -37,6 +38,12 @@ public class ConversationConfigInputValidator
   @java.lang.Override
   protected Violation[] validateModel(ConversationConfigInput conversationConfigInput) {
     return new ViolationAggregator()
+      .add(
+        new NumericValidator<Integer>("maxDurationWarningSeconds")
+          .min(1)
+          .optional()
+          .validate(conversationConfigInput.getMaxDurationWarningSeconds().orElse(null))
+      )
       .add(
         new FileInputConfigValidator("fileInput")
           .optional()

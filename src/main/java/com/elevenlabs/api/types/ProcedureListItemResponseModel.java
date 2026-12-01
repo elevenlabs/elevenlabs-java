@@ -29,15 +29,16 @@ public final class ProcedureListItemResponseModel {
   private final String procedureId;
   private final Optional<String> versionId;
   private final Optional<String> name;
-  private final Optional<ProcedureType> type;
+  private final ProcedureType type;
   private final Optional<String> trigger;
-  private final boolean hasDraft;
   private final Optional<List<String>> referencedToolIds;
   private final Optional<List<String>> referencedKbIds;
   private final Optional<List<String>> referencedProcedureIds;
   private final Optional<List<String>> referencedDynamicVariables;
   private final Optional<List<String>> writtenDynamicVariables;
   private final Optional<String> folderParentId;
+  private final Optional<ProcedureVisibilityOutput> visibility;
+  private final boolean hasDraft;
   private final Map<String, Object> additionalProperties;
 
   private ProcedureListItemResponseModel(Builder builder) {
@@ -46,13 +47,14 @@ public final class ProcedureListItemResponseModel {
     this.name = builder.name;
     this.type = builder.type;
     this.trigger = builder.trigger;
-    this.hasDraft = builder.hasDraft;
     this.referencedToolIds = builder.referencedToolIds;
     this.referencedKbIds = builder.referencedKbIds;
     this.referencedProcedureIds = builder.referencedProcedureIds;
     this.referencedDynamicVariables = builder.referencedDynamicVariables;
     this.writtenDynamicVariables = builder.writtenDynamicVariables;
     this.folderParentId = builder.folderParentId;
+    this.visibility = builder.visibility;
+    this.hasDraft = builder.hasDraft;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -87,7 +89,7 @@ public final class ProcedureListItemResponseModel {
   }
 
   @JsonProperty("type")
-  public Optional<ProcedureType> getType() {
+  public ProcedureType getType() {
     return type;
   }
 
@@ -97,14 +99,6 @@ public final class ProcedureListItemResponseModel {
   @JsonProperty("trigger")
   public Optional<String> getTrigger() {
     return trigger;
-  }
-
-  /**
-   * @return True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft.
-   */
-  @JsonProperty("has_draft")
-  public boolean getHasDraft() {
-    return hasDraft;
   }
 
   /**
@@ -161,6 +155,22 @@ public final class ProcedureListItemResponseModel {
     return folderParentId;
   }
 
+  /**
+   * @return The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
+   */
+  @JsonProperty("visibility")
+  public Optional<ProcedureVisibilityOutput> getVisibility() {
+    return visibility;
+  }
+
+  /**
+   * @return True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft.
+   */
+  @JsonProperty("has_draft")
+  public boolean getHasDraft() {
+    return hasDraft;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -177,13 +187,14 @@ public final class ProcedureListItemResponseModel {
       Objects.equals(name, that.name) &&
       Objects.equals(type, that.type) &&
       Objects.equals(trigger, that.trigger) &&
-      Objects.equals(hasDraft, that.hasDraft) &&
       Objects.equals(referencedToolIds, that.referencedToolIds) &&
       Objects.equals(referencedKbIds, that.referencedKbIds) &&
       Objects.equals(referencedProcedureIds, that.referencedProcedureIds) &&
       Objects.equals(referencedDynamicVariables, that.referencedDynamicVariables) &&
       Objects.equals(writtenDynamicVariables, that.writtenDynamicVariables) &&
-      Objects.equals(folderParentId, that.folderParentId)
+      Objects.equals(folderParentId, that.folderParentId) &&
+      Objects.equals(visibility, that.visibility) &&
+      Objects.equals(hasDraft, that.hasDraft)
     );
   }
 
@@ -195,13 +206,14 @@ public final class ProcedureListItemResponseModel {
       this.name,
       this.type,
       this.trigger,
-      this.hasDraft,
       this.referencedToolIds,
       this.referencedKbIds,
       this.referencedProcedureIds,
       this.referencedDynamicVariables,
       this.writtenDynamicVariables,
-      this.folderParentId
+      this.folderParentId,
+      this.visibility,
+      this.hasDraft
     );
   }
 
@@ -218,9 +230,13 @@ public final class ProcedureListItemResponseModel {
     /**
      * Procedure ID
      */
-    HasDraftStage procedureId(@NotNull String procedureId);
+    TypeStage procedureId(@NotNull String procedureId);
 
     Builder from(ProcedureListItemResponseModel other);
+  }
+
+  public interface TypeStage {
+    HasDraftStage type(@NotNull ProcedureType type);
   }
 
   public interface HasDraftStage {
@@ -246,10 +262,6 @@ public final class ProcedureListItemResponseModel {
     _FinalStage name(Optional<String> name);
 
     _FinalStage name(String name);
-
-    _FinalStage type(Optional<ProcedureType> type);
-
-    _FinalStage type(ProcedureType type);
 
     _FinalStage trigger(Optional<String> trigger);
 
@@ -280,23 +292,29 @@ public final class ProcedureListItemResponseModel {
     _FinalStage folderParentId(String folderParentId);
 
     _FinalStage folderParentId(Nullable<String> folderParentId);
+
+    _FinalStage visibility(Optional<ProcedureVisibilityOutput> visibility);
+
+    _FinalStage visibility(ProcedureVisibilityOutput visibility);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
-  public static final class Builder implements ProcedureIdStage, HasDraftStage, _FinalStage {
+  public static final class Builder
+    implements ProcedureIdStage, TypeStage, HasDraftStage, _FinalStage {
 
     private String procedureId;
     private Optional<String> versionId = Optional.empty();
     private Optional<String> name = Optional.empty();
-    private Optional<ProcedureType> type = Optional.empty();
+    private ProcedureType type;
     private Optional<String> trigger = Optional.empty();
-    private boolean hasDraft;
     private Optional<List<String>> referencedToolIds = Optional.empty();
     private Optional<List<String>> referencedKbIds = Optional.empty();
     private Optional<List<String>> referencedProcedureIds = Optional.empty();
     private Optional<List<String>> referencedDynamicVariables = Optional.empty();
     private Optional<List<String>> writtenDynamicVariables = Optional.empty();
     private Optional<String> folderParentId = Optional.empty();
+    private Optional<ProcedureVisibilityOutput> visibility = Optional.empty();
+    private boolean hasDraft;
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -309,20 +327,28 @@ public final class ProcedureListItemResponseModel {
       name(other.getName());
       type(other.getType());
       trigger(other.getTrigger());
-      hasDraft(other.getHasDraft());
       referencedToolIds(other.getReferencedToolIds());
       referencedKbIds(other.getReferencedKbIds());
       referencedProcedureIds(other.getReferencedProcedureIds());
       referencedDynamicVariables(other.getReferencedDynamicVariables());
       writtenDynamicVariables(other.getWrittenDynamicVariables());
       folderParentId(other.getFolderParentId());
+      visibility(other.getVisibility());
+      hasDraft(other.getHasDraft());
       return this;
     }
 
     @java.lang.Override
     @JsonSetter("procedure_id")
-    public HasDraftStage procedureId(@NotNull String procedureId) {
+    public TypeStage procedureId(@NotNull String procedureId) {
       this.procedureId = Objects.requireNonNull(procedureId, "procedureId must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("type")
+    public HasDraftStage type(@NotNull ProcedureType type) {
+      this.type = Objects.requireNonNull(type, "type must not be null");
       return this;
     }
 
@@ -368,19 +394,6 @@ public final class ProcedureListItemResponseModel {
     @java.lang.Override
     public _FinalStage name(String name) {
       this.name = Optional.ofNullable(name);
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter(value = "type", nulls = Nulls.SKIP)
-    public _FinalStage type(Optional<ProcedureType> type) {
-      this.type = type;
-      return this;
-    }
-
-    @java.lang.Override
-    public _FinalStage type(ProcedureType type) {
-      this.type = Optional.ofNullable(type);
       return this;
     }
 
@@ -486,6 +499,19 @@ public final class ProcedureListItemResponseModel {
       } else {
         this.folderParentId = Optional.of(folderParentId.get());
       }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "visibility", nulls = Nulls.SKIP)
+    public _FinalStage visibility(Optional<ProcedureVisibilityOutput> visibility) {
+      this.visibility = visibility;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage visibility(ProcedureVisibilityOutput visibility) {
+      this.visibility = Optional.ofNullable(visibility);
       return this;
     }
 

@@ -17,6 +17,7 @@ import com.elevenlabs.api.types.GetConvAiSettingsResponseModel;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.LivekitStackType;
 import com.elevenlabs.api.types.ValidationError;
+import com.elevenlabs.api.types.WorkspaceUserMemorySettings;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.Comparator;
 import okhttp3.OkHttpClient;
@@ -72,6 +73,7 @@ class SettingsClientWireTest {
               .ragRetentionPeriodDays(30)
               .conversationEmbeddingRetentionDays(365)
               .defaultLivekitStack(LivekitStackType.STANDARD)
+              .userMemory(WorkspaceUserMemorySettings.builder().build())
               .build()
           )
         )
@@ -90,6 +92,7 @@ class SettingsClientWireTest {
           .ragRetentionPeriodDays(30)
           .conversationEmbeddingRetentionDays(365)
           .defaultLivekitStack(LivekitStackType.STANDARD)
+          .userMemory(WorkspaceUserMemorySettings.builder().build())
           .build()
       ),
       ObjectMappers.JSON_MAPPER.writeValueAsString(result)
@@ -140,6 +143,7 @@ class SettingsClientWireTest {
               .ragRetentionPeriodDays(30)
               .conversationEmbeddingRetentionDays(365)
               .defaultLivekitStack(LivekitStackType.STANDARD)
+              .userMemory(WorkspaceUserMemorySettings.builder().build())
               .build()
           )
         )
@@ -156,6 +160,7 @@ class SettingsClientWireTest {
         .ragRetentionPeriodDays(30)
         .conversationEmbeddingRetentionDays(365)
         .defaultLivekitStack(LivekitStackType.STANDARD)
+        .userMemory(WorkspaceUserMemorySettings.builder().build())
         .build()
     );
     assertEquals(
@@ -169,6 +174,7 @@ class SettingsClientWireTest {
           .ragRetentionPeriodDays(30)
           .conversationEmbeddingRetentionDays(365)
           .defaultLivekitStack(LivekitStackType.STANDARD)
+          .userMemory(WorkspaceUserMemorySettings.builder().build())
           .build()
       ),
       ObjectMappers.JSON_MAPPER.writeValueAsString(result)
@@ -187,6 +193,7 @@ class SettingsClientWireTest {
           .ragRetentionPeriodDays(30)
           .conversationEmbeddingRetentionDays(365)
           .defaultLivekitStack(LivekitStackType.STANDARD)
+          .userMemory(WorkspaceUserMemorySettings.builder().build())
           .build()
       ),
       recordedRequest.getBody().readUtf8()
@@ -223,6 +230,7 @@ class SettingsClientWireTest {
           .ragRetentionPeriodDays(30)
           .conversationEmbeddingRetentionDays(365)
           .defaultLivekitStack(LivekitStackType.STANDARD)
+          .userMemory(WorkspaceUserMemorySettings.builder().build())
           .build()
       )
     );

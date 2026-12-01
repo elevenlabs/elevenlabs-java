@@ -109,32 +109,32 @@ public class RawFilesClient {
   /**
    * Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
    *
-   * @param fileId String
    * @param conversationId String
+   * @param fileId String
    * @return response of {@code ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel>}
    */
   public ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel> delete(
-    String fileId,
-    String conversationId
+    String conversationId,
+    String fileId
   ) {
-    return this.delete(fileId, conversationId, DeleteFilesRequest.builder().build());
+    return this.delete(conversationId, fileId, DeleteFilesRequest.builder().build());
   }
 
   /**
    * Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
    *
-   * @param fileId String
    * @param conversationId String
+   * @param fileId String
    * @return response of {@code ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel>}
    */
   public ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel> delete(
-    String fileId,
     String conversationId,
+    String fileId,
     RequestOptions requestOptions
   ) {
     return this.delete(
-        fileId,
         conversationId,
+        fileId,
         DeleteFilesRequest.builder().build(),
         requestOptions
       );
@@ -143,34 +143,34 @@ public class RawFilesClient {
   /**
    * Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
    *
-   * @param fileId String
    * @param conversationId String
+   * @param fileId String
    * @param requestParameters {@link DeleteFilesRequest} Request Parameters Object
    * @return response of {@code ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel>}
    */
   public ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel> delete(
-    String fileId,
     String conversationId,
+    String fileId,
     DeleteFilesRequest requestParameters
   ) {
-    return this.delete(fileId, conversationId, requestParameters, null);
+    return this.delete(conversationId, fileId, requestParameters, null);
   }
 
   /**
    * Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
    *
-   * @param fileId String
    * @param conversationId String
+   * @param fileId String
    * @param requestParameters {@link DeleteFilesRequest} Request Parameters Object
    * @return response of {@code ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel>}
    */
   public ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel> delete(
-    String fileId,
     String conversationId,
+    String fileId,
     DeleteFilesRequest requestParameters,
     RequestOptions requestOptions
   ) {
-    return delegate.delete(fileId, conversationId, requestParameters, requestOptions);
+    return delegate.delete(conversationId, fileId, requestParameters, requestOptions);
   }
 
   /**

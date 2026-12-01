@@ -174,7 +174,8 @@ public final class ObjectJsonSchemaPropertyOutputPropertiesValue {
         ((Map<?, ?>) value).containsKey("type") ||
         ((Map<?, ?>) value).containsKey("required") ||
         ((Map<?, ?>) value).containsKey("properties") ||
-        ((Map<?, ?>) value).containsKey("required_constraints")) &&
+        ((Map<?, ?>) value).containsKey("required_constraints") ||
+        ((Map<?, ?>) value).containsKey("additional_properties")) &&
       (!((Map<?, ?>) value).containsKey("type") || "object".equals(((Map<?, ?>) value).get("type")))
     ) {
       try {

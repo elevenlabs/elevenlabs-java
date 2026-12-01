@@ -43,6 +43,7 @@ public class AnyOfJsonSchemaPropertyOutputValidator
       .add(
         new ListValidator<ObjectJsonSchemaPropertyOutput>("anyOf")
           .minLength(2)
+          .itemValidator(new ObjectJsonSchemaPropertyOutputValidator().required())
           .required()
           .validate(anyOfJsonSchemaPropertyOutput.getAnyOf())
       )

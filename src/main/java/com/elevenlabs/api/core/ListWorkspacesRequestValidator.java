@@ -4,6 +4,7 @@
 package com.elevenlabs.api.core;
 
 import com.elevenlabs.api.core.NumericValidator;
+import com.elevenlabs.api.core.StringValidator;
 import com.elevenlabs.api.core.Violation;
 import com.elevenlabs.api.core.ViolationAggregator;
 import com.elevenlabs.api.resources.reception.workspaces.requests.ListWorkspacesRequest;
@@ -43,6 +44,12 @@ public class ListWorkspacesRequestValidator extends AbstractModelValidator<ListW
           .max(100)
           .optional()
           .validate(requestParameters.getPageSize().orElse(null))
+      )
+      .add(
+        new StringValidator("search")
+          .maxLength(100)
+          .optional()
+          .validate(requestParameters.getSearch().orElse(null))
       )
       .aggregate();
   }

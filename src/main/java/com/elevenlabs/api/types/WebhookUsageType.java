@@ -34,6 +34,10 @@ public final class WebhookUsageType {
   );
   public static final WebhookUsageType FLOWS = new WebhookUsageType(Value.FLOWS, "Flows");
   public static final WebhookUsageType DUBBING = new WebhookUsageType(Value.DUBBING, "Dubbing");
+  public static final WebhookUsageType SUPPORT_TICKETS = new WebhookUsageType(
+    Value.SUPPORT_TICKETS,
+    "Support Tickets"
+  );
 
   private final Value value;
 
@@ -85,6 +89,8 @@ public final class WebhookUsageType {
         return visitor.visitFlows();
       case DUBBING:
         return visitor.visitDubbing();
+      case SUPPORT_TICKETS:
+        return visitor.visitSupportTickets();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -113,6 +119,8 @@ public final class WebhookUsageType {
         return FLOWS;
       case "Dubbing":
         return DUBBING;
+      case "Support Tickets":
+        return SUPPORT_TICKETS;
       default:
         return new WebhookUsageType(Value.UNKNOWN, value);
     }
@@ -127,6 +135,7 @@ public final class WebhookUsageType {
     CONV_AI_ALERTING,
     FLOWS,
     DUBBING,
+    SUPPORT_TICKETS,
     UNKNOWN,
   }
 
@@ -139,6 +148,7 @@ public final class WebhookUsageType {
     T visitConvAiAlerting();
     T visitFlows();
     T visitDubbing();
+    T visitSupportTickets();
     T visitUnknown(String unknownType);
   }
 }

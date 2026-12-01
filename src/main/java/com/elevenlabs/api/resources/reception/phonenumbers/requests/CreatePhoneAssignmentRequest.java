@@ -60,7 +60,7 @@ public final class CreatePhoneAssignmentRequest {
   }
 
   /**
-   * @return Preferred US or Canadian area codes, e.g. <code>["415", "628"]</code>. Codes outside the business's country are ignored, and any number is given when none of these is available.
+   * @return Preferred area codes, e.g. <code>["415", "628"]</code>. In the US and Canada, codes outside the business's country are ignored, and any number is given when none of these is available. For a local number in a country that requires paperwork, give the code as dialed in that country, e.g. <code>["020"]</code> for London, and only a number in one of the first five of these areas is issued. Ignored where a local number has to be in the business address's own area, or where numbers have no area.
    */
   @JsonIgnore
   public Optional<List<String>> getAreaCodes() {

@@ -52,6 +52,7 @@ public final class BodySpeechToTextV1SpeechToTextPost {
   private final Optional<Boolean> noVerbatim;
   private final Optional<Boolean> useSpeakerLibrary;
   private final Optional<Boolean> detectSpeakerRoles;
+  private final Optional<Boolean> inferSpeakerNames;
   private final Optional<ConvertSpeechToTextRequestEntityRedaction> entityRedaction;
   private final Optional<String> entityRedactionMode;
   private final Optional<List<String>> keyterms;
@@ -83,6 +84,7 @@ public final class BodySpeechToTextV1SpeechToTextPost {
     this.noVerbatim = builder.noVerbatim;
     this.useSpeakerLibrary = builder.useSpeakerLibrary;
     this.detectSpeakerRoles = builder.detectSpeakerRoles;
+    this.inferSpeakerNames = builder.inferSpeakerNames;
     this.entityRedaction = builder.entityRedaction;
     this.entityRedactionMode = builder.entityRedactionMode;
     this.keyterms = builder.keyterms;
@@ -365,6 +367,14 @@ public final class BodySpeechToTextV1SpeechToTextPost {
   }
 
   /**
+   * @return Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.
+   */
+  @JsonProperty("infer_speaker_names")
+  public Optional<Boolean> getInferSpeakerNames() {
+    return inferSpeakerNames;
+  }
+
+  /**
    * @return Redact entities from the transcript text. Accepts the same format as entity_detection: 'all', a category ('pii', 'phi'), or specific entity types. Must be a subset of entity_detection. When redaction is enabled, the entities field will not be returned.
    */
   @JsonIgnore
@@ -430,6 +440,7 @@ public final class BodySpeechToTextV1SpeechToTextPost {
       Objects.equals(noVerbatim, that.noVerbatim) &&
       Objects.equals(useSpeakerLibrary, that.useSpeakerLibrary) &&
       Objects.equals(detectSpeakerRoles, that.detectSpeakerRoles) &&
+      Objects.equals(inferSpeakerNames, that.inferSpeakerNames) &&
       Objects.equals(entityRedaction, that.entityRedaction) &&
       Objects.equals(entityRedactionMode, that.entityRedactionMode) &&
       Objects.equals(keyterms, that.keyterms)
@@ -464,6 +475,7 @@ public final class BodySpeechToTextV1SpeechToTextPost {
       this.noVerbatim,
       this.useSpeakerLibrary,
       this.detectSpeakerRoles,
+      this.inferSpeakerNames,
       this.entityRedaction,
       this.entityRedactionMode,
       this.keyterms
@@ -633,6 +645,10 @@ public final class BodySpeechToTextV1SpeechToTextPost {
 
     _FinalStage detectSpeakerRoles(Boolean detectSpeakerRoles);
 
+    _FinalStage inferSpeakerNames(Optional<Boolean> inferSpeakerNames);
+
+    _FinalStage inferSpeakerNames(Boolean inferSpeakerNames);
+
     _FinalStage entityRedaction(
       Optional<ConvertSpeechToTextRequestEntityRedaction> entityRedaction
     );
@@ -682,6 +698,7 @@ public final class BodySpeechToTextV1SpeechToTextPost {
     private Optional<Boolean> noVerbatim = Optional.empty();
     private Optional<Boolean> useSpeakerLibrary = Optional.empty();
     private Optional<Boolean> detectSpeakerRoles = Optional.empty();
+    private Optional<Boolean> inferSpeakerNames = Optional.empty();
     private Optional<ConvertSpeechToTextRequestEntityRedaction> entityRedaction = Optional.empty();
     private Optional<String> entityRedactionMode = Optional.empty();
     private Optional<List<String>> keyterms = Optional.empty();
@@ -717,6 +734,7 @@ public final class BodySpeechToTextV1SpeechToTextPost {
       noVerbatim(other.getNoVerbatim());
       useSpeakerLibrary(other.getUseSpeakerLibrary());
       detectSpeakerRoles(other.getDetectSpeakerRoles());
+      inferSpeakerNames(other.getInferSpeakerNames());
       entityRedaction(other.getEntityRedaction());
       entityRedactionMode(other.getEntityRedactionMode());
       keyterms(other.getKeyterms());
@@ -1215,6 +1233,19 @@ public final class BodySpeechToTextV1SpeechToTextPost {
     @java.lang.Override
     public _FinalStage detectSpeakerRoles(Boolean detectSpeakerRoles) {
       this.detectSpeakerRoles = Optional.ofNullable(detectSpeakerRoles);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "infer_speaker_names", nulls = Nulls.SKIP)
+    public _FinalStage inferSpeakerNames(Optional<Boolean> inferSpeakerNames) {
+      this.inferSpeakerNames = inferSpeakerNames;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage inferSpeakerNames(Boolean inferSpeakerNames) {
+      this.inferSpeakerNames = Optional.ofNullable(inferSpeakerNames);
       return this;
     }
 

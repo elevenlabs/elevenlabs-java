@@ -5,6 +5,7 @@ package com.elevenlabs.api.resources.reception.workspaces.requests;
 
 import com.elevenlabs.api.core.ModelConverter;
 import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.types.ResellerWorkspaceSort;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -25,11 +26,15 @@ public final class ListWorkspacesRequest {
 
   private final Optional<String> cursor;
   private final Optional<Integer> pageSize;
+  private final Optional<String> search;
+  private final Optional<ResellerWorkspaceSort> sort;
   private final Map<String, Object> additionalProperties;
 
   private ListWorkspacesRequest(Builder builder) {
     this.cursor = builder.cursor;
     this.pageSize = builder.pageSize;
+    this.search = builder.search;
+    this.sort = builder.sort;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -49,6 +54,22 @@ public final class ListWorkspacesRequest {
     return pageSize == null ? Optional.empty() : pageSize;
   }
 
+  /**
+   * @return Case-insensitive substring of the business name
+   */
+  @JsonIgnore
+  public Optional<String> getSearch() {
+    return search == null ? Optional.empty() : search;
+  }
+
+  /**
+   * @return Order of the workspaces, newest first by default
+   */
+  @JsonIgnore
+  public Optional<ResellerWorkspaceSort> getSort() {
+    return sort == null ? Optional.empty() : sort;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -59,12 +80,17 @@ public final class ListWorkspacesRequest {
     if (this == other) return true;
     if (!(other instanceof ListWorkspacesRequest)) return false;
     ListWorkspacesRequest that = (ListWorkspacesRequest) other;
-    return Objects.equals(cursor, that.cursor) && Objects.equals(pageSize, that.pageSize);
+    return (
+      Objects.equals(cursor, that.cursor) &&
+      Objects.equals(pageSize, that.pageSize) &&
+      Objects.equals(search, that.search) &&
+      Objects.equals(sort, that.sort)
+    );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.cursor, this.pageSize);
+    return Objects.hash(this.cursor, this.pageSize, this.search, this.sort);
   }
 
   @java.lang.Override
@@ -81,6 +107,8 @@ public final class ListWorkspacesRequest {
 
     private Optional<String> cursor = Optional.empty();
     private Optional<Integer> pageSize = Optional.empty();
+    private Optional<String> search = Optional.empty();
+    private Optional<ResellerWorkspaceSort> sort = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -90,6 +118,8 @@ public final class ListWorkspacesRequest {
     public Builder from(ListWorkspacesRequest other) {
       cursor(other.getCursor());
       pageSize(other.getPageSize());
+      search(other.getSearch());
+      sort(other.getSort());
       return this;
     }
 
@@ -133,6 +163,50 @@ public final class ListWorkspacesRequest {
         this.pageSize = Optional.empty();
       } else {
         this.pageSize = Optional.of(pageSize.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "search", nulls = Nulls.SKIP)
+    public Builder search(Optional<String> search) {
+      this.search = search;
+      return this;
+    }
+
+    public Builder search(String search) {
+      this.search = Optional.ofNullable(search);
+      return this;
+    }
+
+    public Builder search(Nullable<String> search) {
+      if (search.isNull()) {
+        this.search = null;
+      } else if (search.isEmpty()) {
+        this.search = Optional.empty();
+      } else {
+        this.search = Optional.of(search.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "sort", nulls = Nulls.SKIP)
+    public Builder sort(Optional<ResellerWorkspaceSort> sort) {
+      this.sort = sort;
+      return this;
+    }
+
+    public Builder sort(ResellerWorkspaceSort sort) {
+      this.sort = Optional.ofNullable(sort);
+      return this;
+    }
+
+    public Builder sort(Nullable<ResellerWorkspaceSort> sort) {
+      if (sort.isNull()) {
+        this.sort = null;
+      } else if (sort.isEmpty()) {
+        this.sort = Optional.empty();
+      } else {
+        this.sort = Optional.of(sort.get());
       }
       return this;
     }

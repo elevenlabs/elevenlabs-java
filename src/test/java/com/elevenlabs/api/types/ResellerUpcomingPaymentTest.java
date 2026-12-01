@@ -24,6 +24,7 @@ class ResellerUpcomingPaymentTest {
         ResellerWorkspaceSubscription.builder()
           .tierId("test-value")
           .billingPeriodEndUnix(1)
+          .subscriptionPriceUsd(1d)
           .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
           .cancelAtUnix(1)
           .pendingDowngradeTier("test-value")

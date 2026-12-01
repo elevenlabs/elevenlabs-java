@@ -44,6 +44,11 @@ public class CreateProcedureRequestModelValidator
           .optional()
           .validate(createProcedureRequestModel.getName().orElse(null))
       )
+      .add(
+        new ProcedureVisibilityInputValidator("visibility")
+          .optional()
+          .validate(createProcedureRequestModel.getVisibility().orElse(null))
+      )
       .aggregate();
   }
 }

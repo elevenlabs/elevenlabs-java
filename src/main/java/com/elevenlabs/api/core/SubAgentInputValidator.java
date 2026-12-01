@@ -44,6 +44,11 @@ public class SubAgentInputValidator extends AbstractModelValidator<SubAgentInput
           .optional()
           .validate(subAgentInput.getTimeoutSecs().orElse(null))
       )
+      .add(
+        new ObjectJsonSchemaPropertyInputValidator("parameters")
+          .optional()
+          .validate(subAgentInput.getParameters().orElse(null))
+      )
       .aggregate();
   }
 }

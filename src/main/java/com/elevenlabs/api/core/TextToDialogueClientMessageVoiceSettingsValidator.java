@@ -47,6 +47,20 @@ public class TextToDialogueClientMessageVoiceSettingsValidator
           .optional()
           .validate(textToDialogueClientMessageVoiceSettings.getStability().orElse(null))
       )
+      .add(
+        new NumericValidator<Double>("similarity")
+          .min(0D)
+          .max(1D)
+          .optional()
+          .validate(textToDialogueClientMessageVoiceSettings.getSimilarity().orElse(null))
+      )
+      .add(
+        new NumericValidator<Double>("cloneStrength")
+          .min(0D)
+          .max(1D)
+          .optional()
+          .validate(textToDialogueClientMessageVoiceSettings.getCloneStrength().orElse(null))
+      )
       .aggregate();
   }
 }

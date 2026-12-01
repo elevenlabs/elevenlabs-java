@@ -24,6 +24,13 @@ class SipTransferOutputConfigTest {
             PhoneDestinationOutput.builder().destination("test-value").build()
           )
         )
+        .customSipHeaders(
+          java.util.List.of(
+            SipColdConferenceTransferConfigOutputCustomSipHeadersItem.static_(
+              CustomSipHeader.builder().key("test-value").value("test-value").build()
+            )
+          )
+        )
         .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

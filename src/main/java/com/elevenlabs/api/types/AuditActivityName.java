@@ -15,6 +15,14 @@ public final class AuditActivityName {
     Value.ACCOUNT_SECURITY_CHANGE,
     "Account Security Change"
   );
+  public static final AuditActivityName AGENTS_USER_DELETED = new AuditActivityName(
+    Value.AGENTS_USER_DELETED,
+    "Agents User Deleted"
+  );
+  public static final AuditActivityName AGENTS_USER_EXPORTED = new AuditActivityName(
+    Value.AGENTS_USER_EXPORTED,
+    "Agents User Exported"
+  );
   public static final AuditActivityName AGENTS_USER_MEMORY_ENTITY_DELETED = new AuditActivityName(
     Value.AGENTS_USER_MEMORY_ENTITY_DELETED,
     "Agents User Memory Entity Deleted"
@@ -622,6 +630,10 @@ public final class AuditActivityName {
     switch (value) {
       case ACCOUNT_SECURITY_CHANGE:
         return visitor.visitAccountSecurityChange();
+      case AGENTS_USER_DELETED:
+        return visitor.visitAgentsUserDeleted();
+      case AGENTS_USER_EXPORTED:
+        return visitor.visitAgentsUserExported();
       case AGENTS_USER_MEMORY_ENTITY_DELETED:
         return visitor.visitAgentsUserMemoryEntityDeleted();
       case AGENTS_USER_MEMORY_ERASED:
@@ -916,6 +928,10 @@ public final class AuditActivityName {
     switch (value) {
       case "Account Security Change":
         return ACCOUNT_SECURITY_CHANGE;
+      case "Agents User Deleted":
+        return AGENTS_USER_DELETED;
+      case "Agents User Exported":
+        return AGENTS_USER_EXPORTED;
       case "Agents User Memory Entity Deleted":
         return AGENTS_USER_MEMORY_ENTITY_DELETED;
       case "Agents User Memory Erased":
@@ -1203,6 +1219,8 @@ public final class AuditActivityName {
 
   public enum Value {
     ACCOUNT_SECURITY_CHANGE,
+    AGENTS_USER_DELETED,
+    AGENTS_USER_EXPORTED,
     AGENTS_USER_MEMORY_ENTITY_DELETED,
     AGENTS_USER_MEMORY_ERASED,
     AGENTS_USER_MEMORY_EXPORTED,
@@ -1348,6 +1366,8 @@ public final class AuditActivityName {
 
   public interface Visitor<T> {
     T visitAccountSecurityChange();
+    T visitAgentsUserDeleted();
+    T visitAgentsUserExported();
     T visitAgentsUserMemoryEntityDeleted();
     T visitAgentsUserMemoryErased();
     T visitAgentsUserMemoryExported();

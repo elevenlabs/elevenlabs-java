@@ -14,9 +14,11 @@ import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.agents.outboundcampaigns.leads.requests.AddLeadsRequest;
 import com.elevenlabs.api.resources.agents.outboundcampaigns.leads.requests.DeleteLeadsRequest;
 import com.elevenlabs.api.resources.agents.outboundcampaigns.leads.requests.GetLeadsRequest;
 import com.elevenlabs.api.resources.agents.outboundcampaigns.leads.requests.ListLeadsRequest;
+import com.elevenlabs.api.types.AddLeadsResponse;
 import com.elevenlabs.api.types.CampaignLeadsResponse;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.LeadDetailResponse;
@@ -38,6 +40,7 @@ public class LeadsClient {
   private final ApiConfig config;
 
   private RequestConfig listConfig;
+  private RequestConfig createConfig;
   private RequestConfig getConfig;
   private RequestConfig deleteConfig;
 
@@ -112,6 +115,19 @@ public class LeadsClient {
    */
   public LeadsClient setListConfig(RequestConfig config) {
     this.listConfig = config;
+    return this;
+  }
+
+  /**
+   * Sets method-level configuration for {@code create}.
+   * Method-level overrides take precedence over service-level configuration but are
+   * overridden by request-level configurations.
+   *
+   * @param config The configuration overrides to apply at the method level
+   * @return This service instance for method chaining
+   */
+  public LeadsClient setCreateConfig(RequestConfig config) {
+    this.createConfig = config;
     return this;
   }
 
@@ -211,6 +227,49 @@ public class LeadsClient {
       );
     }
     return builder.build();
+  }
+
+  /**
+   * Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose <code>id</code> the campaign already has are skipped, and a <code>completed</code> campaign becomes <code>active</code> again.
+   *
+   * @param campaignId String
+   * @param addLeadsRequest {@link AddLeadsRequest} Request Body
+   * @return response of {@code AddLeadsResponse}
+   */
+  public AddLeadsResponse create(String campaignId, AddLeadsRequest addLeadsRequest) {
+    return this.create(campaignId, addLeadsRequest, null);
+  }
+
+  /**
+   * Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose <code>id</code> the campaign already has are skipped, and a <code>completed</code> campaign becomes <code>active</code> again.
+   *
+   * @param campaignId String
+   * @param addLeadsRequest {@link AddLeadsRequest} Request Body
+   * @return response of {@code AddLeadsResponse}
+   */
+  public AddLeadsResponse create(
+    String campaignId,
+    AddLeadsRequest addLeadsRequest,
+    RequestOptions requestOptions
+  ) {
+    return withRawResponse().create(campaignId, addLeadsRequest, requestOptions).getData();
+  }
+
+  private Request buildCreateRequest(
+    String campaignId,
+    AddLeadsRequest addLeadsRequest,
+    RequestConfig resolvedConfig
+  ) {
+    return new RequestBuilder(
+      HttpMethod.POST,
+      resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
+      "v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads"
+    )
+      .setHeader("Accept", "application/json")
+      .setPathParameter("campaign_id", campaignId)
+      .applyRequestConfig(resolvedConfig)
+      .setJsonContent(addLeadsRequest)
+      .build();
   }
 
   /**
@@ -444,6 +503,49 @@ public class LeadsClient {
         response,
         bodyBytes,
         ModelConverter.convert(bodyBytes, new TypeReference<CampaignLeadsResponse>() {})
+      );
+    }
+
+    /**
+     * Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose <code>id</code> the campaign already has are skipped, and a <code>completed</code> campaign becomes <code>active</code> again.
+     *
+     * @param campaignId String
+     * @param addLeadsRequest {@link AddLeadsRequest} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<AddLeadsResponse>}
+     */
+    public ElevenlabsApiHttpResponse<AddLeadsResponse> create(
+      String campaignId,
+      AddLeadsRequest addLeadsRequest
+    ) {
+      return this.create(campaignId, addLeadsRequest, null);
+    }
+
+    /**
+     * Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose <code>id</code> the campaign already has are skipped, and a <code>completed</code> campaign becomes <code>active</code> again.
+     *
+     * @param campaignId String
+     * @param addLeadsRequest {@link AddLeadsRequest} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<AddLeadsResponse>}
+     */
+    public ElevenlabsApiHttpResponse<AddLeadsResponse> create(
+      String campaignId,
+      AddLeadsRequest addLeadsRequest,
+      RequestOptions requestOptions
+    ) {
+      RequestConfig resolvedConfig = getResolvedConfig(
+        createConfig,
+        requestOptions == null ? null : requestOptions.toRequestConfig()
+      );
+      addErrorMapping(422, HttpValidationError.class, (message, code, body, rawResponse) ->
+        new UnprocessableEntityError((HttpValidationError) body, rawResponse)
+      );
+      Request request = buildCreateRequest(campaignId, addLeadsRequest, resolvedConfig);
+      Response response = execute(request, resolvedConfig);
+      byte[] bodyBytes = ModelConverter.readBytes(response);
+      return new ElevenlabsApiHttpResponse<>(
+        response,
+        bodyBytes,
+        ModelConverter.convert(bodyBytes, new TypeReference<AddLeadsResponse>() {})
       );
     }
 

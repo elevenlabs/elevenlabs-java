@@ -3,9 +3,11 @@
  */
 package com.elevenlabs.api.core;
 
+import com.elevenlabs.api.core.ListValidator;
 import com.elevenlabs.api.core.Violation;
 import com.elevenlabs.api.core.ViolationAggregator;
 import com.elevenlabs.api.types.SipColdConferenceTransferConfigOutput;
+import com.elevenlabs.api.types.SipColdConferenceTransferConfigOutputCustomSipHeadersItem;
 
 /**
  * Validator implementation for SipColdConferenceTransferConfigOutput model.
@@ -39,6 +41,17 @@ public class SipColdConferenceTransferConfigOutputValidator
     SipColdConferenceTransferConfigOutput sipColdConferenceTransferConfigOutput
   ) {
     return new ViolationAggregator()
+      .add(
+        new ListValidator<SipColdConferenceTransferConfigOutputCustomSipHeadersItem>(
+          "customSipHeaders"
+        )
+          .maxLength(20)
+          .itemValidator(
+            new SipColdConferenceTransferConfigOutputCustomSipHeadersItemValidator().required()
+          )
+          .required()
+          .validate(sipColdConferenceTransferConfigOutput.getCustomSipHeaders())
+      )
       .add(
         new SipColdConferenceTransferConfigOutputTransferDestinationValidator("transferDestination")
           .required()

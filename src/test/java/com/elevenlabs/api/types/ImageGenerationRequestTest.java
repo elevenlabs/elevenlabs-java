@@ -129,6 +129,7 @@ class ImageGenerationRequestTest {
         .quality(GptImage25SunburstRequestQuality.LOW)
         .aspectRatio(GptImage25SunburstRequestAspectRatio.AUTO)
         .resolution(GptImage25SunburstRequestResolution._1_K)
+        .background(GptImage25SunburstRequestBackground.TRANSPARENT)
         .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -160,6 +161,7 @@ class ImageGenerationRequestTest {
         .quality(GptImage25FlareRequestQuality.LOW)
         .aspectRatio(GptImage25FlareRequestAspectRatio.AUTO)
         .resolution(GptImage25FlareRequestResolution._1_K)
+        .background(GptImage25FlareRequestBackground.TRANSPARENT)
         .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

@@ -32,6 +32,7 @@ public final class ConversationHistorySipTrunkingPhoneCallModel {
   private final Optional<CallResult> callResult;
   private final Optional<String> callId;
   private final String callSid;
+  private final Optional<String> conferenceTransferSipCallId;
   private final Optional<Map<String, String>> sipHeaderDynamicVariables;
   private final Map<String, Object> additionalProperties;
 
@@ -43,6 +44,7 @@ public final class ConversationHistorySipTrunkingPhoneCallModel {
     this.callResult = builder.callResult;
     this.callId = builder.callId;
     this.callSid = builder.callSid;
+    this.conferenceTransferSipCallId = builder.conferenceTransferSipCallId;
     this.sipHeaderDynamicVariables = builder.sipHeaderDynamicVariables;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -88,6 +90,17 @@ public final class ConversationHistorySipTrunkingPhoneCallModel {
     return callSid;
   }
 
+  @JsonIgnore
+  public Optional<String> getConferenceTransferSipCallId() {
+    return conferenceTransferSipCallId == null ? Optional.empty() : conferenceTransferSipCallId;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("conference_transfer_sip_call_id")
+  private Optional<String> _getConferenceTransferSipCallId() {
+    return conferenceTransferSipCallId;
+  }
+
   @JsonProperty("sip_header_dynamic_variables")
   public Optional<Map<String, String>> getSipHeaderDynamicVariables() {
     return sipHeaderDynamicVariables;
@@ -117,6 +130,7 @@ public final class ConversationHistorySipTrunkingPhoneCallModel {
       Objects.equals(callResult, that.callResult) &&
       Objects.equals(callId, that.callId) &&
       Objects.equals(callSid, that.callSid) &&
+      Objects.equals(conferenceTransferSipCallId, that.conferenceTransferSipCallId) &&
       Objects.equals(sipHeaderDynamicVariables, that.sipHeaderDynamicVariables)
     );
   }
@@ -131,6 +145,7 @@ public final class ConversationHistorySipTrunkingPhoneCallModel {
       this.callResult,
       this.callId,
       this.callSid,
+      this.conferenceTransferSipCallId,
       this.sipHeaderDynamicVariables
     );
   }
@@ -183,6 +198,12 @@ public final class ConversationHistorySipTrunkingPhoneCallModel {
 
     _FinalStage callId(Nullable<String> callId);
 
+    _FinalStage conferenceTransferSipCallId(Optional<String> conferenceTransferSipCallId);
+
+    _FinalStage conferenceTransferSipCallId(String conferenceTransferSipCallId);
+
+    _FinalStage conferenceTransferSipCallId(Nullable<String> conferenceTransferSipCallId);
+
     _FinalStage sipHeaderDynamicVariables(Optional<Map<String, String>> sipHeaderDynamicVariables);
 
     _FinalStage sipHeaderDynamicVariables(Map<String, String> sipHeaderDynamicVariables);
@@ -205,6 +226,7 @@ public final class ConversationHistorySipTrunkingPhoneCallModel {
     private Optional<CallResult> callResult = Optional.empty();
     private Optional<String> callId = Optional.empty();
     private String callSid;
+    private Optional<String> conferenceTransferSipCallId = Optional.empty();
     private Optional<Map<String, String>> sipHeaderDynamicVariables = Optional.empty();
 
     @JsonAnySetter
@@ -220,6 +242,7 @@ public final class ConversationHistorySipTrunkingPhoneCallModel {
       callResult(other.getCallResult());
       callId(other.getCallId());
       callSid(other.getCallSid());
+      conferenceTransferSipCallId(other.getConferenceTransferSipCallId());
       sipHeaderDynamicVariables(other.getSipHeaderDynamicVariables());
       return this;
     }
@@ -296,6 +319,31 @@ public final class ConversationHistorySipTrunkingPhoneCallModel {
         this.callId = Optional.empty();
       } else {
         this.callId = Optional.of(callId.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "conference_transfer_sip_call_id", nulls = Nulls.SKIP)
+    public _FinalStage conferenceTransferSipCallId(Optional<String> conferenceTransferSipCallId) {
+      this.conferenceTransferSipCallId = conferenceTransferSipCallId;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage conferenceTransferSipCallId(String conferenceTransferSipCallId) {
+      this.conferenceTransferSipCallId = Optional.ofNullable(conferenceTransferSipCallId);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage conferenceTransferSipCallId(Nullable<String> conferenceTransferSipCallId) {
+      if (conferenceTransferSipCallId.isNull()) {
+        this.conferenceTransferSipCallId = null;
+      } else if (conferenceTransferSipCallId.isEmpty()) {
+        this.conferenceTransferSipCallId = Optional.empty();
+      } else {
+        this.conferenceTransferSipCallId = Optional.of(conferenceTransferSipCallId.get());
       }
       return this;
     }

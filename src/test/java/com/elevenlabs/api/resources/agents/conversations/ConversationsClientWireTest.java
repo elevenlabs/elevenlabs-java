@@ -56,6 +56,7 @@ import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.SipLogMessage;
 import com.elevenlabs.api.types.SipLogMessageDirection;
 import com.elevenlabs.api.types.SortDirection;
+import com.elevenlabs.api.types.StopConversationTurnRequest;
 import com.elevenlabs.api.types.TextOutputItem;
 import com.elevenlabs.api.types.TokenResponseModel;
 import com.elevenlabs.api.types.UserMessageInputItem;
@@ -1277,6 +1278,112 @@ class ConversationsClientWireTest {
 
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
       client.getTurn("test-value", "test-value", GetTurnConversationsRequest.builder().build())
+    );
+    assertEquals(422, thrown.statusCode());
+  }
+
+  @Test
+  void stopTurn_sendsExpectedRequest() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(200)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            ConversationTurn.builder()
+              .turnId("test-value")
+              .status(AgentOutputStatus.IN_PROGRESS)
+              .output(java.util.List.of(TextOutputItem.builder().text("test-value").build()))
+              .error(
+                AgentOutputError.builder()
+                  .type("test-value")
+                  .code("test-value")
+                  .message("test-value")
+                  .build()
+              )
+              .requiredActions(
+                java.util.List.of(
+                  ClientToolCallRequiredAction.builder()
+                    .toolCallId("test-value")
+                    .toolName("test-value")
+                    .build()
+                )
+              )
+              .streamCursor("test-value")
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    ConversationTurn result = client.stopTurn(
+      "test-value",
+      StopConversationTurnRequest.builder().turnId("test-value").build()
+    );
+    assertEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        ConversationTurn.builder()
+          .turnId("test-value")
+          .status(AgentOutputStatus.IN_PROGRESS)
+          .output(java.util.List.of(TextOutputItem.builder().text("test-value").build()))
+          .error(
+            AgentOutputError.builder()
+              .type("test-value")
+              .code("test-value")
+              .message("test-value")
+              .build()
+          )
+          .requiredActions(
+            java.util.List.of(
+              ClientToolCallRequiredAction.builder()
+                .toolCallId("test-value")
+                .toolName("test-value")
+                .build()
+            )
+          )
+          .streamCursor("test-value")
+          .build()
+      ),
+      ObjectMappers.JSON_MAPPER.writeValueAsString(result)
+    );
+
+    RecordedRequest recordedRequest = server.takeRequest();
+    assertEquals("POST", recordedRequest.getMethod());
+    assertEquals(
+      true,
+      recordedRequest.getPath().contains("/v1/convai/conversations/test-value/stop")
+    );
+    assertJsonEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        StopConversationTurnRequest.builder().turnId("test-value").build()
+      ),
+      recordedRequest.getBody().readUtf8()
+    );
+  }
+
+  @Test
+  void stopTurn_throwsOnErrorResponse() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(422)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            HttpValidationError.builder()
+              .detail(
+                java.util.List.of(
+                  ValidationError.builder().msg("test-value").type("test-value").build()
+                )
+              )
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
+      client.stopTurn(
+        "test-value",
+        StopConversationTurnRequest.builder().turnId("test-value").build()
+      )
     );
     assertEquals(422, thrown.statusCode());
   }

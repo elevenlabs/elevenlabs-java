@@ -25,6 +25,10 @@ public final class AgentOutputStatus {
     Value.TIMED_OUT,
     "timed_out"
   );
+  public static final AgentOutputStatus INTERRUPTED = new AgentOutputStatus(
+    Value.INTERRUPTED,
+    "interrupted"
+  );
 
   private final Value value;
 
@@ -70,6 +74,8 @@ public final class AgentOutputStatus {
         return visitor.visitFailed();
       case TIMED_OUT:
         return visitor.visitTimedOut();
+      case INTERRUPTED:
+        return visitor.visitInterrupted();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -92,6 +98,8 @@ public final class AgentOutputStatus {
         return FAILED;
       case "timed_out":
         return TIMED_OUT;
+      case "interrupted":
+        return INTERRUPTED;
       default:
         return new AgentOutputStatus(Value.UNKNOWN, value);
     }
@@ -103,6 +111,7 @@ public final class AgentOutputStatus {
     REQUIRES_ACTION,
     FAILED,
     TIMED_OUT,
+    INTERRUPTED,
     UNKNOWN,
   }
 
@@ -112,6 +121,7 @@ public final class AgentOutputStatus {
     T visitRequiresAction();
     T visitFailed();
     T visitTimedOut();
+    T visitInterrupted();
     T visitUnknown(String unknownType);
   }
 }

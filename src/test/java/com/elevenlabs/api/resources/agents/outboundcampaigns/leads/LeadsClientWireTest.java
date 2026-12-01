@@ -5,25 +5,43 @@ package com.elevenlabs.api.resources.agents.outboundcampaigns.leads;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.elevenlabs.api.core.ApiConfig;
 import com.elevenlabs.api.core.ObjectMappers;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.agents.outboundcampaigns.leads.requests.AddLeadsRequest;
 import com.elevenlabs.api.resources.agents.outboundcampaigns.leads.requests.DeleteLeadsRequest;
 import com.elevenlabs.api.resources.agents.outboundcampaigns.leads.requests.GetLeadsRequest;
 import com.elevenlabs.api.resources.agents.outboundcampaigns.leads.requests.ListLeadsRequest;
 import com.elevenlabs.api.resources.agents.outboundcampaigns.leads.types.ListLeadsRequestStatus;
+import com.elevenlabs.api.types.AddLeadsResponse;
 import com.elevenlabs.api.types.BatchCallRecipientStatus;
 import com.elevenlabs.api.types.CampaignLeadsResponse;
+import com.elevenlabs.api.types.CampaignPolicySnapshot;
+import com.elevenlabs.api.types.CampaignResponse;
+import com.elevenlabs.api.types.CampaignResponseChannelConfig;
+import com.elevenlabs.api.types.CampaignStatus;
+import com.elevenlabs.api.types.CampaignSummaryCounts;
+import com.elevenlabs.api.types.CampaignVariant;
+import com.elevenlabs.api.types.DataCollectionPolicy;
 import com.elevenlabs.api.types.FlattenedConfigOverrides;
+import com.elevenlabs.api.types.FollowupContextPolicy;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.LeadDeliveryView;
 import com.elevenlabs.api.types.LeadDeliveryViewStage;
 import com.elevenlabs.api.types.LeadDetailResponse;
 import com.elevenlabs.api.types.LeadView;
+import com.elevenlabs.api.types.OutboundChannel;
+import com.elevenlabs.api.types.OutboundMode;
+import com.elevenlabs.api.types.PhoneChannelConfigOutput;
+import com.elevenlabs.api.types.RetryPolicy;
+import com.elevenlabs.api.types.SubmitCampaignRecipient;
 import com.elevenlabs.api.types.SuppressLeadResponse;
 import com.elevenlabs.api.types.TerminalDisposition;
 import com.elevenlabs.api.types.ValidationError;
+import com.fasterxml.jackson.databind.JsonNode;
+import java.util.Comparator;
 import okhttp3.OkHttpClient;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
@@ -39,6 +57,11 @@ import org.junit.jupiter.api.Test;
  * transport function since OkHttp has no equivalent global seam to intercept.
  */
 class LeadsClientWireTest {
+
+  private static final Comparator<JsonNode> NUMERIC_EQUIVALENCE = (expected, actual) ->
+    expected.isNumber() && actual.isNumber()
+      ? Double.compare(expected.doubleValue(), actual.doubleValue())
+      : (expected.equals(actual) ? 0 : 1);
 
   private MockWebServer server;
   private LeadsClient client;
@@ -167,6 +190,146 @@ class LeadsClientWireTest {
           .status(ListLeadsRequestStatus.IN_PROGRESS)
           .disposition(java.util.List.of(TerminalDisposition.CAMPAIGN_ENDED))
           .cursor("test-value")
+          .build()
+      )
+    );
+    assertEquals(422, thrown.statusCode());
+  }
+
+  @Test
+  void create_sendsExpectedRequest() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(200)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            AddLeadsResponse.builder()
+              .campaign(
+                CampaignResponse.builder()
+                  .campaignId("test-value")
+                  .callName("test-value")
+                  .agentId("test-value")
+                  .channelConfig(
+                    CampaignResponseChannelConfig.phone(
+                      PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
+                    )
+                  )
+                  .status(CampaignStatus.DRAFT)
+                  .policy(
+                    CampaignPolicySnapshot.builder()
+                      .timezone("test-value")
+                      .retry(RetryPolicy.builder().build())
+                      .dataCollection(DataCollectionPolicy.builder().build())
+                      .followupContext(FollowupContextPolicy.builder().build())
+                      .build()
+                  )
+                  .variant(CampaignVariant.SIMPLE)
+                  .createdAtUnix(1)
+                  .updatedAtUnix(1)
+                  .channel(OutboundChannel.PHONE)
+                  .mode(OutboundMode.VOICE)
+                  .counts(
+                    CampaignSummaryCounts.builder()
+                      .leads(1)
+                      .terminalLeads(1)
+                      .openAttention(1)
+                      .build()
+                  )
+                  .agentName("test-value")
+                  .build()
+              )
+              .added(1)
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    AddLeadsResponse result = client.create(
+      "test-value",
+      AddLeadsRequest.builder()
+        .recipients(java.util.List.of(SubmitCampaignRecipient.builder().build()))
+        .build()
+    );
+    assertEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        AddLeadsResponse.builder()
+          .campaign(
+            CampaignResponse.builder()
+              .campaignId("test-value")
+              .callName("test-value")
+              .agentId("test-value")
+              .channelConfig(
+                CampaignResponseChannelConfig.phone(
+                  PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
+                )
+              )
+              .status(CampaignStatus.DRAFT)
+              .policy(
+                CampaignPolicySnapshot.builder()
+                  .timezone("test-value")
+                  .retry(RetryPolicy.builder().build())
+                  .dataCollection(DataCollectionPolicy.builder().build())
+                  .followupContext(FollowupContextPolicy.builder().build())
+                  .build()
+              )
+              .variant(CampaignVariant.SIMPLE)
+              .createdAtUnix(1)
+              .updatedAtUnix(1)
+              .channel(OutboundChannel.PHONE)
+              .mode(OutboundMode.VOICE)
+              .counts(
+                CampaignSummaryCounts.builder().leads(1).terminalLeads(1).openAttention(1).build()
+              )
+              .agentName("test-value")
+              .build()
+          )
+          .added(1)
+          .build()
+      ),
+      ObjectMappers.JSON_MAPPER.writeValueAsString(result)
+    );
+
+    RecordedRequest recordedRequest = server.takeRequest();
+    assertEquals("POST", recordedRequest.getMethod());
+    assertEquals(
+      true,
+      recordedRequest.getPath().contains("/v1/convai/outbound-campaigns/campaigns/test-value/leads")
+    );
+    assertJsonEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        AddLeadsRequest.builder()
+          .recipients(java.util.List.of(SubmitCampaignRecipient.builder().build()))
+          .build()
+      ),
+      recordedRequest.getBody().readUtf8()
+    );
+  }
+
+  @Test
+  void create_throwsOnErrorResponse() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(422)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            HttpValidationError.builder()
+              .detail(
+                java.util.List.of(
+                  ValidationError.builder().msg("test-value").type("test-value").build()
+                )
+              )
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
+      client.create(
+        "test-value",
+        AddLeadsRequest.builder()
+          .recipients(java.util.List.of(SubmitCampaignRecipient.builder().build()))
           .build()
       )
     );
@@ -347,5 +510,14 @@ class LeadsClientWireTest {
       client.delete("test-value", "test-value", DeleteLeadsRequest.builder().build())
     );
     assertEquals(422, thrown.statusCode());
+  }
+
+  private static void assertJsonEquals(String expected, String actual) throws Exception {
+    JsonNode expectedNode = ObjectMappers.JSON_MAPPER.readTree(expected);
+    JsonNode actualNode = ObjectMappers.JSON_MAPPER.readTree(actual);
+    assertTrue(
+      expectedNode.equals(NUMERIC_EQUIVALENCE, actualNode),
+      () -> "expected: " + expected + " but was: " + actual
+    );
   }
 }

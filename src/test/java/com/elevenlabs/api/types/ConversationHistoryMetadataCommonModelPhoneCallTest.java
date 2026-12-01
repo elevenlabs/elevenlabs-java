@@ -73,6 +73,7 @@ class ConversationHistoryMetadataCommonModelPhoneCallTest {
           .callSid("test-value")
           .callResult(CallResult.ANSWERED)
           .callId("test-value")
+          .conferenceTransferSipCallId("test-value")
           .sipHeaderDynamicVariables(java.util.Map.of("key", "test-value"))
           .build()
       );

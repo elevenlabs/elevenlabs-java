@@ -73,6 +73,7 @@ public final class WidgetConfig {
   private final Optional<Boolean> endConfirmationEnabled;
   private final Optional<Boolean> mobileFullscreen;
   private final Optional<Boolean> transcriptSpeechSyncEnabled;
+  private final Optional<WidgetLayout> layout;
   private final Optional<Boolean> languageSelector;
   private final Optional<Boolean> supportsTextOnly;
   private final Optional<String> customAvatarPath;
@@ -128,6 +129,7 @@ public final class WidgetConfig {
     this.endConfirmationEnabled = builder.endConfirmationEnabled;
     this.mobileFullscreen = builder.mobileFullscreen;
     this.transcriptSpeechSyncEnabled = builder.transcriptSpeechSyncEnabled;
+    this.layout = builder.layout;
     this.languageSelector = builder.languageSelector;
     this.supportsTextOnly = builder.supportsTextOnly;
     this.customAvatarPath = builder.customAvatarPath;
@@ -597,6 +599,11 @@ public final class WidgetConfig {
     return transcriptSpeechSyncEnabled;
   }
 
+  @JsonProperty("layout")
+  public Optional<WidgetLayout> getLayout() {
+    return layout;
+  }
+
   /**
    * @return Whether to show the language selector
    */
@@ -694,6 +701,7 @@ public final class WidgetConfig {
       Objects.equals(endConfirmationEnabled, that.endConfirmationEnabled) &&
       Objects.equals(mobileFullscreen, that.mobileFullscreen) &&
       Objects.equals(transcriptSpeechSyncEnabled, that.transcriptSpeechSyncEnabled) &&
+      Objects.equals(layout, that.layout) &&
       Objects.equals(languageSelector, that.languageSelector) &&
       Objects.equals(supportsTextOnly, that.supportsTextOnly) &&
       Objects.equals(customAvatarPath, that.customAvatarPath) &&
@@ -752,6 +760,7 @@ public final class WidgetConfig {
       this.endConfirmationEnabled,
       this.mobileFullscreen,
       this.transcriptSpeechSyncEnabled,
+      this.layout,
       this.languageSelector,
       this.supportsTextOnly,
       this.customAvatarPath,
@@ -819,6 +828,7 @@ public final class WidgetConfig {
     private Optional<Boolean> endConfirmationEnabled = Optional.empty();
     private Optional<Boolean> mobileFullscreen = Optional.empty();
     private Optional<Boolean> transcriptSpeechSyncEnabled = Optional.empty();
+    private Optional<WidgetLayout> layout = Optional.empty();
     private Optional<Boolean> languageSelector = Optional.empty();
     private Optional<Boolean> supportsTextOnly = Optional.empty();
     private Optional<String> customAvatarPath = Optional.empty();
@@ -878,6 +888,7 @@ public final class WidgetConfig {
       endConfirmationEnabled(other.getEndConfirmationEnabled());
       mobileFullscreen(other.getMobileFullscreen());
       transcriptSpeechSyncEnabled(other.getTranscriptSpeechSyncEnabled());
+      layout(other.getLayout());
       languageSelector(other.getLanguageSelector());
       supportsTextOnly(other.getSupportsTextOnly());
       customAvatarPath(other.getCustomAvatarPath());
@@ -1592,6 +1603,17 @@ public final class WidgetConfig {
 
     public Builder transcriptSpeechSyncEnabled(Boolean transcriptSpeechSyncEnabled) {
       this.transcriptSpeechSyncEnabled = Optional.ofNullable(transcriptSpeechSyncEnabled);
+      return this;
+    }
+
+    @JsonSetter(value = "layout", nulls = Nulls.SKIP)
+    public Builder layout(Optional<WidgetLayout> layout) {
+      this.layout = layout;
+      return this;
+    }
+
+    public Builder layout(WidgetLayout layout) {
+      this.layout = Optional.ofNullable(layout);
       return this;
     }
 

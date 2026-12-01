@@ -91,6 +91,10 @@ public final class ClientEvent {
     Value.CONTEXT_USAGE,
     "context_usage"
   );
+  public static final ClientEvent AGENT_SPEAKER = new ClientEvent(
+    Value.AGENT_SPEAKER,
+    "agent_speaker"
+  );
   public static final ClientEvent INTERNAL_TURN_PROBABILITY = new ClientEvent(
     Value.INTERNAL_TURN_PROBABILITY,
     "internal_turn_probability"
@@ -180,6 +184,8 @@ public final class ClientEvent {
         return visitor.visitAgentResponseComplete();
       case CONTEXT_USAGE:
         return visitor.visitContextUsage();
+      case AGENT_SPEAKER:
+        return visitor.visitAgentSpeaker();
       case INTERNAL_TURN_PROBABILITY:
         return visitor.visitInternalTurnProbability();
       case INTERNAL_TENTATIVE_AGENT_RESPONSE:
@@ -242,6 +248,8 @@ public final class ClientEvent {
         return AGENT_RESPONSE_COMPLETE;
       case "context_usage":
         return CONTEXT_USAGE;
+      case "agent_speaker":
+        return AGENT_SPEAKER;
       case "internal_turn_probability":
         return INTERNAL_TURN_PROBABILITY;
       case "internal_tentative_agent_response":
@@ -275,6 +283,7 @@ public final class ClientEvent {
     DTMF_REQUEST,
     AGENT_RESPONSE_COMPLETE,
     CONTEXT_USAGE,
+    AGENT_SPEAKER,
     INTERNAL_TURN_PROBABILITY,
     INTERNAL_TENTATIVE_AGENT_RESPONSE,
     UNKNOWN,
@@ -304,6 +313,7 @@ public final class ClientEvent {
     T visitDtmfRequest();
     T visitAgentResponseComplete();
     T visitContextUsage();
+    T visitAgentSpeaker();
     T visitInternalTurnProbability();
     T visitInternalTentativeAgentResponse();
     T visitUnknown(String unknownType);

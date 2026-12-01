@@ -74,6 +74,7 @@ public final class WidgetConfigResponse {
   private final Optional<Boolean> endConfirmationEnabled;
   private final Optional<Boolean> mobileFullscreen;
   private final Optional<Boolean> transcriptSpeechSyncEnabled;
+  private final Optional<WidgetLayout> layout;
   private final String language;
   private final Optional<List<String>> supportedLanguageOverrides;
   private final Optional<Map<String, WidgetLanguagePresetResponse>> languagePresets;
@@ -133,6 +134,7 @@ public final class WidgetConfigResponse {
     this.endConfirmationEnabled = builder.endConfirmationEnabled;
     this.mobileFullscreen = builder.mobileFullscreen;
     this.transcriptSpeechSyncEnabled = builder.transcriptSpeechSyncEnabled;
+    this.layout = builder.layout;
     this.language = builder.language;
     this.supportedLanguageOverrides = builder.supportedLanguageOverrides;
     this.languagePresets = builder.languagePresets;
@@ -600,6 +602,11 @@ public final class WidgetConfigResponse {
     return transcriptSpeechSyncEnabled;
   }
 
+  @JsonProperty("layout")
+  public Optional<WidgetLayout> getLayout() {
+    return layout;
+  }
+
   @JsonProperty("language")
   public String getLanguage() {
     return language;
@@ -729,6 +736,7 @@ public final class WidgetConfigResponse {
       Objects.equals(endConfirmationEnabled, that.endConfirmationEnabled) &&
       Objects.equals(mobileFullscreen, that.mobileFullscreen) &&
       Objects.equals(transcriptSpeechSyncEnabled, that.transcriptSpeechSyncEnabled) &&
+      Objects.equals(layout, that.layout) &&
       Objects.equals(language, that.language) &&
       Objects.equals(supportedLanguageOverrides, that.supportedLanguageOverrides) &&
       Objects.equals(languagePresets, that.languagePresets) &&
@@ -791,6 +799,7 @@ public final class WidgetConfigResponse {
       this.endConfirmationEnabled,
       this.mobileFullscreen,
       this.transcriptSpeechSyncEnabled,
+      this.layout,
       this.language,
       this.supportedLanguageOverrides,
       this.languagePresets,
@@ -1050,6 +1059,10 @@ public final class WidgetConfigResponse {
 
     _FinalStage transcriptSpeechSyncEnabled(Boolean transcriptSpeechSyncEnabled);
 
+    _FinalStage layout(Optional<WidgetLayout> layout);
+
+    _FinalStage layout(WidgetLayout layout);
+
     _FinalStage supportedLanguageOverrides(Optional<List<String>> supportedLanguageOverrides);
 
     _FinalStage supportedLanguageOverrides(List<String> supportedLanguageOverrides);
@@ -1139,6 +1152,7 @@ public final class WidgetConfigResponse {
     private Optional<Boolean> endConfirmationEnabled = Optional.empty();
     private Optional<Boolean> mobileFullscreen = Optional.empty();
     private Optional<Boolean> transcriptSpeechSyncEnabled = Optional.empty();
+    private Optional<WidgetLayout> layout = Optional.empty();
     private String language;
     private Optional<List<String>> supportedLanguageOverrides = Optional.empty();
     private Optional<Map<String, WidgetLanguagePresetResponse>> languagePresets = Optional.empty();
@@ -1202,6 +1216,7 @@ public final class WidgetConfigResponse {
       endConfirmationEnabled(other.getEndConfirmationEnabled());
       mobileFullscreen(other.getMobileFullscreen());
       transcriptSpeechSyncEnabled(other.getTranscriptSpeechSyncEnabled());
+      layout(other.getLayout());
       language(other.getLanguage());
       supportedLanguageOverrides(other.getSupportedLanguageOverrides());
       languagePresets(other.getLanguagePresets());
@@ -2031,6 +2046,19 @@ public final class WidgetConfigResponse {
     @java.lang.Override
     public _FinalStage transcriptSpeechSyncEnabled(Boolean transcriptSpeechSyncEnabled) {
       this.transcriptSpeechSyncEnabled = Optional.ofNullable(transcriptSpeechSyncEnabled);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "layout", nulls = Nulls.SKIP)
+    public _FinalStage layout(Optional<WidgetLayout> layout) {
+      this.layout = layout;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage layout(WidgetLayout layout) {
+      this.layout = Optional.ofNullable(layout);
       return this;
     }
 

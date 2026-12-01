@@ -191,7 +191,7 @@ public class RawBranchesClient {
   }
 
   /**
-   * Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+   * Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
    *
    * @param agentId String The id of an agent. This is returned on agent creation.
    * @param branchId String Unique identifier for the branch.
@@ -206,7 +206,7 @@ public class RawBranchesClient {
   }
 
   /**
-   * Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+   * Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
    *
    * @param agentId String The id of an agent. This is returned on agent creation.
    * @param branchId String Unique identifier for the branch.
@@ -226,7 +226,7 @@ public class RawBranchesClient {
   }
 
   /**
-   * Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+   * Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
    *
    * @param agentId String The id of an agent. This is returned on agent creation.
    * @param branchId String Unique identifier for the branch.
@@ -247,7 +247,7 @@ public class RawBranchesClient {
   }
 
   /**
-   * Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+   * Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
    *
    * @param agentId String The id of an agent. This is returned on agent creation.
    * @param branchId String Unique identifier for the branch.
@@ -402,7 +402,7 @@ public class RawBranchesClient {
   }
 
   /**
-   * Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless <code>conflict_resolutions</code> settles every conflict the rebase preview reports.
+   * Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless <code>conflict_resolutions</code> settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
    *
    * @param agentId String The id of an agent. This is returned on agent creation.
    * @param branchId String Unique identifier for the source branch to merge from.
@@ -417,7 +417,7 @@ public class RawBranchesClient {
   }
 
   /**
-   * Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless <code>conflict_resolutions</code> settles every conflict the rebase preview reports.
+   * Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless <code>conflict_resolutions</code> settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
    *
    * @param agentId String The id of an agent. This is returned on agent creation.
    * @param branchId String Unique identifier for the source branch to merge from.
@@ -437,7 +437,7 @@ public class RawBranchesClient {
   }
 
   /**
-   * Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless <code>conflict_resolutions</code> settles every conflict the rebase preview reports.
+   * Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless <code>conflict_resolutions</code> settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
    *
    * @param agentId String The id of an agent. This is returned on agent creation.
    * @param branchId String Unique identifier for the source branch to merge from.
@@ -453,7 +453,7 @@ public class RawBranchesClient {
   }
 
   /**
-   * Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless <code>conflict_resolutions</code> settles every conflict the rebase preview reports.
+   * Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless <code>conflict_resolutions</code> settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
    *
    * @param agentId String The id of an agent. This is returned on agent creation.
    * @param branchId String Unique identifier for the source branch to merge from.

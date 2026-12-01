@@ -16,6 +16,7 @@ import com.elevenlabs.api.resources.reception.knowledgesources.AsyncKnowledgeSou
 import com.elevenlabs.api.resources.reception.locations.AsyncLocationsClient;
 import com.elevenlabs.api.resources.reception.phonenumbers.AsyncPhoneNumbersClient;
 import com.elevenlabs.api.resources.reception.products.AsyncProductsClient;
+import com.elevenlabs.api.resources.reception.pronunciationrules.AsyncPronunciationRulesClient;
 import com.elevenlabs.api.resources.reception.receptionists.AsyncReceptionistsClient;
 import com.elevenlabs.api.resources.reception.services.AsyncServicesClient;
 import com.elevenlabs.api.resources.reception.staff.AsyncStaffClient;
@@ -45,6 +46,7 @@ public class AsyncReceptionClient {
   private final AsyncServicesClient servicesClient;
   private final AsyncProductsClient productsClient;
   private final AsyncStaffClient staffClient;
+  private final AsyncPronunciationRulesClient pronunciationRulesClient;
   private final AsyncHolidaysClient holidaysClient;
   private final AsyncLocationsClient locationsClient;
   private final AsyncBusinessProfileClient businessProfileClient;
@@ -83,6 +85,11 @@ public class AsyncReceptionClient {
     this.servicesClient = new AsyncServicesClient(httpClient, config, clientOptions);
     this.productsClient = new AsyncProductsClient(httpClient, config, clientOptions);
     this.staffClient = new AsyncStaffClient(httpClient, config, clientOptions);
+    this.pronunciationRulesClient = new AsyncPronunciationRulesClient(
+      httpClient,
+      config,
+      clientOptions
+    );
     this.holidaysClient = new AsyncHolidaysClient(httpClient, config, clientOptions);
     this.locationsClient = new AsyncLocationsClient(httpClient, config, clientOptions);
     this.businessProfileClient = new AsyncBusinessProfileClient(httpClient, config, clientOptions);
@@ -130,6 +137,11 @@ public class AsyncReceptionClient {
   /** Returns the nested AsyncStaffClient. */
   public AsyncStaffClient staff() {
     return this.staffClient;
+  }
+
+  /** Returns the nested AsyncPronunciationRulesClient. */
+  public AsyncPronunciationRulesClient pronunciationRules() {
+    return this.pronunciationRulesClient;
   }
 
   /** Returns the nested AsyncHolidaysClient. */

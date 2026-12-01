@@ -11,9 +11,11 @@ import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.agents.outboundcampaigns.leads.requests.AddLeadsRequest;
 import com.elevenlabs.api.resources.agents.outboundcampaigns.leads.requests.DeleteLeadsRequest;
 import com.elevenlabs.api.resources.agents.outboundcampaigns.leads.requests.GetLeadsRequest;
 import com.elevenlabs.api.resources.agents.outboundcampaigns.leads.requests.ListLeadsRequest;
+import com.elevenlabs.api.types.AddLeadsResponse;
 import com.elevenlabs.api.types.CampaignLeadsResponse;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.LeadDetailResponse;
@@ -93,6 +95,35 @@ public class AsyncRawLeadsClient {
     RequestOptions requestOptions
   ) {
     return delegate.list(campaignId, requestParameters, requestOptions);
+  }
+
+  /**
+   * Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose <code>id</code> the campaign already has are skipped, and a <code>completed</code> campaign becomes <code>active</code> again.
+   *
+   * @param campaignId String
+   * @param addLeadsRequest {@link AddLeadsRequest} Request Body
+   * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<AddLeadsResponse>>}
+   */
+  public CompletableFuture<ElevenlabsApiHttpResponse<AddLeadsResponse>> create(
+    String campaignId,
+    AddLeadsRequest addLeadsRequest
+  ) {
+    return this.create(campaignId, addLeadsRequest, null);
+  }
+
+  /**
+   * Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose <code>id</code> the campaign already has are skipped, and a <code>completed</code> campaign becomes <code>active</code> again.
+   *
+   * @param campaignId String
+   * @param addLeadsRequest {@link AddLeadsRequest} Request Body
+   * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<AddLeadsResponse>>}
+   */
+  public CompletableFuture<ElevenlabsApiHttpResponse<AddLeadsResponse>> create(
+    String campaignId,
+    AddLeadsRequest addLeadsRequest,
+    RequestOptions requestOptions
+  ) {
+    return delegate.create(campaignId, addLeadsRequest, requestOptions);
   }
 
   /**

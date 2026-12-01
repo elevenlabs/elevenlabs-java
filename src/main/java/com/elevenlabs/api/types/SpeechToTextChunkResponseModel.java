@@ -40,6 +40,7 @@ public final class SpeechToTextChunkResponseModel {
   private final Optional<List<DetectedEntity>> entities;
   private final Optional<Double> audioDurationSecs;
   private final Optional<SpeechToTextChunkResponseModelEditedTranscript> editedTranscript;
+  private final Optional<Map<String, String>> speakerNames;
   private final Map<String, Object> additionalProperties;
 
   private SpeechToTextChunkResponseModel(Builder builder) {
@@ -53,6 +54,7 @@ public final class SpeechToTextChunkResponseModel {
     this.entities = builder.entities;
     this.audioDurationSecs = builder.audioDurationSecs;
     this.editedTranscript = builder.editedTranscript;
+    this.speakerNames = builder.speakerNames;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -172,6 +174,20 @@ public final class SpeechToTextChunkResponseModel {
     return editedTranscript;
   }
 
+  /**
+   * @return Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a ' (2)', ' (3)', ... suffix.
+   */
+  @JsonIgnore
+  public Optional<Map<String, String>> getSpeakerNames() {
+    return speakerNames == null ? Optional.empty() : speakerNames;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("speaker_names")
+  private Optional<Map<String, String>> _getSpeakerNames() {
+    return speakerNames;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -192,7 +208,8 @@ public final class SpeechToTextChunkResponseModel {
       Objects.equals(transcriptionId, that.transcriptionId) &&
       Objects.equals(entities, that.entities) &&
       Objects.equals(audioDurationSecs, that.audioDurationSecs) &&
-      Objects.equals(editedTranscript, that.editedTranscript)
+      Objects.equals(editedTranscript, that.editedTranscript) &&
+      Objects.equals(speakerNames, that.speakerNames)
     );
   }
 
@@ -208,7 +225,8 @@ public final class SpeechToTextChunkResponseModel {
       this.transcriptionId,
       this.entities,
       this.audioDurationSecs,
-      this.editedTranscript
+      this.editedTranscript,
+      this.speakerNames
     );
   }
 
@@ -300,6 +318,12 @@ public final class SpeechToTextChunkResponseModel {
     _FinalStage editedTranscript(
       Nullable<SpeechToTextChunkResponseModelEditedTranscript> editedTranscript
     );
+
+    _FinalStage speakerNames(Optional<Map<String, String>> speakerNames);
+
+    _FinalStage speakerNames(Map<String, String> speakerNames);
+
+    _FinalStage speakerNames(Nullable<Map<String, String>> speakerNames);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
@@ -318,6 +342,7 @@ public final class SpeechToTextChunkResponseModel {
     private Optional<Double> audioDurationSecs = Optional.empty();
     private Optional<SpeechToTextChunkResponseModelEditedTranscript> editedTranscript =
       Optional.empty();
+    private Optional<Map<String, String>> speakerNames = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -335,6 +360,7 @@ public final class SpeechToTextChunkResponseModel {
       entities(other.getEntities());
       audioDurationSecs(other.getAudioDurationSecs());
       editedTranscript(other.getEditedTranscript());
+      speakerNames(other.getSpeakerNames());
       return this;
     }
 
@@ -541,6 +567,31 @@ public final class SpeechToTextChunkResponseModel {
         this.editedTranscript = Optional.empty();
       } else {
         this.editedTranscript = Optional.of(editedTranscript.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "speaker_names", nulls = Nulls.SKIP)
+    public _FinalStage speakerNames(Optional<Map<String, String>> speakerNames) {
+      this.speakerNames = speakerNames;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage speakerNames(Map<String, String> speakerNames) {
+      this.speakerNames = Optional.ofNullable(speakerNames);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage speakerNames(Nullable<Map<String, String>> speakerNames) {
+      if (speakerNames.isNull()) {
+        this.speakerNames = null;
+      } else if (speakerNames.isEmpty()) {
+        this.speakerNames = Optional.empty();
+      } else {
+        this.speakerNames = Optional.of(speakerNames.get());
       }
       return this;
     }

@@ -34,7 +34,13 @@ class TextToDialogueMultiClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueMultiClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueMultiClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueMultiClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -64,7 +70,13 @@ class TextToDialogueMultiClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueMultiClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueMultiClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueMultiClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -102,7 +114,13 @@ class TextToDialogueMultiClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueMultiClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueMultiClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueMultiClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -140,7 +158,13 @@ class TextToDialogueMultiClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueMultiClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueMultiClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueMultiClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -178,7 +202,13 @@ class TextToDialogueMultiClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueMultiClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueMultiClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueMultiClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -216,7 +246,13 @@ class TextToDialogueMultiClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueMultiClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueMultiClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueMultiClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -254,7 +290,13 @@ class TextToDialogueMultiClientMessageTest {
       .xiApiKey("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueMultiClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueMultiClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueMultiClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -292,7 +334,13 @@ class TextToDialogueMultiClientMessageTest {
       .xiApiKey("test-value")
       .authorization("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueMultiClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueMultiClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueMultiClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -330,7 +378,13 @@ class TextToDialogueMultiClientMessageTest {
       .xiApiKey("test-value")
       .authorization("test-value")
       .singleUseToken("test-value")
-      .voiceSettings(TextToDialogueMultiClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueMultiClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueMultiClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -407,7 +461,13 @@ class TextToDialogueMultiClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueMultiClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueMultiClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .contextId("test-value")
       .closeContext(true)
       .build();
@@ -438,7 +498,13 @@ class TextToDialogueMultiClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueMultiClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueMultiClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueMultiClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -476,7 +542,13 @@ class TextToDialogueMultiClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueMultiClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueMultiClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueMultiClientMessagePronunciationDictionaryLocatorsItem.builder()

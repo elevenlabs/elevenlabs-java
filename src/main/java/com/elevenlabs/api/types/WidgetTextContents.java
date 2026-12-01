@@ -28,17 +28,30 @@ public final class WidgetTextContents {
   private final Optional<String> startCall;
   private final Optional<String> startChat;
   private final Optional<String> newCall;
+  private final Optional<String> resumeCall;
   private final Optional<String> endCall;
+  private final Optional<String> endChat;
   private final Optional<String> muteMicrophone;
   private final Optional<String> changeLanguage;
   private final Optional<String> collapse;
   private final Optional<String> expand;
+  private final Optional<String> expandWidget;
+  private final Optional<String> collapseWidget;
+  private final Optional<String> dismiss;
+  private final Optional<String> openChat;
   private final Optional<String> copied;
   private final Optional<String> acceptTerms;
   private final Optional<String> dismissTerms;
+  private final Optional<String> endChatConfirmationTitle;
+  private final Optional<String> endChatConfirmationDescription;
+  private final Optional<String> endCallConfirmationTitle;
+  private final Optional<String> endCallConfirmationDescription;
+  private final Optional<String> endCallConfirm;
+  private final Optional<String> cancelEndConfirmation;
   private final Optional<String> listeningStatus;
   private final Optional<String> speakingStatus;
   private final Optional<String> connectingStatus;
+  private final Optional<String> reconnectingStatus;
   private final Optional<String> chattingStatus;
   private final Optional<String> queueWaitingStatus;
   private final Optional<String> queueWaitingStatusShort;
@@ -62,6 +75,8 @@ public final class WidgetTextContents {
   private final Optional<String> sendMessage;
   private final Optional<String> textMode;
   private final Optional<String> voiceMode;
+  private final Optional<String> voiceModeLabel;
+  private final Optional<String> textModeLabel;
   private final Optional<String> switchedToTextMode;
   private final Optional<String> switchedToVoiceMode;
   private final Optional<String> copy;
@@ -77,7 +92,12 @@ public final class WidgetTextContents {
   private final Optional<String> fileTooLarge;
   private final Optional<String> fileLimitReached;
   private final Optional<String> typingIndicator;
+  private final Optional<String> thinkingStatus;
   private final Optional<String> richContentUnavailable;
+  private final Optional<String> carouselPrevious;
+  private final Optional<String> carouselNext;
+  private final Optional<String> newMessage;
+  private final Optional<String> newMessages;
   private final Map<String, Object> additionalProperties;
 
   private WidgetTextContents(Builder builder) {
@@ -85,17 +105,30 @@ public final class WidgetTextContents {
     this.startCall = builder.startCall;
     this.startChat = builder.startChat;
     this.newCall = builder.newCall;
+    this.resumeCall = builder.resumeCall;
     this.endCall = builder.endCall;
+    this.endChat = builder.endChat;
     this.muteMicrophone = builder.muteMicrophone;
     this.changeLanguage = builder.changeLanguage;
     this.collapse = builder.collapse;
     this.expand = builder.expand;
+    this.expandWidget = builder.expandWidget;
+    this.collapseWidget = builder.collapseWidget;
+    this.dismiss = builder.dismiss;
+    this.openChat = builder.openChat;
     this.copied = builder.copied;
     this.acceptTerms = builder.acceptTerms;
     this.dismissTerms = builder.dismissTerms;
+    this.endChatConfirmationTitle = builder.endChatConfirmationTitle;
+    this.endChatConfirmationDescription = builder.endChatConfirmationDescription;
+    this.endCallConfirmationTitle = builder.endCallConfirmationTitle;
+    this.endCallConfirmationDescription = builder.endCallConfirmationDescription;
+    this.endCallConfirm = builder.endCallConfirm;
+    this.cancelEndConfirmation = builder.cancelEndConfirmation;
     this.listeningStatus = builder.listeningStatus;
     this.speakingStatus = builder.speakingStatus;
     this.connectingStatus = builder.connectingStatus;
+    this.reconnectingStatus = builder.reconnectingStatus;
     this.chattingStatus = builder.chattingStatus;
     this.queueWaitingStatus = builder.queueWaitingStatus;
     this.queueWaitingStatusShort = builder.queueWaitingStatusShort;
@@ -119,6 +152,8 @@ public final class WidgetTextContents {
     this.sendMessage = builder.sendMessage;
     this.textMode = builder.textMode;
     this.voiceMode = builder.voiceMode;
+    this.voiceModeLabel = builder.voiceModeLabel;
+    this.textModeLabel = builder.textModeLabel;
     this.switchedToTextMode = builder.switchedToTextMode;
     this.switchedToVoiceMode = builder.switchedToVoiceMode;
     this.copy = builder.copy;
@@ -134,7 +169,12 @@ public final class WidgetTextContents {
     this.fileTooLarge = builder.fileTooLarge;
     this.fileLimitReached = builder.fileLimitReached;
     this.typingIndicator = builder.typingIndicator;
+    this.thinkingStatus = builder.thinkingStatus;
     this.richContentUnavailable = builder.richContentUnavailable;
+    this.carouselPrevious = builder.carouselPrevious;
+    this.carouselNext = builder.carouselNext;
+    this.newMessage = builder.newMessage;
+    this.newMessages = builder.newMessages;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -195,6 +235,20 @@ public final class WidgetTextContents {
   }
 
   /**
+   * @return Text and ARIA label for the button that resumes the conversation.
+   */
+  @JsonIgnore
+  public Optional<String> getResumeCall() {
+    return resumeCall == null ? Optional.empty() : resumeCall;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("resume_call")
+  private Optional<String> _getResumeCall() {
+    return resumeCall;
+  }
+
+  /**
    * @return Text and ARIA label for the end call button.
    */
   @JsonIgnore
@@ -206,6 +260,20 @@ public final class WidgetTextContents {
   @JsonProperty("end_call")
   private Optional<String> _getEndCall() {
     return endCall;
+  }
+
+  /**
+   * @return Text and ARIA label for the end chat button.
+   */
+  @JsonIgnore
+  public Optional<String> getEndChat() {
+    return endChat == null ? Optional.empty() : endChat;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("end_chat")
+  private Optional<String> _getEndChat() {
+    return endChat;
   }
 
   /**
@@ -265,6 +333,62 @@ public final class WidgetTextContents {
   }
 
   /**
+   * @return ARIA label for the header button that expands the widget.
+   */
+  @JsonIgnore
+  public Optional<String> getExpandWidget() {
+    return expandWidget == null ? Optional.empty() : expandWidget;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("expand_widget")
+  private Optional<String> _getExpandWidget() {
+    return expandWidget;
+  }
+
+  /**
+   * @return ARIA label for the header button that collapses the widget back to its compact size.
+   */
+  @JsonIgnore
+  public Optional<String> getCollapseWidget() {
+    return collapseWidget == null ? Optional.empty() : collapseWidget;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("collapse_widget")
+  private Optional<String> _getCollapseWidget() {
+    return collapseWidget;
+  }
+
+  /**
+   * @return ARIA label for the button that hides a dismissible widget.
+   */
+  @JsonIgnore
+  public Optional<String> getDismiss() {
+    return dismiss == null ? Optional.empty() : dismiss;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("dismiss")
+  private Optional<String> _getDismiss() {
+    return dismiss;
+  }
+
+  /**
+   * @return ARIA label for the launcher button that reopens a dismissed widget.
+   */
+  @JsonIgnore
+  public Optional<String> getOpenChat() {
+    return openChat == null ? Optional.empty() : openChat;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("open_chat")
+  private Optional<String> _getOpenChat() {
+    return openChat;
+  }
+
+  /**
    * @return Text displayed when the user copies a value using the copy button.
    */
   @JsonIgnore
@@ -307,6 +431,94 @@ public final class WidgetTextContents {
   }
 
   /**
+   * @return Title displayed in the confirmation dialog before ending a chat.
+   */
+  @JsonIgnore
+  public Optional<String> getEndChatConfirmationTitle() {
+    return endChatConfirmationTitle == null ? Optional.empty() : endChatConfirmationTitle;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("end_chat_confirmation_title")
+  private Optional<String> _getEndChatConfirmationTitle() {
+    return endChatConfirmationTitle;
+  }
+
+  /**
+   * @return Description displayed in the confirmation dialog before ending a chat.
+   */
+  @JsonIgnore
+  public Optional<String> getEndChatConfirmationDescription() {
+    return endChatConfirmationDescription == null
+      ? Optional.empty()
+      : endChatConfirmationDescription;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("end_chat_confirmation_description")
+  private Optional<String> _getEndChatConfirmationDescription() {
+    return endChatConfirmationDescription;
+  }
+
+  /**
+   * @return Title displayed in the confirmation dialog before ending a call.
+   */
+  @JsonIgnore
+  public Optional<String> getEndCallConfirmationTitle() {
+    return endCallConfirmationTitle == null ? Optional.empty() : endCallConfirmationTitle;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("end_call_confirmation_title")
+  private Optional<String> _getEndCallConfirmationTitle() {
+    return endCallConfirmationTitle;
+  }
+
+  /**
+   * @return Description displayed in the confirmation dialog before ending a call.
+   */
+  @JsonIgnore
+  public Optional<String> getEndCallConfirmationDescription() {
+    return endCallConfirmationDescription == null
+      ? Optional.empty()
+      : endCallConfirmationDescription;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("end_call_confirmation_description")
+  private Optional<String> _getEndCallConfirmationDescription() {
+    return endCallConfirmationDescription;
+  }
+
+  /**
+   * @return Text and ARIA label for the button that confirms ending a call.
+   */
+  @JsonIgnore
+  public Optional<String> getEndCallConfirm() {
+    return endCallConfirm == null ? Optional.empty() : endCallConfirm;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("end_call_confirm")
+  private Optional<String> _getEndCallConfirm() {
+    return endCallConfirm;
+  }
+
+  /**
+   * @return Text and ARIA label for the button that cancels ending a chat or call.
+   */
+  @JsonIgnore
+  public Optional<String> getCancelEndConfirmation() {
+    return cancelEndConfirmation == null ? Optional.empty() : cancelEndConfirmation;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("cancel_end_confirmation")
+  private Optional<String> _getCancelEndConfirmation() {
+    return cancelEndConfirmation;
+  }
+
+  /**
    * @return Status displayed when the agent is listening.
    */
   @JsonIgnore
@@ -346,6 +558,20 @@ public final class WidgetTextContents {
   @JsonProperty("connecting_status")
   private Optional<String> _getConnectingStatus() {
     return connectingStatus;
+  }
+
+  /**
+   * @return Status displayed when the agent is reconnecting.
+   */
+  @JsonIgnore
+  public Optional<String> getReconnectingStatus() {
+    return reconnectingStatus == null ? Optional.empty() : reconnectingStatus;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("reconnecting_status")
+  private Optional<String> _getReconnectingStatus() {
+    return reconnectingStatus;
   }
 
   /**
@@ -673,6 +899,34 @@ public final class WidgetTextContents {
   }
 
   /**
+   * @return Label for the voice option in the conversation mode toggle.
+   */
+  @JsonIgnore
+  public Optional<String> getVoiceModeLabel() {
+    return voiceModeLabel == null ? Optional.empty() : voiceModeLabel;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("voice_mode_label")
+  private Optional<String> _getVoiceModeLabel() {
+    return voiceModeLabel;
+  }
+
+  /**
+   * @return Label for the text option in the conversation mode toggle.
+   */
+  @JsonIgnore
+  public Optional<String> getTextModeLabel() {
+    return textModeLabel == null ? Optional.empty() : textModeLabel;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("text_mode_label")
+  private Optional<String> _getTextModeLabel() {
+    return textModeLabel;
+  }
+
+  /**
    * @return Toast notification displayed when switching to text mode.
    */
   @JsonIgnore
@@ -883,6 +1137,20 @@ public final class WidgetTextContents {
   }
 
   /**
+   * @return Status text displayed while the agent is thinking.
+   */
+  @JsonIgnore
+  public Optional<String> getThinkingStatus() {
+    return thinkingStatus == null ? Optional.empty() : thinkingStatus;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("thinking_status")
+  private Optional<String> _getThinkingStatus() {
+    return thinkingStatus;
+  }
+
+  /**
    * @return Fallback message displayed when rich content cannot be rendered.
    */
   @JsonIgnore
@@ -894,6 +1162,62 @@ public final class WidgetTextContents {
   @JsonProperty("rich_content_unavailable")
   private Optional<String> _getRichContentUnavailable() {
     return richContentUnavailable;
+  }
+
+  /**
+   * @return ARIA label for the previous button in a rich content carousel.
+   */
+  @JsonIgnore
+  public Optional<String> getCarouselPrevious() {
+    return carouselPrevious == null ? Optional.empty() : carouselPrevious;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("carousel_previous")
+  private Optional<String> _getCarouselPrevious() {
+    return carouselPrevious;
+  }
+
+  /**
+   * @return ARIA label for the next button in a rich content carousel.
+   */
+  @JsonIgnore
+  public Optional<String> getCarouselNext() {
+    return carouselNext == null ? Optional.empty() : carouselNext;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("carousel_next")
+  private Optional<String> _getCarouselNext() {
+    return carouselNext;
+  }
+
+  /**
+   * @return Label for the button that scrolls to one new message.
+   */
+  @JsonIgnore
+  public Optional<String> getNewMessage() {
+    return newMessage == null ? Optional.empty() : newMessage;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("new_message")
+  private Optional<String> _getNewMessage() {
+    return newMessage;
+  }
+
+  /**
+   * @return Label for the button that scrolls to new messages. Keep the count placeholder from the default, which is replaced with the number of messages.
+   */
+  @JsonIgnore
+  public Optional<String> getNewMessages() {
+    return newMessages == null ? Optional.empty() : newMessages;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("new_messages")
+  private Optional<String> _getNewMessages() {
+    return newMessages;
   }
 
   @JsonAnyGetter
@@ -911,17 +1235,30 @@ public final class WidgetTextContents {
       Objects.equals(startCall, that.startCall) &&
       Objects.equals(startChat, that.startChat) &&
       Objects.equals(newCall, that.newCall) &&
+      Objects.equals(resumeCall, that.resumeCall) &&
       Objects.equals(endCall, that.endCall) &&
+      Objects.equals(endChat, that.endChat) &&
       Objects.equals(muteMicrophone, that.muteMicrophone) &&
       Objects.equals(changeLanguage, that.changeLanguage) &&
       Objects.equals(collapse, that.collapse) &&
       Objects.equals(expand, that.expand) &&
+      Objects.equals(expandWidget, that.expandWidget) &&
+      Objects.equals(collapseWidget, that.collapseWidget) &&
+      Objects.equals(dismiss, that.dismiss) &&
+      Objects.equals(openChat, that.openChat) &&
       Objects.equals(copied, that.copied) &&
       Objects.equals(acceptTerms, that.acceptTerms) &&
       Objects.equals(dismissTerms, that.dismissTerms) &&
+      Objects.equals(endChatConfirmationTitle, that.endChatConfirmationTitle) &&
+      Objects.equals(endChatConfirmationDescription, that.endChatConfirmationDescription) &&
+      Objects.equals(endCallConfirmationTitle, that.endCallConfirmationTitle) &&
+      Objects.equals(endCallConfirmationDescription, that.endCallConfirmationDescription) &&
+      Objects.equals(endCallConfirm, that.endCallConfirm) &&
+      Objects.equals(cancelEndConfirmation, that.cancelEndConfirmation) &&
       Objects.equals(listeningStatus, that.listeningStatus) &&
       Objects.equals(speakingStatus, that.speakingStatus) &&
       Objects.equals(connectingStatus, that.connectingStatus) &&
+      Objects.equals(reconnectingStatus, that.reconnectingStatus) &&
       Objects.equals(chattingStatus, that.chattingStatus) &&
       Objects.equals(queueWaitingStatus, that.queueWaitingStatus) &&
       Objects.equals(queueWaitingStatusShort, that.queueWaitingStatusShort) &&
@@ -945,6 +1282,8 @@ public final class WidgetTextContents {
       Objects.equals(sendMessage, that.sendMessage) &&
       Objects.equals(textMode, that.textMode) &&
       Objects.equals(voiceMode, that.voiceMode) &&
+      Objects.equals(voiceModeLabel, that.voiceModeLabel) &&
+      Objects.equals(textModeLabel, that.textModeLabel) &&
       Objects.equals(switchedToTextMode, that.switchedToTextMode) &&
       Objects.equals(switchedToVoiceMode, that.switchedToVoiceMode) &&
       Objects.equals(copy, that.copy) &&
@@ -960,7 +1299,12 @@ public final class WidgetTextContents {
       Objects.equals(fileTooLarge, that.fileTooLarge) &&
       Objects.equals(fileLimitReached, that.fileLimitReached) &&
       Objects.equals(typingIndicator, that.typingIndicator) &&
-      Objects.equals(richContentUnavailable, that.richContentUnavailable)
+      Objects.equals(thinkingStatus, that.thinkingStatus) &&
+      Objects.equals(richContentUnavailable, that.richContentUnavailable) &&
+      Objects.equals(carouselPrevious, that.carouselPrevious) &&
+      Objects.equals(carouselNext, that.carouselNext) &&
+      Objects.equals(newMessage, that.newMessage) &&
+      Objects.equals(newMessages, that.newMessages)
     );
   }
 
@@ -971,17 +1315,30 @@ public final class WidgetTextContents {
       this.startCall,
       this.startChat,
       this.newCall,
+      this.resumeCall,
       this.endCall,
+      this.endChat,
       this.muteMicrophone,
       this.changeLanguage,
       this.collapse,
       this.expand,
+      this.expandWidget,
+      this.collapseWidget,
+      this.dismiss,
+      this.openChat,
       this.copied,
       this.acceptTerms,
       this.dismissTerms,
+      this.endChatConfirmationTitle,
+      this.endChatConfirmationDescription,
+      this.endCallConfirmationTitle,
+      this.endCallConfirmationDescription,
+      this.endCallConfirm,
+      this.cancelEndConfirmation,
       this.listeningStatus,
       this.speakingStatus,
       this.connectingStatus,
+      this.reconnectingStatus,
       this.chattingStatus,
       this.queueWaitingStatus,
       this.queueWaitingStatusShort,
@@ -1005,6 +1362,8 @@ public final class WidgetTextContents {
       this.sendMessage,
       this.textMode,
       this.voiceMode,
+      this.voiceModeLabel,
+      this.textModeLabel,
       this.switchedToTextMode,
       this.switchedToVoiceMode,
       this.copy,
@@ -1020,7 +1379,12 @@ public final class WidgetTextContents {
       this.fileTooLarge,
       this.fileLimitReached,
       this.typingIndicator,
-      this.richContentUnavailable
+      this.thinkingStatus,
+      this.richContentUnavailable,
+      this.carouselPrevious,
+      this.carouselNext,
+      this.newMessage,
+      this.newMessages
     );
   }
 
@@ -1040,17 +1404,30 @@ public final class WidgetTextContents {
     private Optional<String> startCall = Optional.empty();
     private Optional<String> startChat = Optional.empty();
     private Optional<String> newCall = Optional.empty();
+    private Optional<String> resumeCall = Optional.empty();
     private Optional<String> endCall = Optional.empty();
+    private Optional<String> endChat = Optional.empty();
     private Optional<String> muteMicrophone = Optional.empty();
     private Optional<String> changeLanguage = Optional.empty();
     private Optional<String> collapse = Optional.empty();
     private Optional<String> expand = Optional.empty();
+    private Optional<String> expandWidget = Optional.empty();
+    private Optional<String> collapseWidget = Optional.empty();
+    private Optional<String> dismiss = Optional.empty();
+    private Optional<String> openChat = Optional.empty();
     private Optional<String> copied = Optional.empty();
     private Optional<String> acceptTerms = Optional.empty();
     private Optional<String> dismissTerms = Optional.empty();
+    private Optional<String> endChatConfirmationTitle = Optional.empty();
+    private Optional<String> endChatConfirmationDescription = Optional.empty();
+    private Optional<String> endCallConfirmationTitle = Optional.empty();
+    private Optional<String> endCallConfirmationDescription = Optional.empty();
+    private Optional<String> endCallConfirm = Optional.empty();
+    private Optional<String> cancelEndConfirmation = Optional.empty();
     private Optional<String> listeningStatus = Optional.empty();
     private Optional<String> speakingStatus = Optional.empty();
     private Optional<String> connectingStatus = Optional.empty();
+    private Optional<String> reconnectingStatus = Optional.empty();
     private Optional<String> chattingStatus = Optional.empty();
     private Optional<String> queueWaitingStatus = Optional.empty();
     private Optional<String> queueWaitingStatusShort = Optional.empty();
@@ -1074,6 +1451,8 @@ public final class WidgetTextContents {
     private Optional<String> sendMessage = Optional.empty();
     private Optional<String> textMode = Optional.empty();
     private Optional<String> voiceMode = Optional.empty();
+    private Optional<String> voiceModeLabel = Optional.empty();
+    private Optional<String> textModeLabel = Optional.empty();
     private Optional<String> switchedToTextMode = Optional.empty();
     private Optional<String> switchedToVoiceMode = Optional.empty();
     private Optional<String> copy = Optional.empty();
@@ -1089,7 +1468,12 @@ public final class WidgetTextContents {
     private Optional<String> fileTooLarge = Optional.empty();
     private Optional<String> fileLimitReached = Optional.empty();
     private Optional<String> typingIndicator = Optional.empty();
+    private Optional<String> thinkingStatus = Optional.empty();
     private Optional<String> richContentUnavailable = Optional.empty();
+    private Optional<String> carouselPrevious = Optional.empty();
+    private Optional<String> carouselNext = Optional.empty();
+    private Optional<String> newMessage = Optional.empty();
+    private Optional<String> newMessages = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -1101,17 +1485,30 @@ public final class WidgetTextContents {
       startCall(other.getStartCall());
       startChat(other.getStartChat());
       newCall(other.getNewCall());
+      resumeCall(other.getResumeCall());
       endCall(other.getEndCall());
+      endChat(other.getEndChat());
       muteMicrophone(other.getMuteMicrophone());
       changeLanguage(other.getChangeLanguage());
       collapse(other.getCollapse());
       expand(other.getExpand());
+      expandWidget(other.getExpandWidget());
+      collapseWidget(other.getCollapseWidget());
+      dismiss(other.getDismiss());
+      openChat(other.getOpenChat());
       copied(other.getCopied());
       acceptTerms(other.getAcceptTerms());
       dismissTerms(other.getDismissTerms());
+      endChatConfirmationTitle(other.getEndChatConfirmationTitle());
+      endChatConfirmationDescription(other.getEndChatConfirmationDescription());
+      endCallConfirmationTitle(other.getEndCallConfirmationTitle());
+      endCallConfirmationDescription(other.getEndCallConfirmationDescription());
+      endCallConfirm(other.getEndCallConfirm());
+      cancelEndConfirmation(other.getCancelEndConfirmation());
       listeningStatus(other.getListeningStatus());
       speakingStatus(other.getSpeakingStatus());
       connectingStatus(other.getConnectingStatus());
+      reconnectingStatus(other.getReconnectingStatus());
       chattingStatus(other.getChattingStatus());
       queueWaitingStatus(other.getQueueWaitingStatus());
       queueWaitingStatusShort(other.getQueueWaitingStatusShort());
@@ -1135,6 +1532,8 @@ public final class WidgetTextContents {
       sendMessage(other.getSendMessage());
       textMode(other.getTextMode());
       voiceMode(other.getVoiceMode());
+      voiceModeLabel(other.getVoiceModeLabel());
+      textModeLabel(other.getTextModeLabel());
       switchedToTextMode(other.getSwitchedToTextMode());
       switchedToVoiceMode(other.getSwitchedToVoiceMode());
       copy(other.getCopy());
@@ -1150,7 +1549,12 @@ public final class WidgetTextContents {
       fileTooLarge(other.getFileTooLarge());
       fileLimitReached(other.getFileLimitReached());
       typingIndicator(other.getTypingIndicator());
+      thinkingStatus(other.getThinkingStatus());
       richContentUnavailable(other.getRichContentUnavailable());
+      carouselPrevious(other.getCarouselPrevious());
+      carouselNext(other.getCarouselNext());
+      newMessage(other.getNewMessage());
+      newMessages(other.getNewMessages());
       return this;
     }
 
@@ -1242,6 +1646,28 @@ public final class WidgetTextContents {
       return this;
     }
 
+    @JsonSetter(value = "resume_call", nulls = Nulls.SKIP)
+    public Builder resumeCall(Optional<String> resumeCall) {
+      this.resumeCall = resumeCall;
+      return this;
+    }
+
+    public Builder resumeCall(String resumeCall) {
+      this.resumeCall = Optional.ofNullable(resumeCall);
+      return this;
+    }
+
+    public Builder resumeCall(Nullable<String> resumeCall) {
+      if (resumeCall.isNull()) {
+        this.resumeCall = null;
+      } else if (resumeCall.isEmpty()) {
+        this.resumeCall = Optional.empty();
+      } else {
+        this.resumeCall = Optional.of(resumeCall.get());
+      }
+      return this;
+    }
+
     @JsonSetter(value = "end_call", nulls = Nulls.SKIP)
     public Builder endCall(Optional<String> endCall) {
       this.endCall = endCall;
@@ -1260,6 +1686,28 @@ public final class WidgetTextContents {
         this.endCall = Optional.empty();
       } else {
         this.endCall = Optional.of(endCall.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "end_chat", nulls = Nulls.SKIP)
+    public Builder endChat(Optional<String> endChat) {
+      this.endChat = endChat;
+      return this;
+    }
+
+    public Builder endChat(String endChat) {
+      this.endChat = Optional.ofNullable(endChat);
+      return this;
+    }
+
+    public Builder endChat(Nullable<String> endChat) {
+      if (endChat.isNull()) {
+        this.endChat = null;
+      } else if (endChat.isEmpty()) {
+        this.endChat = Optional.empty();
+      } else {
+        this.endChat = Optional.of(endChat.get());
       }
       return this;
     }
@@ -1352,6 +1800,94 @@ public final class WidgetTextContents {
       return this;
     }
 
+    @JsonSetter(value = "expand_widget", nulls = Nulls.SKIP)
+    public Builder expandWidget(Optional<String> expandWidget) {
+      this.expandWidget = expandWidget;
+      return this;
+    }
+
+    public Builder expandWidget(String expandWidget) {
+      this.expandWidget = Optional.ofNullable(expandWidget);
+      return this;
+    }
+
+    public Builder expandWidget(Nullable<String> expandWidget) {
+      if (expandWidget.isNull()) {
+        this.expandWidget = null;
+      } else if (expandWidget.isEmpty()) {
+        this.expandWidget = Optional.empty();
+      } else {
+        this.expandWidget = Optional.of(expandWidget.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "collapse_widget", nulls = Nulls.SKIP)
+    public Builder collapseWidget(Optional<String> collapseWidget) {
+      this.collapseWidget = collapseWidget;
+      return this;
+    }
+
+    public Builder collapseWidget(String collapseWidget) {
+      this.collapseWidget = Optional.ofNullable(collapseWidget);
+      return this;
+    }
+
+    public Builder collapseWidget(Nullable<String> collapseWidget) {
+      if (collapseWidget.isNull()) {
+        this.collapseWidget = null;
+      } else if (collapseWidget.isEmpty()) {
+        this.collapseWidget = Optional.empty();
+      } else {
+        this.collapseWidget = Optional.of(collapseWidget.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "dismiss", nulls = Nulls.SKIP)
+    public Builder dismiss(Optional<String> dismiss) {
+      this.dismiss = dismiss;
+      return this;
+    }
+
+    public Builder dismiss(String dismiss) {
+      this.dismiss = Optional.ofNullable(dismiss);
+      return this;
+    }
+
+    public Builder dismiss(Nullable<String> dismiss) {
+      if (dismiss.isNull()) {
+        this.dismiss = null;
+      } else if (dismiss.isEmpty()) {
+        this.dismiss = Optional.empty();
+      } else {
+        this.dismiss = Optional.of(dismiss.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "open_chat", nulls = Nulls.SKIP)
+    public Builder openChat(Optional<String> openChat) {
+      this.openChat = openChat;
+      return this;
+    }
+
+    public Builder openChat(String openChat) {
+      this.openChat = Optional.ofNullable(openChat);
+      return this;
+    }
+
+    public Builder openChat(Nullable<String> openChat) {
+      if (openChat.isNull()) {
+        this.openChat = null;
+      } else if (openChat.isEmpty()) {
+        this.openChat = Optional.empty();
+      } else {
+        this.openChat = Optional.of(openChat.get());
+      }
+      return this;
+    }
+
     @JsonSetter(value = "copied", nulls = Nulls.SKIP)
     public Builder copied(Optional<String> copied) {
       this.copied = copied;
@@ -1418,6 +1954,138 @@ public final class WidgetTextContents {
       return this;
     }
 
+    @JsonSetter(value = "end_chat_confirmation_title", nulls = Nulls.SKIP)
+    public Builder endChatConfirmationTitle(Optional<String> endChatConfirmationTitle) {
+      this.endChatConfirmationTitle = endChatConfirmationTitle;
+      return this;
+    }
+
+    public Builder endChatConfirmationTitle(String endChatConfirmationTitle) {
+      this.endChatConfirmationTitle = Optional.ofNullable(endChatConfirmationTitle);
+      return this;
+    }
+
+    public Builder endChatConfirmationTitle(Nullable<String> endChatConfirmationTitle) {
+      if (endChatConfirmationTitle.isNull()) {
+        this.endChatConfirmationTitle = null;
+      } else if (endChatConfirmationTitle.isEmpty()) {
+        this.endChatConfirmationTitle = Optional.empty();
+      } else {
+        this.endChatConfirmationTitle = Optional.of(endChatConfirmationTitle.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "end_chat_confirmation_description", nulls = Nulls.SKIP)
+    public Builder endChatConfirmationDescription(Optional<String> endChatConfirmationDescription) {
+      this.endChatConfirmationDescription = endChatConfirmationDescription;
+      return this;
+    }
+
+    public Builder endChatConfirmationDescription(String endChatConfirmationDescription) {
+      this.endChatConfirmationDescription = Optional.ofNullable(endChatConfirmationDescription);
+      return this;
+    }
+
+    public Builder endChatConfirmationDescription(Nullable<String> endChatConfirmationDescription) {
+      if (endChatConfirmationDescription.isNull()) {
+        this.endChatConfirmationDescription = null;
+      } else if (endChatConfirmationDescription.isEmpty()) {
+        this.endChatConfirmationDescription = Optional.empty();
+      } else {
+        this.endChatConfirmationDescription = Optional.of(endChatConfirmationDescription.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "end_call_confirmation_title", nulls = Nulls.SKIP)
+    public Builder endCallConfirmationTitle(Optional<String> endCallConfirmationTitle) {
+      this.endCallConfirmationTitle = endCallConfirmationTitle;
+      return this;
+    }
+
+    public Builder endCallConfirmationTitle(String endCallConfirmationTitle) {
+      this.endCallConfirmationTitle = Optional.ofNullable(endCallConfirmationTitle);
+      return this;
+    }
+
+    public Builder endCallConfirmationTitle(Nullable<String> endCallConfirmationTitle) {
+      if (endCallConfirmationTitle.isNull()) {
+        this.endCallConfirmationTitle = null;
+      } else if (endCallConfirmationTitle.isEmpty()) {
+        this.endCallConfirmationTitle = Optional.empty();
+      } else {
+        this.endCallConfirmationTitle = Optional.of(endCallConfirmationTitle.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "end_call_confirmation_description", nulls = Nulls.SKIP)
+    public Builder endCallConfirmationDescription(Optional<String> endCallConfirmationDescription) {
+      this.endCallConfirmationDescription = endCallConfirmationDescription;
+      return this;
+    }
+
+    public Builder endCallConfirmationDescription(String endCallConfirmationDescription) {
+      this.endCallConfirmationDescription = Optional.ofNullable(endCallConfirmationDescription);
+      return this;
+    }
+
+    public Builder endCallConfirmationDescription(Nullable<String> endCallConfirmationDescription) {
+      if (endCallConfirmationDescription.isNull()) {
+        this.endCallConfirmationDescription = null;
+      } else if (endCallConfirmationDescription.isEmpty()) {
+        this.endCallConfirmationDescription = Optional.empty();
+      } else {
+        this.endCallConfirmationDescription = Optional.of(endCallConfirmationDescription.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "end_call_confirm", nulls = Nulls.SKIP)
+    public Builder endCallConfirm(Optional<String> endCallConfirm) {
+      this.endCallConfirm = endCallConfirm;
+      return this;
+    }
+
+    public Builder endCallConfirm(String endCallConfirm) {
+      this.endCallConfirm = Optional.ofNullable(endCallConfirm);
+      return this;
+    }
+
+    public Builder endCallConfirm(Nullable<String> endCallConfirm) {
+      if (endCallConfirm.isNull()) {
+        this.endCallConfirm = null;
+      } else if (endCallConfirm.isEmpty()) {
+        this.endCallConfirm = Optional.empty();
+      } else {
+        this.endCallConfirm = Optional.of(endCallConfirm.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "cancel_end_confirmation", nulls = Nulls.SKIP)
+    public Builder cancelEndConfirmation(Optional<String> cancelEndConfirmation) {
+      this.cancelEndConfirmation = cancelEndConfirmation;
+      return this;
+    }
+
+    public Builder cancelEndConfirmation(String cancelEndConfirmation) {
+      this.cancelEndConfirmation = Optional.ofNullable(cancelEndConfirmation);
+      return this;
+    }
+
+    public Builder cancelEndConfirmation(Nullable<String> cancelEndConfirmation) {
+      if (cancelEndConfirmation.isNull()) {
+        this.cancelEndConfirmation = null;
+      } else if (cancelEndConfirmation.isEmpty()) {
+        this.cancelEndConfirmation = Optional.empty();
+      } else {
+        this.cancelEndConfirmation = Optional.of(cancelEndConfirmation.get());
+      }
+      return this;
+    }
+
     @JsonSetter(value = "listening_status", nulls = Nulls.SKIP)
     public Builder listeningStatus(Optional<String> listeningStatus) {
       this.listeningStatus = listeningStatus;
@@ -1480,6 +2148,28 @@ public final class WidgetTextContents {
         this.connectingStatus = Optional.empty();
       } else {
         this.connectingStatus = Optional.of(connectingStatus.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "reconnecting_status", nulls = Nulls.SKIP)
+    public Builder reconnectingStatus(Optional<String> reconnectingStatus) {
+      this.reconnectingStatus = reconnectingStatus;
+      return this;
+    }
+
+    public Builder reconnectingStatus(String reconnectingStatus) {
+      this.reconnectingStatus = Optional.ofNullable(reconnectingStatus);
+      return this;
+    }
+
+    public Builder reconnectingStatus(Nullable<String> reconnectingStatus) {
+      if (reconnectingStatus.isNull()) {
+        this.reconnectingStatus = null;
+      } else if (reconnectingStatus.isEmpty()) {
+        this.reconnectingStatus = Optional.empty();
+      } else {
+        this.reconnectingStatus = Optional.of(reconnectingStatus.get());
       }
       return this;
     }
@@ -1994,6 +2684,50 @@ public final class WidgetTextContents {
       return this;
     }
 
+    @JsonSetter(value = "voice_mode_label", nulls = Nulls.SKIP)
+    public Builder voiceModeLabel(Optional<String> voiceModeLabel) {
+      this.voiceModeLabel = voiceModeLabel;
+      return this;
+    }
+
+    public Builder voiceModeLabel(String voiceModeLabel) {
+      this.voiceModeLabel = Optional.ofNullable(voiceModeLabel);
+      return this;
+    }
+
+    public Builder voiceModeLabel(Nullable<String> voiceModeLabel) {
+      if (voiceModeLabel.isNull()) {
+        this.voiceModeLabel = null;
+      } else if (voiceModeLabel.isEmpty()) {
+        this.voiceModeLabel = Optional.empty();
+      } else {
+        this.voiceModeLabel = Optional.of(voiceModeLabel.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "text_mode_label", nulls = Nulls.SKIP)
+    public Builder textModeLabel(Optional<String> textModeLabel) {
+      this.textModeLabel = textModeLabel;
+      return this;
+    }
+
+    public Builder textModeLabel(String textModeLabel) {
+      this.textModeLabel = Optional.ofNullable(textModeLabel);
+      return this;
+    }
+
+    public Builder textModeLabel(Nullable<String> textModeLabel) {
+      if (textModeLabel.isNull()) {
+        this.textModeLabel = null;
+      } else if (textModeLabel.isEmpty()) {
+        this.textModeLabel = Optional.empty();
+      } else {
+        this.textModeLabel = Optional.of(textModeLabel.get());
+      }
+      return this;
+    }
+
     @JsonSetter(value = "switched_to_text_mode", nulls = Nulls.SKIP)
     public Builder switchedToTextMode(Optional<String> switchedToTextMode) {
       this.switchedToTextMode = switchedToTextMode;
@@ -2324,6 +3058,28 @@ public final class WidgetTextContents {
       return this;
     }
 
+    @JsonSetter(value = "thinking_status", nulls = Nulls.SKIP)
+    public Builder thinkingStatus(Optional<String> thinkingStatus) {
+      this.thinkingStatus = thinkingStatus;
+      return this;
+    }
+
+    public Builder thinkingStatus(String thinkingStatus) {
+      this.thinkingStatus = Optional.ofNullable(thinkingStatus);
+      return this;
+    }
+
+    public Builder thinkingStatus(Nullable<String> thinkingStatus) {
+      if (thinkingStatus.isNull()) {
+        this.thinkingStatus = null;
+      } else if (thinkingStatus.isEmpty()) {
+        this.thinkingStatus = Optional.empty();
+      } else {
+        this.thinkingStatus = Optional.of(thinkingStatus.get());
+      }
+      return this;
+    }
+
     @JsonSetter(value = "rich_content_unavailable", nulls = Nulls.SKIP)
     public Builder richContentUnavailable(Optional<String> richContentUnavailable) {
       this.richContentUnavailable = richContentUnavailable;
@@ -2342,6 +3098,94 @@ public final class WidgetTextContents {
         this.richContentUnavailable = Optional.empty();
       } else {
         this.richContentUnavailable = Optional.of(richContentUnavailable.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "carousel_previous", nulls = Nulls.SKIP)
+    public Builder carouselPrevious(Optional<String> carouselPrevious) {
+      this.carouselPrevious = carouselPrevious;
+      return this;
+    }
+
+    public Builder carouselPrevious(String carouselPrevious) {
+      this.carouselPrevious = Optional.ofNullable(carouselPrevious);
+      return this;
+    }
+
+    public Builder carouselPrevious(Nullable<String> carouselPrevious) {
+      if (carouselPrevious.isNull()) {
+        this.carouselPrevious = null;
+      } else if (carouselPrevious.isEmpty()) {
+        this.carouselPrevious = Optional.empty();
+      } else {
+        this.carouselPrevious = Optional.of(carouselPrevious.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "carousel_next", nulls = Nulls.SKIP)
+    public Builder carouselNext(Optional<String> carouselNext) {
+      this.carouselNext = carouselNext;
+      return this;
+    }
+
+    public Builder carouselNext(String carouselNext) {
+      this.carouselNext = Optional.ofNullable(carouselNext);
+      return this;
+    }
+
+    public Builder carouselNext(Nullable<String> carouselNext) {
+      if (carouselNext.isNull()) {
+        this.carouselNext = null;
+      } else if (carouselNext.isEmpty()) {
+        this.carouselNext = Optional.empty();
+      } else {
+        this.carouselNext = Optional.of(carouselNext.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "new_message", nulls = Nulls.SKIP)
+    public Builder newMessage(Optional<String> newMessage) {
+      this.newMessage = newMessage;
+      return this;
+    }
+
+    public Builder newMessage(String newMessage) {
+      this.newMessage = Optional.ofNullable(newMessage);
+      return this;
+    }
+
+    public Builder newMessage(Nullable<String> newMessage) {
+      if (newMessage.isNull()) {
+        this.newMessage = null;
+      } else if (newMessage.isEmpty()) {
+        this.newMessage = Optional.empty();
+      } else {
+        this.newMessage = Optional.of(newMessage.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "new_messages", nulls = Nulls.SKIP)
+    public Builder newMessages(Optional<String> newMessages) {
+      this.newMessages = newMessages;
+      return this;
+    }
+
+    public Builder newMessages(String newMessages) {
+      this.newMessages = Optional.ofNullable(newMessages);
+      return this;
+    }
+
+    public Builder newMessages(Nullable<String> newMessages) {
+      if (newMessages.isNull()) {
+        this.newMessages = null;
+      } else if (newMessages.isEmpty()) {
+        this.newMessages = Optional.empty();
+      } else {
+        this.newMessages = Optional.of(newMessages.get());
       }
       return this;
     }

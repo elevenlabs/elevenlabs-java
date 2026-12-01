@@ -109,6 +109,10 @@ public final class ConversationInitiationSource {
   );
   public static final ConversationInitiationSource AGENT_MESSAGES_API =
     new ConversationInitiationSource(Value.AGENT_MESSAGES_API, "agent_messages_api");
+  public static final ConversationInitiationSource WEBSOCKET_API = new ConversationInitiationSource(
+    Value.WEBSOCKET_API,
+    "websocket_api"
+  );
 
   private final Value value;
 
@@ -205,6 +209,8 @@ public final class ConversationInitiationSource {
         return visitor.visitSubagentTool();
       case AGENT_MESSAGES_API:
         return visitor.visitAgentMessagesApi();
+      case WEBSOCKET_API:
+        return visitor.visitWebsocketApi();
       case _UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -277,6 +283,8 @@ public final class ConversationInitiationSource {
         return SUBAGENT_TOOL;
       case "agent_messages_api":
         return AGENT_MESSAGES_API;
+      case "websocket_api":
+        return WEBSOCKET_API;
       default:
         return new ConversationInitiationSource(Value._UNKNOWN, value);
     }
@@ -313,6 +321,7 @@ public final class ConversationInitiationSource {
     GENESYS_BOT_CONNECTOR,
     SUBAGENT_TOOL,
     AGENT_MESSAGES_API,
+    WEBSOCKET_API,
     _UNKNOWN,
   }
 
@@ -347,6 +356,7 @@ public final class ConversationInitiationSource {
     T visitGenesysBotConnector();
     T visitSubagentTool();
     T visitAgentMessagesApi();
+    T visitWebsocketApi();
     T visitUnknown(String unknownType);
   }
 }

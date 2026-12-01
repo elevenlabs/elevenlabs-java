@@ -14,9 +14,11 @@ import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.reception.workspaces.requests.CompleteOnboardingWorkspacesRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.ListWorkspacesRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.ReceptionProvisionResellerWorkspaceRequest;
+import com.elevenlabs.api.resources.reception.workspaces.requests.UpdateResellerWorkspaceRequest;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.ProvisionResellerWorkspaceResponse;
 import com.elevenlabs.api.types.ResellerWorkspaceOnboardingResponse;
+import com.elevenlabs.api.types.ResellerWorkspaceSummary;
 import com.elevenlabs.api.types.ResellerWorkspacesResponse;
 import com.fasterxml.jackson.core.type.TypeReference;
 import okhttp3.Request;
@@ -106,6 +108,62 @@ public class RawWorkspacesClient {
     RequestOptions requestOptions
   ) {
     return delegate.create(receptionProvisionResellerWorkspaceRequest, requestOptions);
+  }
+
+  /**
+   * Update a customer workspace. Only the fields sent are changed.
+   *
+   * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+   * @return response of {@code ElevenlabsApiHttpResponse<ResellerWorkspaceSummary>}
+   */
+  public ElevenlabsApiHttpResponse<ResellerWorkspaceSummary> update(String workspaceId) {
+    return this.update(workspaceId, UpdateResellerWorkspaceRequest.builder().build());
+  }
+
+  /**
+   * Update a customer workspace. Only the fields sent are changed.
+   *
+   * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+   * @return response of {@code ElevenlabsApiHttpResponse<ResellerWorkspaceSummary>}
+   */
+  public ElevenlabsApiHttpResponse<ResellerWorkspaceSummary> update(
+    String workspaceId,
+    RequestOptions requestOptions
+  ) {
+    return this.update(
+        workspaceId,
+        UpdateResellerWorkspaceRequest.builder().build(),
+        requestOptions
+      );
+  }
+
+  /**
+   * Update a customer workspace. Only the fields sent are changed.
+   *
+   * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+   * @param updateResellerWorkspaceRequest {@link UpdateResellerWorkspaceRequest} Request Body
+   * @return response of {@code ElevenlabsApiHttpResponse<ResellerWorkspaceSummary>}
+   */
+  public ElevenlabsApiHttpResponse<ResellerWorkspaceSummary> update(
+    String workspaceId,
+    UpdateResellerWorkspaceRequest updateResellerWorkspaceRequest
+  ) {
+    return this.update(workspaceId, updateResellerWorkspaceRequest, null);
+  }
+
+  /**
+   * Update a customer workspace. Only the fields sent are changed.
+   *
+   * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+   * @param updateResellerWorkspaceRequest {@link UpdateResellerWorkspaceRequest} Request Body
+   * @return response of {@code ElevenlabsApiHttpResponse<ResellerWorkspaceSummary>}
+   */
+  public ElevenlabsApiHttpResponse<ResellerWorkspaceSummary> update(
+    String workspaceId,
+    UpdateResellerWorkspaceRequest updateResellerWorkspaceRequest,
+    RequestOptions requestOptions
+  ) {
+    return delegate.update(workspaceId, updateResellerWorkspaceRequest, requestOptions);
   }
 
   /**

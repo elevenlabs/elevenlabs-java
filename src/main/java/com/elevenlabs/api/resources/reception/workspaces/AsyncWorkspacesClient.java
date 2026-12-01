@@ -17,9 +17,11 @@ import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.reception.workspaces.requests.CompleteOnboardingWorkspacesRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.ListWorkspacesRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.ReceptionProvisionResellerWorkspaceRequest;
+import com.elevenlabs.api.resources.reception.workspaces.requests.UpdateResellerWorkspaceRequest;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.ProvisionResellerWorkspaceResponse;
 import com.elevenlabs.api.types.ResellerWorkspaceOnboardingResponse;
+import com.elevenlabs.api.types.ResellerWorkspaceSummary;
 import com.elevenlabs.api.types.ResellerWorkspacesResponse;
 import com.fasterxml.jackson.core.type.TypeReference;
 import java.util.Optional;
@@ -39,6 +41,7 @@ public class AsyncWorkspacesClient {
 
   private RequestConfig listConfig;
   private RequestConfig createConfig;
+  private RequestConfig updateConfig;
   private RequestConfig completeOnboardingConfig;
 
   /**
@@ -133,6 +136,19 @@ public class AsyncWorkspacesClient {
   }
 
   /**
+   * Sets method-level configuration for {@code update}.
+   * Method-level overrides take precedence over service-level configuration but are
+   * overridden by request-level configurations.
+   *
+   * @param config The configuration overrides to apply at the method level
+   * @return This service instance for method chaining
+   */
+  public AsyncWorkspacesClient setUpdateConfig(RequestConfig config) {
+    this.updateConfig = config;
+    return this;
+  }
+
+  /**
    * Sets method-level configuration for {@code completeOnboarding}.
    * Method-level overrides take precedence over service-level configuration but are
    * overridden by request-level configurations.
@@ -194,7 +210,7 @@ public class AsyncWorkspacesClient {
     ListWorkspacesRequest requestParameters,
     RequestConfig resolvedConfig
   ) {
-    return new RequestBuilder(
+    RequestBuilder builder = new RequestBuilder(
       HttpMethod.GET,
       resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
       "v1/reception/reseller/workspaces"
@@ -203,7 +219,14 @@ public class AsyncWorkspacesClient {
       .applyRequestConfig(resolvedConfig)
       .setOptionalQueryParameter("cursor", requestParameters.getCursor().orElse(null))
       .setOptionalQueryParameter("page_size", requestParameters.getPageSize().orElse(null))
-      .build();
+      .setOptionalQueryParameter("search", requestParameters.getSearch().orElse(null));
+    if (requestParameters.getSort().orElse(null) != null) {
+      builder.setOptionalQueryParameter(
+        "sort",
+        requestParameters.getSort().orElse(null).toString()
+      );
+    }
+    return builder.build();
   }
 
   /**
@@ -245,6 +268,81 @@ public class AsyncWorkspacesClient {
       .setHeader("Accept", "application/json")
       .applyRequestConfig(resolvedConfig)
       .setJsonContent(receptionProvisionResellerWorkspaceRequest)
+      .build();
+  }
+
+  /**
+   * Update a customer workspace. Only the fields sent are changed.
+   *
+   * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+   * @return response of {@code CompletableFuture<ResellerWorkspaceSummary>}
+   */
+  public CompletableFuture<ResellerWorkspaceSummary> update(String workspaceId) {
+    return this.update(workspaceId, UpdateResellerWorkspaceRequest.builder().build());
+  }
+
+  /**
+   * Update a customer workspace. Only the fields sent are changed.
+   *
+   * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+   * @return response of {@code CompletableFuture<ResellerWorkspaceSummary>}
+   */
+  public CompletableFuture<ResellerWorkspaceSummary> update(
+    String workspaceId,
+    RequestOptions requestOptions
+  ) {
+    return this.update(
+        workspaceId,
+        UpdateResellerWorkspaceRequest.builder().build(),
+        requestOptions
+      );
+  }
+
+  /**
+   * Update a customer workspace. Only the fields sent are changed.
+   *
+   * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+   * @param updateResellerWorkspaceRequest {@link UpdateResellerWorkspaceRequest} Request Body
+   * @return response of {@code CompletableFuture<ResellerWorkspaceSummary>}
+   */
+  public CompletableFuture<ResellerWorkspaceSummary> update(
+    String workspaceId,
+    UpdateResellerWorkspaceRequest updateResellerWorkspaceRequest
+  ) {
+    return this.update(workspaceId, updateResellerWorkspaceRequest, null);
+  }
+
+  /**
+   * Update a customer workspace. Only the fields sent are changed.
+   *
+   * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+   * @param updateResellerWorkspaceRequest {@link UpdateResellerWorkspaceRequest} Request Body
+   * @return response of {@code CompletableFuture<ResellerWorkspaceSummary>}
+   */
+  public CompletableFuture<ResellerWorkspaceSummary> update(
+    String workspaceId,
+    UpdateResellerWorkspaceRequest updateResellerWorkspaceRequest,
+    RequestOptions requestOptions
+  ) {
+    return withRawResponse()
+      .update(workspaceId, updateResellerWorkspaceRequest, requestOptions)
+      .thenApply(response -> response.getData());
+  }
+
+  private Request buildUpdateRequest(
+    String workspaceId,
+    UpdateResellerWorkspaceRequest updateResellerWorkspaceRequest,
+    RequestConfig resolvedConfig
+  ) {
+    return new RequestBuilder(
+      HttpMethod.PATCH,
+      resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
+      "v1/reception/reseller/workspaces/{workspace_id}"
+    )
+      .setHeader("Accept", "application/json")
+      .setPathParameter("workspace_id", workspaceId)
+      .applyRequestConfig(resolvedConfig)
+      .setJsonContent(updateResellerWorkspaceRequest)
       .build();
   }
 
@@ -447,6 +545,84 @@ public class AsyncWorkspacesClient {
             bodyBytes,
             new TypeReference<ProvisionResellerWorkspaceResponse>() {}
           )
+        );
+      });
+    }
+
+    /**
+     * Update a customer workspace. Only the fields sent are changed.
+     *
+     * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ResellerWorkspaceSummary>>}
+     */
+    public CompletableFuture<ElevenlabsApiHttpResponse<ResellerWorkspaceSummary>> update(
+      String workspaceId
+    ) {
+      return this.update(workspaceId, UpdateResellerWorkspaceRequest.builder().build());
+    }
+
+    /**
+     * Update a customer workspace. Only the fields sent are changed.
+     *
+     * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ResellerWorkspaceSummary>>}
+     */
+    public CompletableFuture<ElevenlabsApiHttpResponse<ResellerWorkspaceSummary>> update(
+      String workspaceId,
+      RequestOptions requestOptions
+    ) {
+      return this.update(
+          workspaceId,
+          UpdateResellerWorkspaceRequest.builder().build(),
+          requestOptions
+        );
+    }
+
+    /**
+     * Update a customer workspace. Only the fields sent are changed.
+     *
+     * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+     * @param updateResellerWorkspaceRequest {@link UpdateResellerWorkspaceRequest} Request Body
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ResellerWorkspaceSummary>>}
+     */
+    public CompletableFuture<ElevenlabsApiHttpResponse<ResellerWorkspaceSummary>> update(
+      String workspaceId,
+      UpdateResellerWorkspaceRequest updateResellerWorkspaceRequest
+    ) {
+      return this.update(workspaceId, updateResellerWorkspaceRequest, null);
+    }
+
+    /**
+     * Update a customer workspace. Only the fields sent are changed.
+     *
+     * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+     * @param updateResellerWorkspaceRequest {@link UpdateResellerWorkspaceRequest} Request Body
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ResellerWorkspaceSummary>>}
+     */
+    public CompletableFuture<ElevenlabsApiHttpResponse<ResellerWorkspaceSummary>> update(
+      String workspaceId,
+      UpdateResellerWorkspaceRequest updateResellerWorkspaceRequest,
+      RequestOptions requestOptions
+    ) {
+      RequestConfig resolvedConfig = getResolvedConfig(
+        updateConfig,
+        requestOptions == null ? null : requestOptions.toRequestConfig()
+      );
+      addErrorMapping(422, HttpValidationError.class, (message, code, body, rawResponse) ->
+        new UnprocessableEntityError((HttpValidationError) body, rawResponse)
+      );
+      Request request = buildUpdateRequest(
+        workspaceId,
+        updateResellerWorkspaceRequest,
+        resolvedConfig
+      );
+      CompletableFuture<Response> futureResponse = executeAsync(request, resolvedConfig);
+      return futureResponse.thenApplyAsync(response -> {
+        byte[] bodyBytes = ModelConverter.readBytes(response);
+        return new ElevenlabsApiHttpResponse<>(
+          response,
+          bodyBytes,
+          ModelConverter.convert(bodyBytes, new TypeReference<ResellerWorkspaceSummary>() {})
         );
       });
     }

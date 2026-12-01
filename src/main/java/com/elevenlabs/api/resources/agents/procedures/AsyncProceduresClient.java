@@ -20,6 +20,7 @@ import com.elevenlabs.api.resources.agents.procedures.requests.CompileProcedures
 import com.elevenlabs.api.resources.agents.procedures.requests.GetProceduresRequest;
 import com.elevenlabs.api.resources.agents.procedures.requests.ListProceduresRequest;
 import com.elevenlabs.api.resources.agents.procedures.requests.RemoveProceduresRequest;
+import com.elevenlabs.api.resources.agents.procedures.requests.UpdateProcedureVisibilityRequestModel;
 import com.elevenlabs.api.types.CompileProceduresResponseModel;
 import com.elevenlabs.api.types.CompileProceduresValidationErrorResponseModel;
 import com.elevenlabs.api.types.CreateProcedureRequestModel;
@@ -27,6 +28,7 @@ import com.elevenlabs.api.types.CreateProcedureResponseModel;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.ListProceduresResponseModel;
 import com.elevenlabs.api.types.ProcedureAtVersionResponseModel;
+import com.elevenlabs.api.types.ProcedureDraftResponseModel;
 import com.fasterxml.jackson.core.type.TypeReference;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -50,6 +52,7 @@ public class AsyncProceduresClient {
   private RequestConfig compileConfig;
   private RequestConfig getConfig;
   private RequestConfig removeConfig;
+  private RequestConfig updateVisibilityConfig;
 
   /**
    * Constructs a new instance of AsyncProceduresClient.
@@ -184,6 +187,19 @@ public class AsyncProceduresClient {
    */
   public AsyncProceduresClient setRemoveConfig(RequestConfig config) {
     this.removeConfig = config;
+    return this;
+  }
+
+  /**
+   * Sets method-level configuration for {@code updateVisibility}.
+   * Method-level overrides take precedence over service-level configuration but are
+   * overridden by request-level configurations.
+   *
+   * @param config The configuration overrides to apply at the method level
+   * @return This service instance for method chaining
+   */
+  public AsyncProceduresClient setUpdateVisibilityConfig(RequestConfig config) {
+    this.updateVisibilityConfig = config;
     return this;
   }
 
@@ -638,6 +654,78 @@ public class AsyncProceduresClient {
       .setPathParameter("branch_id", branchId)
       .setPathParameter("procedure_id", procedureId)
       .applyRequestConfig(resolvedConfig)
+      .build();
+  }
+
+  /**
+   * Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+   *
+   * @param agentId String Agent ID to get the procedure draft from
+   * @param branchId String Branch ID to get the procedure draft from
+   * @param procedureId String The procedure ID
+   * @param updateProcedureVisibilityRequestModel {@link UpdateProcedureVisibilityRequestModel} Request Body
+   * @return response of {@code CompletableFuture<ProcedureDraftResponseModel>}
+   */
+  public CompletableFuture<ProcedureDraftResponseModel> updateVisibility(
+    String agentId,
+    String branchId,
+    String procedureId,
+    UpdateProcedureVisibilityRequestModel updateProcedureVisibilityRequestModel
+  ) {
+    return this.updateVisibility(
+        agentId,
+        branchId,
+        procedureId,
+        updateProcedureVisibilityRequestModel,
+        null
+      );
+  }
+
+  /**
+   * Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+   *
+   * @param agentId String Agent ID to get the procedure draft from
+   * @param branchId String Branch ID to get the procedure draft from
+   * @param procedureId String The procedure ID
+   * @param updateProcedureVisibilityRequestModel {@link UpdateProcedureVisibilityRequestModel} Request Body
+   * @return response of {@code CompletableFuture<ProcedureDraftResponseModel>}
+   */
+  public CompletableFuture<ProcedureDraftResponseModel> updateVisibility(
+    String agentId,
+    String branchId,
+    String procedureId,
+    UpdateProcedureVisibilityRequestModel updateProcedureVisibilityRequestModel,
+    RequestOptions requestOptions
+  ) {
+    return withRawResponse()
+      .updateVisibility(
+        agentId,
+        branchId,
+        procedureId,
+        updateProcedureVisibilityRequestModel,
+        requestOptions
+      )
+      .thenApply(response -> response.getData());
+  }
+
+  private Request buildUpdateVisibilityRequest(
+    String agentId,
+    String branchId,
+    String procedureId,
+    UpdateProcedureVisibilityRequestModel updateProcedureVisibilityRequestModel,
+    RequestConfig resolvedConfig
+  ) {
+    return new RequestBuilder(
+      HttpMethod.PATCH,
+      resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
+      "v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/visibility"
+    )
+      .setHeader("Accept", "application/json")
+      .setPathParameter("agent_id", agentId)
+      .setPathParameter("branch_id", branchId)
+      .setPathParameter("procedure_id", procedureId)
+      .applyRequestConfig(resolvedConfig)
+      .setJsonContent(updateProcedureVisibilityRequestModel)
       .build();
   }
 
@@ -1103,6 +1191,75 @@ public class AsyncProceduresClient {
           response,
           bodyBytes,
           ModelConverter.convert(bodyBytes, new TypeReference<Object>() {})
+        );
+      });
+    }
+
+    /**
+     * Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+     *
+     * @param agentId String Agent ID to get the procedure draft from
+     * @param branchId String Branch ID to get the procedure draft from
+     * @param procedureId String The procedure ID
+     * @param updateProcedureVisibilityRequestModel {@link UpdateProcedureVisibilityRequestModel} Request Body
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ProcedureDraftResponseModel>>}
+     */
+    public CompletableFuture<
+      ElevenlabsApiHttpResponse<ProcedureDraftResponseModel>
+    > updateVisibility(
+      String agentId,
+      String branchId,
+      String procedureId,
+      UpdateProcedureVisibilityRequestModel updateProcedureVisibilityRequestModel
+    ) {
+      return this.updateVisibility(
+          agentId,
+          branchId,
+          procedureId,
+          updateProcedureVisibilityRequestModel,
+          null
+        );
+    }
+
+    /**
+     * Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+     *
+     * @param agentId String Agent ID to get the procedure draft from
+     * @param branchId String Branch ID to get the procedure draft from
+     * @param procedureId String The procedure ID
+     * @param updateProcedureVisibilityRequestModel {@link UpdateProcedureVisibilityRequestModel} Request Body
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ProcedureDraftResponseModel>>}
+     */
+    public CompletableFuture<
+      ElevenlabsApiHttpResponse<ProcedureDraftResponseModel>
+    > updateVisibility(
+      String agentId,
+      String branchId,
+      String procedureId,
+      UpdateProcedureVisibilityRequestModel updateProcedureVisibilityRequestModel,
+      RequestOptions requestOptions
+    ) {
+      RequestConfig resolvedConfig = getResolvedConfig(
+        updateVisibilityConfig,
+        requestOptions == null ? null : requestOptions.toRequestConfig()
+      );
+      addErrorMapping(422, HttpValidationError.class, (message, code, body, rawResponse) ->
+        new UnprocessableEntityError((HttpValidationError) body, rawResponse)
+      );
+      Request request = buildUpdateVisibilityRequest(
+        agentId,
+        branchId,
+        procedureId,
+        updateProcedureVisibilityRequestModel,
+        resolvedConfig
+      );
+      CompletableFuture<Response> futureResponse = executeAsync(request, resolvedConfig);
+      return futureResponse.thenApplyAsync(response -> {
+        byte[] bodyBytes = ModelConverter.readBytes(response);
+        return new ElevenlabsApiHttpResponse<>(
+          response,
+          bodyBytes,
+          ModelConverter.convert(bodyBytes, new TypeReference<ProcedureDraftResponseModel>() {})
         );
       });
     }

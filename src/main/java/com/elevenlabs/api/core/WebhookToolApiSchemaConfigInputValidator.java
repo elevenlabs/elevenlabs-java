@@ -41,6 +41,16 @@ public class WebhookToolApiSchemaConfigInputValidator
   ) {
     return new ViolationAggregator()
       .add(
+        new ObjectJsonSchemaPropertyInputValidator("requestBodySchema")
+          .optional()
+          .validate(webhookToolApiSchemaConfigInput.getRequestBodySchema().orElse(null))
+      )
+      .add(
+        new ObjectJsonSchemaPropertyInputValidator("responseBodySchema")
+          .optional()
+          .validate(webhookToolApiSchemaConfigInput.getResponseBodySchema().orElse(null))
+      )
+      .add(
         new ListValidator<String>("authResolvedParams")
           .uniqueItems(true)
           .optional()

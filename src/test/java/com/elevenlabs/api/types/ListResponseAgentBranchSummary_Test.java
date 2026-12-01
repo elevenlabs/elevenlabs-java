@@ -31,7 +31,7 @@ class ListResponseAgentBranchSummary_Test {
             .isArchived(true)
             .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
             .autoRebase(true)
-            .syncStatus(BranchSyncStatus.builder().build())
+            .syncStatus(BranchSyncStatus.builder().branchId("test-value").build())
             .accessInfo(
               ResourceAccessInfo.builder()
                 .isCreator(true)
@@ -42,6 +42,7 @@ class ListResponseAgentBranchSummary_Test {
             )
             .currentLivePercentage(1d)
             .parentBranchId("test-value")
+            .baseBranchId("test-value")
             .draftExists(true)
             .draftCreatedAt(1)
             .draftIsBehindTip(true)
@@ -76,7 +77,7 @@ class ListResponseAgentBranchSummary_Test {
             .isArchived(true)
             .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
             .autoRebase(true)
-            .syncStatus(BranchSyncStatus.builder().build())
+            .syncStatus(BranchSyncStatus.builder().branchId("test-value").build())
             .accessInfo(
               ResourceAccessInfo.builder()
                 .isCreator(true)
@@ -87,6 +88,7 @@ class ListResponseAgentBranchSummary_Test {
             )
             .currentLivePercentage(1d)
             .parentBranchId("test-value")
+            .baseBranchId("test-value")
             .draftExists(true)
             .draftCreatedAt(1)
             .draftIsBehindTip(true)

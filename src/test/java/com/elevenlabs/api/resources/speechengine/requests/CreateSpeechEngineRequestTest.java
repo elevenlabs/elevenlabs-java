@@ -35,6 +35,7 @@ import com.elevenlabs.api.types.TtsOptimizeStreamingLatency;
 import com.elevenlabs.api.types.TtsOutputFormat;
 import com.elevenlabs.api.types.TurnEagerness;
 import com.elevenlabs.api.types.TurnModel;
+import com.elevenlabs.api.types.UserMemorySettingsInput;
 import com.elevenlabs.api.types.VadConfig;
 import org.junit.jupiter.api.Test;
 
@@ -117,6 +118,7 @@ class CreateSpeechEngineRequestTest {
         ConversationConfigInput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -135,6 +137,7 @@ class CreateSpeechEngineRequestTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsInput.builder().build())
           .build()
       )
       .callLimits(
@@ -231,6 +234,7 @@ class CreateSpeechEngineRequestTest {
         ConversationConfigInput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -249,6 +253,7 @@ class CreateSpeechEngineRequestTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsInput.builder().build())
           .build()
       )
       .callLimits(
@@ -338,6 +343,7 @@ class CreateSpeechEngineRequestTest {
         ConversationConfigInput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -356,6 +362,7 @@ class CreateSpeechEngineRequestTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsInput.builder().build())
           .build()
       )
       .callLimits(
@@ -422,6 +429,7 @@ class CreateSpeechEngineRequestTest {
         ConversationConfigInput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -440,6 +448,7 @@ class CreateSpeechEngineRequestTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsInput.builder().build())
           .build()
       )
       .callLimits(
@@ -521,6 +530,7 @@ class CreateSpeechEngineRequestTest {
         ConversationConfigInput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -539,6 +549,7 @@ class CreateSpeechEngineRequestTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsInput.builder().build())
           .build()
       )
       .callLimits(
@@ -635,6 +646,7 @@ class CreateSpeechEngineRequestTest {
         ConversationConfigInput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -653,6 +665,7 @@ class CreateSpeechEngineRequestTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsInput.builder().build())
           .build()
       )
       .callLimits(
@@ -755,6 +768,7 @@ class CreateSpeechEngineRequestTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsInput.builder().build())
           .build()
       )
       .callLimits(
@@ -852,6 +866,7 @@ class CreateSpeechEngineRequestTest {
         ConversationConfigInput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -956,6 +971,7 @@ class CreateSpeechEngineRequestTest {
         ConversationConfigInput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -974,6 +990,7 @@ class CreateSpeechEngineRequestTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsInput.builder().build())
           .build()
       )
       .auth(SpeechEngineAuthConfig.builder().enableAuth(true).build())
@@ -1064,6 +1081,7 @@ class CreateSpeechEngineRequestTest {
         ConversationConfigInput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -1082,6 +1100,7 @@ class CreateSpeechEngineRequestTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsInput.builder().build())
           .build()
       )
       .callLimits(
@@ -1178,6 +1197,7 @@ class CreateSpeechEngineRequestTest {
         ConversationConfigInput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -1196,6 +1216,7 @@ class CreateSpeechEngineRequestTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsInput.builder().build())
           .build()
       )
       .callLimits(
@@ -1292,6 +1313,7 @@ class CreateSpeechEngineRequestTest {
         ConversationConfigInput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -1310,6 +1332,7 @@ class CreateSpeechEngineRequestTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsInput.builder().build())
           .build()
       )
       .callLimits(
@@ -1406,6 +1429,7 @@ class CreateSpeechEngineRequestTest {
         ConversationConfigInput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -1424,6 +1448,7 @@ class CreateSpeechEngineRequestTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsInput.builder().build())
           .build()
       )
       .callLimits(
@@ -1520,6 +1545,7 @@ class CreateSpeechEngineRequestTest {
         ConversationConfigInput.builder()
           .textOnly(true)
           .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
           .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
           .fileInput(FileInputConfig.builder().build())
           .monitoringEnabled(true)
@@ -1538,6 +1564,7 @@ class CreateSpeechEngineRequestTest {
           .applyToExistingConversations(true)
           .zeroRetentionMode(true)
           .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsInput.builder().build())
           .build()
       )
       .callLimits(

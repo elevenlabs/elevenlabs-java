@@ -60,6 +60,13 @@ class ArrayJsonSchemaPropertyInputItemsTest {
           )
         )
         .requiredConstraints(RequiredConstraints.builder().build())
+        .additionalProperties(
+          ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+            LiteralJsonSchemaProperty.builder()
+              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .build()
+          )
+        )
         .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

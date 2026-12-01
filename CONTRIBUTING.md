@@ -7,14 +7,13 @@ Thanks for your interest in contributing to this SDK! This document provides gui
 ### Prerequisites
 
 - Java >= 1.8
-- Gradle
 
 ### Building
 
 Build the project:
 
 ```bash
-gradle build
+./gradlew build
 ```
 
 ### Testing
@@ -22,7 +21,7 @@ gradle build
 Run the test suite:
 
 ```bash
-gradle test
+./gradlew test
 ```
 
 ## About Generated Code
@@ -43,8 +42,8 @@ On the other hand, contributions to the README are always very welcome!
 
 1. Create a new branch for your changes
 2. Make your modifications
-3. Run tests to ensure nothing breaks: `gradle test`
-4. Build the project: `gradle build`
+3. Run tests to ensure nothing breaks: `./gradlew test`
+4. Build the project: `./gradlew build`
 5. Commit your changes with a clear commit message
 6. Push your branch and create a pull request
 

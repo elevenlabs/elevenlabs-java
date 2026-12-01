@@ -54,6 +54,11 @@ public class WebhookToolConfigOutputValidator
           .validate(webhookToolConfigOutput.getResponseTimeoutSecs().orElse(null))
       )
       .add(
+        new WebhookToolApiSchemaConfigOutputValidator("apiSchema")
+          .required()
+          .validate(webhookToolConfigOutput.getApiSchema())
+      )
+      .add(
         new ListValidator<String>("followRedirectsAllowedDomains")
           .maxLength(20)
           .optional()

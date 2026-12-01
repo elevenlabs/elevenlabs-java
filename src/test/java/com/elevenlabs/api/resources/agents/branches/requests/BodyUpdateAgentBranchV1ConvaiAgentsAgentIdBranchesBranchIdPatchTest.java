@@ -25,6 +25,7 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatchTest {
         .isArchived(true)
         .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
         .autoRebase(true)
+        .syncBranchId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch roundTripped =
@@ -43,6 +44,7 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatchTest {
         .isArchived(true)
         .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
         .autoRebase(true)
+        .syncBranchId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch roundTripped =
@@ -62,6 +64,7 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatchTest {
         .isArchived(true)
         .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
         .autoRebase(true)
+        .syncBranchId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch roundTripped =
@@ -80,6 +83,7 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatchTest {
         .isArchived(true)
         .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
         .autoRebase(true)
+        .syncBranchId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch roundTripped =
@@ -99,6 +103,7 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatchTest {
         .isArchived(true)
         .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
         .autoRebase(true)
+        .syncBranchId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch roundTripped =
@@ -117,6 +122,7 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatchTest {
         .description("test-value")
         .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
         .autoRebase(true)
+        .syncBranchId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch roundTripped =
@@ -136,6 +142,7 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatchTest {
         .isArchived((Boolean) null)
         .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
         .autoRebase(true)
+        .syncBranchId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch roundTripped =
@@ -154,6 +161,7 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatchTest {
         .description("test-value")
         .isArchived(true)
         .autoRebase(true)
+        .syncBranchId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch roundTripped =
@@ -172,6 +180,7 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatchTest {
         .description("test-value")
         .isArchived(true)
         .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
+        .syncBranchId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch roundTripped =
@@ -191,6 +200,46 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatchTest {
         .isArchived(true)
         .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
         .autoRebase((Boolean) null)
+        .syncBranchId("test-value")
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_syncBranchId() throws Exception {
+    BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch value =
+      BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch.builder()
+        .name("test-value")
+        .description("test-value")
+        .isArchived(true)
+        .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
+        .autoRebase(true)
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_syncBranchId() throws Exception {
+    BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch value =
+      BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch.builder()
+        .name("test-value")
+        .description("test-value")
+        .isArchived(true)
+        .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
+        .autoRebase(true)
+        .syncBranchId((String) null)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch roundTripped =

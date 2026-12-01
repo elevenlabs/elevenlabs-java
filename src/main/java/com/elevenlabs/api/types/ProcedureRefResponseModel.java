@@ -29,7 +29,7 @@ public final class ProcedureRefResponseModel {
   private final String procedureId;
   private final Optional<String> versionId;
   private final Optional<String> name;
-  private final Optional<ProcedureType> type;
+  private final ProcedureType type;
   private final Optional<String> trigger;
   private final Optional<List<String>> referencedToolIds;
   private final Optional<List<String>> referencedKbIds;
@@ -37,6 +37,7 @@ public final class ProcedureRefResponseModel {
   private final Optional<List<String>> referencedDynamicVariables;
   private final Optional<List<String>> writtenDynamicVariables;
   private final Optional<String> folderParentId;
+  private final Optional<ProcedureVisibilityOutput> visibility;
   private final Map<String, Object> additionalProperties;
 
   private ProcedureRefResponseModel(Builder builder) {
@@ -51,6 +52,7 @@ public final class ProcedureRefResponseModel {
     this.referencedDynamicVariables = builder.referencedDynamicVariables;
     this.writtenDynamicVariables = builder.writtenDynamicVariables;
     this.folderParentId = builder.folderParentId;
+    this.visibility = builder.visibility;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -85,7 +87,7 @@ public final class ProcedureRefResponseModel {
   }
 
   @JsonProperty("type")
-  public Optional<ProcedureType> getType() {
+  public ProcedureType getType() {
     return type;
   }
 
@@ -151,6 +153,20 @@ public final class ProcedureRefResponseModel {
     return folderParentId;
   }
 
+  /**
+   * @return The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
+   */
+  @JsonIgnore
+  public Optional<ProcedureVisibilityOutput> getVisibility() {
+    return visibility == null ? Optional.empty() : visibility;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("visibility")
+  private Optional<ProcedureVisibilityOutput> _getVisibility() {
+    return visibility;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -172,7 +188,8 @@ public final class ProcedureRefResponseModel {
       Objects.equals(referencedProcedureIds, that.referencedProcedureIds) &&
       Objects.equals(referencedDynamicVariables, that.referencedDynamicVariables) &&
       Objects.equals(writtenDynamicVariables, that.writtenDynamicVariables) &&
-      Objects.equals(folderParentId, that.folderParentId)
+      Objects.equals(folderParentId, that.folderParentId) &&
+      Objects.equals(visibility, that.visibility)
     );
   }
 
@@ -189,7 +206,8 @@ public final class ProcedureRefResponseModel {
       this.referencedProcedureIds,
       this.referencedDynamicVariables,
       this.writtenDynamicVariables,
-      this.folderParentId
+      this.folderParentId,
+      this.visibility
     );
   }
 
@@ -206,9 +224,13 @@ public final class ProcedureRefResponseModel {
     /**
      * Procedure ID
      */
-    _FinalStage procedureId(@NotNull String procedureId);
+    TypeStage procedureId(@NotNull String procedureId);
 
     Builder from(ProcedureRefResponseModel other);
+  }
+
+  public interface TypeStage {
+    _FinalStage type(@NotNull ProcedureType type);
   }
 
   public interface _FinalStage {
@@ -227,10 +249,6 @@ public final class ProcedureRefResponseModel {
     _FinalStage name(Optional<String> name);
 
     _FinalStage name(String name);
-
-    _FinalStage type(Optional<ProcedureType> type);
-
-    _FinalStage type(ProcedureType type);
 
     _FinalStage trigger(Optional<String> trigger);
 
@@ -261,15 +279,21 @@ public final class ProcedureRefResponseModel {
     _FinalStage folderParentId(String folderParentId);
 
     _FinalStage folderParentId(Nullable<String> folderParentId);
+
+    _FinalStage visibility(Optional<ProcedureVisibilityOutput> visibility);
+
+    _FinalStage visibility(ProcedureVisibilityOutput visibility);
+
+    _FinalStage visibility(Nullable<ProcedureVisibilityOutput> visibility);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
-  public static final class Builder implements ProcedureIdStage, _FinalStage {
+  public static final class Builder implements ProcedureIdStage, TypeStage, _FinalStage {
 
     private String procedureId;
     private Optional<String> versionId = Optional.empty();
     private Optional<String> name = Optional.empty();
-    private Optional<ProcedureType> type = Optional.empty();
+    private ProcedureType type;
     private Optional<String> trigger = Optional.empty();
     private Optional<List<String>> referencedToolIds = Optional.empty();
     private Optional<List<String>> referencedKbIds = Optional.empty();
@@ -277,6 +301,7 @@ public final class ProcedureRefResponseModel {
     private Optional<List<String>> referencedDynamicVariables = Optional.empty();
     private Optional<List<String>> writtenDynamicVariables = Optional.empty();
     private Optional<String> folderParentId = Optional.empty();
+    private Optional<ProcedureVisibilityOutput> visibility = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -295,13 +320,21 @@ public final class ProcedureRefResponseModel {
       referencedDynamicVariables(other.getReferencedDynamicVariables());
       writtenDynamicVariables(other.getWrittenDynamicVariables());
       folderParentId(other.getFolderParentId());
+      visibility(other.getVisibility());
       return this;
     }
 
     @java.lang.Override
     @JsonSetter("procedure_id")
-    public _FinalStage procedureId(@NotNull String procedureId) {
+    public TypeStage procedureId(@NotNull String procedureId) {
       this.procedureId = Objects.requireNonNull(procedureId, "procedureId must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("type")
+    public _FinalStage type(@NotNull ProcedureType type) {
+      this.type = Objects.requireNonNull(type, "type must not be null");
       return this;
     }
 
@@ -340,19 +373,6 @@ public final class ProcedureRefResponseModel {
     @java.lang.Override
     public _FinalStage name(String name) {
       this.name = Optional.ofNullable(name);
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter(value = "type", nulls = Nulls.SKIP)
-    public _FinalStage type(Optional<ProcedureType> type) {
-      this.type = type;
-      return this;
-    }
-
-    @java.lang.Override
-    public _FinalStage type(ProcedureType type) {
-      this.type = Optional.ofNullable(type);
       return this;
     }
 
@@ -457,6 +477,31 @@ public final class ProcedureRefResponseModel {
         this.folderParentId = Optional.empty();
       } else {
         this.folderParentId = Optional.of(folderParentId.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "visibility", nulls = Nulls.SKIP)
+    public _FinalStage visibility(Optional<ProcedureVisibilityOutput> visibility) {
+      this.visibility = visibility;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage visibility(ProcedureVisibilityOutput visibility) {
+      this.visibility = Optional.ofNullable(visibility);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage visibility(Nullable<ProcedureVisibilityOutput> visibility) {
+      if (visibility.isNull()) {
+        this.visibility = null;
+      } else if (visibility.isEmpty()) {
+        this.visibility = Optional.empty();
+      } else {
+        this.visibility = Optional.of(visibility.get());
       }
       return this;
     }

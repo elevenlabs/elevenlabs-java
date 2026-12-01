@@ -32,6 +32,7 @@ public final class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPat
   private final Optional<Boolean> isArchived;
   private final Optional<BranchProtectionStatus> protectionStatus;
   private final Optional<Boolean> autoRebase;
+  private final Optional<String> syncBranchId;
   private final Map<String, Object> additionalProperties;
 
   private BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch(Builder builder) {
@@ -40,6 +41,7 @@ public final class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPat
     this.isArchived = builder.isArchived;
     this.protectionStatus = builder.protectionStatus;
     this.autoRebase = builder.autoRebase;
+    this.syncBranchId = builder.syncBranchId;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -94,7 +96,7 @@ public final class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPat
   }
 
   /**
-   * @return When true, rebase this branch onto main automatically after each new main version. Cannot be enabled on the main branch.
+   * @return When true, rebase this branch automatically after each new version of the branch it is kept in sync with (<code>sync_branch_id</code>, main by default). Cannot be enabled on the main branch, or while this branch is more protected than a non-main branch it is kept in sync with.
    */
   @JsonIgnore
   public Optional<Boolean> getAutoRebase() {
@@ -105,6 +107,20 @@ public final class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPat
   @JsonProperty("auto_rebase")
   private Optional<Boolean> _getAutoRebase() {
     return autoRebase;
+  }
+
+  /**
+   * @return ID of the branch to keep this branch in sync with: while <code>auto_rebase</code> is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (<code>parent_branch_id</code>). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.
+   */
+  @JsonIgnore
+  public Optional<String> getSyncBranchId() {
+    return syncBranchId == null ? Optional.empty() : syncBranchId;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("sync_branch_id")
+  private Optional<String> _getSyncBranchId() {
+    return syncBranchId;
   }
 
   @JsonAnyGetter
@@ -125,7 +141,8 @@ public final class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPat
       Objects.equals(description, that.description) &&
       Objects.equals(isArchived, that.isArchived) &&
       Objects.equals(protectionStatus, that.protectionStatus) &&
-      Objects.equals(autoRebase, that.autoRebase)
+      Objects.equals(autoRebase, that.autoRebase) &&
+      Objects.equals(syncBranchId, that.syncBranchId)
     );
   }
 
@@ -136,7 +153,8 @@ public final class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPat
       this.description,
       this.isArchived,
       this.protectionStatus,
-      this.autoRebase
+      this.autoRebase,
+      this.syncBranchId
     );
   }
 
@@ -157,6 +175,7 @@ public final class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPat
     private Optional<Boolean> isArchived = Optional.empty();
     private Optional<BranchProtectionStatus> protectionStatus = Optional.empty();
     private Optional<Boolean> autoRebase = Optional.empty();
+    private Optional<String> syncBranchId = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -169,6 +188,7 @@ public final class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPat
       isArchived(other.getIsArchived());
       protectionStatus(other.getProtectionStatus());
       autoRebase(other.getAutoRebase());
+      syncBranchId(other.getSyncBranchId());
       return this;
     }
 
@@ -267,6 +287,28 @@ public final class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPat
         this.autoRebase = Optional.empty();
       } else {
         this.autoRebase = Optional.of(autoRebase.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "sync_branch_id", nulls = Nulls.SKIP)
+    public Builder syncBranchId(Optional<String> syncBranchId) {
+      this.syncBranchId = syncBranchId;
+      return this;
+    }
+
+    public Builder syncBranchId(String syncBranchId) {
+      this.syncBranchId = Optional.ofNullable(syncBranchId);
+      return this;
+    }
+
+    public Builder syncBranchId(Nullable<String> syncBranchId) {
+      if (syncBranchId.isNull()) {
+        this.syncBranchId = null;
+      } else if (syncBranchId.isEmpty()) {
+        this.syncBranchId = Optional.empty();
+      } else {
+        this.syncBranchId = Optional.of(syncBranchId.get());
       }
       return this;
     }

@@ -14,6 +14,7 @@ import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.agents.agentsusers.AgentsUsersClient;
 import com.elevenlabs.api.resources.agents.analysisitems.AnalysisItemsClient;
 import com.elevenlabs.api.resources.agents.analytics.AnalyticsClient;
 import com.elevenlabs.api.resources.agents.batchcalls.BatchCallsClient;
@@ -52,6 +53,7 @@ import com.elevenlabs.api.resources.agents.tests.TestsClient;
 import com.elevenlabs.api.resources.agents.tools.ToolsClient;
 import com.elevenlabs.api.resources.agents.triagetickets.TriageTicketsClient;
 import com.elevenlabs.api.resources.agents.twilio.TwilioClient;
+import com.elevenlabs.api.resources.agents.usermemory.UserMemoryClient;
 import com.elevenlabs.api.resources.agents.users.UsersClient;
 import com.elevenlabs.api.resources.agents.versions.VersionsClient;
 import com.elevenlabs.api.resources.agents.websocket.AgentsWebSocketClient;
@@ -115,6 +117,8 @@ public class AgentsClient {
   private final ProceduresClient proceduresClient;
   private final MergeProposalsClient mergeProposalsClient;
   private final OutboundCampaignsClient outboundCampaignsClient;
+  private final UserMemoryClient userMemoryClient;
+  private final AgentsUsersClient agentsUsersClient;
   private final RealtimeClient realtimeClient;
 
   private RequestConfig createConfig;
@@ -179,6 +183,8 @@ public class AgentsClient {
     this.proceduresClient = new ProceduresClient(httpClient, config, clientOptions);
     this.mergeProposalsClient = new MergeProposalsClient(httpClient, config, clientOptions);
     this.outboundCampaignsClient = new OutboundCampaignsClient(httpClient, config, clientOptions);
+    this.userMemoryClient = new UserMemoryClient(httpClient, config, clientOptions);
+    this.agentsUsersClient = new AgentsUsersClient(httpClient, config, clientOptions);
     this.realtimeClient = new RealtimeClient(httpClient, config, clientOptions);
   }
 
@@ -386,6 +392,16 @@ public class AgentsClient {
   /** Returns the nested OutboundCampaignsClient. */
   public OutboundCampaignsClient outboundCampaigns() {
     return this.outboundCampaignsClient;
+  }
+
+  /** Returns the nested UserMemoryClient. */
+  public UserMemoryClient userMemory() {
+    return this.userMemoryClient;
+  }
+
+  /** Returns the nested AgentsUsersClient. */
+  public AgentsUsersClient agentsUsers() {
+    return this.agentsUsersClient;
   }
 
   /** Returns the nested RealtimeClient. */

@@ -74,6 +74,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseBodySchema(
@@ -96,6 +103,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseFilter(
@@ -177,6 +191,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseBodySchema(
@@ -199,6 +220,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseFilter(
@@ -282,6 +310,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseBodySchema(
@@ -304,6 +339,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseFilter(
@@ -372,6 +414,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseBodySchema(
@@ -394,6 +443,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseFilter(
@@ -463,6 +519,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseBodySchema(
@@ -485,6 +548,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseFilter(
@@ -555,6 +625,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseBodySchema(
@@ -577,6 +654,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseFilter(
@@ -661,6 +745,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseFilter(
@@ -745,6 +836,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseFilter(
@@ -829,6 +927,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseBodySchema(
@@ -851,6 +956,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .contentType(WebhookToolApiSchemaConfigInputContentType.APPLICATION_JSON)
@@ -928,6 +1040,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseBodySchema(
@@ -950,6 +1069,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseFilter((ResponseFilter) null)
@@ -1028,6 +1154,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseBodySchema(
@@ -1050,6 +1183,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseFilter(
@@ -1133,6 +1273,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseBodySchema(
@@ -1155,6 +1302,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseFilter(
@@ -1238,6 +1392,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseBodySchema(
@@ -1260,6 +1421,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseFilter(
@@ -1339,6 +1507,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseBodySchema(
@@ -1361,6 +1536,13 @@ class WebhookToolApiSchemaConfigInputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .responseFilter(

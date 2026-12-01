@@ -22,6 +22,7 @@ class TransferToNumberResultSipSuccessModelTest {
       .status(TransferToNumberResultSipSuccessModelStatus.SUCCESS)
       .reason("test-value")
       .note("test-value")
+      .conferenceTransferSipCallId("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TransferToNumberResultSipSuccessModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -37,6 +38,7 @@ class TransferToNumberResultSipSuccessModelTest {
       .transferNumber("test-value")
       .reason("test-value")
       .note("test-value")
+      .conferenceTransferSipCallId("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TransferToNumberResultSipSuccessModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -52,6 +54,7 @@ class TransferToNumberResultSipSuccessModelTest {
       .transferNumber("test-value")
       .status(TransferToNumberResultSipSuccessModelStatus.SUCCESS)
       .note("test-value")
+      .conferenceTransferSipCallId("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TransferToNumberResultSipSuccessModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -68,6 +71,7 @@ class TransferToNumberResultSipSuccessModelTest {
       .status(TransferToNumberResultSipSuccessModelStatus.SUCCESS)
       .reason((String) null)
       .note("test-value")
+      .conferenceTransferSipCallId("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TransferToNumberResultSipSuccessModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -83,6 +87,7 @@ class TransferToNumberResultSipSuccessModelTest {
       .transferNumber("test-value")
       .status(TransferToNumberResultSipSuccessModelStatus.SUCCESS)
       .reason("test-value")
+      .conferenceTransferSipCallId("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TransferToNumberResultSipSuccessModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -99,6 +104,40 @@ class TransferToNumberResultSipSuccessModelTest {
       .status(TransferToNumberResultSipSuccessModelStatus.SUCCESS)
       .reason("test-value")
       .note((String) null)
+      .conferenceTransferSipCallId("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TransferToNumberResultSipSuccessModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TransferToNumberResultSipSuccessModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_conferenceTransferSipCallId() throws Exception {
+    TransferToNumberResultSipSuccessModel value = TransferToNumberResultSipSuccessModel.builder()
+      .transferNumber("test-value")
+      .status(TransferToNumberResultSipSuccessModelStatus.SUCCESS)
+      .reason("test-value")
+      .note("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TransferToNumberResultSipSuccessModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TransferToNumberResultSipSuccessModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_conferenceTransferSipCallId() throws Exception {
+    TransferToNumberResultSipSuccessModel value = TransferToNumberResultSipSuccessModel.builder()
+      .transferNumber("test-value")
+      .status(TransferToNumberResultSipSuccessModelStatus.SUCCESS)
+      .reason("test-value")
+      .note("test-value")
+      .conferenceTransferSipCallId((String) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TransferToNumberResultSipSuccessModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(

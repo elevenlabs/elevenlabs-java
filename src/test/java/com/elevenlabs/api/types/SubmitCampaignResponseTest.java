@@ -28,7 +28,7 @@ class SubmitCampaignResponseTest {
               PhoneChannelConfigOutput.builder().agentPhoneNumberId("test-value").build()
             )
           )
-          .status(CampaignStatus.ACTIVE)
+          .status(CampaignStatus.DRAFT)
           .policy(
             CampaignPolicySnapshot.builder()
               .timezone("test-value")

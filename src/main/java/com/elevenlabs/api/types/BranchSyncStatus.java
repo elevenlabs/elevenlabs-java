@@ -19,17 +19,28 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import org.jetbrains.annotations.NotNull;
 
 @JsonDeserialize(builder = BranchSyncStatus.Builder.class)
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class BranchSyncStatus {
 
+  private final String branchId;
   private final Optional<AutoRebaseAttempt> lastAttempt;
   private final Map<String, Object> additionalProperties;
 
   private BranchSyncStatus(Builder builder) {
+    this.branchId = builder.branchId;
     this.lastAttempt = builder.lastAttempt;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return ID of the branch this branch is kept in sync with: while <code>auto_rebase</code> is on, its new versions are pulled in automatically and commit counts compare against it. The main branch unless another was chosen. While the chosen branch is archived this still names it, and main is used in its place.
+   */
+  @JsonProperty("branch_id")
+  public String getBranchId() {
+    return branchId;
   }
 
   /**
@@ -56,12 +67,12 @@ public final class BranchSyncStatus {
     if (this == other) return true;
     if (!(other instanceof BranchSyncStatus)) return false;
     BranchSyncStatus that = (BranchSyncStatus) other;
-    return Objects.equals(lastAttempt, that.lastAttempt);
+    return Objects.equals(branchId, that.branchId) && Objects.equals(lastAttempt, that.lastAttempt);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.lastAttempt);
+    return Objects.hash(this.branchId, this.lastAttempt);
   }
 
   @java.lang.Override
@@ -69,13 +80,37 @@ public final class BranchSyncStatus {
     return ModelConverter.modelToJson(this);
   }
 
-  public static Builder builder() {
+  public static BranchIdStage builder() {
     return new Builder();
   }
 
-  @JsonIgnoreProperties(ignoreUnknown = true)
-  public static final class Builder {
+  public interface BranchIdStage {
+    /**
+     * ID of the branch this branch is kept in sync with: while <code>auto_rebase</code> is on, its new versions are pulled in automatically and commit counts compare against it. The main branch unless another was chosen. While the chosen branch is archived this still names it, and main is used in its place.
+     */
+    _FinalStage branchId(@NotNull String branchId);
 
+    Builder from(BranchSyncStatus other);
+  }
+
+  public interface _FinalStage {
+    BranchSyncStatus build();
+
+    _FinalStage additionalProperty(String key, Object value);
+
+    _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+    _FinalStage lastAttempt(Optional<AutoRebaseAttempt> lastAttempt);
+
+    _FinalStage lastAttempt(AutoRebaseAttempt lastAttempt);
+
+    _FinalStage lastAttempt(Nullable<AutoRebaseAttempt> lastAttempt);
+  }
+
+  @JsonIgnoreProperties(ignoreUnknown = true)
+  public static final class Builder implements BranchIdStage, _FinalStage {
+
+    private String branchId;
     private Optional<AutoRebaseAttempt> lastAttempt = Optional.empty();
 
     @JsonAnySetter
@@ -84,22 +119,33 @@ public final class BranchSyncStatus {
     private Builder() {}
 
     public Builder from(BranchSyncStatus other) {
+      branchId(other.getBranchId());
       lastAttempt(other.getLastAttempt());
       return this;
     }
 
+    @java.lang.Override
+    @JsonSetter("branch_id")
+    public _FinalStage branchId(@NotNull String branchId) {
+      this.branchId = Objects.requireNonNull(branchId, "branchId must not be null");
+      return this;
+    }
+
+    @java.lang.Override
     @JsonSetter(value = "last_attempt", nulls = Nulls.SKIP)
-    public Builder lastAttempt(Optional<AutoRebaseAttempt> lastAttempt) {
+    public _FinalStage lastAttempt(Optional<AutoRebaseAttempt> lastAttempt) {
       this.lastAttempt = lastAttempt;
       return this;
     }
 
-    public Builder lastAttempt(AutoRebaseAttempt lastAttempt) {
+    @java.lang.Override
+    public _FinalStage lastAttempt(AutoRebaseAttempt lastAttempt) {
       this.lastAttempt = Optional.ofNullable(lastAttempt);
       return this;
     }
 
-    public Builder lastAttempt(Nullable<AutoRebaseAttempt> lastAttempt) {
+    @java.lang.Override
+    public _FinalStage lastAttempt(Nullable<AutoRebaseAttempt> lastAttempt) {
       if (lastAttempt.isNull()) {
         this.lastAttempt = null;
       } else if (lastAttempt.isEmpty()) {
@@ -110,15 +156,18 @@ public final class BranchSyncStatus {
       return this;
     }
 
+    @java.lang.Override
     public BranchSyncStatus build() {
       return new BranchSyncStatus(this);
     }
 
+    @java.lang.Override
     public Builder additionalProperty(String key, Object value) {
       this.additionalProperties.put(key, value);
       return this;
     }
 
+    @java.lang.Override
     public Builder additionalProperties(Map<String, Object> additionalProperties) {
       this.additionalProperties.putAll(additionalProperties);
       return this;

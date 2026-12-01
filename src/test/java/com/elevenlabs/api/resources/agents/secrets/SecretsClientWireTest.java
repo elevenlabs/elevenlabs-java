@@ -94,6 +94,7 @@ class SecretsClientWireTest {
         .pageSize(1)
         .dependencyLimit(1)
         .search("test-value")
+        .includeDependencies(true)
         .cursor("test-value")
         .build()
     );
@@ -120,6 +121,7 @@ class SecretsClientWireTest {
     assertEquals(true, recordedRequest.getPath().contains("page_size=1"));
     assertEquals(true, recordedRequest.getPath().contains("dependency_limit=1"));
     assertEquals(true, recordedRequest.getPath().contains("search=test-value"));
+    assertEquals(true, recordedRequest.getPath().contains("include_dependencies=true"));
     assertEquals(true, recordedRequest.getPath().contains("cursor=test-value"));
   }
 
@@ -148,6 +150,7 @@ class SecretsClientWireTest {
           .pageSize(1)
           .dependencyLimit(1)
           .search("test-value")
+          .includeDependencies(true)
           .cursor("test-value")
           .build()
       )

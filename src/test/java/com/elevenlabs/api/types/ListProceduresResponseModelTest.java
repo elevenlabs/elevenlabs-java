@@ -22,10 +22,10 @@ class ListProceduresResponseModelTest {
         java.util.List.of(
           ProcedureListItemResponseModel.builder()
             .procedureId("test-value")
+            .type(ProcedureType.FREE_FORM)
             .hasDraft(true)
             .versionId("test-value")
             .name("test-value")
-            .type(ProcedureType.FREE_FORM)
             .trigger("test-value")
             .referencedToolIds(java.util.List.of("test-value"))
             .referencedKbIds(java.util.List.of("test-value"))
@@ -33,6 +33,15 @@ class ListProceduresResponseModelTest {
             .referencedDynamicVariables(java.util.List.of("test-value"))
             .writtenDynamicVariables(java.util.List.of("test-value"))
             .folderParentId("test-value")
+            .visibility(
+              ProcedureVisibilityOutput.builder()
+                .expression(
+                  AstNodeOutput.stringLiteral(
+                    AstStringNodeOutput.builder().value("test-value").build()
+                  )
+                )
+                .build()
+            )
             .build()
         )
       )
