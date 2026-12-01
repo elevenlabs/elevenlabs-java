@@ -40,6 +40,13 @@ class AnyOfJsonSchemaPropertyInputTest {
               )
             )
             .requiredConstraints(RequiredConstraints.builder().build())
+            .additionalProperties(
+              ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+                LiteralJsonSchemaProperty.builder()
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .build()
+              )
+            )
             .build()
         )
       )
@@ -78,6 +85,13 @@ class AnyOfJsonSchemaPropertyInputTest {
               )
             )
             .requiredConstraints(RequiredConstraints.builder().build())
+            .additionalProperties(
+              ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+                LiteralJsonSchemaProperty.builder()
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .build()
+              )
+            )
             .build()
         )
       )

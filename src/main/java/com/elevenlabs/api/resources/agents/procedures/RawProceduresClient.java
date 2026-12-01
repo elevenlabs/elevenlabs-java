@@ -16,6 +16,7 @@ import com.elevenlabs.api.resources.agents.procedures.requests.CompileProcedures
 import com.elevenlabs.api.resources.agents.procedures.requests.GetProceduresRequest;
 import com.elevenlabs.api.resources.agents.procedures.requests.ListProceduresRequest;
 import com.elevenlabs.api.resources.agents.procedures.requests.RemoveProceduresRequest;
+import com.elevenlabs.api.resources.agents.procedures.requests.UpdateProcedureVisibilityRequestModel;
 import com.elevenlabs.api.types.CompileProceduresResponseModel;
 import com.elevenlabs.api.types.CompileProceduresValidationErrorResponseModel;
 import com.elevenlabs.api.types.CreateProcedureRequestModel;
@@ -23,6 +24,7 @@ import com.elevenlabs.api.types.CreateProcedureResponseModel;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.ListProceduresResponseModel;
 import com.elevenlabs.api.types.ProcedureAtVersionResponseModel;
+import com.elevenlabs.api.types.ProcedureDraftResponseModel;
 import com.fasterxml.jackson.core.type.TypeReference;
 import okhttp3.Request;
 import okhttp3.Response;
@@ -391,5 +393,54 @@ public class RawProceduresClient {
     RequestOptions requestOptions
   ) {
     return delegate.remove(agentId, branchId, procedureId, requestParameters, requestOptions);
+  }
+
+  /**
+   * Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+   *
+   * @param agentId String Agent ID to get the procedure draft from
+   * @param branchId String Branch ID to get the procedure draft from
+   * @param procedureId String The procedure ID
+   * @param updateProcedureVisibilityRequestModel {@link UpdateProcedureVisibilityRequestModel} Request Body
+   * @return response of {@code ElevenlabsApiHttpResponse<ProcedureDraftResponseModel>}
+   */
+  public ElevenlabsApiHttpResponse<ProcedureDraftResponseModel> updateVisibility(
+    String agentId,
+    String branchId,
+    String procedureId,
+    UpdateProcedureVisibilityRequestModel updateProcedureVisibilityRequestModel
+  ) {
+    return this.updateVisibility(
+        agentId,
+        branchId,
+        procedureId,
+        updateProcedureVisibilityRequestModel,
+        null
+      );
+  }
+
+  /**
+   * Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+   *
+   * @param agentId String Agent ID to get the procedure draft from
+   * @param branchId String Branch ID to get the procedure draft from
+   * @param procedureId String The procedure ID
+   * @param updateProcedureVisibilityRequestModel {@link UpdateProcedureVisibilityRequestModel} Request Body
+   * @return response of {@code ElevenlabsApiHttpResponse<ProcedureDraftResponseModel>}
+   */
+  public ElevenlabsApiHttpResponse<ProcedureDraftResponseModel> updateVisibility(
+    String agentId,
+    String branchId,
+    String procedureId,
+    UpdateProcedureVisibilityRequestModel updateProcedureVisibilityRequestModel,
+    RequestOptions requestOptions
+  ) {
+    return delegate.updateVisibility(
+      agentId,
+      branchId,
+      procedureId,
+      updateProcedureVisibilityRequestModel,
+      requestOptions
+    );
   }
 }

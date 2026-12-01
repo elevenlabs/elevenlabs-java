@@ -29,6 +29,7 @@ class AgentBranchResponseTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -99,6 +100,7 @@ class AgentBranchResponseTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -169,6 +171,7 @@ class AgentBranchResponseTest {
       .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -304,6 +307,7 @@ class AgentBranchResponseTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -365,6 +369,7 @@ class AgentBranchResponseTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -435,6 +440,7 @@ class AgentBranchResponseTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -505,6 +511,7 @@ class AgentBranchResponseTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )
@@ -576,6 +583,7 @@ class AgentBranchResponseTest {
       .autoRebase(true)
       .syncStatus(
         BranchSyncStatus.builder()
+          .branchId("test-value")
           .lastAttempt(
             AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
           )

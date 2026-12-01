@@ -26,6 +26,7 @@ public final class ListSecretsRequest {
   private final Optional<Integer> pageSize;
   private final Optional<Integer> dependencyLimit;
   private final Optional<String> search;
+  private final Optional<Boolean> includeDependencies;
   private final Optional<String> cursor;
   private final Map<String, Object> additionalProperties;
 
@@ -33,6 +34,7 @@ public final class ListSecretsRequest {
     this.pageSize = builder.pageSize;
     this.dependencyLimit = builder.dependencyLimit;
     this.search = builder.search;
+    this.includeDependencies = builder.includeDependencies;
     this.cursor = builder.cursor;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -62,6 +64,14 @@ public final class ListSecretsRequest {
   }
 
   /**
+   * @return Whether to return the resources that use each secret. If false, used_by is empty and the list returns much faster for workspaces with many secrets.
+   */
+  @JsonIgnore
+  public Optional<Boolean> getIncludeDependencies() {
+    return includeDependencies == null ? Optional.empty() : includeDependencies;
+  }
+
+  /**
    * @return Used for fetching next page. Cursor is returned in the response.
    */
   @JsonIgnore
@@ -83,13 +93,20 @@ public final class ListSecretsRequest {
       Objects.equals(pageSize, that.pageSize) &&
       Objects.equals(dependencyLimit, that.dependencyLimit) &&
       Objects.equals(search, that.search) &&
+      Objects.equals(includeDependencies, that.includeDependencies) &&
       Objects.equals(cursor, that.cursor)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.pageSize, this.dependencyLimit, this.search, this.cursor);
+    return Objects.hash(
+      this.pageSize,
+      this.dependencyLimit,
+      this.search,
+      this.includeDependencies,
+      this.cursor
+    );
   }
 
   @java.lang.Override
@@ -107,6 +124,7 @@ public final class ListSecretsRequest {
     private Optional<Integer> pageSize = Optional.empty();
     private Optional<Integer> dependencyLimit = Optional.empty();
     private Optional<String> search = Optional.empty();
+    private Optional<Boolean> includeDependencies = Optional.empty();
     private Optional<String> cursor = Optional.empty();
 
     @JsonAnySetter
@@ -118,6 +136,7 @@ public final class ListSecretsRequest {
       pageSize(other.getPageSize());
       dependencyLimit(other.getDependencyLimit());
       search(other.getSearch());
+      includeDependencies(other.getIncludeDependencies());
       cursor(other.getCursor());
       return this;
     }
@@ -184,6 +203,28 @@ public final class ListSecretsRequest {
         this.search = Optional.empty();
       } else {
         this.search = Optional.of(search.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "include_dependencies", nulls = Nulls.SKIP)
+    public Builder includeDependencies(Optional<Boolean> includeDependencies) {
+      this.includeDependencies = includeDependencies;
+      return this;
+    }
+
+    public Builder includeDependencies(Boolean includeDependencies) {
+      this.includeDependencies = Optional.ofNullable(includeDependencies);
+      return this;
+    }
+
+    public Builder includeDependencies(Nullable<Boolean> includeDependencies) {
+      if (includeDependencies.isNull()) {
+        this.includeDependencies = null;
+      } else if (includeDependencies.isEmpty()) {
+        this.includeDependencies = Optional.empty();
+      } else {
+        this.includeDependencies = Optional.of(includeDependencies.get());
       }
       return this;
     }

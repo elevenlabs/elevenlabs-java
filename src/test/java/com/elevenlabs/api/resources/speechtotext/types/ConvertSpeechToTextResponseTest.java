@@ -71,6 +71,7 @@ class ConvertSpeechToTextResponseTest {
             EditedTranscriptResponse.builder().text("test-value").build()
           )
         )
+        .speakerNames(java.util.Map.of("key", "test-value"))
         .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

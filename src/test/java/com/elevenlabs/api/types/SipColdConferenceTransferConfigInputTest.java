@@ -23,6 +23,30 @@ class SipColdConferenceTransferConfigInputTest {
           PhoneDestinationInput.builder().destination("test-value").build()
         )
       )
+      .customSipHeaders(
+        java.util.List.of(
+          SipColdConferenceTransferConfigInputCustomSipHeadersItem.static_(
+            CustomSipHeader.builder().key("test-value").value("test-value").build()
+          )
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SipColdConferenceTransferConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SipColdConferenceTransferConfigInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_customSipHeaders() throws Exception {
+    SipColdConferenceTransferConfigInput value = SipColdConferenceTransferConfigInput.builder()
+      .transferDestination(
+        SipColdConferenceTransferConfigInputTransferDestination.phone(
+          PhoneDestinationInput.builder().destination("test-value").build()
+        )
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SipColdConferenceTransferConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(

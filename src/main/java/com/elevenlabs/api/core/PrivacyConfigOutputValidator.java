@@ -41,6 +41,11 @@ public class PrivacyConfigOutputValidator extends AbstractModelValidator<Privacy
           .optional()
           .validate(privacyConfigOutput.getConversationHistoryRedaction().orElse(null))
       )
+      .add(
+        new UserMemorySettingsOutputValidator("userMemory")
+          .optional()
+          .validate(privacyConfigOutput.getUserMemory().orElse(null))
+      )
       .aggregate();
   }
 }

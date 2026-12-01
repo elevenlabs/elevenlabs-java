@@ -25,12 +25,14 @@ public final class ListBranchesRequest {
 
   private final Optional<Boolean> includeArchived;
   private final Optional<Integer> limit;
+  private final Optional<Integer> page;
   private final Optional<Boolean> includeCommitStatus;
   private final Map<String, Object> additionalProperties;
 
   private ListBranchesRequest(Builder builder) {
     this.includeArchived = builder.includeArchived;
     this.limit = builder.limit;
+    this.page = builder.page;
     this.includeCommitStatus = builder.includeCommitStatus;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -52,7 +54,15 @@ public final class ListBranchesRequest {
   }
 
   /**
-   * @return Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
+   * @return Page number, starting at 1. Each page holds up to <code>limit</code> branches, and <code>meta.total</code> in the response is the number of branches across all pages.
+   */
+  @JsonIgnore
+  public Optional<Integer> getPage() {
+    return page == null ? Optional.empty() : page;
+  }
+
+  /**
+   * @return Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while <code>auto_rebase</code> is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
    */
   @JsonIgnore
   public Optional<Boolean> getIncludeCommitStatus() {
@@ -72,13 +82,14 @@ public final class ListBranchesRequest {
     return (
       Objects.equals(includeArchived, that.includeArchived) &&
       Objects.equals(limit, that.limit) &&
+      Objects.equals(page, that.page) &&
       Objects.equals(includeCommitStatus, that.includeCommitStatus)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.includeArchived, this.limit, this.includeCommitStatus);
+    return Objects.hash(this.includeArchived, this.limit, this.page, this.includeCommitStatus);
   }
 
   @java.lang.Override
@@ -95,6 +106,7 @@ public final class ListBranchesRequest {
 
     private Optional<Boolean> includeArchived = Optional.empty();
     private Optional<Integer> limit = Optional.empty();
+    private Optional<Integer> page = Optional.empty();
     private Optional<Boolean> includeCommitStatus = Optional.empty();
 
     @JsonAnySetter
@@ -105,6 +117,7 @@ public final class ListBranchesRequest {
     public Builder from(ListBranchesRequest other) {
       includeArchived(other.getIncludeArchived());
       limit(other.getLimit());
+      page(other.getPage());
       includeCommitStatus(other.getIncludeCommitStatus());
       return this;
     }
@@ -149,6 +162,28 @@ public final class ListBranchesRequest {
         this.limit = Optional.empty();
       } else {
         this.limit = Optional.of(limit.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "page", nulls = Nulls.SKIP)
+    public Builder page(Optional<Integer> page) {
+      this.page = page;
+      return this;
+    }
+
+    public Builder page(Integer page) {
+      this.page = Optional.ofNullable(page);
+      return this;
+    }
+
+    public Builder page(Nullable<Integer> page) {
+      if (page.isNull()) {
+        this.page = null;
+      } else if (page.isEmpty()) {
+        this.page = Optional.empty();
+      } else {
+        this.page = Optional.of(page.get());
       }
       return this;
     }

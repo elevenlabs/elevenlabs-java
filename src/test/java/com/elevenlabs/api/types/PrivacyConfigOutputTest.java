@@ -31,6 +31,13 @@ class PrivacyConfigOutputTest {
           .excludedDataCollectionIds(java.util.List.of("test-value"))
           .build()
       )
+      .userMemory(
+        UserMemorySettingsOutput.builder()
+          .enabled(true)
+          .scale(UserMemoryScale.MINIMAL)
+          .identityPolicy(IdentityPolicyOutput.builder().build())
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PrivacyConfigOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -53,6 +60,13 @@ class PrivacyConfigOutputTest {
           .enabled(true)
           .entities(java.util.List.of(ConfigEntityType.NAME))
           .excludedDataCollectionIds(java.util.List.of("test-value"))
+          .build()
+      )
+      .userMemory(
+        UserMemorySettingsOutput.builder()
+          .enabled(true)
+          .scale(UserMemoryScale.MINIMAL)
+          .identityPolicy(IdentityPolicyOutput.builder().build())
           .build()
       )
       .build();
@@ -79,6 +93,13 @@ class PrivacyConfigOutputTest {
           .excludedDataCollectionIds(java.util.List.of("test-value"))
           .build()
       )
+      .userMemory(
+        UserMemorySettingsOutput.builder()
+          .enabled(true)
+          .scale(UserMemoryScale.MINIMAL)
+          .identityPolicy(IdentityPolicyOutput.builder().build())
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PrivacyConfigOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -101,6 +122,13 @@ class PrivacyConfigOutputTest {
           .enabled(true)
           .entities(java.util.List.of(ConfigEntityType.NAME))
           .excludedDataCollectionIds(java.util.List.of("test-value"))
+          .build()
+      )
+      .userMemory(
+        UserMemorySettingsOutput.builder()
+          .enabled(true)
+          .scale(UserMemoryScale.MINIMAL)
+          .identityPolicy(IdentityPolicyOutput.builder().build())
           .build()
       )
       .build();
@@ -127,6 +155,13 @@ class PrivacyConfigOutputTest {
           .excludedDataCollectionIds(java.util.List.of("test-value"))
           .build()
       )
+      .userMemory(
+        UserMemorySettingsOutput.builder()
+          .enabled(true)
+          .scale(UserMemoryScale.MINIMAL)
+          .identityPolicy(IdentityPolicyOutput.builder().build())
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PrivacyConfigOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -149,6 +184,13 @@ class PrivacyConfigOutputTest {
           .enabled(true)
           .entities(java.util.List.of(ConfigEntityType.NAME))
           .excludedDataCollectionIds(java.util.List.of("test-value"))
+          .build()
+      )
+      .userMemory(
+        UserMemorySettingsOutput.builder()
+          .enabled(true)
+          .scale(UserMemoryScale.MINIMAL)
+          .identityPolicy(IdentityPolicyOutput.builder().build())
           .build()
       )
       .build();
@@ -175,6 +217,13 @@ class PrivacyConfigOutputTest {
           .excludedDataCollectionIds(java.util.List.of("test-value"))
           .build()
       )
+      .userMemory(
+        UserMemorySettingsOutput.builder()
+          .enabled(true)
+          .scale(UserMemoryScale.MINIMAL)
+          .identityPolicy(IdentityPolicyOutput.builder().build())
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PrivacyConfigOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -193,6 +242,38 @@ class PrivacyConfigOutputTest {
       .deleteAudio(true)
       .applyToExistingConversations(true)
       .zeroRetentionMode(true)
+      .userMemory(
+        UserMemorySettingsOutput.builder()
+          .enabled(true)
+          .scale(UserMemoryScale.MINIMAL)
+          .identityPolicy(IdentityPolicyOutput.builder().build())
+          .build()
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    PrivacyConfigOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      PrivacyConfigOutput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_userMemory() throws Exception {
+    PrivacyConfigOutput value = PrivacyConfigOutput.builder()
+      .recordVoice(true)
+      .retentionDays(1)
+      .deleteTranscriptAndPii(true)
+      .deleteAudio(true)
+      .applyToExistingConversations(true)
+      .zeroRetentionMode(true)
+      .conversationHistoryRedaction(
+        ConversationHistoryRedactionConfig.builder()
+          .enabled(true)
+          .entities(java.util.List.of(ConfigEntityType.NAME))
+          .excludedDataCollectionIds(java.util.List.of("test-value"))
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PrivacyConfigOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(

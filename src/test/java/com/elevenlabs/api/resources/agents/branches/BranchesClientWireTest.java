@@ -43,6 +43,7 @@ import com.elevenlabs.api.types.ListResponseMeta;
 import com.elevenlabs.api.types.MergePreviewResponseModel;
 import com.elevenlabs.api.types.MergePreviewResponseModelPhoneNumbersItem;
 import com.elevenlabs.api.types.ProcedureRefResponseModel;
+import com.elevenlabs.api.types.ProcedureType;
 import com.elevenlabs.api.types.ResourceAccessInfo;
 import com.elevenlabs.api.types.ResourceAccessInfoRole;
 import com.elevenlabs.api.types.ValidationError;
@@ -118,6 +119,7 @@ class BranchesClientWireTest {
       ListBranchesRequest.builder()
         .includeArchived(true)
         .limit(100)
+        .page(1)
         .includeCommitStatus(true)
         .build()
     );
@@ -148,6 +150,7 @@ class BranchesClientWireTest {
     assertEquals(true, recordedRequest.getPath().contains("/v1/convai/agents/test-value/branches"));
     assertEquals(true, recordedRequest.getPath().contains("include_archived=true"));
     assertEquals(true, recordedRequest.getPath().contains("limit=100"));
+    assertEquals(true, recordedRequest.getPath().contains("page=1"));
     assertEquals(true, recordedRequest.getPath().contains("include_commit_status=true"));
   }
 
@@ -176,6 +179,7 @@ class BranchesClientWireTest {
         ListBranchesRequest.builder()
           .includeArchived(true)
           .limit(100)
+          .page(1)
           .includeCommitStatus(true)
           .build()
       )
@@ -293,7 +297,7 @@ class BranchesClientWireTest {
               .isArchived(true)
               .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
               .autoRebase(true)
-              .syncStatus(BranchSyncStatus.builder().build())
+              .syncStatus(BranchSyncStatus.builder().branchId("test-value").build())
               .accessInfo(
                 ResourceAccessInfo.builder()
                   .isCreator(true)
@@ -342,7 +346,7 @@ class BranchesClientWireTest {
           .isArchived(true)
           .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
           .autoRebase(true)
-          .syncStatus(BranchSyncStatus.builder().build())
+          .syncStatus(BranchSyncStatus.builder().branchId("test-value").build())
           .accessInfo(
             ResourceAccessInfo.builder()
               .isCreator(true)
@@ -421,7 +425,7 @@ class BranchesClientWireTest {
               .isArchived(true)
               .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
               .autoRebase(true)
-              .syncStatus(BranchSyncStatus.builder().build())
+              .syncStatus(BranchSyncStatus.builder().branchId("test-value").build())
               .accessInfo(
                 ResourceAccessInfo.builder()
                   .isCreator(true)
@@ -462,6 +466,7 @@ class BranchesClientWireTest {
         .isArchived(true)
         .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
         .autoRebase(true)
+        .syncBranchId("test-value")
         .build()
     );
     assertEquals(
@@ -476,7 +481,7 @@ class BranchesClientWireTest {
           .isArchived(true)
           .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
           .autoRebase(true)
-          .syncStatus(BranchSyncStatus.builder().build())
+          .syncStatus(BranchSyncStatus.builder().branchId("test-value").build())
           .accessInfo(
             ResourceAccessInfo.builder()
               .isCreator(true)
@@ -519,6 +524,7 @@ class BranchesClientWireTest {
           .isArchived(true)
           .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
           .autoRebase(true)
+          .syncBranchId("test-value")
           .build()
       ),
       recordedRequest.getBody().readUtf8()
@@ -554,6 +560,7 @@ class BranchesClientWireTest {
           .isArchived(true)
           .protectionStatus(BranchProtectionStatus.WRITER_PERMS_REQUIRED)
           .autoRebase(true)
+          .syncBranchId("test-value")
           .build()
       )
     );
@@ -616,7 +623,10 @@ class BranchesClientWireTest {
               .procedures(
                 java.util.Map.of(
                   "key",
-                  ProcedureRefResponseModel.builder().procedureId("test-value").build()
+                  ProcedureRefResponseModel.builder()
+                    .procedureId("test-value")
+                    .type(ProcedureType.FREE_FORM)
+                    .build()
                 )
               )
               .defaultHoldAudioUrl("test-value")
@@ -696,7 +706,10 @@ class BranchesClientWireTest {
           .procedures(
             java.util.Map.of(
               "key",
-              ProcedureRefResponseModel.builder().procedureId("test-value").build()
+              ProcedureRefResponseModel.builder()
+                .procedureId("test-value")
+                .type(ProcedureType.FREE_FORM)
+                .build()
             )
           )
           .defaultHoldAudioUrl("test-value")
@@ -908,7 +921,10 @@ class BranchesClientWireTest {
               .procedures(
                 java.util.Map.of(
                   "key",
-                  ProcedureRefResponseModel.builder().procedureId("test-value").build()
+                  ProcedureRefResponseModel.builder()
+                    .procedureId("test-value")
+                    .type(ProcedureType.FREE_FORM)
+                    .build()
                 )
               )
               .defaultHoldAudioUrl("test-value")
@@ -987,7 +1003,10 @@ class BranchesClientWireTest {
           .procedures(
             java.util.Map.of(
               "key",
-              ProcedureRefResponseModel.builder().procedureId("test-value").build()
+              ProcedureRefResponseModel.builder()
+                .procedureId("test-value")
+                .type(ProcedureType.FREE_FORM)
+                .build()
             )
           )
           .defaultHoldAudioUrl("test-value")

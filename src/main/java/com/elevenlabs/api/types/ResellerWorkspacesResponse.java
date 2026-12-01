@@ -27,12 +27,14 @@ import java.util.Optional;
 public final class ResellerWorkspacesResponse {
 
   private final List<ResellerWorkspaceSummary> workspaces;
+  private final int total;
   private final Optional<String> nextCursor;
   private final Optional<Boolean> hasMore;
   private final Map<String, Object> additionalProperties;
 
   private ResellerWorkspacesResponse(Builder builder) {
     this.workspaces = builder.workspaces;
+    this.total = builder.total;
     this.nextCursor = builder.nextCursor;
     this.hasMore = builder.hasMore;
     this.additionalProperties = builder.additionalProperties;
@@ -41,6 +43,14 @@ public final class ResellerWorkspacesResponse {
   @JsonProperty("workspaces")
   public List<ResellerWorkspaceSummary> getWorkspaces() {
     return workspaces;
+  }
+
+  /**
+   * @return Workspaces matching the search, across every page.
+   */
+  @JsonProperty("total")
+  public int getTotal() {
+    return total;
   }
 
   @JsonIgnore
@@ -71,6 +81,7 @@ public final class ResellerWorkspacesResponse {
     ResellerWorkspacesResponse that = (ResellerWorkspacesResponse) other;
     return (
       Objects.equals(workspaces, that.workspaces) &&
+      Objects.equals(total, that.total) &&
       Objects.equals(nextCursor, that.nextCursor) &&
       Objects.equals(hasMore, that.hasMore)
     );
@@ -78,7 +89,7 @@ public final class ResellerWorkspacesResponse {
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.workspaces, this.nextCursor, this.hasMore);
+    return Objects.hash(this.workspaces, this.total, this.nextCursor, this.hasMore);
   }
 
   @java.lang.Override
@@ -86,14 +97,48 @@ public final class ResellerWorkspacesResponse {
     return ModelConverter.modelToJson(this);
   }
 
-  public static Builder builder() {
+  public static TotalStage builder() {
     return new Builder();
   }
 
+  public interface TotalStage {
+    /**
+     * Workspaces matching the search, across every page.
+     */
+    _FinalStage total(int total);
+
+    Builder from(ResellerWorkspacesResponse other);
+  }
+
+  public interface _FinalStage {
+    ResellerWorkspacesResponse build();
+
+    _FinalStage additionalProperty(String key, Object value);
+
+    _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+    _FinalStage workspaces(List<ResellerWorkspaceSummary> workspaces);
+
+    _FinalStage addWorkspaces(ResellerWorkspaceSummary workspaces);
+
+    _FinalStage addAllWorkspaces(List<ResellerWorkspaceSummary> workspaces);
+
+    _FinalStage nextCursor(Optional<String> nextCursor);
+
+    _FinalStage nextCursor(String nextCursor);
+
+    _FinalStage nextCursor(Nullable<String> nextCursor);
+
+    _FinalStage hasMore(Optional<Boolean> hasMore);
+
+    _FinalStage hasMore(Boolean hasMore);
+  }
+
   @JsonIgnoreProperties(ignoreUnknown = true)
-  public static final class Builder {
+  public static final class Builder implements TotalStage, _FinalStage {
 
     private List<ResellerWorkspaceSummary> workspaces = new ArrayList<>();
+    private int total;
     private Optional<String> nextCursor = Optional.empty();
     private Optional<Boolean> hasMore = Optional.empty();
 
@@ -104,13 +149,22 @@ public final class ResellerWorkspacesResponse {
 
     public Builder from(ResellerWorkspacesResponse other) {
       workspaces(other.getWorkspaces());
+      total(other.getTotal());
       nextCursor(other.getNextCursor());
       hasMore(other.getHasMore());
       return this;
     }
 
+    @java.lang.Override
+    @JsonSetter("total")
+    public _FinalStage total(int total) {
+      this.total = total;
+      return this;
+    }
+
+    @java.lang.Override
     @JsonSetter(value = "workspaces", nulls = Nulls.SKIP)
-    public Builder workspaces(List<ResellerWorkspaceSummary> workspaces) {
+    public _FinalStage workspaces(List<ResellerWorkspaceSummary> workspaces) {
       this.workspaces.clear();
       if (workspaces != null) {
         this.workspaces.addAll(workspaces);
@@ -118,30 +172,35 @@ public final class ResellerWorkspacesResponse {
       return this;
     }
 
-    public Builder addWorkspaces(ResellerWorkspaceSummary workspaces) {
+    @java.lang.Override
+    public _FinalStage addWorkspaces(ResellerWorkspaceSummary workspaces) {
       this.workspaces.add(workspaces);
       return this;
     }
 
-    public Builder addAllWorkspaces(List<ResellerWorkspaceSummary> workspaces) {
+    @java.lang.Override
+    public _FinalStage addAllWorkspaces(List<ResellerWorkspaceSummary> workspaces) {
       if (workspaces != null) {
         this.workspaces.addAll(workspaces);
       }
       return this;
     }
 
+    @java.lang.Override
     @JsonSetter(value = "next_cursor", nulls = Nulls.SKIP)
-    public Builder nextCursor(Optional<String> nextCursor) {
+    public _FinalStage nextCursor(Optional<String> nextCursor) {
       this.nextCursor = nextCursor;
       return this;
     }
 
-    public Builder nextCursor(String nextCursor) {
+    @java.lang.Override
+    public _FinalStage nextCursor(String nextCursor) {
       this.nextCursor = Optional.ofNullable(nextCursor);
       return this;
     }
 
-    public Builder nextCursor(Nullable<String> nextCursor) {
+    @java.lang.Override
+    public _FinalStage nextCursor(Nullable<String> nextCursor) {
       if (nextCursor.isNull()) {
         this.nextCursor = null;
       } else if (nextCursor.isEmpty()) {
@@ -152,26 +211,31 @@ public final class ResellerWorkspacesResponse {
       return this;
     }
 
+    @java.lang.Override
     @JsonSetter(value = "has_more", nulls = Nulls.SKIP)
-    public Builder hasMore(Optional<Boolean> hasMore) {
+    public _FinalStage hasMore(Optional<Boolean> hasMore) {
       this.hasMore = hasMore;
       return this;
     }
 
-    public Builder hasMore(Boolean hasMore) {
+    @java.lang.Override
+    public _FinalStage hasMore(Boolean hasMore) {
       this.hasMore = Optional.ofNullable(hasMore);
       return this;
     }
 
+    @java.lang.Override
     public ResellerWorkspacesResponse build() {
       return new ResellerWorkspacesResponse(this);
     }
 
+    @java.lang.Override
     public Builder additionalProperty(String key, Object value) {
       this.additionalProperties.put(key, value);
       return this;
     }
 
+    @java.lang.Override
     public Builder additionalProperties(Map<String, Object> additionalProperties) {
       this.additionalProperties.putAll(additionalProperties);
       return this;

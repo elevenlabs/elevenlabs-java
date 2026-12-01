@@ -3,7 +3,7 @@
  */
 package com.elevenlabs.api.types;
 
-import com.elevenlabs.api.core.OneOf2;
+import com.elevenlabs.api.core.OneOf3;
 import com.elevenlabs.api.core.OneOfJsonDeserializer;
 import com.elevenlabs.api.core.OneOfJsonSerializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -13,7 +13,7 @@ import java.util.Optional;
 @JsonSerialize(using = OneOfJsonSerializer.class)
 @JsonDeserialize(using = OneOfJsonDeserializer.class)
 public class AsyncConversationMetadataPlatformMetadata
-  extends OneOf2<PlainPlatformMetadata, ZendeskPlatformMetadata> {
+  extends OneOf3<PlainPlatformMetadata, ZendeskPlatformMetadata, SlackPlatformMetadata> {
 
   private static int getDiscriminatorIndex(com.fasterxml.jackson.databind.JsonNode node) {
     com.fasterxml.jackson.databind.JsonNode value = node.get("conversation_initiation_source");
@@ -23,6 +23,8 @@ public class AsyncConversationMetadataPlatformMetadata
     switch (value.asText()) {
       case "plain_integration":
         return 0;
+      case "slack_integration":
+        return 2;
       case "zendesk_integration":
         return 1;
       default:
@@ -39,7 +41,7 @@ public class AsyncConversationMetadataPlatformMetadata
 
   private AsyncConversationMetadataPlatformMetadata(int index, Object value) {
     super(index, value);
-    this.unknown = index < 0 || index >= 2;
+    this.unknown = index < 0 || index >= 3;
     this.unknownValue = unknown ? value : null;
   }
 
@@ -54,7 +56,8 @@ public class AsyncConversationMetadataPlatformMetadata
     }
     return match(
       plainIntegration -> visitor.visitPlainIntegration(plainIntegration),
-      zendeskIntegration -> visitor.visitZendeskIntegration(zendeskIntegration)
+      zendeskIntegration -> visitor.visitZendeskIntegration(zendeskIntegration),
+      slackIntegration -> visitor.visitSlackIntegration(slackIntegration)
     );
   }
 
@@ -86,6 +89,20 @@ public class AsyncConversationMetadataPlatformMetadata
     return Optional.ofNullable(getValue1());
   }
 
+  public static AsyncConversationMetadataPlatformMetadata slackIntegration(
+    SlackPlatformMetadata value
+  ) {
+    return new AsyncConversationMetadataPlatformMetadata(2, value);
+  }
+
+  public boolean isSlackIntegration() {
+    return getValue2() != null;
+  }
+
+  public Optional<SlackPlatformMetadata> getSlackIntegration() {
+    return Optional.ofNullable(getValue2());
+  }
+
   public boolean _isUnknown() {
     return unknown;
   }
@@ -98,6 +115,8 @@ public class AsyncConversationMetadataPlatformMetadata
     T visitPlainIntegration(PlainPlatformMetadata plainIntegration);
 
     T visitZendeskIntegration(ZendeskPlatformMetadata zendeskIntegration);
+
+    T visitSlackIntegration(SlackPlatformMetadata slackIntegration);
 
     T _visitUnknown(Object unknownType);
   }

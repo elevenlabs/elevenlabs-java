@@ -16,6 +16,10 @@ public final class TranscriptPlatformEvent {
     Value.SKIP_TURN_WAIT_ELAPSED,
     "skip_turn_wait_elapsed"
   );
+  public static final TranscriptPlatformEvent TURN_STOPPED = new TranscriptPlatformEvent(
+    Value.TURN_STOPPED,
+    "turn_stopped"
+  );
 
   private final Value value;
 
@@ -56,6 +60,8 @@ public final class TranscriptPlatformEvent {
         return visitor.visitUserTurnTimeout();
       case SKIP_TURN_WAIT_ELAPSED:
         return visitor.visitSkipTurnWaitElapsed();
+      case TURN_STOPPED:
+        return visitor.visitTurnStopped();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -72,6 +78,8 @@ public final class TranscriptPlatformEvent {
         return USER_TURN_TIMEOUT;
       case "skip_turn_wait_elapsed":
         return SKIP_TURN_WAIT_ELAPSED;
+      case "turn_stopped":
+        return TURN_STOPPED;
       default:
         return new TranscriptPlatformEvent(Value.UNKNOWN, value);
     }
@@ -80,12 +88,14 @@ public final class TranscriptPlatformEvent {
   public enum Value {
     USER_TURN_TIMEOUT,
     SKIP_TURN_WAIT_ELAPSED,
+    TURN_STOPPED,
     UNKNOWN,
   }
 
   public interface Visitor<T> {
     T visitUserTurnTimeout();
     T visitSkipTurnWaitElapsed();
+    T visitTurnStopped();
     T visitUnknown(String unknownType);
   }
 }

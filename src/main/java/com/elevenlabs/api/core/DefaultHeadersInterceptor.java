@@ -37,7 +37,7 @@ public class DefaultHeadersInterceptor implements Interceptor {
     // Fern's SDK-identifying headers, set after the client's own headers as Fern does.
     defaultHeaders.put("X-Fern-Language", "JAVA");
     defaultHeaders.put("X-Fern-SDK-Name", "io.elevenlabs:elevenlabs-java");
-    defaultHeaders.put("X-Fern-SDK-Version", "1.0.0");
+    defaultHeaders.put("X-Fern-SDK-Version", "1.1.0");
   }
 
   /**

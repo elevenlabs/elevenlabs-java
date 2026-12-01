@@ -33,6 +33,7 @@ public final class GptImage25FlareRequest {
   private final Optional<GptImage25FlareRequestQuality> quality;
   private final Optional<GptImage25FlareRequestAspectRatio> aspectRatio;
   private final Optional<GptImage25FlareRequestResolution> resolution;
+  private final Optional<GptImage25FlareRequestBackground> background;
   private final Map<String, Object> additionalProperties;
 
   private GptImage25FlareRequest(Builder builder) {
@@ -43,6 +44,7 @@ public final class GptImage25FlareRequest {
     this.quality = builder.quality;
     this.aspectRatio = builder.aspectRatio;
     this.resolution = builder.resolution;
+    this.background = builder.background;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -103,6 +105,14 @@ public final class GptImage25FlareRequest {
   }
 
   /**
+   * @return The background of the output image. With <code>auto</code>, the model picks the background that suits the image.
+   */
+  @JsonProperty("background")
+  public Optional<GptImage25FlareRequestBackground> getBackground() {
+    return background;
+  }
+
+  /**
    * @return The model to use for the generation.
    */
   @JsonProperty("model_id")
@@ -127,7 +137,8 @@ public final class GptImage25FlareRequest {
       Objects.equals(mask, that.mask) &&
       Objects.equals(quality, that.quality) &&
       Objects.equals(aspectRatio, that.aspectRatio) &&
-      Objects.equals(resolution, that.resolution)
+      Objects.equals(resolution, that.resolution) &&
+      Objects.equals(background, that.background)
     );
   }
 
@@ -140,7 +151,8 @@ public final class GptImage25FlareRequest {
       this.mask,
       this.quality,
       this.aspectRatio,
-      this.resolution
+      this.resolution,
+      this.background
     );
   }
 
@@ -192,6 +204,10 @@ public final class GptImage25FlareRequest {
     _FinalStage resolution(Optional<GptImage25FlareRequestResolution> resolution);
 
     _FinalStage resolution(GptImage25FlareRequestResolution resolution);
+
+    _FinalStage background(Optional<GptImage25FlareRequestBackground> background);
+
+    _FinalStage background(GptImage25FlareRequestBackground background);
   }
 
   @JsonIgnoreProperties(value = { "model_id" }, ignoreUnknown = true)
@@ -204,6 +220,7 @@ public final class GptImage25FlareRequest {
     private Optional<GptImage25FlareRequestQuality> quality = Optional.empty();
     private Optional<GptImage25FlareRequestAspectRatio> aspectRatio = Optional.empty();
     private Optional<GptImage25FlareRequestResolution> resolution = Optional.empty();
+    private Optional<GptImage25FlareRequestBackground> background = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -218,6 +235,7 @@ public final class GptImage25FlareRequest {
       quality(other.getQuality());
       aspectRatio(other.getAspectRatio());
       resolution(other.getResolution());
+      background(other.getBackground());
       return this;
     }
 
@@ -303,6 +321,19 @@ public final class GptImage25FlareRequest {
     @java.lang.Override
     public _FinalStage resolution(GptImage25FlareRequestResolution resolution) {
       this.resolution = Optional.ofNullable(resolution);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "background", nulls = Nulls.SKIP)
+    public _FinalStage background(Optional<GptImage25FlareRequestBackground> background) {
+      this.background = background;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage background(GptImage25FlareRequestBackground background) {
+      this.background = Optional.ofNullable(background);
       return this;
     }
 

@@ -19,9 +19,9 @@ class ProcedureRefResponseModelTest {
   void roundTrips_fully_populated() throws Exception {
     ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
       .procedureId("test-value")
+      .type(ProcedureType.FREE_FORM)
       .versionId("test-value")
       .name("test-value")
-      .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .referencedToolIds(java.util.List.of("test-value"))
       .referencedKbIds(java.util.List.of("test-value"))
@@ -29,6 +29,13 @@ class ProcedureRefResponseModelTest {
       .referencedDynamicVariables(java.util.List.of("test-value"))
       .writtenDynamicVariables(java.util.List.of("test-value"))
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -42,8 +49,8 @@ class ProcedureRefResponseModelTest {
   void roundTrips_omit_versionId() throws Exception {
     ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
       .procedureId("test-value")
-      .name("test-value")
       .type(ProcedureType.FREE_FORM)
+      .name("test-value")
       .trigger("test-value")
       .referencedToolIds(java.util.List.of("test-value"))
       .referencedKbIds(java.util.List.of("test-value"))
@@ -51,6 +58,13 @@ class ProcedureRefResponseModelTest {
       .referencedDynamicVariables(java.util.List.of("test-value"))
       .writtenDynamicVariables(java.util.List.of("test-value"))
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -64,9 +78,9 @@ class ProcedureRefResponseModelTest {
   void roundTrips_null_versionId() throws Exception {
     ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
       .procedureId("test-value")
+      .type(ProcedureType.FREE_FORM)
       .versionId((String) null)
       .name("test-value")
-      .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .referencedToolIds(java.util.List.of("test-value"))
       .referencedKbIds(java.util.List.of("test-value"))
@@ -74,6 +88,13 @@ class ProcedureRefResponseModelTest {
       .referencedDynamicVariables(java.util.List.of("test-value"))
       .writtenDynamicVariables(java.util.List.of("test-value"))
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -87,30 +108,8 @@ class ProcedureRefResponseModelTest {
   void roundTrips_omit_name() throws Exception {
     ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
       .procedureId("test-value")
-      .versionId("test-value")
       .type(ProcedureType.FREE_FORM)
-      .trigger("test-value")
-      .referencedToolIds(java.util.List.of("test-value"))
-      .referencedKbIds(java.util.List.of("test-value"))
-      .referencedProcedureIds(java.util.List.of("test-value"))
-      .referencedDynamicVariables(java.util.List.of("test-value"))
-      .writtenDynamicVariables(java.util.List.of("test-value"))
-      .folderParentId("test-value")
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ProcedureRefResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_type() throws Exception {
-    ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
-      .procedureId("test-value")
       .versionId("test-value")
-      .name("test-value")
       .trigger("test-value")
       .referencedToolIds(java.util.List.of("test-value"))
       .referencedKbIds(java.util.List.of("test-value"))
@@ -118,6 +117,13 @@ class ProcedureRefResponseModelTest {
       .referencedDynamicVariables(java.util.List.of("test-value"))
       .writtenDynamicVariables(java.util.List.of("test-value"))
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -131,15 +137,22 @@ class ProcedureRefResponseModelTest {
   void roundTrips_omit_trigger() throws Exception {
     ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
       .procedureId("test-value")
+      .type(ProcedureType.FREE_FORM)
       .versionId("test-value")
       .name("test-value")
-      .type(ProcedureType.FREE_FORM)
       .referencedToolIds(java.util.List.of("test-value"))
       .referencedKbIds(java.util.List.of("test-value"))
       .referencedProcedureIds(java.util.List.of("test-value"))
       .referencedDynamicVariables(java.util.List.of("test-value"))
       .writtenDynamicVariables(java.util.List.of("test-value"))
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -153,15 +166,22 @@ class ProcedureRefResponseModelTest {
   void roundTrips_omit_referencedToolIds() throws Exception {
     ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
       .procedureId("test-value")
+      .type(ProcedureType.FREE_FORM)
       .versionId("test-value")
       .name("test-value")
-      .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .referencedKbIds(java.util.List.of("test-value"))
       .referencedProcedureIds(java.util.List.of("test-value"))
       .referencedDynamicVariables(java.util.List.of("test-value"))
       .writtenDynamicVariables(java.util.List.of("test-value"))
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -175,15 +195,22 @@ class ProcedureRefResponseModelTest {
   void roundTrips_omit_referencedKbIds() throws Exception {
     ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
       .procedureId("test-value")
+      .type(ProcedureType.FREE_FORM)
       .versionId("test-value")
       .name("test-value")
-      .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .referencedToolIds(java.util.List.of("test-value"))
       .referencedProcedureIds(java.util.List.of("test-value"))
       .referencedDynamicVariables(java.util.List.of("test-value"))
       .writtenDynamicVariables(java.util.List.of("test-value"))
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -197,15 +224,22 @@ class ProcedureRefResponseModelTest {
   void roundTrips_omit_referencedProcedureIds() throws Exception {
     ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
       .procedureId("test-value")
+      .type(ProcedureType.FREE_FORM)
       .versionId("test-value")
       .name("test-value")
-      .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .referencedToolIds(java.util.List.of("test-value"))
       .referencedKbIds(java.util.List.of("test-value"))
       .referencedDynamicVariables(java.util.List.of("test-value"))
       .writtenDynamicVariables(java.util.List.of("test-value"))
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -219,15 +253,22 @@ class ProcedureRefResponseModelTest {
   void roundTrips_omit_referencedDynamicVariables() throws Exception {
     ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
       .procedureId("test-value")
+      .type(ProcedureType.FREE_FORM)
       .versionId("test-value")
       .name("test-value")
-      .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .referencedToolIds(java.util.List.of("test-value"))
       .referencedKbIds(java.util.List.of("test-value"))
       .referencedProcedureIds(java.util.List.of("test-value"))
       .writtenDynamicVariables(java.util.List.of("test-value"))
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -241,15 +282,22 @@ class ProcedureRefResponseModelTest {
   void roundTrips_omit_writtenDynamicVariables() throws Exception {
     ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
       .procedureId("test-value")
+      .type(ProcedureType.FREE_FORM)
       .versionId("test-value")
       .name("test-value")
-      .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .referencedToolIds(java.util.List.of("test-value"))
       .referencedKbIds(java.util.List.of("test-value"))
       .referencedProcedureIds(java.util.List.of("test-value"))
       .referencedDynamicVariables(java.util.List.of("test-value"))
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -263,15 +311,22 @@ class ProcedureRefResponseModelTest {
   void roundTrips_omit_folderParentId() throws Exception {
     ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
       .procedureId("test-value")
+      .type(ProcedureType.FREE_FORM)
       .versionId("test-value")
       .name("test-value")
-      .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .referencedToolIds(java.util.List.of("test-value"))
       .referencedKbIds(java.util.List.of("test-value"))
       .referencedProcedureIds(java.util.List.of("test-value"))
       .referencedDynamicVariables(java.util.List.of("test-value"))
       .writtenDynamicVariables(java.util.List.of("test-value"))
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -285,9 +340,9 @@ class ProcedureRefResponseModelTest {
   void roundTrips_null_folderParentId() throws Exception {
     ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
       .procedureId("test-value")
+      .type(ProcedureType.FREE_FORM)
       .versionId("test-value")
       .name("test-value")
-      .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .referencedToolIds(java.util.List.of("test-value"))
       .referencedKbIds(java.util.List.of("test-value"))
@@ -295,6 +350,60 @@ class ProcedureRefResponseModelTest {
       .referencedDynamicVariables(java.util.List.of("test-value"))
       .writtenDynamicVariables(java.util.List.of("test-value"))
       .folderParentId((String) null)
+      .visibility(
+        ProcedureVisibilityOutput.builder()
+          .expression(
+            AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+          )
+          .build()
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ProcedureRefResponseModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_visibility() throws Exception {
+    ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
+      .procedureId("test-value")
+      .type(ProcedureType.FREE_FORM)
+      .versionId("test-value")
+      .name("test-value")
+      .trigger("test-value")
+      .referencedToolIds(java.util.List.of("test-value"))
+      .referencedKbIds(java.util.List.of("test-value"))
+      .referencedProcedureIds(java.util.List.of("test-value"))
+      .referencedDynamicVariables(java.util.List.of("test-value"))
+      .writtenDynamicVariables(java.util.List.of("test-value"))
+      .folderParentId("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ProcedureRefResponseModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_visibility() throws Exception {
+    ProcedureRefResponseModel value = ProcedureRefResponseModel.builder()
+      .procedureId("test-value")
+      .type(ProcedureType.FREE_FORM)
+      .versionId("test-value")
+      .name("test-value")
+      .trigger("test-value")
+      .referencedToolIds(java.util.List.of("test-value"))
+      .referencedKbIds(java.util.List.of("test-value"))
+      .referencedProcedureIds(java.util.List.of("test-value"))
+      .referencedDynamicVariables(java.util.List.of("test-value"))
+      .writtenDynamicVariables(java.util.List.of("test-value"))
+      .folderParentId("test-value")
+      .visibility((ProcedureVisibilityOutput) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ProcedureRefResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(

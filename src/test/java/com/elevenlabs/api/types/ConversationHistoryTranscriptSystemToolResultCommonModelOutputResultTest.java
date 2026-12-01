@@ -136,6 +136,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultTest {
           .status(TransferToNumberResultSipSuccessModelStatus.SUCCESS)
           .reason("test-value")
           .note("test-value")
+          .conferenceTransferSipCallId("test-value")
           .build()
       );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -196,6 +197,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultTest {
           .error("test-value")
           .status(TransferToNumberResultErrorModelStatus.ERROR)
           .details("test-value")
+          .conferenceTransferSipCallId("test-value")
           .build()
       );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

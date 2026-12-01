@@ -34,7 +34,13 @@ class TextToDialogueClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -62,7 +68,13 @@ class TextToDialogueClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -98,7 +110,13 @@ class TextToDialogueClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -134,7 +152,13 @@ class TextToDialogueClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -170,7 +194,13 @@ class TextToDialogueClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -206,7 +236,13 @@ class TextToDialogueClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -242,7 +278,13 @@ class TextToDialogueClientMessageTest {
       .xiApiKey("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -278,7 +320,13 @@ class TextToDialogueClientMessageTest {
       .xiApiKey("test-value")
       .authorization("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -314,7 +362,13 @@ class TextToDialogueClientMessageTest {
       .xiApiKey("test-value")
       .authorization("test-value")
       .singleUseToken("test-value")
-      .voiceSettings(TextToDialogueClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .pronunciationDictionaryLocators(
         java.util.List.of(
           TextToDialogueClientMessagePronunciationDictionaryLocatorsItem.builder()
@@ -387,7 +441,13 @@ class TextToDialogueClientMessageTest {
       .authorization("test-value")
       .singleUseToken("test-value")
       .voices(java.util.List.of("test-value"))
-      .voiceSettings(TextToDialogueClientMessageVoiceSettings.builder().stability(0d).build())
+      .voiceSettings(
+        TextToDialogueClientMessageVoiceSettings.builder()
+          .stability(0d)
+          .similarity(0d)
+          .cloneStrength(0d)
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TextToDialogueClientMessage roundTripped = ObjectMappers.JSON_MAPPER.readValue(

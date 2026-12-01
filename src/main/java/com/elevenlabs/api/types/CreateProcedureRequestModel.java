@@ -29,6 +29,7 @@ public final class CreateProcedureRequestModel {
   private final Optional<ProcedureType> type;
   private final Optional<String> trigger;
   private final Optional<String> folderParentId;
+  private final Optional<ProcedureVisibilityInput> visibility;
   private final Map<String, Object> additionalProperties;
 
   private CreateProcedureRequestModel(Builder builder) {
@@ -37,6 +38,7 @@ public final class CreateProcedureRequestModel {
     this.type = builder.type;
     this.trigger = builder.trigger;
     this.folderParentId = builder.folderParentId;
+    this.visibility = builder.visibility;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -89,6 +91,20 @@ public final class CreateProcedureRequestModel {
     return folderParentId;
   }
 
+  /**
+   * @return The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
+   */
+  @JsonIgnore
+  public Optional<ProcedureVisibilityInput> getVisibility() {
+    return visibility == null ? Optional.empty() : visibility;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("visibility")
+  private Optional<ProcedureVisibilityInput> _getVisibility() {
+    return visibility;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -104,13 +120,21 @@ public final class CreateProcedureRequestModel {
       Objects.equals(content, that.content) &&
       Objects.equals(type, that.type) &&
       Objects.equals(trigger, that.trigger) &&
-      Objects.equals(folderParentId, that.folderParentId)
+      Objects.equals(folderParentId, that.folderParentId) &&
+      Objects.equals(visibility, that.visibility)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.name, this.content, this.type, this.trigger, this.folderParentId);
+    return Objects.hash(
+      this.name,
+      this.content,
+      this.type,
+      this.trigger,
+      this.folderParentId,
+      this.visibility
+    );
   }
 
   @java.lang.Override
@@ -130,6 +154,7 @@ public final class CreateProcedureRequestModel {
     private Optional<ProcedureType> type = Optional.empty();
     private Optional<String> trigger = Optional.empty();
     private Optional<String> folderParentId = Optional.empty();
+    private Optional<ProcedureVisibilityInput> visibility = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -142,6 +167,7 @@ public final class CreateProcedureRequestModel {
       type(other.getType());
       trigger(other.getTrigger());
       folderParentId(other.getFolderParentId());
+      visibility(other.getVisibility());
       return this;
     }
 
@@ -218,6 +244,28 @@ public final class CreateProcedureRequestModel {
         this.folderParentId = Optional.empty();
       } else {
         this.folderParentId = Optional.of(folderParentId.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "visibility", nulls = Nulls.SKIP)
+    public Builder visibility(Optional<ProcedureVisibilityInput> visibility) {
+      this.visibility = visibility;
+      return this;
+    }
+
+    public Builder visibility(ProcedureVisibilityInput visibility) {
+      this.visibility = Optional.ofNullable(visibility);
+      return this;
+    }
+
+    public Builder visibility(Nullable<ProcedureVisibilityInput> visibility) {
+      if (visibility.isNull()) {
+        this.visibility = null;
+      } else if (visibility.isEmpty()) {
+        this.visibility = Optional.empty();
+      } else {
+        this.visibility = Optional.of(visibility.get());
       }
       return this;
     }

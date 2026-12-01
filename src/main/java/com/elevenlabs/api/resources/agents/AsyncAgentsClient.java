@@ -14,6 +14,7 @@ import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.agents.agentsusers.AsyncAgentsUsersClient;
 import com.elevenlabs.api.resources.agents.analysisitems.AsyncAnalysisItemsClient;
 import com.elevenlabs.api.resources.agents.analytics.AsyncAnalyticsClient;
 import com.elevenlabs.api.resources.agents.batchcalls.AsyncBatchCallsClient;
@@ -52,6 +53,7 @@ import com.elevenlabs.api.resources.agents.tests.AsyncTestsClient;
 import com.elevenlabs.api.resources.agents.tools.AsyncToolsClient;
 import com.elevenlabs.api.resources.agents.triagetickets.AsyncTriageTicketsClient;
 import com.elevenlabs.api.resources.agents.twilio.AsyncTwilioClient;
+import com.elevenlabs.api.resources.agents.usermemory.AsyncUserMemoryClient;
 import com.elevenlabs.api.resources.agents.users.AsyncUsersClient;
 import com.elevenlabs.api.resources.agents.versions.AsyncVersionsClient;
 import com.elevenlabs.api.resources.agents.websocket.AgentsWebSocketClient;
@@ -115,6 +117,8 @@ public class AsyncAgentsClient {
   private final AsyncProceduresClient proceduresClient;
   private final AsyncMergeProposalsClient mergeProposalsClient;
   private final AsyncOutboundCampaignsClient outboundCampaignsClient;
+  private final AsyncUserMemoryClient userMemoryClient;
+  private final AsyncAgentsUsersClient agentsUsersClient;
   private final AsyncRealtimeClient realtimeClient;
 
   private RequestConfig createConfig;
@@ -187,6 +191,8 @@ public class AsyncAgentsClient {
       config,
       clientOptions
     );
+    this.userMemoryClient = new AsyncUserMemoryClient(httpClient, config, clientOptions);
+    this.agentsUsersClient = new AsyncAgentsUsersClient(httpClient, config, clientOptions);
     this.realtimeClient = new AsyncRealtimeClient(httpClient, config, clientOptions);
   }
 
@@ -394,6 +400,16 @@ public class AsyncAgentsClient {
   /** Returns the nested AsyncOutboundCampaignsClient. */
   public AsyncOutboundCampaignsClient outboundCampaigns() {
     return this.outboundCampaignsClient;
+  }
+
+  /** Returns the nested AsyncUserMemoryClient. */
+  public AsyncUserMemoryClient userMemory() {
+    return this.userMemoryClient;
+  }
+
+  /** Returns the nested AsyncAgentsUsersClient. */
+  public AsyncAgentsUsersClient agentsUsers() {
+    return this.agentsUsersClient;
   }
 
   /** Returns the nested AsyncRealtimeClient. */

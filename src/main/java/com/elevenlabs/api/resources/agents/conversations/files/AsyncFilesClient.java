@@ -229,32 +229,32 @@ public class AsyncFilesClient {
   /**
    * Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
    *
-   * @param fileId String
    * @param conversationId String
+   * @param fileId String
    * @return response of {@code CompletableFuture<ConvAiFileUploadResponseModel>}
    */
   public CompletableFuture<ConvAiFileUploadResponseModel> delete(
-    String fileId,
-    String conversationId
+    String conversationId,
+    String fileId
   ) {
-    return this.delete(fileId, conversationId, DeleteFilesRequest.builder().build());
+    return this.delete(conversationId, fileId, DeleteFilesRequest.builder().build());
   }
 
   /**
    * Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
    *
-   * @param fileId String
    * @param conversationId String
+   * @param fileId String
    * @return response of {@code CompletableFuture<ConvAiFileUploadResponseModel>}
    */
   public CompletableFuture<ConvAiFileUploadResponseModel> delete(
-    String fileId,
     String conversationId,
+    String fileId,
     RequestOptions requestOptions
   ) {
     return this.delete(
-        fileId,
         conversationId,
+        fileId,
         DeleteFilesRequest.builder().build(),
         requestOptions
       );
@@ -263,41 +263,41 @@ public class AsyncFilesClient {
   /**
    * Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
    *
-   * @param fileId String
    * @param conversationId String
+   * @param fileId String
    * @param requestParameters {@link DeleteFilesRequest} Request Parameters Object
    * @return response of {@code CompletableFuture<ConvAiFileUploadResponseModel>}
    */
   public CompletableFuture<ConvAiFileUploadResponseModel> delete(
-    String fileId,
     String conversationId,
+    String fileId,
     DeleteFilesRequest requestParameters
   ) {
-    return this.delete(fileId, conversationId, requestParameters, null);
+    return this.delete(conversationId, fileId, requestParameters, null);
   }
 
   /**
    * Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
    *
-   * @param fileId String
    * @param conversationId String
+   * @param fileId String
    * @param requestParameters {@link DeleteFilesRequest} Request Parameters Object
    * @return response of {@code CompletableFuture<ConvAiFileUploadResponseModel>}
    */
   public CompletableFuture<ConvAiFileUploadResponseModel> delete(
-    String fileId,
     String conversationId,
+    String fileId,
     DeleteFilesRequest requestParameters,
     RequestOptions requestOptions
   ) {
     return withRawResponse()
-      .delete(fileId, conversationId, requestParameters, requestOptions)
+      .delete(conversationId, fileId, requestParameters, requestOptions)
       .thenApply(response -> response.getData());
   }
 
   private Request buildDeleteRequest(
-    String fileId,
     String conversationId,
+    String fileId,
     DeleteFilesRequest requestParameters,
     RequestConfig resolvedConfig
   ) {
@@ -307,8 +307,8 @@ public class AsyncFilesClient {
       "v1/convai/conversations/{conversation_id}/files/{file_id}"
     )
       .setHeader("Accept", "application/json")
-      .setPathParameter("file_id", fileId)
       .setPathParameter("conversation_id", conversationId)
+      .setPathParameter("file_id", fileId)
       .applyRequestConfig(resolvedConfig)
       .build();
   }
@@ -562,32 +562,32 @@ public class AsyncFilesClient {
     /**
      * Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
      *
-     * @param fileId String
      * @param conversationId String
+     * @param fileId String
      * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel>>}
      */
     public CompletableFuture<ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel>> delete(
-      String fileId,
-      String conversationId
+      String conversationId,
+      String fileId
     ) {
-      return this.delete(fileId, conversationId, DeleteFilesRequest.builder().build());
+      return this.delete(conversationId, fileId, DeleteFilesRequest.builder().build());
     }
 
     /**
      * Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
      *
-     * @param fileId String
      * @param conversationId String
+     * @param fileId String
      * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel>>}
      */
     public CompletableFuture<ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel>> delete(
-      String fileId,
       String conversationId,
+      String fileId,
       RequestOptions requestOptions
     ) {
       return this.delete(
-          fileId,
           conversationId,
+          fileId,
           DeleteFilesRequest.builder().build(),
           requestOptions
         );
@@ -596,30 +596,30 @@ public class AsyncFilesClient {
     /**
      * Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
      *
-     * @param fileId String
      * @param conversationId String
+     * @param fileId String
      * @param requestParameters {@link DeleteFilesRequest} Request Parameters Object
      * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel>>}
      */
     public CompletableFuture<ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel>> delete(
-      String fileId,
       String conversationId,
+      String fileId,
       DeleteFilesRequest requestParameters
     ) {
-      return this.delete(fileId, conversationId, requestParameters, null);
+      return this.delete(conversationId, fileId, requestParameters, null);
     }
 
     /**
      * Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
      *
-     * @param fileId String
      * @param conversationId String
+     * @param fileId String
      * @param requestParameters {@link DeleteFilesRequest} Request Parameters Object
      * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel>>}
      */
     public CompletableFuture<ElevenlabsApiHttpResponse<ConvAiFileUploadResponseModel>> delete(
-      String fileId,
       String conversationId,
+      String fileId,
       DeleteFilesRequest requestParameters,
       RequestOptions requestOptions
     ) {
@@ -631,8 +631,8 @@ public class AsyncFilesClient {
         new UnprocessableEntityError((HttpValidationError) body, rawResponse)
       );
       Request request = buildDeleteRequest(
-        fileId,
         conversationId,
+        fileId,
         requestParameters,
         resolvedConfig
       );

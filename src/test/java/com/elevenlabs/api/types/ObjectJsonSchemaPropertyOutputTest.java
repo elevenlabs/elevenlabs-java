@@ -40,6 +40,13 @@ class ObjectJsonSchemaPropertyOutputTest {
           .allOf(java.util.List.of(RequiredConstraint.builder().build()))
           .build()
       )
+      .additionalProperties(
+        ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+          LiteralJsonSchemaProperty.builder()
+            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .build()
+        )
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ObjectJsonSchemaPropertyOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -72,6 +79,13 @@ class ObjectJsonSchemaPropertyOutputTest {
           .anyOf(java.util.List.of(RequiredConstraint.builder().build()))
           .allOf(java.util.List.of(RequiredConstraint.builder().build()))
           .build()
+      )
+      .additionalProperties(
+        ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+          LiteralJsonSchemaProperty.builder()
+            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .build()
+        )
       )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -106,6 +120,13 @@ class ObjectJsonSchemaPropertyOutputTest {
           .allOf(java.util.List.of(RequiredConstraint.builder().build()))
           .build()
       )
+      .additionalProperties(
+        ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+          LiteralJsonSchemaProperty.builder()
+            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .build()
+        )
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ObjectJsonSchemaPropertyOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -138,6 +159,13 @@ class ObjectJsonSchemaPropertyOutputTest {
           .anyOf(java.util.List.of(RequiredConstraint.builder().build()))
           .allOf(java.util.List.of(RequiredConstraint.builder().build()))
           .build()
+      )
+      .additionalProperties(
+        ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+          LiteralJsonSchemaProperty.builder()
+            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .build()
+        )
       )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -173,6 +201,13 @@ class ObjectJsonSchemaPropertyOutputTest {
           .allOf(java.util.List.of(RequiredConstraint.builder().build()))
           .build()
       )
+      .additionalProperties(
+        ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+          LiteralJsonSchemaProperty.builder()
+            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .build()
+        )
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ObjectJsonSchemaPropertyOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -205,6 +240,13 @@ class ObjectJsonSchemaPropertyOutputTest {
           .anyOf(java.util.List.of(RequiredConstraint.builder().build()))
           .allOf(java.util.List.of(RequiredConstraint.builder().build()))
           .build()
+      )
+      .additionalProperties(
+        ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+          LiteralJsonSchemaProperty.builder()
+            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .build()
+        )
       )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -239,6 +281,13 @@ class ObjectJsonSchemaPropertyOutputTest {
           .allOf(java.util.List.of(RequiredConstraint.builder().build()))
           .build()
       )
+      .additionalProperties(
+        ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+          LiteralJsonSchemaProperty.builder()
+            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .build()
+        )
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ObjectJsonSchemaPropertyOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -272,6 +321,13 @@ class ObjectJsonSchemaPropertyOutputTest {
           .allOf(java.util.List.of(RequiredConstraint.builder().build()))
           .build()
       )
+      .additionalProperties(
+        ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+          LiteralJsonSchemaProperty.builder()
+            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .build()
+        )
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ObjectJsonSchemaPropertyOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -295,6 +351,13 @@ class ObjectJsonSchemaPropertyOutputTest {
           .anyOf(java.util.List.of(RequiredConstraint.builder().build()))
           .allOf(java.util.List.of(RequiredConstraint.builder().build()))
           .build()
+      )
+      .additionalProperties(
+        ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+          LiteralJsonSchemaProperty.builder()
+            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .build()
+        )
       )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -324,6 +387,82 @@ class ObjectJsonSchemaPropertyOutputTest {
           )
         )
       )
+      .additionalProperties(
+        ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+          LiteralJsonSchemaProperty.builder()
+            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ObjectJsonSchemaPropertyOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ObjectJsonSchemaPropertyOutput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_additionalProperties() throws Exception {
+    ObjectJsonSchemaPropertyOutput value = ObjectJsonSchemaPropertyOutput.builder()
+      .description("test-value")
+      .dynamicVariable("test-value")
+      .constantValue(java.util.Map.of())
+      .isOmitted(true)
+      .type(ObjectJsonSchemaPropertyOutputType.OBJECT)
+      .required(java.util.List.of("test-value"))
+      .properties(
+        java.util.Map.of(
+          "key",
+          ObjectJsonSchemaPropertyOutputPropertiesValue.of(
+            LiteralJsonSchemaProperty.builder()
+              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .build()
+          )
+        )
+      )
+      .requiredConstraints(
+        RequiredConstraints.builder()
+          .anyOf(java.util.List.of(RequiredConstraint.builder().build()))
+          .allOf(java.util.List.of(RequiredConstraint.builder().build()))
+          .build()
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ObjectJsonSchemaPropertyOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ObjectJsonSchemaPropertyOutput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_additionalProperties() throws Exception {
+    ObjectJsonSchemaPropertyOutput value = ObjectJsonSchemaPropertyOutput.builder()
+      .description("test-value")
+      .dynamicVariable("test-value")
+      .constantValue(java.util.Map.of())
+      .isOmitted(true)
+      .type(ObjectJsonSchemaPropertyOutputType.OBJECT)
+      .required(java.util.List.of("test-value"))
+      .properties(
+        java.util.Map.of(
+          "key",
+          ObjectJsonSchemaPropertyOutputPropertiesValue.of(
+            LiteralJsonSchemaProperty.builder()
+              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .build()
+          )
+        )
+      )
+      .requiredConstraints(
+        RequiredConstraints.builder()
+          .anyOf(java.util.List.of(RequiredConstraint.builder().build()))
+          .allOf(java.util.List.of(RequiredConstraint.builder().build()))
+          .build()
+      )
+      .additionalProperties((ObjectJsonSchemaPropertyOutputAdditionalProperties) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ObjectJsonSchemaPropertyOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(

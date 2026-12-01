@@ -54,6 +54,11 @@ public class GetConvAiSettingsResponseModelValidator
             getConvAiSettingsResponseModel.getConversationEmbeddingRetentionDays().orElse(null)
           )
       )
+      .add(
+        new WorkspaceUserMemorySettingsValidator("userMemory")
+          .optional()
+          .validate(getConvAiSettingsResponseModel.getUserMemory().orElse(null))
+      )
       .aggregate();
   }
 }

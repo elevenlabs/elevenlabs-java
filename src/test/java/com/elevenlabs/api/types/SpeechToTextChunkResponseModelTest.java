@@ -71,6 +71,7 @@ class SpeechToTextChunkResponseModelTest {
           EditedTranscriptResponse.builder().text("test-value").build()
         )
       )
+      .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -134,6 +135,7 @@ class SpeechToTextChunkResponseModelTest {
           EditedTranscriptResponse.builder().text("test-value").build()
         )
       )
+      .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -198,6 +200,7 @@ class SpeechToTextChunkResponseModelTest {
           EditedTranscriptResponse.builder().text("test-value").build()
         )
       )
+      .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -249,6 +252,7 @@ class SpeechToTextChunkResponseModelTest {
           EditedTranscriptResponse.builder().text("test-value").build()
         )
       )
+      .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -301,6 +305,7 @@ class SpeechToTextChunkResponseModelTest {
           EditedTranscriptResponse.builder().text("test-value").build()
         )
       )
+      .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -364,6 +369,7 @@ class SpeechToTextChunkResponseModelTest {
           EditedTranscriptResponse.builder().text("test-value").build()
         )
       )
+      .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -428,6 +434,7 @@ class SpeechToTextChunkResponseModelTest {
           EditedTranscriptResponse.builder().text("test-value").build()
         )
       )
+      .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -482,6 +489,7 @@ class SpeechToTextChunkResponseModelTest {
           EditedTranscriptResponse.builder().text("test-value").build()
         )
       )
+      .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -537,6 +545,7 @@ class SpeechToTextChunkResponseModelTest {
           EditedTranscriptResponse.builder().text("test-value").build()
         )
       )
+      .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -600,6 +609,7 @@ class SpeechToTextChunkResponseModelTest {
           EditedTranscriptResponse.builder().text("test-value").build()
         )
       )
+      .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -664,6 +674,7 @@ class SpeechToTextChunkResponseModelTest {
           EditedTranscriptResponse.builder().text("test-value").build()
         )
       )
+      .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -723,6 +734,7 @@ class SpeechToTextChunkResponseModelTest {
         )
       )
       .audioDurationSecs(1d)
+      .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -783,6 +795,136 @@ class SpeechToTextChunkResponseModelTest {
       )
       .audioDurationSecs(1d)
       .editedTranscript((SpeechToTextChunkResponseModelEditedTranscript) null)
+      .speakerNames(java.util.Map.of("key", "test-value"))
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SpeechToTextChunkResponseModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_speakerNames() throws Exception {
+    SpeechToTextChunkResponseModel value = SpeechToTextChunkResponseModel.builder()
+      .languageCode("test-value")
+      .languageProbability(1d)
+      .text("test-value")
+      .words(
+        java.util.List.of(
+          SpeechToTextWordResponseModel.builder()
+            .text("test-value")
+            .type(SpeechToTextWordResponseModelType.WORD)
+            .logprob(1d)
+            .start(1d)
+            .end(1d)
+            .speakerId("test-value")
+            .characters(
+              java.util.List.of(
+                SpeechToTextCharacterResponseModel.builder().text("test-value").build()
+              )
+            )
+            .channelIndex(1)
+            .build()
+        )
+      )
+      .channelIndex(1)
+      .additionalFormats(
+        java.util.List.of(
+          java.util.Optional.of(
+            AdditionalFormatResponseModel.builder()
+              .requestedFormat("test-value")
+              .fileExtension("test-value")
+              .contentType("test-value")
+              .isBase64Encoded(true)
+              .content("test-value")
+              .build()
+          )
+        )
+      )
+      .transcriptionId("test-value")
+      .entities(
+        java.util.List.of(
+          DetectedEntity.builder()
+            .text("test-value")
+            .entityType("test-value")
+            .startChar(1)
+            .endChar(1)
+            .build()
+        )
+      )
+      .audioDurationSecs(1d)
+      .editedTranscript(
+        SpeechToTextChunkResponseModelEditedTranscript.transcript(
+          EditedTranscriptResponse.builder().text("test-value").build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SpeechToTextChunkResponseModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_speakerNames() throws Exception {
+    SpeechToTextChunkResponseModel value = SpeechToTextChunkResponseModel.builder()
+      .languageCode("test-value")
+      .languageProbability(1d)
+      .text("test-value")
+      .words(
+        java.util.List.of(
+          SpeechToTextWordResponseModel.builder()
+            .text("test-value")
+            .type(SpeechToTextWordResponseModelType.WORD)
+            .logprob(1d)
+            .start(1d)
+            .end(1d)
+            .speakerId("test-value")
+            .characters(
+              java.util.List.of(
+                SpeechToTextCharacterResponseModel.builder().text("test-value").build()
+              )
+            )
+            .channelIndex(1)
+            .build()
+        )
+      )
+      .channelIndex(1)
+      .additionalFormats(
+        java.util.List.of(
+          java.util.Optional.of(
+            AdditionalFormatResponseModel.builder()
+              .requestedFormat("test-value")
+              .fileExtension("test-value")
+              .contentType("test-value")
+              .isBase64Encoded(true)
+              .content("test-value")
+              .build()
+          )
+        )
+      )
+      .transcriptionId("test-value")
+      .entities(
+        java.util.List.of(
+          DetectedEntity.builder()
+            .text("test-value")
+            .entityType("test-value")
+            .startChar(1)
+            .endChar(1)
+            .build()
+        )
+      )
+      .audioDurationSecs(1d)
+      .editedTranscript(
+        SpeechToTextChunkResponseModelEditedTranscript.transcript(
+          EditedTranscriptResponse.builder().text("test-value").build()
+        )
+      )
+      .speakerNames((java.util.Map<String, String>) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextChunkResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(

@@ -9,6 +9,7 @@ import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.elevenlabs.api.types.ConvAiWebhooks;
 import com.elevenlabs.api.types.ConversationInitiationClientDataWebhook;
 import com.elevenlabs.api.types.LivekitStackType;
+import com.elevenlabs.api.types.WorkspaceUserMemorySettings;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -35,6 +36,7 @@ public final class PatchConvAiSettingsRequest {
   private final Optional<Integer> ragRetentionPeriodDays;
   private final Optional<Integer> conversationEmbeddingRetentionDays;
   private final Optional<LivekitStackType> defaultLivekitStack;
+  private final Optional<WorkspaceUserMemorySettings> userMemory;
   private final Map<String, Object> additionalProperties;
 
   private PatchConvAiSettingsRequest(Builder builder) {
@@ -44,6 +46,7 @@ public final class PatchConvAiSettingsRequest {
     this.ragRetentionPeriodDays = builder.ragRetentionPeriodDays;
     this.conversationEmbeddingRetentionDays = builder.conversationEmbeddingRetentionDays;
     this.defaultLivekitStack = builder.defaultLivekitStack;
+    this.userMemory = builder.userMemory;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -93,6 +96,14 @@ public final class PatchConvAiSettingsRequest {
     return defaultLivekitStack;
   }
 
+  /**
+   * @return Workspace-wide user memory policy, applied to the memory of every agent in it.
+   */
+  @JsonProperty("user_memory")
+  public Optional<WorkspaceUserMemorySettings> getUserMemory() {
+    return userMemory;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -112,7 +123,8 @@ public final class PatchConvAiSettingsRequest {
       Objects.equals(canUseMcpServers, that.canUseMcpServers) &&
       Objects.equals(ragRetentionPeriodDays, that.ragRetentionPeriodDays) &&
       Objects.equals(conversationEmbeddingRetentionDays, that.conversationEmbeddingRetentionDays) &&
-      Objects.equals(defaultLivekitStack, that.defaultLivekitStack)
+      Objects.equals(defaultLivekitStack, that.defaultLivekitStack) &&
+      Objects.equals(userMemory, that.userMemory)
     );
   }
 
@@ -124,7 +136,8 @@ public final class PatchConvAiSettingsRequest {
       this.canUseMcpServers,
       this.ragRetentionPeriodDays,
       this.conversationEmbeddingRetentionDays,
-      this.defaultLivekitStack
+      this.defaultLivekitStack,
+      this.userMemory
     );
   }
 
@@ -148,6 +161,7 @@ public final class PatchConvAiSettingsRequest {
     private Optional<Integer> ragRetentionPeriodDays = Optional.empty();
     private Optional<Integer> conversationEmbeddingRetentionDays = Optional.empty();
     private Optional<LivekitStackType> defaultLivekitStack = Optional.empty();
+    private Optional<WorkspaceUserMemorySettings> userMemory = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -161,6 +175,7 @@ public final class PatchConvAiSettingsRequest {
       ragRetentionPeriodDays(other.getRagRetentionPeriodDays());
       conversationEmbeddingRetentionDays(other.getConversationEmbeddingRetentionDays());
       defaultLivekitStack(other.getDefaultLivekitStack());
+      userMemory(other.getUserMemory());
       return this;
     }
 
@@ -252,6 +267,17 @@ public final class PatchConvAiSettingsRequest {
 
     public Builder defaultLivekitStack(LivekitStackType defaultLivekitStack) {
       this.defaultLivekitStack = Optional.ofNullable(defaultLivekitStack);
+      return this;
+    }
+
+    @JsonSetter(value = "user_memory", nulls = Nulls.SKIP)
+    public Builder userMemory(Optional<WorkspaceUserMemorySettings> userMemory) {
+      this.userMemory = userMemory;
+      return this;
+    }
+
+    public Builder userMemory(WorkspaceUserMemorySettings userMemory) {
+      this.userMemory = Optional.ofNullable(userMemory);
       return this;
     }
 

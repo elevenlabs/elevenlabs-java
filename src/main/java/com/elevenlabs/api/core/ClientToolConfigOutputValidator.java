@@ -52,6 +52,11 @@ public class ClientToolConfigOutputValidator
           .optional()
           .validate(clientToolConfigOutput.getResponseTimeoutSecs().orElse(null))
       )
+      .add(
+        new ObjectJsonSchemaPropertyOutputValidator("parameters")
+          .optional()
+          .validate(clientToolConfigOutput.getParameters().orElse(null))
+      )
       .aggregate();
   }
 }

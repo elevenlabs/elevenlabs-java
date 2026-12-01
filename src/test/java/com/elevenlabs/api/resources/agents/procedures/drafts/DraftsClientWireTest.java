@@ -13,9 +13,12 @@ import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.agents.procedures.drafts.requests.DeleteDraftsRequest;
 import com.elevenlabs.api.resources.agents.procedures.drafts.requests.GetDraftsRequest;
 import com.elevenlabs.api.resources.agents.procedures.drafts.requests.UpdateProcedureDraftRequestModel;
+import com.elevenlabs.api.types.AstNodeOutput;
+import com.elevenlabs.api.types.AstStringNodeOutput;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.ProcedureDraftResponseModel;
 import com.elevenlabs.api.types.ProcedureType;
+import com.elevenlabs.api.types.ProcedureVisibilityOutput;
 import com.elevenlabs.api.types.ValidationError;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.Comparator;
@@ -70,6 +73,15 @@ class DraftsClientWireTest {
               .type(ProcedureType.FREE_FORM)
               .trigger("test-value")
               .folderParentId("test-value")
+              .visibility(
+                ProcedureVisibilityOutput.builder()
+                  .expression(
+                    AstNodeOutput.stringLiteral(
+                      AstStringNodeOutput.builder().value("test-value").build()
+                    )
+                  )
+                  .build()
+              )
               .build()
           )
         )
@@ -91,6 +103,15 @@ class DraftsClientWireTest {
           .type(ProcedureType.FREE_FORM)
           .trigger("test-value")
           .folderParentId("test-value")
+          .visibility(
+            ProcedureVisibilityOutput.builder()
+              .expression(
+                AstNodeOutput.stringLiteral(
+                  AstStringNodeOutput.builder().value("test-value").build()
+                )
+              )
+              .build()
+          )
           .build()
       ),
       ObjectMappers.JSON_MAPPER.writeValueAsString(result)
@@ -145,6 +166,15 @@ class DraftsClientWireTest {
               .type(ProcedureType.FREE_FORM)
               .trigger("test-value")
               .folderParentId("test-value")
+              .visibility(
+                ProcedureVisibilityOutput.builder()
+                  .expression(
+                    AstNodeOutput.stringLiteral(
+                      AstStringNodeOutput.builder().value("test-value").build()
+                    )
+                  )
+                  .build()
+              )
               .build()
           )
         )
@@ -171,6 +201,15 @@ class DraftsClientWireTest {
           .type(ProcedureType.FREE_FORM)
           .trigger("test-value")
           .folderParentId("test-value")
+          .visibility(
+            ProcedureVisibilityOutput.builder()
+              .expression(
+                AstNodeOutput.stringLiteral(
+                  AstStringNodeOutput.builder().value("test-value").build()
+                )
+              )
+              .build()
+          )
           .build()
       ),
       ObjectMappers.JSON_MAPPER.writeValueAsString(result)

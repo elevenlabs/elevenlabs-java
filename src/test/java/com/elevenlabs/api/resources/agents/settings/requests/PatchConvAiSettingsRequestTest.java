@@ -12,6 +12,7 @@ import com.elevenlabs.api.types.ConversationInitiationClientDataWebhookRequestHe
 import com.elevenlabs.api.types.LivekitStackType;
 import com.elevenlabs.api.types.WebhookEventType;
 import com.elevenlabs.api.types.WebhookTranscriptFormat;
+import com.elevenlabs.api.types.WorkspaceUserMemorySettings;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -48,6 +49,7 @@ class PatchConvAiSettingsRequestTest {
       .ragRetentionPeriodDays(30)
       .conversationEmbeddingRetentionDays(365)
       .defaultLivekitStack(LivekitStackType.STANDARD)
+      .userMemory(WorkspaceUserMemorySettings.builder().retentionDays(3650).build())
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchConvAiSettingsRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -73,6 +75,7 @@ class PatchConvAiSettingsRequestTest {
       .ragRetentionPeriodDays(30)
       .conversationEmbeddingRetentionDays(365)
       .defaultLivekitStack(LivekitStackType.STANDARD)
+      .userMemory(WorkspaceUserMemorySettings.builder().retentionDays(3650).build())
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchConvAiSettingsRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -100,6 +103,7 @@ class PatchConvAiSettingsRequestTest {
       .ragRetentionPeriodDays(30)
       .conversationEmbeddingRetentionDays(365)
       .defaultLivekitStack(LivekitStackType.STANDARD)
+      .userMemory(WorkspaceUserMemorySettings.builder().retentionDays(3650).build())
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchConvAiSettingsRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -135,6 +139,7 @@ class PatchConvAiSettingsRequestTest {
       .ragRetentionPeriodDays(30)
       .conversationEmbeddingRetentionDays(365)
       .defaultLivekitStack(LivekitStackType.STANDARD)
+      .userMemory(WorkspaceUserMemorySettings.builder().retentionDays(3650).build())
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchConvAiSettingsRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -170,6 +175,7 @@ class PatchConvAiSettingsRequestTest {
       .canUseMcpServers(true)
       .conversationEmbeddingRetentionDays(365)
       .defaultLivekitStack(LivekitStackType.STANDARD)
+      .userMemory(WorkspaceUserMemorySettings.builder().retentionDays(3650).build())
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchConvAiSettingsRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -205,6 +211,7 @@ class PatchConvAiSettingsRequestTest {
       .canUseMcpServers(true)
       .ragRetentionPeriodDays(30)
       .defaultLivekitStack(LivekitStackType.STANDARD)
+      .userMemory(WorkspaceUserMemorySettings.builder().retentionDays(3650).build())
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchConvAiSettingsRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -241,6 +248,7 @@ class PatchConvAiSettingsRequestTest {
       .ragRetentionPeriodDays(30)
       .conversationEmbeddingRetentionDays((Integer) null)
       .defaultLivekitStack(LivekitStackType.STANDARD)
+      .userMemory(WorkspaceUserMemorySettings.builder().retentionDays(3650).build())
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchConvAiSettingsRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -276,6 +284,43 @@ class PatchConvAiSettingsRequestTest {
       .canUseMcpServers(true)
       .ragRetentionPeriodDays(30)
       .conversationEmbeddingRetentionDays(365)
+      .userMemory(WorkspaceUserMemorySettings.builder().retentionDays(3650).build())
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    PatchConvAiSettingsRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      PatchConvAiSettingsRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_userMemory() throws Exception {
+    PatchConvAiSettingsRequest value = PatchConvAiSettingsRequest.builder()
+      .conversationInitiationClientDataWebhook(
+        ConversationInitiationClientDataWebhook.builder()
+          .url("test-value")
+          .requestHeaders(
+            java.util.Map.of(
+              "key",
+              ConversationInitiationClientDataWebhookRequestHeadersValue.of("test-value")
+            )
+          )
+          .build()
+      )
+      .webhooks(
+        ConvAiWebhooks.builder()
+          .postCallWebhookId("test-value")
+          .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
+          .transcriptFormat(WebhookTranscriptFormat.JSON)
+          .excludeTranscript(true)
+          .sendAudio(true)
+          .build()
+      )
+      .canUseMcpServers(true)
+      .ragRetentionPeriodDays(30)
+      .conversationEmbeddingRetentionDays(365)
+      .defaultLivekitStack(LivekitStackType.STANDARD)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchConvAiSettingsRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(

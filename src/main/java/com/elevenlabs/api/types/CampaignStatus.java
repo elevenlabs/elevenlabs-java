@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class CampaignStatus {
 
+  public static final CampaignStatus DRAFT = new CampaignStatus(Value.DRAFT, "draft");
   public static final CampaignStatus ACTIVE = new CampaignStatus(Value.ACTIVE, "active");
   public static final CampaignStatus PAUSED = new CampaignStatus(Value.PAUSED, "paused");
   public static final CampaignStatus STOPPING = new CampaignStatus(Value.STOPPING, "stopping");
@@ -50,6 +51,8 @@ public final class CampaignStatus {
 
   public <T> T visit(Visitor<T> visitor) {
     switch (value) {
+      case DRAFT:
+        return visitor.visitDraft();
       case ACTIVE:
         return visitor.visitActive();
       case PAUSED:
@@ -76,6 +79,8 @@ public final class CampaignStatus {
       return null;
     }
     switch (value) {
+      case "draft":
+        return DRAFT;
       case "active":
         return ACTIVE;
       case "paused":
@@ -96,6 +101,7 @@ public final class CampaignStatus {
   }
 
   public enum Value {
+    DRAFT,
     ACTIVE,
     PAUSED,
     STOPPING,
@@ -107,6 +113,7 @@ public final class CampaignStatus {
   }
 
   public interface Visitor<T> {
+    T visitDraft();
     T visitActive();
     T visitPaused();
     T visitStopping();

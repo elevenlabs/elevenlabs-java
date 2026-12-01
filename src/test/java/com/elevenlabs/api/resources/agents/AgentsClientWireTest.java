@@ -38,6 +38,7 @@ import com.elevenlabs.api.types.GetTestSuiteInvocationResponseModel;
 import com.elevenlabs.api.types.GetWhatsAppAccountResponse;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.ProcedureRefResponseModel;
+import com.elevenlabs.api.types.ProcedureType;
 import com.elevenlabs.api.types.ProcedureVersionRef;
 import com.elevenlabs.api.types.RagDocumentIndexResponseModel;
 import com.elevenlabs.api.types.RagDocumentIndexUsage;
@@ -217,7 +218,10 @@ class AgentsClientWireTest {
               .procedures(
                 java.util.Map.of(
                   "key",
-                  ProcedureRefResponseModel.builder().procedureId("test-value").build()
+                  ProcedureRefResponseModel.builder()
+                    .procedureId("test-value")
+                    .type(ProcedureType.FREE_FORM)
+                    .build()
                 )
               )
               .defaultHoldAudioUrl("test-value")
@@ -283,7 +287,10 @@ class AgentsClientWireTest {
           .procedures(
             java.util.Map.of(
               "key",
-              ProcedureRefResponseModel.builder().procedureId("test-value").build()
+              ProcedureRefResponseModel.builder()
+                .procedureId("test-value")
+                .type(ProcedureType.FREE_FORM)
+                .build()
             )
           )
           .defaultHoldAudioUrl("test-value")
@@ -391,7 +398,10 @@ class AgentsClientWireTest {
               .procedures(
                 java.util.Map.of(
                   "key",
-                  ProcedureRefResponseModel.builder().procedureId("test-value").build()
+                  ProcedureRefResponseModel.builder()
+                    .procedureId("test-value")
+                    .type(ProcedureType.FREE_FORM)
+                    .build()
                 )
               )
               .defaultHoldAudioUrl("test-value")
@@ -469,7 +479,10 @@ class AgentsClientWireTest {
           .procedures(
             java.util.Map.of(
               "key",
-              ProcedureRefResponseModel.builder().procedureId("test-value").build()
+              ProcedureRefResponseModel.builder()
+                .procedureId("test-value")
+                .type(ProcedureType.FREE_FORM)
+                .build()
             )
           )
           .defaultHoldAudioUrl("test-value")

@@ -16,6 +16,7 @@ import com.elevenlabs.api.resources.reception.knowledgesources.KnowledgeSourcesC
 import com.elevenlabs.api.resources.reception.locations.LocationsClient;
 import com.elevenlabs.api.resources.reception.phonenumbers.PhoneNumbersClient;
 import com.elevenlabs.api.resources.reception.products.ProductsClient;
+import com.elevenlabs.api.resources.reception.pronunciationrules.PronunciationRulesClient;
 import com.elevenlabs.api.resources.reception.receptionists.ReceptionistsClient;
 import com.elevenlabs.api.resources.reception.services.ServicesClient;
 import com.elevenlabs.api.resources.reception.staff.StaffClient;
@@ -45,6 +46,7 @@ public class ReceptionClient {
   private final ServicesClient servicesClient;
   private final ProductsClient productsClient;
   private final StaffClient staffClient;
+  private final PronunciationRulesClient pronunciationRulesClient;
   private final HolidaysClient holidaysClient;
   private final LocationsClient locationsClient;
   private final BusinessProfileClient businessProfileClient;
@@ -79,6 +81,7 @@ public class ReceptionClient {
     this.servicesClient = new ServicesClient(httpClient, config, clientOptions);
     this.productsClient = new ProductsClient(httpClient, config, clientOptions);
     this.staffClient = new StaffClient(httpClient, config, clientOptions);
+    this.pronunciationRulesClient = new PronunciationRulesClient(httpClient, config, clientOptions);
     this.holidaysClient = new HolidaysClient(httpClient, config, clientOptions);
     this.locationsClient = new LocationsClient(httpClient, config, clientOptions);
     this.businessProfileClient = new BusinessProfileClient(httpClient, config, clientOptions);
@@ -122,6 +125,11 @@ public class ReceptionClient {
   /** Returns the nested StaffClient. */
   public StaffClient staff() {
     return this.staffClient;
+  }
+
+  /** Returns the nested PronunciationRulesClient. */
+  public PronunciationRulesClient pronunciationRules() {
+    return this.pronunciationRulesClient;
   }
 
   /** Returns the nested HolidaysClient. */

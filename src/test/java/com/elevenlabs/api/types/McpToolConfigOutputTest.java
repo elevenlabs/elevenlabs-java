@@ -63,6 +63,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -130,6 +137,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -197,6 +211,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -264,6 +285,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -331,6 +359,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -398,6 +433,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -455,6 +497,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -522,6 +571,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -589,6 +645,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -656,6 +719,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -771,6 +841,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .mcpInputSchema(java.util.Map.of())
@@ -838,6 +915,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -905,6 +989,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -973,6 +1064,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -1040,6 +1138,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
@@ -1102,6 +1207,13 @@ class McpToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)

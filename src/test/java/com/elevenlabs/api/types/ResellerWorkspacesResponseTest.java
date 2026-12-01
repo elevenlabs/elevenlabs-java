@@ -18,6 +18,7 @@ class ResellerWorkspacesResponseTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     ResellerWorkspacesResponse value = ResellerWorkspacesResponse.builder()
+      .total(1)
       .workspaces(
         java.util.List.of(
           ResellerWorkspaceSummary.builder()
@@ -35,7 +36,9 @@ class ResellerWorkspacesResponseTest {
             )
             .chargeCustomer(true)
             .hasPaymentIssue(true)
+            .ownerEmail("test-value")
             .onboardingCompletedAtUnix(1)
+            .metadata(java.util.Map.of("key", "test-value"))
             .build()
         )
       )
@@ -53,6 +56,7 @@ class ResellerWorkspacesResponseTest {
   @Test
   void roundTrips_omit_nextCursor() throws Exception {
     ResellerWorkspacesResponse value = ResellerWorkspacesResponse.builder()
+      .total(1)
       .workspaces(
         java.util.List.of(
           ResellerWorkspaceSummary.builder()
@@ -70,7 +74,9 @@ class ResellerWorkspacesResponseTest {
             )
             .chargeCustomer(true)
             .hasPaymentIssue(true)
+            .ownerEmail("test-value")
             .onboardingCompletedAtUnix(1)
+            .metadata(java.util.Map.of("key", "test-value"))
             .build()
         )
       )
@@ -87,6 +93,7 @@ class ResellerWorkspacesResponseTest {
   @Test
   void roundTrips_null_nextCursor() throws Exception {
     ResellerWorkspacesResponse value = ResellerWorkspacesResponse.builder()
+      .total(1)
       .workspaces(
         java.util.List.of(
           ResellerWorkspaceSummary.builder()
@@ -104,7 +111,9 @@ class ResellerWorkspacesResponseTest {
             )
             .chargeCustomer(true)
             .hasPaymentIssue(true)
+            .ownerEmail("test-value")
             .onboardingCompletedAtUnix(1)
+            .metadata(java.util.Map.of("key", "test-value"))
             .build()
         )
       )
@@ -122,6 +131,7 @@ class ResellerWorkspacesResponseTest {
   @Test
   void roundTrips_omit_hasMore() throws Exception {
     ResellerWorkspacesResponse value = ResellerWorkspacesResponse.builder()
+      .total(1)
       .workspaces(
         java.util.List.of(
           ResellerWorkspaceSummary.builder()
@@ -139,7 +149,9 @@ class ResellerWorkspacesResponseTest {
             )
             .chargeCustomer(true)
             .hasPaymentIssue(true)
+            .ownerEmail("test-value")
             .onboardingCompletedAtUnix(1)
+            .metadata(java.util.Map.of("key", "test-value"))
             .build()
         )
       )

@@ -15,7 +15,12 @@ import com.elevenlabs.api.resources.agents.procedures.requests.CompileProcedures
 import com.elevenlabs.api.resources.agents.procedures.requests.GetProceduresRequest;
 import com.elevenlabs.api.resources.agents.procedures.requests.ListProceduresRequest;
 import com.elevenlabs.api.resources.agents.procedures.requests.RemoveProceduresRequest;
+import com.elevenlabs.api.resources.agents.procedures.requests.UpdateProcedureVisibilityRequestModel;
 import com.elevenlabs.api.types.AgentWorkflowResponseModel;
+import com.elevenlabs.api.types.AstNodeInput;
+import com.elevenlabs.api.types.AstNodeOutput;
+import com.elevenlabs.api.types.AstStringNodeInput;
+import com.elevenlabs.api.types.AstStringNodeOutput;
 import com.elevenlabs.api.types.CompileProceduresResponseModel;
 import com.elevenlabs.api.types.CompileProceduresValidationErrorResponseModel;
 import com.elevenlabs.api.types.CreateProcedureRequestModel;
@@ -23,9 +28,12 @@ import com.elevenlabs.api.types.CreateProcedureResponseModel;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.ListProceduresResponseModel;
 import com.elevenlabs.api.types.ProcedureAtVersionResponseModel;
+import com.elevenlabs.api.types.ProcedureDraftResponseModel;
 import com.elevenlabs.api.types.ProcedureListItemResponseModel;
 import com.elevenlabs.api.types.ProcedureType;
 import com.elevenlabs.api.types.ProcedureValidationError;
+import com.elevenlabs.api.types.ProcedureVisibilityInput;
+import com.elevenlabs.api.types.ProcedureVisibilityOutput;
 import com.elevenlabs.api.types.ValidationError;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.Comparator;
@@ -78,6 +86,7 @@ class ProceduresClientWireTest {
                 java.util.List.of(
                   ProcedureListItemResponseModel.builder()
                     .procedureId("test-value")
+                    .type(ProcedureType.FREE_FORM)
                     .hasDraft(true)
                     .build()
                 )
@@ -100,6 +109,7 @@ class ProceduresClientWireTest {
             java.util.List.of(
               ProcedureListItemResponseModel.builder()
                 .procedureId("test-value")
+                .type(ProcedureType.FREE_FORM)
                 .hasDraft(true)
                 .build()
             )
@@ -171,6 +181,13 @@ class ProceduresClientWireTest {
         .type(ProcedureType.FREE_FORM)
         .trigger("test-value")
         .folderParentId("test-value")
+        .visibility(
+          ProcedureVisibilityInput.builder()
+            .expression(
+              AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+            )
+            .build()
+        )
         .build()
     );
     assertEquals(
@@ -196,6 +213,13 @@ class ProceduresClientWireTest {
           .type(ProcedureType.FREE_FORM)
           .trigger("test-value")
           .folderParentId("test-value")
+          .visibility(
+            ProcedureVisibilityInput.builder()
+              .expression(
+                AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+              )
+              .build()
+          )
           .build()
       ),
       recordedRequest.getBody().readUtf8()
@@ -231,6 +255,13 @@ class ProceduresClientWireTest {
           .type(ProcedureType.FREE_FORM)
           .trigger("test-value")
           .folderParentId("test-value")
+          .visibility(
+            ProcedureVisibilityInput.builder()
+              .expression(
+                AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+              )
+              .build()
+          )
           .build()
       )
     );
@@ -318,10 +349,19 @@ class ProceduresClientWireTest {
               .procedureId("test-value")
               .name("test-value")
               .content("test-value")
-              .versionId("test-value")
               .type(ProcedureType.FREE_FORM)
+              .versionId("test-value")
               .trigger("test-value")
               .folderParentId("test-value")
+              .visibility(
+                ProcedureVisibilityOutput.builder()
+                  .expression(
+                    AstNodeOutput.stringLiteral(
+                      AstStringNodeOutput.builder().value("test-value").build()
+                    )
+                  )
+                  .build()
+              )
               .build()
           )
         )
@@ -340,10 +380,19 @@ class ProceduresClientWireTest {
           .procedureId("test-value")
           .name("test-value")
           .content("test-value")
-          .versionId("test-value")
           .type(ProcedureType.FREE_FORM)
+          .versionId("test-value")
           .trigger("test-value")
           .folderParentId("test-value")
+          .visibility(
+            ProcedureVisibilityOutput.builder()
+              .expression(
+                AstNodeOutput.stringLiteral(
+                  AstStringNodeOutput.builder().value("test-value").build()
+                )
+              )
+              .build()
+          )
           .build()
       ),
       ObjectMappers.JSON_MAPPER.writeValueAsString(result)
@@ -446,6 +495,136 @@ class ProceduresClientWireTest {
         "test-value",
         "test-value",
         RemoveProceduresRequest.builder().build()
+      )
+    );
+    assertEquals(422, thrown.statusCode());
+  }
+
+  @Test
+  void updateVisibility_sendsExpectedRequest() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(200)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            ProcedureDraftResponseModel.builder()
+              .procedureId("test-value")
+              .name("test-value")
+              .content("test-value")
+              .type(ProcedureType.FREE_FORM)
+              .trigger("test-value")
+              .folderParentId("test-value")
+              .visibility(
+                ProcedureVisibilityOutput.builder()
+                  .expression(
+                    AstNodeOutput.stringLiteral(
+                      AstStringNodeOutput.builder().value("test-value").build()
+                    )
+                  )
+                  .build()
+              )
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    ProcedureDraftResponseModel result = client.updateVisibility(
+      "test-value",
+      "test-value",
+      "test-value",
+      UpdateProcedureVisibilityRequestModel.builder()
+        .visibility(
+          ProcedureVisibilityInput.builder()
+            .expression(
+              AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+            )
+            .build()
+        )
+        .build()
+    );
+    assertEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        ProcedureDraftResponseModel.builder()
+          .procedureId("test-value")
+          .name("test-value")
+          .content("test-value")
+          .type(ProcedureType.FREE_FORM)
+          .trigger("test-value")
+          .folderParentId("test-value")
+          .visibility(
+            ProcedureVisibilityOutput.builder()
+              .expression(
+                AstNodeOutput.stringLiteral(
+                  AstStringNodeOutput.builder().value("test-value").build()
+                )
+              )
+              .build()
+          )
+          .build()
+      ),
+      ObjectMappers.JSON_MAPPER.writeValueAsString(result)
+    );
+
+    RecordedRequest recordedRequest = server.takeRequest();
+    assertEquals("PATCH", recordedRequest.getMethod());
+    assertEquals(
+      true,
+      recordedRequest
+        .getPath()
+        .contains(
+          "/v1/convai/agents/test-value/branches/test-value/procedures/test-value/visibility"
+        )
+    );
+    assertJsonEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        UpdateProcedureVisibilityRequestModel.builder()
+          .visibility(
+            ProcedureVisibilityInput.builder()
+              .expression(
+                AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+              )
+              .build()
+          )
+          .build()
+      ),
+      recordedRequest.getBody().readUtf8()
+    );
+  }
+
+  @Test
+  void updateVisibility_throwsOnErrorResponse() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(422)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            HttpValidationError.builder()
+              .detail(
+                java.util.List.of(
+                  ValidationError.builder().msg("test-value").type("test-value").build()
+                )
+              )
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
+      client.updateVisibility(
+        "test-value",
+        "test-value",
+        "test-value",
+        UpdateProcedureVisibilityRequestModel.builder()
+          .visibility(
+            ProcedureVisibilityInput.builder()
+              .expression(
+                AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+              )
+              .build()
+          )
+          .build()
       )
     );
     assertEquals(422, thrown.statusCode());

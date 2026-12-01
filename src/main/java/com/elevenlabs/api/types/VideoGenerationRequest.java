@@ -3,7 +3,7 @@
  */
 package com.elevenlabs.api.types;
 
-import com.elevenlabs.api.core.OneOf7;
+import com.elevenlabs.api.core.OneOf8;
 import com.elevenlabs.api.core.OneOfJsonDeserializer;
 import com.elevenlabs.api.core.OneOfJsonSerializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -13,8 +13,9 @@ import java.util.Optional;
 @JsonSerialize(using = OneOfJsonSerializer.class)
 @JsonDeserialize(using = OneOfJsonDeserializer.class)
 public class VideoGenerationRequest
-  extends OneOf7<
+  extends OneOf8<
     CreatifyAuroraRequest,
+    CreatifyAurora2Request,
     Veo31Request,
     Veo31FastRequest,
     BytedanceSeedance2Request,
@@ -30,19 +31,21 @@ public class VideoGenerationRequest
     }
     switch (value.asText()) {
       case "bytedance-seedance-v2":
-        return 3;
-      case "bytedance-seedance-v2-fast":
         return 4;
-      case "bytedance-seedance-v2-mini":
+      case "bytedance-seedance-v2-fast":
         return 5;
-      case "bytedance-seedance-v2.5":
+      case "bytedance-seedance-v2-mini":
         return 6;
+      case "bytedance-seedance-v2.5":
+        return 7;
       case "creatify-aurora":
         return 0;
-      case "veo-3.1-fast-generate-001":
-        return 2;
-      case "veo-3.1-generate-001":
+      case "creatify-aurora-2":
         return 1;
+      case "veo-3.1-fast-generate-001":
+        return 3;
+      case "veo-3.1-generate-001":
+        return 2;
       default:
         return -1;
     }
@@ -57,7 +60,7 @@ public class VideoGenerationRequest
 
   private VideoGenerationRequest(int index, Object value) {
     super(index, value);
-    this.unknown = index < 0 || index >= 7;
+    this.unknown = index < 0 || index >= 8;
     this.unknownValue = unknown ? value : null;
   }
 
@@ -72,6 +75,7 @@ public class VideoGenerationRequest
     }
     return match(
       creatifyAurora -> visitor.visitCreatifyAurora(creatifyAurora),
+      creatifyAurora2 -> visitor.visitCreatifyAurora2(creatifyAurora2),
       veo3_1Generate001 -> visitor.visitVeo3_1Generate001(veo3_1Generate001),
       veo3_1FastGenerate001 -> visitor.visitVeo3_1FastGenerate001(veo3_1FastGenerate001),
       bytedanceSeedanceV2 -> visitor.visitBytedanceSeedanceV2(bytedanceSeedanceV2),
@@ -93,80 +97,92 @@ public class VideoGenerationRequest
     return Optional.ofNullable(getValue0());
   }
 
-  public static VideoGenerationRequest veo3_1Generate001(Veo31Request value) {
+  public static VideoGenerationRequest creatifyAurora2(CreatifyAurora2Request value) {
     return new VideoGenerationRequest(1, value);
   }
 
-  public boolean isVeo3_1Generate001() {
+  public boolean isCreatifyAurora2() {
     return getValue1() != null;
   }
 
-  public Optional<Veo31Request> getVeo3_1Generate001() {
+  public Optional<CreatifyAurora2Request> getCreatifyAurora2() {
     return Optional.ofNullable(getValue1());
   }
 
-  public static VideoGenerationRequest veo3_1FastGenerate001(Veo31FastRequest value) {
+  public static VideoGenerationRequest veo3_1Generate001(Veo31Request value) {
     return new VideoGenerationRequest(2, value);
   }
 
-  public boolean isVeo3_1FastGenerate001() {
+  public boolean isVeo3_1Generate001() {
     return getValue2() != null;
   }
 
-  public Optional<Veo31FastRequest> getVeo3_1FastGenerate001() {
+  public Optional<Veo31Request> getVeo3_1Generate001() {
     return Optional.ofNullable(getValue2());
   }
 
-  public static VideoGenerationRequest bytedanceSeedanceV2(BytedanceSeedance2Request value) {
+  public static VideoGenerationRequest veo3_1FastGenerate001(Veo31FastRequest value) {
     return new VideoGenerationRequest(3, value);
   }
 
-  public boolean isBytedanceSeedanceV2() {
+  public boolean isVeo3_1FastGenerate001() {
     return getValue3() != null;
   }
 
-  public Optional<BytedanceSeedance2Request> getBytedanceSeedanceV2() {
+  public Optional<Veo31FastRequest> getVeo3_1FastGenerate001() {
     return Optional.ofNullable(getValue3());
+  }
+
+  public static VideoGenerationRequest bytedanceSeedanceV2(BytedanceSeedance2Request value) {
+    return new VideoGenerationRequest(4, value);
+  }
+
+  public boolean isBytedanceSeedanceV2() {
+    return getValue4() != null;
+  }
+
+  public Optional<BytedanceSeedance2Request> getBytedanceSeedanceV2() {
+    return Optional.ofNullable(getValue4());
   }
 
   public static VideoGenerationRequest bytedanceSeedanceV2Fast(
     BytedanceSeedance2FastRequest value
   ) {
-    return new VideoGenerationRequest(4, value);
+    return new VideoGenerationRequest(5, value);
   }
 
   public boolean isBytedanceSeedanceV2Fast() {
-    return getValue4() != null;
+    return getValue5() != null;
   }
 
   public Optional<BytedanceSeedance2FastRequest> getBytedanceSeedanceV2Fast() {
-    return Optional.ofNullable(getValue4());
+    return Optional.ofNullable(getValue5());
   }
 
   public static VideoGenerationRequest bytedanceSeedanceV2Mini(
     BytedanceSeedance2MiniRequest value
   ) {
-    return new VideoGenerationRequest(5, value);
-  }
-
-  public boolean isBytedanceSeedanceV2Mini() {
-    return getValue5() != null;
-  }
-
-  public Optional<BytedanceSeedance2MiniRequest> getBytedanceSeedanceV2Mini() {
-    return Optional.ofNullable(getValue5());
-  }
-
-  public static VideoGenerationRequest bytedanceSeedanceV2_5(BytedanceSeedance25Request value) {
     return new VideoGenerationRequest(6, value);
   }
 
-  public boolean isBytedanceSeedanceV2_5() {
+  public boolean isBytedanceSeedanceV2Mini() {
     return getValue6() != null;
   }
 
-  public Optional<BytedanceSeedance25Request> getBytedanceSeedanceV2_5() {
+  public Optional<BytedanceSeedance2MiniRequest> getBytedanceSeedanceV2Mini() {
     return Optional.ofNullable(getValue6());
+  }
+
+  public static VideoGenerationRequest bytedanceSeedanceV2_5(BytedanceSeedance25Request value) {
+    return new VideoGenerationRequest(7, value);
+  }
+
+  public boolean isBytedanceSeedanceV2_5() {
+    return getValue7() != null;
+  }
+
+  public Optional<BytedanceSeedance25Request> getBytedanceSeedanceV2_5() {
+    return Optional.ofNullable(getValue7());
   }
 
   public boolean _isUnknown() {
@@ -179,6 +195,8 @@ public class VideoGenerationRequest
 
   public interface Visitor<T> {
     T visitCreatifyAurora(CreatifyAuroraRequest creatifyAurora);
+
+    T visitCreatifyAurora2(CreatifyAurora2Request creatifyAurora2);
 
     T visitVeo3_1Generate001(Veo31Request veo3_1Generate001);
 

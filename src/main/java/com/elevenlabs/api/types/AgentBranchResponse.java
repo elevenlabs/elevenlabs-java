@@ -106,7 +106,7 @@ public final class AgentBranchResponse {
   }
 
   /**
-   * @return Set while the branch is kept in sync with another branch (Main today), pulling in its new versions automatically. Null when it is not synced.
+   * @return Set while the branch is kept in sync with another branch: automatically (<code>auto_rebase</code>), or with a chosen branch other than main. Null otherwise.
    */
   @JsonProperty("sync_status")
   public Optional<BranchSyncStatus> getSyncStatus() {

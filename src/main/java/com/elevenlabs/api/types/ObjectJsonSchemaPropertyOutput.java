@@ -33,7 +33,8 @@ public final class ObjectJsonSchemaPropertyOutput {
   private final Optional<List<String>> required;
   private final Optional<Map<String, ObjectJsonSchemaPropertyOutputPropertiesValue>> properties;
   private final Optional<RequiredConstraints> requiredConstraints;
-  private final Map<String, Object> additionalProperties;
+  private final Optional<ObjectJsonSchemaPropertyOutputAdditionalProperties> additionalProperties;
+  private final Map<String, Object> additionalData;
 
   private ObjectJsonSchemaPropertyOutput(Builder builder) {
     this.description = builder.description;
@@ -45,6 +46,7 @@ public final class ObjectJsonSchemaPropertyOutput {
     this.properties = builder.properties;
     this.requiredConstraints = builder.requiredConstraints;
     this.additionalProperties = builder.additionalProperties;
+    this.additionalData = builder.additionalData;
   }
 
   @JsonProperty("description")
@@ -102,9 +104,23 @@ public final class ObjectJsonSchemaPropertyOutput {
     return requiredConstraints;
   }
 
+  /**
+   * @return Makes the object a map: the LLM may add keys beyond <code>properties</code>, and each of their values follows this schema, which the LLM must fill. Only for an LLM-provided nested object; ignored on a tool's top-level schema.
+   */
+  @JsonIgnore
+  public Optional<ObjectJsonSchemaPropertyOutputAdditionalProperties> getAdditionalProperties() {
+    return additionalProperties == null ? Optional.empty() : additionalProperties;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("additional_properties")
+  private Optional<ObjectJsonSchemaPropertyOutputAdditionalProperties> _getAdditionalProperties() {
+    return additionalProperties;
+  }
+
   @JsonAnyGetter
-  public Map<String, Object> getAdditionalProperties() {
-    return this.additionalProperties;
+  public Map<String, Object> getAdditionalData() {
+    return this.additionalData;
   }
 
   @java.lang.Override
@@ -120,7 +136,8 @@ public final class ObjectJsonSchemaPropertyOutput {
       Objects.equals(type, that.type) &&
       Objects.equals(required, that.required) &&
       Objects.equals(properties, that.properties) &&
-      Objects.equals(requiredConstraints, that.requiredConstraints)
+      Objects.equals(requiredConstraints, that.requiredConstraints) &&
+      Objects.equals(additionalProperties, that.additionalProperties)
     );
   }
 
@@ -134,7 +151,8 @@ public final class ObjectJsonSchemaPropertyOutput {
       this.type,
       this.required,
       this.properties,
-      this.requiredConstraints
+      this.requiredConstraints,
+      this.additionalProperties
     );
   }
 
@@ -159,9 +177,11 @@ public final class ObjectJsonSchemaPropertyOutput {
     private Optional<Map<String, ObjectJsonSchemaPropertyOutputPropertiesValue>> properties =
       Optional.empty();
     private Optional<RequiredConstraints> requiredConstraints = Optional.empty();
+    private Optional<ObjectJsonSchemaPropertyOutputAdditionalProperties> additionalProperties =
+      Optional.empty();
 
     @JsonAnySetter
-    private Map<String, Object> additionalProperties = new HashMap<>();
+    private Map<String, Object> additionalData = new HashMap<>();
 
     private Builder() {}
 
@@ -174,6 +194,7 @@ public final class ObjectJsonSchemaPropertyOutput {
       required(other.getRequired());
       properties(other.getProperties());
       requiredConstraints(other.getRequiredConstraints());
+      additionalProperties(other.getAdditionalProperties());
       return this;
     }
 
@@ -280,17 +301,45 @@ public final class ObjectJsonSchemaPropertyOutput {
       return this;
     }
 
+    @JsonSetter(value = "additional_properties", nulls = Nulls.SKIP)
+    public Builder additionalProperties(
+      Optional<ObjectJsonSchemaPropertyOutputAdditionalProperties> additionalProperties
+    ) {
+      this.additionalProperties = additionalProperties;
+      return this;
+    }
+
+    public Builder additionalProperties(
+      ObjectJsonSchemaPropertyOutputAdditionalProperties additionalProperties
+    ) {
+      this.additionalProperties = Optional.ofNullable(additionalProperties);
+      return this;
+    }
+
+    public Builder additionalProperties(
+      Nullable<ObjectJsonSchemaPropertyOutputAdditionalProperties> additionalProperties
+    ) {
+      if (additionalProperties.isNull()) {
+        this.additionalProperties = null;
+      } else if (additionalProperties.isEmpty()) {
+        this.additionalProperties = Optional.empty();
+      } else {
+        this.additionalProperties = Optional.of(additionalProperties.get());
+      }
+      return this;
+    }
+
     public ObjectJsonSchemaPropertyOutput build() {
       return new ObjectJsonSchemaPropertyOutput(this);
     }
 
     public Builder additionalProperty(String key, Object value) {
-      this.additionalProperties.put(key, value);
+      this.additionalData.put(key, value);
       return this;
     }
 
     public Builder additionalProperties(Map<String, Object> additionalProperties) {
-      this.additionalProperties.putAll(additionalProperties);
+      this.additionalData.putAll(additionalProperties);
       return this;
     }
   }

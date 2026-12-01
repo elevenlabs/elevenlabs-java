@@ -25,10 +25,14 @@ import java.util.Optional;
 public final class TextToDialogueClientMessageVoiceSettings {
 
   private final Optional<Double> stability;
+  private final Optional<Double> similarity;
+  private final Optional<Double> cloneStrength;
   private final Map<String, Object> additionalProperties;
 
   private TextToDialogueClientMessageVoiceSettings(Builder builder) {
     this.stability = builder.stability;
+    this.similarity = builder.similarity;
+    this.cloneStrength = builder.cloneStrength;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -38,6 +42,22 @@ public final class TextToDialogueClientMessageVoiceSettings {
   @JsonProperty("stability")
   public Optional<Double> getStability() {
     return stability;
+  }
+
+  /**
+   * @return Determines how strongly the model is guided while generating. Higher values make the model adhere more closely to the voice, at the cost of variation. Not supported by every model.
+   */
+  @JsonProperty("similarity")
+  public Optional<Double> getSimilarity() {
+    return similarity;
+  }
+
+  /**
+   * @return Controls how closely the output matches your professional voice clone samples (0–1). Lower values sound more versatile, while higher values preserve more of the original voice characteristics. We recommend 0 for most use cases, but if you do run into issues 0.5 could be a good fallback. Applies only to professional voice clones fine-tuned for the selected v4 model.
+   */
+  @JsonProperty("clone_strength")
+  public Optional<Double> getCloneStrength() {
+    return cloneStrength;
   }
 
   @JsonAnyGetter
@@ -51,12 +71,16 @@ public final class TextToDialogueClientMessageVoiceSettings {
     if (!(other instanceof TextToDialogueClientMessageVoiceSettings)) return false;
     TextToDialogueClientMessageVoiceSettings that =
       (TextToDialogueClientMessageVoiceSettings) other;
-    return Objects.equals(stability, that.stability);
+    return (
+      Objects.equals(stability, that.stability) &&
+      Objects.equals(similarity, that.similarity) &&
+      Objects.equals(cloneStrength, that.cloneStrength)
+    );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.stability);
+    return Objects.hash(this.stability, this.similarity, this.cloneStrength);
   }
 
   @java.lang.Override
@@ -72,6 +96,8 @@ public final class TextToDialogueClientMessageVoiceSettings {
   public static final class Builder {
 
     private Optional<Double> stability = Optional.empty();
+    private Optional<Double> similarity = Optional.empty();
+    private Optional<Double> cloneStrength = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -80,6 +106,8 @@ public final class TextToDialogueClientMessageVoiceSettings {
 
     public Builder from(TextToDialogueClientMessageVoiceSettings other) {
       stability(other.getStability());
+      similarity(other.getSimilarity());
+      cloneStrength(other.getCloneStrength());
       return this;
     }
 
@@ -91,6 +119,28 @@ public final class TextToDialogueClientMessageVoiceSettings {
 
     public Builder stability(Double stability) {
       this.stability = Optional.ofNullable(stability);
+      return this;
+    }
+
+    @JsonSetter(value = "similarity", nulls = Nulls.SKIP)
+    public Builder similarity(Optional<Double> similarity) {
+      this.similarity = similarity;
+      return this;
+    }
+
+    public Builder similarity(Double similarity) {
+      this.similarity = Optional.ofNullable(similarity);
+      return this;
+    }
+
+    @JsonSetter(value = "clone_strength", nulls = Nulls.SKIP)
+    public Builder cloneStrength(Optional<Double> cloneStrength) {
+      this.cloneStrength = cloneStrength;
+      return this;
+    }
+
+    public Builder cloneStrength(Double cloneStrength) {
+      this.cloneStrength = Optional.ofNullable(cloneStrength);
       return this;
     }
 

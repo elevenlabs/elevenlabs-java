@@ -246,6 +246,10 @@ public class SecretsClient {
         requestParameters.getDependencyLimit().orElse(null)
       )
       .setOptionalQueryParameter("search", requestParameters.getSearch().orElse(null))
+      .setOptionalQueryParameter(
+        "include_dependencies",
+        requestParameters.getIncludeDependencies().orElse(null)
+      )
       .setOptionalQueryParameter("cursor", requestParameters.getCursor().orElse(null))
       .build();
   }

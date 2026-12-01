@@ -23,6 +23,13 @@ class CreateProcedureRequestModelTest {
       .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityInput.builder()
+          .expression(
+            AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     CreateProcedureRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -39,6 +46,13 @@ class CreateProcedureRequestModelTest {
       .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityInput.builder()
+          .expression(
+            AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     CreateProcedureRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -55,6 +69,13 @@ class CreateProcedureRequestModelTest {
       .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityInput.builder()
+          .expression(
+            AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     CreateProcedureRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -71,6 +92,13 @@ class CreateProcedureRequestModelTest {
       .content("test-value")
       .trigger("test-value")
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityInput.builder()
+          .expression(
+            AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     CreateProcedureRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -87,6 +115,13 @@ class CreateProcedureRequestModelTest {
       .content("test-value")
       .type(ProcedureType.FREE_FORM)
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityInput.builder()
+          .expression(
+            AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     CreateProcedureRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -104,6 +139,13 @@ class CreateProcedureRequestModelTest {
       .type(ProcedureType.FREE_FORM)
       .trigger((String) null)
       .folderParentId("test-value")
+      .visibility(
+        ProcedureVisibilityInput.builder()
+          .expression(
+            AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     CreateProcedureRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -120,6 +162,13 @@ class CreateProcedureRequestModelTest {
       .content("test-value")
       .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
+      .visibility(
+        ProcedureVisibilityInput.builder()
+          .expression(
+            AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+          )
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     CreateProcedureRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -137,6 +186,48 @@ class CreateProcedureRequestModelTest {
       .type(ProcedureType.FREE_FORM)
       .trigger("test-value")
       .folderParentId((String) null)
+      .visibility(
+        ProcedureVisibilityInput.builder()
+          .expression(
+            AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+          )
+          .build()
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    CreateProcedureRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      CreateProcedureRequestModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_visibility() throws Exception {
+    CreateProcedureRequestModel value = CreateProcedureRequestModel.builder()
+      .name("test-value")
+      .content("test-value")
+      .type(ProcedureType.FREE_FORM)
+      .trigger("test-value")
+      .folderParentId("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    CreateProcedureRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      CreateProcedureRequestModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_visibility() throws Exception {
+    CreateProcedureRequestModel value = CreateProcedureRequestModel.builder()
+      .name("test-value")
+      .content("test-value")
+      .type(ProcedureType.FREE_FORM)
+      .trigger("test-value")
+      .folderParentId("test-value")
+      .visibility((ProcedureVisibilityInput) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     CreateProcedureRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(

@@ -51,6 +51,11 @@ public class McpToolConfigOutputValidator extends AbstractModelValidator<McpTool
           .optional()
           .validate(mcpToolConfigOutput.getResponseTimeoutSecs().orElse(null))
       )
+      .add(
+        new ObjectJsonSchemaPropertyOutputValidator("parameters")
+          .optional()
+          .validate(mcpToolConfigOutput.getParameters().orElse(null))
+      )
       .aggregate();
   }
 }

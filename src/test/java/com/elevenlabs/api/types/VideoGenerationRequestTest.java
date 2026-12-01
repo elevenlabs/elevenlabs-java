@@ -44,6 +44,32 @@ class VideoGenerationRequestTest {
   }
 
   @Test
+  void roundTrips_branch_creatifyAurora2() throws Exception {
+    VideoGenerationRequest value = VideoGenerationRequest.creatifyAurora2(
+      CreatifyAurora2Request.builder()
+        .image(
+          ImageReference.generation(
+            GenerationReference.builder().generationId("test-value").build()
+          )
+        )
+        .audio(
+          AudioReference.generation(
+            GenerationReference.builder().generationId("test-value").build()
+          )
+        )
+        .webhook(WebhookTarget.all(WebhookTargetAll.builder().build()))
+        .resolution(CreatifyAurora2RequestResolution._480_P)
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    VideoGenerationRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      VideoGenerationRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
   void roundTrips_branch_veo3_1Generate001() throws Exception {
     VideoGenerationRequest value = VideoGenerationRequest.veo3_1Generate001(
       Veo31Request.builder()

@@ -35,7 +35,9 @@ public final class ProvisionResellerWorkspaceResponse {
   private final Optional<ResellerWorkspaceSubscription> subscription;
   private final Optional<Boolean> chargeCustomer;
   private final Optional<Boolean> hasPaymentIssue;
+  private final Optional<String> ownerEmail;
   private final Optional<Integer> onboardingCompletedAtUnix;
+  private final Optional<Map<String, String>> metadata;
   private final Optional<List<TeamInviteResult>> memberResults;
   private final Map<String, Object> additionalProperties;
 
@@ -49,7 +51,9 @@ public final class ProvisionResellerWorkspaceResponse {
     this.subscription = builder.subscription;
     this.chargeCustomer = builder.chargeCustomer;
     this.hasPaymentIssue = builder.hasPaymentIssue;
+    this.ownerEmail = builder.ownerEmail;
     this.onboardingCompletedAtUnix = builder.onboardingCompletedAtUnix;
+    this.metadata = builder.metadata;
     this.memberResults = builder.memberResults;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -110,6 +114,20 @@ public final class ProvisionResellerWorkspaceResponse {
   }
 
   /**
+   * @return The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.
+   */
+  @JsonIgnore
+  public Optional<String> getOwnerEmail() {
+    return ownerEmail == null ? Optional.empty() : ownerEmail;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("owner_email")
+  private Optional<String> _getOwnerEmail() {
+    return ownerEmail;
+  }
+
+  /**
    * @return When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.
    */
   @JsonIgnore
@@ -121,6 +139,14 @@ public final class ProvisionResellerWorkspaceResponse {
   @JsonProperty("onboarding_completed_at_unix")
   private Optional<Integer> _getOnboardingCompletedAtUnix() {
     return onboardingCompletedAtUnix;
+  }
+
+  /**
+   * @return Your own key-value pairs for the workspace.
+   */
+  @JsonProperty("metadata")
+  public Optional<Map<String, String>> getMetadata() {
+    return metadata;
   }
 
   @JsonProperty("member_results")
@@ -148,7 +174,9 @@ public final class ProvisionResellerWorkspaceResponse {
       Objects.equals(subscription, that.subscription) &&
       Objects.equals(chargeCustomer, that.chargeCustomer) &&
       Objects.equals(hasPaymentIssue, that.hasPaymentIssue) &&
+      Objects.equals(ownerEmail, that.ownerEmail) &&
       Objects.equals(onboardingCompletedAtUnix, that.onboardingCompletedAtUnix) &&
+      Objects.equals(metadata, that.metadata) &&
       Objects.equals(memberResults, that.memberResults)
     );
   }
@@ -165,7 +193,9 @@ public final class ProvisionResellerWorkspaceResponse {
       this.subscription,
       this.chargeCustomer,
       this.hasPaymentIssue,
+      this.ownerEmail,
       this.onboardingCompletedAtUnix,
+      this.metadata,
       this.memberResults
     );
   }
@@ -222,11 +252,21 @@ public final class ProvisionResellerWorkspaceResponse {
 
     _FinalStage hasPaymentIssue(Boolean hasPaymentIssue);
 
+    _FinalStage ownerEmail(Optional<String> ownerEmail);
+
+    _FinalStage ownerEmail(String ownerEmail);
+
+    _FinalStage ownerEmail(Nullable<String> ownerEmail);
+
     _FinalStage onboardingCompletedAtUnix(Optional<Integer> onboardingCompletedAtUnix);
 
     _FinalStage onboardingCompletedAtUnix(Integer onboardingCompletedAtUnix);
 
     _FinalStage onboardingCompletedAtUnix(Nullable<Integer> onboardingCompletedAtUnix);
+
+    _FinalStage metadata(Optional<Map<String, String>> metadata);
+
+    _FinalStage metadata(Map<String, String> metadata);
 
     _FinalStage memberResults(Optional<List<TeamInviteResult>> memberResults);
 
@@ -252,7 +292,9 @@ public final class ProvisionResellerWorkspaceResponse {
     private Optional<ResellerWorkspaceSubscription> subscription = Optional.empty();
     private Optional<Boolean> chargeCustomer = Optional.empty();
     private Optional<Boolean> hasPaymentIssue = Optional.empty();
+    private Optional<String> ownerEmail = Optional.empty();
     private Optional<Integer> onboardingCompletedAtUnix = Optional.empty();
+    private Optional<Map<String, String>> metadata = Optional.empty();
     private Optional<List<TeamInviteResult>> memberResults = Optional.empty();
 
     @JsonAnySetter
@@ -270,7 +312,9 @@ public final class ProvisionResellerWorkspaceResponse {
       subscription(other.getSubscription());
       chargeCustomer(other.getChargeCustomer());
       hasPaymentIssue(other.getHasPaymentIssue());
+      ownerEmail(other.getOwnerEmail());
       onboardingCompletedAtUnix(other.getOnboardingCompletedAtUnix());
+      metadata(other.getMetadata());
       memberResults(other.getMemberResults());
       return this;
     }
@@ -357,6 +401,31 @@ public final class ProvisionResellerWorkspaceResponse {
     }
 
     @java.lang.Override
+    @JsonSetter(value = "owner_email", nulls = Nulls.SKIP)
+    public _FinalStage ownerEmail(Optional<String> ownerEmail) {
+      this.ownerEmail = ownerEmail;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage ownerEmail(String ownerEmail) {
+      this.ownerEmail = Optional.ofNullable(ownerEmail);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage ownerEmail(Nullable<String> ownerEmail) {
+      if (ownerEmail.isNull()) {
+        this.ownerEmail = null;
+      } else if (ownerEmail.isEmpty()) {
+        this.ownerEmail = Optional.empty();
+      } else {
+        this.ownerEmail = Optional.of(ownerEmail.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
     @JsonSetter(value = "onboarding_completed_at_unix", nulls = Nulls.SKIP)
     public _FinalStage onboardingCompletedAtUnix(Optional<Integer> onboardingCompletedAtUnix) {
       this.onboardingCompletedAtUnix = onboardingCompletedAtUnix;
@@ -378,6 +447,19 @@ public final class ProvisionResellerWorkspaceResponse {
       } else {
         this.onboardingCompletedAtUnix = Optional.of(onboardingCompletedAtUnix.get());
       }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "metadata", nulls = Nulls.SKIP)
+    public _FinalStage metadata(Optional<Map<String, String>> metadata) {
+      this.metadata = metadata;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage metadata(Map<String, String> metadata) {
+      this.metadata = Optional.ofNullable(metadata);
       return this;
     }
 

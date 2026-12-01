@@ -27,6 +27,7 @@ public final class ConversationConfigInput {
 
   private final Optional<Boolean> textOnly;
   private final Optional<Integer> maxDurationSeconds;
+  private final Optional<Integer> maxDurationWarningSeconds;
   private final Optional<List<ClientEvent>> clientEvents;
   private final Optional<FileInputConfig> fileInput;
   private final Optional<Boolean> monitoringEnabled;
@@ -39,6 +40,7 @@ public final class ConversationConfigInput {
   private ConversationConfigInput(Builder builder) {
     this.textOnly = builder.textOnly;
     this.maxDurationSeconds = builder.maxDurationSeconds;
+    this.maxDurationWarningSeconds = builder.maxDurationWarningSeconds;
     this.clientEvents = builder.clientEvents;
     this.fileInput = builder.fileInput;
     this.monitoringEnabled = builder.monitoringEnabled;
@@ -63,6 +65,20 @@ public final class ConversationConfigInput {
   @JsonProperty("max_duration_seconds")
   public Optional<Integer> getMaxDurationSeconds() {
     return maxDurationSeconds;
+  }
+
+  /**
+   * @return How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.
+   */
+  @JsonIgnore
+  public Optional<Integer> getMaxDurationWarningSeconds() {
+    return maxDurationWarningSeconds == null ? Optional.empty() : maxDurationWarningSeconds;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("max_duration_warning_seconds")
+  private Optional<Integer> _getMaxDurationWarningSeconds() {
+    return maxDurationWarningSeconds;
   }
 
   /**
@@ -134,6 +150,7 @@ public final class ConversationConfigInput {
     return (
       Objects.equals(textOnly, that.textOnly) &&
       Objects.equals(maxDurationSeconds, that.maxDurationSeconds) &&
+      Objects.equals(maxDurationWarningSeconds, that.maxDurationWarningSeconds) &&
       Objects.equals(clientEvents, that.clientEvents) &&
       Objects.equals(fileInput, that.fileInput) &&
       Objects.equals(monitoringEnabled, that.monitoringEnabled) &&
@@ -149,6 +166,7 @@ public final class ConversationConfigInput {
     return Objects.hash(
       this.textOnly,
       this.maxDurationSeconds,
+      this.maxDurationWarningSeconds,
       this.clientEvents,
       this.fileInput,
       this.monitoringEnabled,
@@ -173,6 +191,7 @@ public final class ConversationConfigInput {
 
     private Optional<Boolean> textOnly = Optional.empty();
     private Optional<Integer> maxDurationSeconds = Optional.empty();
+    private Optional<Integer> maxDurationWarningSeconds = Optional.empty();
     private Optional<List<ClientEvent>> clientEvents = Optional.empty();
     private Optional<FileInputConfig> fileInput = Optional.empty();
     private Optional<Boolean> monitoringEnabled = Optional.empty();
@@ -189,6 +208,7 @@ public final class ConversationConfigInput {
     public Builder from(ConversationConfigInput other) {
       textOnly(other.getTextOnly());
       maxDurationSeconds(other.getMaxDurationSeconds());
+      maxDurationWarningSeconds(other.getMaxDurationWarningSeconds());
       clientEvents(other.getClientEvents());
       fileInput(other.getFileInput());
       monitoringEnabled(other.getMonitoringEnabled());
@@ -218,6 +238,28 @@ public final class ConversationConfigInput {
 
     public Builder maxDurationSeconds(Integer maxDurationSeconds) {
       this.maxDurationSeconds = Optional.ofNullable(maxDurationSeconds);
+      return this;
+    }
+
+    @JsonSetter(value = "max_duration_warning_seconds", nulls = Nulls.SKIP)
+    public Builder maxDurationWarningSeconds(Optional<Integer> maxDurationWarningSeconds) {
+      this.maxDurationWarningSeconds = maxDurationWarningSeconds;
+      return this;
+    }
+
+    public Builder maxDurationWarningSeconds(Integer maxDurationWarningSeconds) {
+      this.maxDurationWarningSeconds = Optional.ofNullable(maxDurationWarningSeconds);
+      return this;
+    }
+
+    public Builder maxDurationWarningSeconds(Nullable<Integer> maxDurationWarningSeconds) {
+      if (maxDurationWarningSeconds.isNull()) {
+        this.maxDurationWarningSeconds = null;
+      } else if (maxDurationWarningSeconds.isEmpty()) {
+        this.maxDurationWarningSeconds = Optional.empty();
+      } else {
+        this.maxDurationWarningSeconds = Optional.of(maxDurationWarningSeconds.get());
+      }
       return this;
     }
 

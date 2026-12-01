@@ -12,6 +12,10 @@ public final class ExternalSyncProvider {
     Value.GOOGLE_DRIVE,
     "google_drive"
   );
+  public static final ExternalSyncProvider SHAREPOINT = new ExternalSyncProvider(
+    Value.SHAREPOINT,
+    "sharepoint"
+  );
 
   private final Value value;
 
@@ -50,6 +54,8 @@ public final class ExternalSyncProvider {
     switch (value) {
       case GOOGLE_DRIVE:
         return visitor.visitGoogleDrive();
+      case SHAREPOINT:
+        return visitor.visitSharepoint();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -64,6 +70,8 @@ public final class ExternalSyncProvider {
     switch (value) {
       case "google_drive":
         return GOOGLE_DRIVE;
+      case "sharepoint":
+        return SHAREPOINT;
       default:
         return new ExternalSyncProvider(Value.UNKNOWN, value);
     }
@@ -71,11 +79,13 @@ public final class ExternalSyncProvider {
 
   public enum Value {
     GOOGLE_DRIVE,
+    SHAREPOINT,
     UNKNOWN,
   }
 
   public interface Visitor<T> {
     T visitGoogleDrive();
+    T visitSharepoint();
     T visitUnknown(String unknownType);
   }
 }

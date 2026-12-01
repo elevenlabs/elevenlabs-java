@@ -50,7 +50,7 @@ public class QueryArrayJsonSchemaPropertyOutputItemsValidator
 
         @Override
         public Violation[] visit(ObjectJsonSchemaPropertyOutput o) {
-          return new Violation[0];
+          return new ObjectJsonSchemaPropertyOutputValidator().optional().validate(o);
         }
 
         @Override

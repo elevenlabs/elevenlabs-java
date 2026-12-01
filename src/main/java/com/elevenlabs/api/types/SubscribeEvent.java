@@ -43,40 +43,42 @@ public final class SubscribeEvent {
     } else if (this.type == 2) {
       return visitor.visit((ContextUsage) this.value);
     } else if (this.type == 3) {
-      return visitor.visit((McpToolCall) this.value);
+      return visitor.visit((AgentSpeaker) this.value);
     } else if (this.type == 4) {
-      return visitor.visit((ClientError) this.value);
+      return visitor.visit((McpToolCall) this.value);
     } else if (this.type == 5) {
-      return visitor.visit((GuardrailTriggered) this.value);
+      return visitor.visit((ClientError) this.value);
     } else if (this.type == 6) {
-      return visitor.visit((ConversationUserTranscript) this.value);
+      return visitor.visit((GuardrailTriggered) this.value);
     } else if (this.type == 7) {
-      return visitor.visit((ConversationAgentResponse) this.value);
+      return visitor.visit((ConversationUserTranscript) this.value);
     } else if (this.type == 8) {
-      return visitor.visit((QueueStatus) this.value);
+      return visitor.visit((ConversationAgentResponse) this.value);
     } else if (this.type == 9) {
-      return visitor.visit((AgentResponseCorrection) this.value);
+      return visitor.visit((QueueStatus) this.value);
     } else if (this.type == 10) {
-      return visitor.visit((AgentResponseMetadata) this.value);
+      return visitor.visit((AgentResponseCorrection) this.value);
     } else if (this.type == 11) {
-      return visitor.visit((AudioResponse) this.value);
+      return visitor.visit((AgentResponseMetadata) this.value);
     } else if (this.type == 12) {
-      return visitor.visit((Interruption) this.value);
+      return visitor.visit((AudioResponse) this.value);
     } else if (this.type == 13) {
-      return visitor.visit((VadScore) this.value);
+      return visitor.visit((Interruption) this.value);
     } else if (this.type == 14) {
-      return visitor.visit((AgentChatResponsePart) this.value);
+      return visitor.visit((VadScore) this.value);
     } else if (this.type == 15) {
-      return visitor.visit((ClientToolCall) this.value);
+      return visitor.visit((AgentChatResponsePart) this.value);
     } else if (this.type == 16) {
-      return visitor.visit((AgentToolResponse) this.value);
+      return visitor.visit((ClientToolCall) this.value);
     } else if (this.type == 17) {
-      return visitor.visit((AgentToolResponseFullPayload) this.value);
+      return visitor.visit((AgentToolResponse) this.value);
     } else if (this.type == 18) {
-      return visitor.visit((AgentToolRequest) this.value);
+      return visitor.visit((AgentToolResponseFullPayload) this.value);
     } else if (this.type == 19) {
-      return visitor.visit((ConversationPing) this.value);
+      return visitor.visit((AgentToolRequest) this.value);
     } else if (this.type == 20) {
+      return visitor.visit((ConversationPing) this.value);
+    } else if (this.type == 21) {
       return visitor.visit((McpConnectionStatus) this.value);
     }
     throw new IllegalStateException("Failed to visit value. This should never happen.");
@@ -117,76 +119,80 @@ public final class SubscribeEvent {
     return new SubscribeEvent(value, 2);
   }
 
-  public static SubscribeEvent of(McpToolCall value) {
+  public static SubscribeEvent of(AgentSpeaker value) {
     return new SubscribeEvent(value, 3);
   }
 
-  public static SubscribeEvent of(ClientError value) {
+  public static SubscribeEvent of(McpToolCall value) {
     return new SubscribeEvent(value, 4);
   }
 
-  public static SubscribeEvent of(GuardrailTriggered value) {
+  public static SubscribeEvent of(ClientError value) {
     return new SubscribeEvent(value, 5);
   }
 
-  public static SubscribeEvent of(ConversationUserTranscript value) {
+  public static SubscribeEvent of(GuardrailTriggered value) {
     return new SubscribeEvent(value, 6);
   }
 
-  public static SubscribeEvent of(ConversationAgentResponse value) {
+  public static SubscribeEvent of(ConversationUserTranscript value) {
     return new SubscribeEvent(value, 7);
   }
 
-  public static SubscribeEvent of(QueueStatus value) {
+  public static SubscribeEvent of(ConversationAgentResponse value) {
     return new SubscribeEvent(value, 8);
   }
 
-  public static SubscribeEvent of(AgentResponseCorrection value) {
+  public static SubscribeEvent of(QueueStatus value) {
     return new SubscribeEvent(value, 9);
   }
 
-  public static SubscribeEvent of(AgentResponseMetadata value) {
+  public static SubscribeEvent of(AgentResponseCorrection value) {
     return new SubscribeEvent(value, 10);
   }
 
-  public static SubscribeEvent of(AudioResponse value) {
+  public static SubscribeEvent of(AgentResponseMetadata value) {
     return new SubscribeEvent(value, 11);
   }
 
-  public static SubscribeEvent of(Interruption value) {
+  public static SubscribeEvent of(AudioResponse value) {
     return new SubscribeEvent(value, 12);
   }
 
-  public static SubscribeEvent of(VadScore value) {
+  public static SubscribeEvent of(Interruption value) {
     return new SubscribeEvent(value, 13);
   }
 
-  public static SubscribeEvent of(AgentChatResponsePart value) {
+  public static SubscribeEvent of(VadScore value) {
     return new SubscribeEvent(value, 14);
   }
 
-  public static SubscribeEvent of(ClientToolCall value) {
+  public static SubscribeEvent of(AgentChatResponsePart value) {
     return new SubscribeEvent(value, 15);
   }
 
-  public static SubscribeEvent of(AgentToolResponse value) {
+  public static SubscribeEvent of(ClientToolCall value) {
     return new SubscribeEvent(value, 16);
   }
 
-  public static SubscribeEvent of(AgentToolResponseFullPayload value) {
+  public static SubscribeEvent of(AgentToolResponse value) {
     return new SubscribeEvent(value, 17);
   }
 
-  public static SubscribeEvent of(AgentToolRequest value) {
+  public static SubscribeEvent of(AgentToolResponseFullPayload value) {
     return new SubscribeEvent(value, 18);
   }
 
-  public static SubscribeEvent of(ConversationPing value) {
+  public static SubscribeEvent of(AgentToolRequest value) {
     return new SubscribeEvent(value, 19);
   }
 
-  public static SubscribeEvent of(McpConnectionStatus value) {
+  public static SubscribeEvent of(ConversationPing value) {
     return new SubscribeEvent(value, 20);
+  }
+
+  public static SubscribeEvent of(McpConnectionStatus value) {
+    return new SubscribeEvent(value, 21);
   }
 
   public boolean isConversationInitiationMetadata() {
@@ -217,8 +223,16 @@ public final class SubscribeEvent {
     return isContextUsage() ? Optional.ofNullable((ContextUsage) this.value) : Optional.empty();
   }
 
-  public boolean isMcpToolCall() {
+  public boolean isAgentSpeaker() {
     return this.type == 3;
+  }
+
+  public Optional<AgentSpeaker> getAgentSpeaker() {
+    return isAgentSpeaker() ? Optional.ofNullable((AgentSpeaker) this.value) : Optional.empty();
+  }
+
+  public boolean isMcpToolCall() {
+    return this.type == 4;
   }
 
   public Optional<McpToolCall> getMcpToolCall() {
@@ -226,7 +240,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isClientError() {
-    return this.type == 4;
+    return this.type == 5;
   }
 
   public Optional<ClientError> getClientError() {
@@ -234,7 +248,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isGuardrailTriggered() {
-    return this.type == 5;
+    return this.type == 6;
   }
 
   public Optional<GuardrailTriggered> getGuardrailTriggered() {
@@ -244,7 +258,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isConversationUserTranscript() {
-    return this.type == 6;
+    return this.type == 7;
   }
 
   public Optional<ConversationUserTranscript> getConversationUserTranscript() {
@@ -254,7 +268,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isConversationAgentResponse() {
-    return this.type == 7;
+    return this.type == 8;
   }
 
   public Optional<ConversationAgentResponse> getConversationAgentResponse() {
@@ -264,7 +278,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isQueueStatus() {
-    return this.type == 8;
+    return this.type == 9;
   }
 
   public Optional<QueueStatus> getQueueStatus() {
@@ -272,7 +286,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isAgentResponseCorrection() {
-    return this.type == 9;
+    return this.type == 10;
   }
 
   public Optional<AgentResponseCorrection> getAgentResponseCorrection() {
@@ -282,7 +296,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isAgentResponseMetadata() {
-    return this.type == 10;
+    return this.type == 11;
   }
 
   public Optional<AgentResponseMetadata> getAgentResponseMetadata() {
@@ -292,7 +306,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isAudioResponse() {
-    return this.type == 11;
+    return this.type == 12;
   }
 
   public Optional<AudioResponse> getAudioResponse() {
@@ -300,7 +314,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isInterruption() {
-    return this.type == 12;
+    return this.type == 13;
   }
 
   public Optional<Interruption> getInterruption() {
@@ -308,7 +322,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isVadScore() {
-    return this.type == 13;
+    return this.type == 14;
   }
 
   public Optional<VadScore> getVadScore() {
@@ -316,7 +330,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isAgentChatResponsePart() {
-    return this.type == 14;
+    return this.type == 15;
   }
 
   public Optional<AgentChatResponsePart> getAgentChatResponsePart() {
@@ -326,7 +340,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isClientToolCall() {
-    return this.type == 15;
+    return this.type == 16;
   }
 
   public Optional<ClientToolCall> getClientToolCall() {
@@ -334,7 +348,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isAgentToolResponse() {
-    return this.type == 16;
+    return this.type == 17;
   }
 
   public Optional<AgentToolResponse> getAgentToolResponse() {
@@ -344,7 +358,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isAgentToolResponseFullPayload() {
-    return this.type == 17;
+    return this.type == 18;
   }
 
   public Optional<AgentToolResponseFullPayload> getAgentToolResponseFullPayload() {
@@ -354,7 +368,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isAgentToolRequest() {
-    return this.type == 18;
+    return this.type == 19;
   }
 
   public Optional<AgentToolRequest> getAgentToolRequest() {
@@ -364,7 +378,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isConversationPing() {
-    return this.type == 19;
+    return this.type == 20;
   }
 
   public Optional<ConversationPing> getConversationPing() {
@@ -374,7 +388,7 @@ public final class SubscribeEvent {
   }
 
   public boolean isMcpConnectionStatus() {
-    return this.type == 20;
+    return this.type == 21;
   }
 
   public Optional<McpConnectionStatus> getMcpConnectionStatus() {
@@ -389,6 +403,8 @@ public final class SubscribeEvent {
     T visit(AgentResponseComplete value);
 
     T visit(ContextUsage value);
+
+    T visit(AgentSpeaker value);
 
     T visit(McpToolCall value);
 
@@ -462,6 +478,18 @@ public final class SubscribeEvent {
     ) {
       try {
         return of(ModelConverter.convertValue(value, ContextUsage.class));
+      } catch (RuntimeException e) {
+        lastFailure = e;
+      }
+    }
+    if (
+      value instanceof Map<?, ?> &&
+      ((Map<?, ?>) value).containsKey("agent_speaker_event") &&
+      (!((Map<?, ?>) value).containsKey("type") ||
+        "agent_speaker".equals(((Map<?, ?>) value).get("type")))
+    ) {
+      try {
+        return of(ModelConverter.convertValue(value, AgentSpeaker.class));
       } catch (RuntimeException e) {
         lastFailure = e;
       }
@@ -712,6 +740,17 @@ public final class SubscribeEvent {
     ) {
       try {
         return of(ModelConverter.convertValue(value, ContextUsage.class));
+      } catch (RuntimeException e) {
+        lastFailure = e;
+      }
+    }
+    if (
+      value instanceof Map<?, ?> &&
+      (!((Map<?, ?>) value).containsKey("type") ||
+        "agent_speaker".equals(((Map<?, ?>) value).get("type")))
+    ) {
+      try {
+        return of(ModelConverter.convertValue(value, AgentSpeaker.class));
       } catch (RuntimeException e) {
         lastFailure = e;
       }

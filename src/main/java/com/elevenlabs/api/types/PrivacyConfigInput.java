@@ -28,6 +28,7 @@ public final class PrivacyConfigInput {
   private final Optional<Boolean> applyToExistingConversations;
   private final Optional<Boolean> zeroRetentionMode;
   private final Optional<ConversationHistoryRedactionConfig> conversationHistoryRedaction;
+  private final Optional<UserMemorySettingsInput> userMemory;
   private final Map<String, Object> additionalProperties;
 
   private PrivacyConfigInput(Builder builder) {
@@ -38,6 +39,7 @@ public final class PrivacyConfigInput {
     this.applyToExistingConversations = builder.applyToExistingConversations;
     this.zeroRetentionMode = builder.zeroRetentionMode;
     this.conversationHistoryRedaction = builder.conversationHistoryRedaction;
+    this.userMemory = builder.userMemory;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -94,6 +96,14 @@ public final class PrivacyConfigInput {
     return conversationHistoryRedaction;
   }
 
+  /**
+   * @return Whether an agent remembers its end users, and how much of it it carries.
+   */
+  @JsonProperty("user_memory")
+  public Optional<UserMemorySettingsInput> getUserMemory() {
+    return userMemory;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -111,7 +121,8 @@ public final class PrivacyConfigInput {
       Objects.equals(deleteAudio, that.deleteAudio) &&
       Objects.equals(applyToExistingConversations, that.applyToExistingConversations) &&
       Objects.equals(zeroRetentionMode, that.zeroRetentionMode) &&
-      Objects.equals(conversationHistoryRedaction, that.conversationHistoryRedaction)
+      Objects.equals(conversationHistoryRedaction, that.conversationHistoryRedaction) &&
+      Objects.equals(userMemory, that.userMemory)
     );
   }
 
@@ -124,7 +135,8 @@ public final class PrivacyConfigInput {
       this.deleteAudio,
       this.applyToExistingConversations,
       this.zeroRetentionMode,
-      this.conversationHistoryRedaction
+      this.conversationHistoryRedaction,
+      this.userMemory
     );
   }
 
@@ -148,6 +160,7 @@ public final class PrivacyConfigInput {
     private Optional<Boolean> zeroRetentionMode = Optional.empty();
     private Optional<ConversationHistoryRedactionConfig> conversationHistoryRedaction =
       Optional.empty();
+    private Optional<UserMemorySettingsInput> userMemory = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -162,6 +175,7 @@ public final class PrivacyConfigInput {
       applyToExistingConversations(other.getApplyToExistingConversations());
       zeroRetentionMode(other.getZeroRetentionMode());
       conversationHistoryRedaction(other.getConversationHistoryRedaction());
+      userMemory(other.getUserMemory());
       return this;
     }
 
@@ -243,6 +257,17 @@ public final class PrivacyConfigInput {
       ConversationHistoryRedactionConfig conversationHistoryRedaction
     ) {
       this.conversationHistoryRedaction = Optional.ofNullable(conversationHistoryRedaction);
+      return this;
+    }
+
+    @JsonSetter(value = "user_memory", nulls = Nulls.SKIP)
+    public Builder userMemory(Optional<UserMemorySettingsInput> userMemory) {
+      this.userMemory = userMemory;
+      return this;
+    }
+
+    public Builder userMemory(UserMemorySettingsInput userMemory) {
+      this.userMemory = Optional.ofNullable(userMemory);
       return this;
     }
 

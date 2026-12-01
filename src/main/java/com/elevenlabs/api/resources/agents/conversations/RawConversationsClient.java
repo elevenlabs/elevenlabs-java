@@ -34,6 +34,7 @@ import com.elevenlabs.api.types.GetConversationSummaryResponseModel;
 import com.elevenlabs.api.types.GetConversationsPageResponseModel;
 import com.elevenlabs.api.types.GetSipLogMessagesResponse;
 import com.elevenlabs.api.types.HttpValidationError;
+import com.elevenlabs.api.types.StopConversationTurnRequest;
 import com.elevenlabs.api.types.StreamEnvelope;
 import com.elevenlabs.api.types.TokenResponseModel;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -554,6 +555,62 @@ public class RawConversationsClient {
     RequestOptions requestOptions
   ) {
     return delegate.getTurn(conversationId, turnId, requestParameters, requestOptions);
+  }
+
+  /**
+   * Stop the latest turn of a conversation, and wait until it ends. The turn then has the <code>interrupted</code> status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and <code>in_progress</code>. This endpoint is in alpha and may change.
+   *
+   * @param conversationId String The Conversation ID
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationTurn>}
+   */
+  public ElevenlabsApiHttpResponse<ConversationTurn> stopTurn(String conversationId) {
+    return this.stopTurn(conversationId, StopConversationTurnRequest.builder().build());
+  }
+
+  /**
+   * Stop the latest turn of a conversation, and wait until it ends. The turn then has the <code>interrupted</code> status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and <code>in_progress</code>. This endpoint is in alpha and may change.
+   *
+   * @param conversationId String The Conversation ID
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationTurn>}
+   */
+  public ElevenlabsApiHttpResponse<ConversationTurn> stopTurn(
+    String conversationId,
+    RequestOptions requestOptions
+  ) {
+    return this.stopTurn(
+        conversationId,
+        StopConversationTurnRequest.builder().build(),
+        requestOptions
+      );
+  }
+
+  /**
+   * Stop the latest turn of a conversation, and wait until it ends. The turn then has the <code>interrupted</code> status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and <code>in_progress</code>. This endpoint is in alpha and may change.
+   *
+   * @param conversationId String The Conversation ID
+   * @param stopConversationTurnRequest {@link StopConversationTurnRequest} Request Body
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationTurn>}
+   */
+  public ElevenlabsApiHttpResponse<ConversationTurn> stopTurn(
+    String conversationId,
+    StopConversationTurnRequest stopConversationTurnRequest
+  ) {
+    return this.stopTurn(conversationId, stopConversationTurnRequest, null);
+  }
+
+  /**
+   * Stop the latest turn of a conversation, and wait until it ends. The turn then has the <code>interrupted</code> status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and <code>in_progress</code>. This endpoint is in alpha and may change.
+   *
+   * @param conversationId String The Conversation ID
+   * @param stopConversationTurnRequest {@link StopConversationTurnRequest} Request Body
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationTurn>}
+   */
+  public ElevenlabsApiHttpResponse<ConversationTurn> stopTurn(
+    String conversationId,
+    StopConversationTurnRequest stopConversationTurnRequest,
+    RequestOptions requestOptions
+  ) {
+    return delegate.stopTurn(conversationId, stopConversationTurnRequest, requestOptions);
   }
 
   /**

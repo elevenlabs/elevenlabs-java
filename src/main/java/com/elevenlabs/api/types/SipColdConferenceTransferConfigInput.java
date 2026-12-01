@@ -10,22 +10,39 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonDeserialize(builder = SipColdConferenceTransferConfigInput.Builder.class)
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class SipColdConferenceTransferConfigInput {
 
+  private final Optional<
+    List<SipColdConferenceTransferConfigInputCustomSipHeadersItem>
+  > customSipHeaders;
   private final SipColdConferenceTransferConfigInputTransferDestination transferDestination;
   private final Map<String, Object> additionalProperties;
 
   private SipColdConferenceTransferConfigInput(Builder builder) {
+    this.customSipHeaders = builder.customSipHeaders;
     this.transferDestination = builder.transferDestination;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Custom SIP headers to include when transferring the call. Each header can be either a static value or a dynamic variable reference.
+   */
+  @JsonProperty("custom_sip_headers")
+  public Optional<
+    List<SipColdConferenceTransferConfigInputCustomSipHeadersItem>
+  > getCustomSipHeaders() {
+    return customSipHeaders;
   }
 
   @JsonProperty("transfer_destination")
@@ -48,12 +65,15 @@ public final class SipColdConferenceTransferConfigInput {
     if (this == other) return true;
     if (!(other instanceof SipColdConferenceTransferConfigInput)) return false;
     SipColdConferenceTransferConfigInput that = (SipColdConferenceTransferConfigInput) other;
-    return Objects.equals(transferDestination, that.transferDestination);
+    return (
+      Objects.equals(customSipHeaders, that.customSipHeaders) &&
+      Objects.equals(transferDestination, that.transferDestination)
+    );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.transferDestination);
+    return Objects.hash(this.customSipHeaders, this.transferDestination);
   }
 
   @java.lang.Override
@@ -79,11 +99,22 @@ public final class SipColdConferenceTransferConfigInput {
     _FinalStage additionalProperty(String key, Object value);
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+    _FinalStage customSipHeaders(
+      Optional<List<SipColdConferenceTransferConfigInputCustomSipHeadersItem>> customSipHeaders
+    );
+
+    _FinalStage customSipHeaders(
+      List<SipColdConferenceTransferConfigInputCustomSipHeadersItem> customSipHeaders
+    );
   }
 
   @JsonIgnoreProperties(value = { "type" }, ignoreUnknown = true)
   public static final class Builder implements TransferDestinationStage, _FinalStage {
 
+    private Optional<
+      List<SipColdConferenceTransferConfigInputCustomSipHeadersItem>
+    > customSipHeaders = Optional.empty();
     private SipColdConferenceTransferConfigInputTransferDestination transferDestination;
 
     @JsonAnySetter
@@ -92,6 +123,7 @@ public final class SipColdConferenceTransferConfigInput {
     private Builder() {}
 
     public Builder from(SipColdConferenceTransferConfigInput other) {
+      customSipHeaders(other.getCustomSipHeaders());
       transferDestination(other.getTransferDestination());
       return this;
     }
@@ -105,6 +137,23 @@ public final class SipColdConferenceTransferConfigInput {
         transferDestination,
         "transferDestination must not be null"
       );
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "custom_sip_headers", nulls = Nulls.SKIP)
+    public _FinalStage customSipHeaders(
+      Optional<List<SipColdConferenceTransferConfigInputCustomSipHeadersItem>> customSipHeaders
+    ) {
+      this.customSipHeaders = customSipHeaders;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage customSipHeaders(
+      List<SipColdConferenceTransferConfigInputCustomSipHeadersItem> customSipHeaders
+    ) {
+      this.customSipHeaders = Optional.ofNullable(customSipHeaders);
       return this;
     }
 

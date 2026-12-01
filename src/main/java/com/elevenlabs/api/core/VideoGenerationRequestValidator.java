@@ -37,6 +37,7 @@ public class VideoGenerationRequestValidator
   protected Violation[] validateModel(VideoGenerationRequest videoGenerationRequest) {
     return videoGenerationRequest.match(
       c -> new CreatifyAuroraRequestValidator().optional().validate(c),
+      c -> new CreatifyAurora2RequestValidator().optional().validate(c),
       v -> new Veo31RequestValidator().optional().validate(v),
       v -> new Veo31FastRequestValidator().optional().validate(v),
       b -> new BytedanceSeedance2RequestValidator().optional().validate(b),

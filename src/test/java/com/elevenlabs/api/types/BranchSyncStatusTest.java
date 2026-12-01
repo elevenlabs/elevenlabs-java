@@ -18,6 +18,7 @@ class BranchSyncStatusTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     BranchSyncStatus value = BranchSyncStatus.builder()
+      .branchId("test-value")
       .lastAttempt(
         AutoRebaseAttempt.builder().outcome(AutoRebaseOutcome.SUCCEEDED).attemptedAt(1).build()
       )
@@ -32,7 +33,7 @@ class BranchSyncStatusTest {
 
   @Test
   void roundTrips_omit_lastAttempt() throws Exception {
-    BranchSyncStatus value = BranchSyncStatus.builder().build();
+    BranchSyncStatus value = BranchSyncStatus.builder().branchId("test-value").build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BranchSyncStatus roundTripped = ObjectMappers.JSON_MAPPER.readValue(
       json,
@@ -44,6 +45,7 @@ class BranchSyncStatusTest {
   @Test
   void roundTrips_null_lastAttempt() throws Exception {
     BranchSyncStatus value = BranchSyncStatus.builder()
+      .branchId("test-value")
       .lastAttempt((AutoRebaseAttempt) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

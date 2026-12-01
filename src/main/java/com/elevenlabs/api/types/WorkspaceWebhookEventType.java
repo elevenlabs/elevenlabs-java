@@ -25,6 +25,10 @@ public final class WorkspaceWebhookEventType {
     Value.FLOWS,
     "flows"
   );
+  public static final WorkspaceWebhookEventType SUPPORT_TICKET = new WorkspaceWebhookEventType(
+    Value.SUPPORT_TICKET,
+    "support_ticket"
+  );
 
   private final Value value;
 
@@ -69,6 +73,8 @@ public final class WorkspaceWebhookEventType {
         return visitor.visitAgentQa();
       case FLOWS:
         return visitor.visitFlows();
+      case SUPPORT_TICKET:
+        return visitor.visitSupportTicket();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -89,6 +95,8 @@ public final class WorkspaceWebhookEventType {
         return AGENT_QA;
       case "flows":
         return FLOWS;
+      case "support_ticket":
+        return SUPPORT_TICKET;
       default:
         return new WorkspaceWebhookEventType(Value.UNKNOWN, value);
     }
@@ -99,6 +107,7 @@ public final class WorkspaceWebhookEventType {
     SPEECH_TO_TEXT,
     AGENT_QA,
     FLOWS,
+    SUPPORT_TICKET,
     UNKNOWN,
   }
 
@@ -107,6 +116,7 @@ public final class WorkspaceWebhookEventType {
     T visitSpeechToText();
     T visitAgentQa();
     T visitFlows();
+    T visitSupportTicket();
     T visitUnknown(String unknownType);
   }
 }

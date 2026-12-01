@@ -37,6 +37,8 @@ public class AgentWorkflowResponseModelNodesValue
         return 3;
       case "phone_number":
         return 2;
+      case "say":
+        return 7;
       case "standalone_agent":
         return 4;
       case "start":
@@ -45,8 +47,6 @@ public class AgentWorkflowResponseModelNodesValue
         return 6;
       case "tool":
         return 5;
-      case "say":
-        return 7;
       case "update_state":
         return 8;
       default:

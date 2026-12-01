@@ -26,6 +26,7 @@ class ConversationHistorySipTrunkingPhoneCallModelTest {
         .callSid("test-value")
         .callResult(CallResult.ANSWERED)
         .callId("test-value")
+        .conferenceTransferSipCallId("test-value")
         .sipHeaderDynamicVariables(java.util.Map.of("key", "test-value"))
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -46,6 +47,7 @@ class ConversationHistorySipTrunkingPhoneCallModelTest {
         .externalNumber("test-value")
         .callSid("test-value")
         .callId("test-value")
+        .conferenceTransferSipCallId("test-value")
         .sipHeaderDynamicVariables(java.util.Map.of("key", "test-value"))
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -66,6 +68,7 @@ class ConversationHistorySipTrunkingPhoneCallModelTest {
         .externalNumber("test-value")
         .callSid("test-value")
         .callResult(CallResult.ANSWERED)
+        .conferenceTransferSipCallId("test-value")
         .sipHeaderDynamicVariables(java.util.Map.of("key", "test-value"))
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -87,6 +90,50 @@ class ConversationHistorySipTrunkingPhoneCallModelTest {
         .callSid("test-value")
         .callResult(CallResult.ANSWERED)
         .callId((String) null)
+        .conferenceTransferSipCallId("test-value")
+        .sipHeaderDynamicVariables(java.util.Map.of("key", "test-value"))
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConversationHistorySipTrunkingPhoneCallModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ConversationHistorySipTrunkingPhoneCallModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_conferenceTransferSipCallId() throws Exception {
+    ConversationHistorySipTrunkingPhoneCallModel value =
+      ConversationHistorySipTrunkingPhoneCallModel.builder()
+        .direction(TelephonyDirection.INBOUND)
+        .phoneNumberId("test-value")
+        .agentNumber("test-value")
+        .externalNumber("test-value")
+        .callSid("test-value")
+        .callResult(CallResult.ANSWERED)
+        .callId("test-value")
+        .sipHeaderDynamicVariables(java.util.Map.of("key", "test-value"))
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConversationHistorySipTrunkingPhoneCallModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ConversationHistorySipTrunkingPhoneCallModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_conferenceTransferSipCallId() throws Exception {
+    ConversationHistorySipTrunkingPhoneCallModel value =
+      ConversationHistorySipTrunkingPhoneCallModel.builder()
+        .direction(TelephonyDirection.INBOUND)
+        .phoneNumberId("test-value")
+        .agentNumber("test-value")
+        .externalNumber("test-value")
+        .callSid("test-value")
+        .callResult(CallResult.ANSWERED)
+        .callId("test-value")
+        .conferenceTransferSipCallId((String) null)
         .sipHeaderDynamicVariables(java.util.Map.of("key", "test-value"))
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -108,6 +155,7 @@ class ConversationHistorySipTrunkingPhoneCallModelTest {
         .callSid("test-value")
         .callResult(CallResult.ANSWERED)
         .callId("test-value")
+        .conferenceTransferSipCallId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationHistorySipTrunkingPhoneCallModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(

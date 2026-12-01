@@ -50,7 +50,7 @@ public class ObjectJsonSchemaPropertyInputPropertiesValueValidator
 
         @Override
         public Violation[] visit(ObjectJsonSchemaPropertyInput o) {
-          return new Violation[0];
+          return new ObjectJsonSchemaPropertyInputValidator().optional().validate(o);
         }
 
         @Override

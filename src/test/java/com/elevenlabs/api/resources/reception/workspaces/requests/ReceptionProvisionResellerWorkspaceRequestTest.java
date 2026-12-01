@@ -43,6 +43,7 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
           )
         )
         .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
         .idempotencyKey("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -75,6 +76,7 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
           )
         )
         .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
         .idempotencyKey("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -108,6 +110,7 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
           )
         )
         .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
         .idempotencyKey("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -140,6 +143,7 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
           )
         )
         .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
         .idempotencyKey("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -167,6 +171,7 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
           )
         )
         .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
         .idempotencyKey("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -195,6 +200,7 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
           )
         )
         .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
         .idempotencyKey("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -227,6 +233,7 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
           )
         )
         .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
         .idempotencyKey("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -260,6 +267,7 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
           )
         )
         .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
         .idempotencyKey("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -285,6 +293,7 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
         )
         .phoneNumber("test-value")
         .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
         .idempotencyKey("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -317,6 +326,40 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
               .build()
           )
         )
+        .metadata(java.util.Map.of("key", "test-value"))
+        .idempotencyKey("test-value")
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceptionProvisionResellerWorkspaceRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceptionProvisionResellerWorkspaceRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_metadata() throws Exception {
+    ReceptionProvisionResellerWorkspaceRequest value =
+      ReceptionProvisionResellerWorkspaceRequest.builder()
+        .businessName("test-value")
+        .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .chargeCustomer(true)
+        .subscription(
+          ProvisionResellerWorkspaceSubscription.builder()
+            .tierId("test-value")
+            .billingPeriod(ProvisionResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+            .build()
+        )
+        .phoneNumber("test-value")
+        .members(
+          java.util.List.of(
+            TeamInviteRequest.builder()
+              .email("test-value")
+              .role(TeamInviteRequestRole.WORKSPACE_ADMIN)
+              .build()
+          )
+        )
+        .completeOnboarding(true)
         .idempotencyKey("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -350,6 +393,7 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
           )
         )
         .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceptionProvisionResellerWorkspaceRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -382,6 +426,7 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
           )
         )
         .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
         .idempotencyKey((String) null)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

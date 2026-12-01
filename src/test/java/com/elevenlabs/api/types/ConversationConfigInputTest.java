@@ -20,6 +20,7 @@ class ConversationConfigInputTest {
     ConversationConfigInput value = ConversationConfigInput.builder()
       .textOnly(true)
       .maxDurationSeconds(1)
+      .maxDurationWarningSeconds(1)
       .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
       .fileInput(
         FileInputConfig.builder()
@@ -59,6 +60,7 @@ class ConversationConfigInputTest {
   void roundTrips_omit_textOnly() throws Exception {
     ConversationConfigInput value = ConversationConfigInput.builder()
       .maxDurationSeconds(1)
+      .maxDurationWarningSeconds(1)
       .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
       .fileInput(
         FileInputConfig.builder()
@@ -98,6 +100,88 @@ class ConversationConfigInputTest {
   void roundTrips_omit_maxDurationSeconds() throws Exception {
     ConversationConfigInput value = ConversationConfigInput.builder()
       .textOnly(true)
+      .maxDurationWarningSeconds(1)
+      .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
+      .fileInput(
+        FileInputConfig.builder()
+          .enabled(true)
+          .maxFilesInMemory(1)
+          .maxFilesPerConversation(1)
+          .build()
+      )
+      .monitoringEnabled(true)
+      .monitoringEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
+      .dtmfInputSettings(
+        DtmfInputConfig.builder()
+          .dtmfInputTimeout(0.5d)
+          .hashTerminator(true)
+          .redactInput(true)
+          .build()
+      )
+      .backgroundSound(
+        BackgroundSoundConfig.builder()
+          .sourceType(BackgroundSoundSourceType.PRESET)
+          .sourceId(BackgroundSoundPresetId.OFFICE_2)
+          .volume(0.01d)
+          .crossfadeLoop(true)
+          .build()
+      )
+      .sourceAttribution(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConversationConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ConversationConfigInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_maxDurationWarningSeconds() throws Exception {
+    ConversationConfigInput value = ConversationConfigInput.builder()
+      .textOnly(true)
+      .maxDurationSeconds(1)
+      .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
+      .fileInput(
+        FileInputConfig.builder()
+          .enabled(true)
+          .maxFilesInMemory(1)
+          .maxFilesPerConversation(1)
+          .build()
+      )
+      .monitoringEnabled(true)
+      .monitoringEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
+      .dtmfInputSettings(
+        DtmfInputConfig.builder()
+          .dtmfInputTimeout(0.5d)
+          .hashTerminator(true)
+          .redactInput(true)
+          .build()
+      )
+      .backgroundSound(
+        BackgroundSoundConfig.builder()
+          .sourceType(BackgroundSoundSourceType.PRESET)
+          .sourceId(BackgroundSoundPresetId.OFFICE_2)
+          .volume(0.01d)
+          .crossfadeLoop(true)
+          .build()
+      )
+      .sourceAttribution(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConversationConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ConversationConfigInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_maxDurationWarningSeconds() throws Exception {
+    ConversationConfigInput value = ConversationConfigInput.builder()
+      .textOnly(true)
+      .maxDurationSeconds(1)
+      .maxDurationWarningSeconds((Integer) null)
       .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
       .fileInput(
         FileInputConfig.builder()
@@ -138,6 +222,7 @@ class ConversationConfigInputTest {
     ConversationConfigInput value = ConversationConfigInput.builder()
       .textOnly(true)
       .maxDurationSeconds(1)
+      .maxDurationWarningSeconds(1)
       .fileInput(
         FileInputConfig.builder()
           .enabled(true)
@@ -177,6 +262,7 @@ class ConversationConfigInputTest {
     ConversationConfigInput value = ConversationConfigInput.builder()
       .textOnly(true)
       .maxDurationSeconds(1)
+      .maxDurationWarningSeconds(1)
       .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
       .monitoringEnabled(true)
       .monitoringEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
@@ -210,6 +296,7 @@ class ConversationConfigInputTest {
     ConversationConfigInput value = ConversationConfigInput.builder()
       .textOnly(true)
       .maxDurationSeconds(1)
+      .maxDurationWarningSeconds(1)
       .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
       .fileInput(
         FileInputConfig.builder()
@@ -249,6 +336,7 @@ class ConversationConfigInputTest {
     ConversationConfigInput value = ConversationConfigInput.builder()
       .textOnly(true)
       .maxDurationSeconds(1)
+      .maxDurationWarningSeconds(1)
       .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
       .fileInput(
         FileInputConfig.builder()
@@ -288,6 +376,7 @@ class ConversationConfigInputTest {
     ConversationConfigInput value = ConversationConfigInput.builder()
       .textOnly(true)
       .maxDurationSeconds(1)
+      .maxDurationWarningSeconds(1)
       .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
       .fileInput(
         FileInputConfig.builder()
@@ -321,6 +410,7 @@ class ConversationConfigInputTest {
     ConversationConfigInput value = ConversationConfigInput.builder()
       .textOnly(true)
       .maxDurationSeconds(1)
+      .maxDurationWarningSeconds(1)
       .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
       .fileInput(
         FileInputConfig.builder()
@@ -355,6 +445,7 @@ class ConversationConfigInputTest {
     ConversationConfigInput value = ConversationConfigInput.builder()
       .textOnly(true)
       .maxDurationSeconds(1)
+      .maxDurationWarningSeconds(1)
       .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
       .fileInput(
         FileInputConfig.builder()
@@ -387,6 +478,7 @@ class ConversationConfigInputTest {
     ConversationConfigInput value = ConversationConfigInput.builder()
       .textOnly(true)
       .maxDurationSeconds(1)
+      .maxDurationWarningSeconds(1)
       .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
       .fileInput(
         FileInputConfig.builder()

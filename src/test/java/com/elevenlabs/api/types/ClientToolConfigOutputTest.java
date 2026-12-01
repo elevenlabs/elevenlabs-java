@@ -58,6 +58,13 @@ class ClientToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .expectsResponse(true)
@@ -116,6 +123,13 @@ class ClientToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .expectsResponse(true)
@@ -174,6 +188,13 @@ class ClientToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .expectsResponse(true)
@@ -232,6 +253,13 @@ class ClientToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .expectsResponse(true)
@@ -290,6 +318,13 @@ class ClientToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .expectsResponse(true)
@@ -348,6 +383,13 @@ class ClientToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .expectsResponse(true)
@@ -396,6 +438,13 @@ class ClientToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .expectsResponse(true)
@@ -454,6 +503,13 @@ class ClientToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .expectsResponse(true)
@@ -512,6 +568,13 @@ class ClientToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .expectsResponse(true)
@@ -570,6 +633,13 @@ class ClientToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .expectsResponse(true)
@@ -667,6 +737,13 @@ class ClientToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .dynamicVariables(
@@ -725,6 +802,13 @@ class ClientToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .expectsResponse(true)
@@ -781,6 +865,13 @@ class ClientToolConfigOutputTest {
             )
           )
           .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
           .build()
       )
       .expectsResponse(true)

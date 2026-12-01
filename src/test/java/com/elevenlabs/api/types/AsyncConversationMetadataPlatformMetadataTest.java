@@ -42,4 +42,25 @@ class AsyncConversationMetadataPlatformMetadataTest {
     );
     assertEquals(value, roundTripped);
   }
+
+  @Test
+  void roundTrips_branch_slackIntegration() throws Exception {
+    AsyncConversationMetadataPlatformMetadata value =
+      AsyncConversationMetadataPlatformMetadata.slackIntegration(
+        SlackPlatformMetadata.builder()
+          .channelId("test-value")
+          .threadTs("test-value")
+          .slackUserId("test-value")
+          .teamId("test-value")
+          .triggerMessageTs("test-value")
+          .channelType("test-value")
+          .build()
+      );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    AsyncConversationMetadataPlatformMetadata roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      AsyncConversationMetadataPlatformMetadata.class
+    );
+    assertEquals(value, roundTripped);
+  }
 }
