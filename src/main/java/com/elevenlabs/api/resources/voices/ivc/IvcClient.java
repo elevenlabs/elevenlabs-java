@@ -48,7 +48,7 @@ public class IvcClient {
    * @param config The SDK configuration
    */
   public IvcClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public IvcClient(OkHttpClient httpClient, ApiConfig config) {

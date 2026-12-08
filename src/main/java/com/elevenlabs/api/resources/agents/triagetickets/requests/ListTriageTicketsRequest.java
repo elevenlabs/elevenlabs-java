@@ -5,10 +5,10 @@ package com.elevenlabs.api.resources.agents.triagetickets.requests;
 
 import com.elevenlabs.api.core.ModelConverter;
 import com.elevenlabs.api.core.Nullable;
-import com.elevenlabs.api.types.AgentConversationTicketPriority;
-import com.elevenlabs.api.types.AgentConversationTicketSortBy;
-import com.elevenlabs.api.types.AgentConversationTicketSource;
-import com.elevenlabs.api.types.AgentConversationTicketStatus;
+import com.elevenlabs.api.types.AgentIssuePriority;
+import com.elevenlabs.api.types.AgentIssueSortBy;
+import com.elevenlabs.api.types.AgentIssueSource;
+import com.elevenlabs.api.types.AgentIssueStatus;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -30,13 +30,14 @@ public final class ListTriageTicketsRequest {
 
   private final Optional<Integer> pageSize;
   private final Optional<String> conversationId;
-  private final Optional<AgentConversationTicketStatus> status;
-  private final Optional<List<AgentConversationTicketSource>> sources;
-  private final Optional<List<AgentConversationTicketPriority>> priorities;
-  private final Optional<AgentConversationTicketSortBy> sortBy;
+  private final Optional<AgentIssueStatus> status;
+  private final Optional<List<AgentIssueSource>> sources;
+  private final Optional<List<AgentIssuePriority>> priorities;
+  private final Optional<AgentIssueSortBy> sortBy;
   private final Optional<String> ownerUserId;
   private final Optional<String> assigneeUserId;
   private final Optional<String> label;
+  private final Optional<String> mergedIntoIssueId;
   private final Optional<String> mergedIntoTicketId;
   private final Optional<String> search;
   private final Optional<String> cursor;
@@ -52,6 +53,7 @@ public final class ListTriageTicketsRequest {
     this.ownerUserId = builder.ownerUserId;
     this.assigneeUserId = builder.assigneeUserId;
     this.label = builder.label;
+    this.mergedIntoIssueId = builder.mergedIntoIssueId;
     this.mergedIntoTicketId = builder.mergedIntoTicketId;
     this.search = builder.search;
     this.cursor = builder.cursor;
@@ -78,7 +80,7 @@ public final class ListTriageTicketsRequest {
    * @return Filter agent issues by status.
    */
   @JsonIgnore
-  public Optional<AgentConversationTicketStatus> getStatus() {
+  public Optional<AgentIssueStatus> getStatus() {
     return status == null ? Optional.empty() : status;
   }
 
@@ -86,7 +88,7 @@ public final class ListTriageTicketsRequest {
    * @return Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
    */
   @JsonIgnore
-  public Optional<List<AgentConversationTicketSource>> getSources() {
+  public Optional<List<AgentIssueSource>> getSources() {
     return sources == null ? Optional.empty() : sources;
   }
 
@@ -94,7 +96,7 @@ public final class ListTriageTicketsRequest {
    * @return Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
    */
   @JsonIgnore
-  public Optional<List<AgentConversationTicketPriority>> getPriorities() {
+  public Optional<List<AgentIssuePriority>> getPriorities() {
     return priorities == null ? Optional.empty() : priorities;
   }
 
@@ -102,7 +104,7 @@ public final class ListTriageTicketsRequest {
    * @return Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
    */
   @JsonIgnore
-  public Optional<AgentConversationTicketSortBy> getSortBy() {
+  public Optional<AgentIssueSortBy> getSortBy() {
     return sortBy == null ? Optional.empty() : sortBy;
   }
 
@@ -132,6 +134,14 @@ public final class ListTriageTicketsRequest {
 
   /**
    * @return Filter agent issues merged into this issue.
+   */
+  @JsonIgnore
+  public Optional<String> getMergedIntoIssueId() {
+    return mergedIntoIssueId == null ? Optional.empty() : mergedIntoIssueId;
+  }
+
+  /**
+   * @return Deprecated: use <code>merged_into_issue_id</code>.
    */
   @JsonIgnore
   public Optional<String> getMergedIntoTicketId() {
@@ -174,6 +184,7 @@ public final class ListTriageTicketsRequest {
       Objects.equals(ownerUserId, that.ownerUserId) &&
       Objects.equals(assigneeUserId, that.assigneeUserId) &&
       Objects.equals(label, that.label) &&
+      Objects.equals(mergedIntoIssueId, that.mergedIntoIssueId) &&
       Objects.equals(mergedIntoTicketId, that.mergedIntoTicketId) &&
       Objects.equals(search, that.search) &&
       Objects.equals(cursor, that.cursor)
@@ -192,6 +203,7 @@ public final class ListTriageTicketsRequest {
       this.ownerUserId,
       this.assigneeUserId,
       this.label,
+      this.mergedIntoIssueId,
       this.mergedIntoTicketId,
       this.search,
       this.cursor
@@ -212,13 +224,14 @@ public final class ListTriageTicketsRequest {
 
     private Optional<Integer> pageSize = Optional.empty();
     private Optional<String> conversationId = Optional.empty();
-    private Optional<AgentConversationTicketStatus> status = Optional.empty();
-    private Optional<List<AgentConversationTicketSource>> sources = Optional.empty();
-    private Optional<List<AgentConversationTicketPriority>> priorities = Optional.empty();
-    private Optional<AgentConversationTicketSortBy> sortBy = Optional.empty();
+    private Optional<AgentIssueStatus> status = Optional.empty();
+    private Optional<List<AgentIssueSource>> sources = Optional.empty();
+    private Optional<List<AgentIssuePriority>> priorities = Optional.empty();
+    private Optional<AgentIssueSortBy> sortBy = Optional.empty();
     private Optional<String> ownerUserId = Optional.empty();
     private Optional<String> assigneeUserId = Optional.empty();
     private Optional<String> label = Optional.empty();
+    private Optional<String> mergedIntoIssueId = Optional.empty();
     private Optional<String> mergedIntoTicketId = Optional.empty();
     private Optional<String> search = Optional.empty();
     private Optional<String> cursor = Optional.empty();
@@ -238,6 +251,7 @@ public final class ListTriageTicketsRequest {
       ownerUserId(other.getOwnerUserId());
       assigneeUserId(other.getAssigneeUserId());
       label(other.getLabel());
+      mergedIntoIssueId(other.getMergedIntoIssueId());
       mergedIntoTicketId(other.getMergedIntoTicketId());
       search(other.getSearch());
       cursor(other.getCursor());
@@ -289,17 +303,17 @@ public final class ListTriageTicketsRequest {
     }
 
     @JsonSetter(value = "status", nulls = Nulls.SKIP)
-    public Builder status(Optional<AgentConversationTicketStatus> status) {
+    public Builder status(Optional<AgentIssueStatus> status) {
       this.status = status;
       return this;
     }
 
-    public Builder status(AgentConversationTicketStatus status) {
+    public Builder status(AgentIssueStatus status) {
       this.status = Optional.ofNullable(status);
       return this;
     }
 
-    public Builder status(Nullable<AgentConversationTicketStatus> status) {
+    public Builder status(Nullable<AgentIssueStatus> status) {
       if (status.isNull()) {
         this.status = null;
       } else if (status.isEmpty()) {
@@ -311,17 +325,17 @@ public final class ListTriageTicketsRequest {
     }
 
     @JsonSetter(value = "sources", nulls = Nulls.SKIP)
-    public Builder sources(Optional<List<AgentConversationTicketSource>> sources) {
+    public Builder sources(Optional<List<AgentIssueSource>> sources) {
       this.sources = sources;
       return this;
     }
 
-    public Builder sources(List<AgentConversationTicketSource> sources) {
+    public Builder sources(List<AgentIssueSource> sources) {
       this.sources = Optional.ofNullable(sources);
       return this;
     }
 
-    public Builder sources(Nullable<List<AgentConversationTicketSource>> sources) {
+    public Builder sources(Nullable<List<AgentIssueSource>> sources) {
       if (sources.isNull()) {
         this.sources = null;
       } else if (sources.isEmpty()) {
@@ -333,17 +347,17 @@ public final class ListTriageTicketsRequest {
     }
 
     @JsonSetter(value = "priorities", nulls = Nulls.SKIP)
-    public Builder priorities(Optional<List<AgentConversationTicketPriority>> priorities) {
+    public Builder priorities(Optional<List<AgentIssuePriority>> priorities) {
       this.priorities = priorities;
       return this;
     }
 
-    public Builder priorities(List<AgentConversationTicketPriority> priorities) {
+    public Builder priorities(List<AgentIssuePriority> priorities) {
       this.priorities = Optional.ofNullable(priorities);
       return this;
     }
 
-    public Builder priorities(Nullable<List<AgentConversationTicketPriority>> priorities) {
+    public Builder priorities(Nullable<List<AgentIssuePriority>> priorities) {
       if (priorities.isNull()) {
         this.priorities = null;
       } else if (priorities.isEmpty()) {
@@ -355,17 +369,17 @@ public final class ListTriageTicketsRequest {
     }
 
     @JsonSetter(value = "sort_by", nulls = Nulls.SKIP)
-    public Builder sortBy(Optional<AgentConversationTicketSortBy> sortBy) {
+    public Builder sortBy(Optional<AgentIssueSortBy> sortBy) {
       this.sortBy = sortBy;
       return this;
     }
 
-    public Builder sortBy(AgentConversationTicketSortBy sortBy) {
+    public Builder sortBy(AgentIssueSortBy sortBy) {
       this.sortBy = Optional.ofNullable(sortBy);
       return this;
     }
 
-    public Builder sortBy(Nullable<AgentConversationTicketSortBy> sortBy) {
+    public Builder sortBy(Nullable<AgentIssueSortBy> sortBy) {
       if (sortBy.isNull()) {
         this.sortBy = null;
       } else if (sortBy.isEmpty()) {
@@ -438,6 +452,28 @@ public final class ListTriageTicketsRequest {
         this.label = Optional.empty();
       } else {
         this.label = Optional.of(label.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "merged_into_issue_id", nulls = Nulls.SKIP)
+    public Builder mergedIntoIssueId(Optional<String> mergedIntoIssueId) {
+      this.mergedIntoIssueId = mergedIntoIssueId;
+      return this;
+    }
+
+    public Builder mergedIntoIssueId(String mergedIntoIssueId) {
+      this.mergedIntoIssueId = Optional.ofNullable(mergedIntoIssueId);
+      return this;
+    }
+
+    public Builder mergedIntoIssueId(Nullable<String> mergedIntoIssueId) {
+      if (mergedIntoIssueId.isNull()) {
+        this.mergedIntoIssueId = null;
+      } else if (mergedIntoIssueId.isEmpty()) {
+        this.mergedIntoIssueId = Optional.empty();
+      } else {
+        this.mergedIntoIssueId = Optional.of(mergedIntoIssueId.get());
       }
       return this;
     }

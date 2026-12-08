@@ -46,7 +46,7 @@ public class AsyncDraftsClient {
    * @param config The SDK configuration
    */
   public AsyncDraftsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncDraftsClient(OkHttpClient httpClient, ApiConfig config) {

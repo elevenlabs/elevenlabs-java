@@ -48,7 +48,7 @@ public class AsyncTemplatesClient {
    * @param config The SDK configuration
    */
   public AsyncTemplatesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTemplatesClient(OkHttpClient httpClient, ApiConfig config) {

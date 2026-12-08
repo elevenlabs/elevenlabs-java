@@ -59,7 +59,7 @@ public class AsyncKnowledgeBaseClient {
    * @param config The SDK configuration
    */
   public AsyncKnowledgeBaseClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncKnowledgeBaseClient(OkHttpClient httpClient, ApiConfig config) {

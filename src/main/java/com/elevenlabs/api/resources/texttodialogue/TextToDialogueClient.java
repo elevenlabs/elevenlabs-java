@@ -53,7 +53,7 @@ public class TextToDialogueClient {
    * @param config The SDK configuration
    */
   public TextToDialogueClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TextToDialogueClient(OkHttpClient httpClient, ApiConfig config) {

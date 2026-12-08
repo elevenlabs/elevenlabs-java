@@ -52,7 +52,7 @@ public class StaffClient {
    * @param config The SDK configuration
    */
   public StaffClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public StaffClient(OkHttpClient httpClient, ApiConfig config) {

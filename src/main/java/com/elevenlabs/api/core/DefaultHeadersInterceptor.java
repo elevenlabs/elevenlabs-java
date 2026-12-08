@@ -29,15 +29,28 @@ public class DefaultHeadersInterceptor implements Interceptor {
    * @param config The SDK configuration containing default header values
    */
   public DefaultHeadersInterceptor(ApiConfig config) {
-    if (config.getUserAgent() != null) {
-      defaultHeaders.put("User-Agent", config.getUserAgent());
-    }
     defaultHeaders.putAll(config.getDefaultHeaders());
     defaultHeaderSuppliers.putAll(config.getDefaultHeaderSuppliers());
-    // Fern's SDK-identifying headers, set after the client's own headers as Fern does.
-    defaultHeaders.put("X-Fern-Language", "JAVA");
-    defaultHeaders.put("X-Fern-SDK-Name", "io.elevenlabs:elevenlabs-java");
-    defaultHeaders.put("X-Fern-SDK-Version", "1.1.0");
+    if (config.getUserAgent() != null) {
+      addIfAbsent("User-Agent", config.getUserAgent());
+    }
+    // Fern's SDK-identifying headers, added only when the client has not set them under any casing.
+    addIfAbsent("X-Fern-Language", "JAVA");
+    addIfAbsent("X-Fern-SDK-Name", "io.elevenlabs:elevenlabs-java");
+    addIfAbsent("X-Fern-SDK-Version", "1.2.1");
+  }
+
+  private void addIfAbsent(String name, String value) {
+    if (!hasDefault(name)) {
+      defaultHeaders.put(name, value);
+    }
+  }
+
+  private boolean hasDefault(String name) {
+    return (
+      defaultHeaders.keySet().stream().anyMatch(name::equalsIgnoreCase) ||
+      defaultHeaderSuppliers.keySet().stream().anyMatch(name::equalsIgnoreCase)
+    );
   }
 
   /**

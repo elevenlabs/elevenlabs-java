@@ -54,7 +54,7 @@ public class SpeechEngineClient {
    * @param config The SDK configuration
    */
   public SpeechEngineClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public SpeechEngineClient(OkHttpClient httpClient, ApiConfig config) {

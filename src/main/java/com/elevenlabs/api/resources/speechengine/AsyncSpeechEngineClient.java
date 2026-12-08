@@ -54,7 +54,7 @@ public class AsyncSpeechEngineClient {
    * @param config The SDK configuration
    */
   public AsyncSpeechEngineClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncSpeechEngineClient(OkHttpClient httpClient, ApiConfig config) {

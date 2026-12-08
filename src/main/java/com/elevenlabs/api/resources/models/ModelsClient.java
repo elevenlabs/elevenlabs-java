@@ -42,7 +42,7 @@ public class ModelsClient {
    * @param config The SDK configuration
    */
   public ModelsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ModelsClient(OkHttpClient httpClient, ApiConfig config) {

@@ -42,7 +42,7 @@ public class AsyncPreviewClient {
    * @param config The SDK configuration
    */
   public AsyncPreviewClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncPreviewClient(OkHttpClient httpClient, ApiConfig config) {

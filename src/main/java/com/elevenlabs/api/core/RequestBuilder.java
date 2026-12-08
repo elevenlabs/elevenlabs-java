@@ -230,6 +230,24 @@ public class RequestBuilder {
   }
 
   /**
+   * Sets a header only when no header with that name (compared case-insensitively) is already
+   * present, so a caller-supplied value always wins over an SDK default. Chained after
+   * {@link #applyRequestConfig} for that reason.
+   *
+   * @param key The header name
+   * @param value The header value
+   * @return This builder instance for chaining
+   */
+  public RequestBuilder setHeaderIfAbsent(@NonNull String key, @NonNull Object value) {
+    for (String existing : headers.keySet()) {
+      if (existing.equalsIgnoreCase(key)) {
+        return this;
+      }
+    }
+    return setHeader(key, value);
+  }
+
+  /**
    * Sets a header if the value is not null, using SIMPLE style without explode.
    *
    * @param key The header name

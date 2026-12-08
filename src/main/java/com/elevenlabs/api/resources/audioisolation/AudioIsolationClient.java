@@ -55,7 +55,7 @@ public class AudioIsolationClient {
    * @param config The SDK configuration
    */
   public AudioIsolationClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AudioIsolationClient(OkHttpClient httpClient, ApiConfig config) {

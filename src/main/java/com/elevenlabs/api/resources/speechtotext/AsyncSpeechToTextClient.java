@@ -67,7 +67,7 @@ public class AsyncSpeechToTextClient {
    * @param config The SDK configuration
    */
   public AsyncSpeechToTextClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncSpeechToTextClient(OkHttpClient httpClient, ApiConfig config) {

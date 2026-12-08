@@ -36,6 +36,12 @@ class PromptAgentApiModelOutputTest {
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
               .build()
           )
+          .updateState(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
           .endCall(
             SystemToolConfigOutput.builder()
               .name("test-value")
@@ -162,6 +168,12 @@ class PromptAgentApiModelOutputTest {
       .builtInTools(
         BuiltInToolsOutput.builder()
           .transferToAgent(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
+          .updateState(
             SystemToolConfigOutput.builder()
               .name("test-value")
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
@@ -298,6 +310,12 @@ class PromptAgentApiModelOutputTest {
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
               .build()
           )
+          .updateState(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
           .endCall(
             SystemToolConfigOutput.builder()
               .name("test-value")
@@ -424,6 +442,12 @@ class PromptAgentApiModelOutputTest {
       .builtInTools(
         BuiltInToolsOutput.builder()
           .transferToAgent(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
+          .updateState(
             SystemToolConfigOutput.builder()
               .name("test-value")
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
@@ -560,6 +584,12 @@ class PromptAgentApiModelOutputTest {
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
               .build()
           )
+          .updateState(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
           .endCall(
             SystemToolConfigOutput.builder()
               .name("test-value")
@@ -686,6 +716,12 @@ class PromptAgentApiModelOutputTest {
       .builtInTools(
         BuiltInToolsOutput.builder()
           .transferToAgent(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
+          .updateState(
             SystemToolConfigOutput.builder()
               .name("test-value")
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
@@ -823,6 +859,12 @@ class PromptAgentApiModelOutputTest {
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
               .build()
           )
+          .updateState(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
           .endCall(
             SystemToolConfigOutput.builder()
               .name("test-value")
@@ -954,6 +996,12 @@ class PromptAgentApiModelOutputTest {
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
               .build()
           )
+          .updateState(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
           .endCall(
             SystemToolConfigOutput.builder()
               .name("test-value")
@@ -1080,6 +1128,12 @@ class PromptAgentApiModelOutputTest {
       .builtInTools(
         BuiltInToolsOutput.builder()
           .transferToAgent(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
+          .updateState(
             SystemToolConfigOutput.builder()
               .name("test-value")
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
@@ -1217,6 +1271,12 @@ class PromptAgentApiModelOutputTest {
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
               .build()
           )
+          .updateState(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
           .endCall(
             SystemToolConfigOutput.builder()
               .name("test-value")
@@ -1343,6 +1403,12 @@ class PromptAgentApiModelOutputTest {
       .builtInTools(
         BuiltInToolsOutput.builder()
           .transferToAgent(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
+          .updateState(
             SystemToolConfigOutput.builder()
               .name("test-value")
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
@@ -1479,6 +1545,12 @@ class PromptAgentApiModelOutputTest {
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
               .build()
           )
+          .updateState(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
           .endCall(
             SystemToolConfigOutput.builder()
               .name("test-value")
@@ -1605,6 +1677,12 @@ class PromptAgentApiModelOutputTest {
       .builtInTools(
         BuiltInToolsOutput.builder()
           .transferToAgent(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
+          .updateState(
             SystemToolConfigOutput.builder()
               .name("test-value")
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
@@ -1828,6 +1906,12 @@ class PromptAgentApiModelOutputTest {
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
               .build()
           )
+          .updateState(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
           .endCall(
             SystemToolConfigOutput.builder()
               .name("test-value")
@@ -1954,6 +2038,12 @@ class PromptAgentApiModelOutputTest {
       .builtInTools(
         BuiltInToolsOutput.builder()
           .transferToAgent(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
+          .updateState(
             SystemToolConfigOutput.builder()
               .name("test-value")
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
@@ -2090,6 +2180,12 @@ class PromptAgentApiModelOutputTest {
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
               .build()
           )
+          .updateState(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
           .endCall(
             SystemToolConfigOutput.builder()
               .name("test-value")
@@ -2221,6 +2317,12 @@ class PromptAgentApiModelOutputTest {
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
               .build()
           )
+          .updateState(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
           .endCall(
             SystemToolConfigOutput.builder()
               .name("test-value")
@@ -2343,6 +2445,12 @@ class PromptAgentApiModelOutputTest {
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
               .build()
           )
+          .updateState(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
           .endCall(
             SystemToolConfigOutput.builder()
               .name("test-value")
@@ -2450,6 +2558,12 @@ class PromptAgentApiModelOutputTest {
       .builtInTools(
         BuiltInToolsOutput.builder()
           .transferToAgent(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
+          .updateState(
             SystemToolConfigOutput.builder()
               .name("test-value")
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
@@ -2581,6 +2695,12 @@ class PromptAgentApiModelOutputTest {
       .builtInTools(
         BuiltInToolsOutput.builder()
           .transferToAgent(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
+          .updateState(
             SystemToolConfigOutput.builder()
               .name("test-value")
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
@@ -2718,6 +2838,12 @@ class PromptAgentApiModelOutputTest {
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
               .build()
           )
+          .updateState(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
           .endCall(
             SystemToolConfigOutput.builder()
               .name("test-value")
@@ -2833,6 +2959,12 @@ class PromptAgentApiModelOutputTest {
       .builtInTools(
         BuiltInToolsOutput.builder()
           .transferToAgent(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
+          .updateState(
             SystemToolConfigOutput.builder()
               .name("test-value")
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
@@ -2964,6 +3096,12 @@ class PromptAgentApiModelOutputTest {
       .builtInTools(
         BuiltInToolsOutput.builder()
           .transferToAgent(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
+          .updateState(
             SystemToolConfigOutput.builder()
               .name("test-value")
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
@@ -3101,6 +3239,12 @@ class PromptAgentApiModelOutputTest {
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
               .build()
           )
+          .updateState(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
           .endCall(
             SystemToolConfigOutput.builder()
               .name("test-value")
@@ -3223,6 +3367,12 @@ class PromptAgentApiModelOutputTest {
       .builtInTools(
         BuiltInToolsOutput.builder()
           .transferToAgent(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
+          .updateState(
             SystemToolConfigOutput.builder()
               .name("test-value")
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
@@ -3354,6 +3504,12 @@ class PromptAgentApiModelOutputTest {
       .builtInTools(
         BuiltInToolsOutput.builder()
           .transferToAgent(
+            SystemToolConfigOutput.builder()
+              .name("test-value")
+              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
+              .build()
+          )
+          .updateState(
             SystemToolConfigOutput.builder()
               .name("test-value")
               .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))

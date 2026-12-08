@@ -44,7 +44,7 @@ public class AsyncBusinessProfileClient {
    * @param config The SDK configuration
    */
   public AsyncBusinessProfileClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncBusinessProfileClient(OkHttpClient httpClient, ApiConfig config) {

@@ -44,7 +44,7 @@ public class AsyncUsageClient {
    * @param config The SDK configuration
    */
   public AsyncUsageClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncUsageClient(OkHttpClient httpClient, ApiConfig config) {

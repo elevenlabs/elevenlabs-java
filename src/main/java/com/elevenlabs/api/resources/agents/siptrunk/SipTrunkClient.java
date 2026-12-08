@@ -42,7 +42,7 @@ public class SipTrunkClient {
    * @param config The SDK configuration
    */
   public SipTrunkClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public SipTrunkClient(OkHttpClient httpClient, ApiConfig config) {

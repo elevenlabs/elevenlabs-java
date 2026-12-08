@@ -33,7 +33,7 @@ public class TokensClient {
    * @param config The SDK configuration
    */
   public TokensClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TokensClient(OkHttpClient httpClient, ApiConfig config) {

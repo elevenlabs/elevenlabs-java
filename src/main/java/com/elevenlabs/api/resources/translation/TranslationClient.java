@@ -31,7 +31,7 @@ public class TranslationClient {
    * @param config The SDK configuration
    */
   public TranslationClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TranslationClient(OkHttpClient httpClient, ApiConfig config) {

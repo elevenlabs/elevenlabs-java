@@ -52,7 +52,7 @@ public class AsyncStaffClient {
    * @param config The SDK configuration
    */
   public AsyncStaffClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncStaffClient(OkHttpClient httpClient, ApiConfig config) {

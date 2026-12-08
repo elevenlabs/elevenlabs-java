@@ -41,7 +41,7 @@ public class SubscriptionClient {
    * @param config The SDK configuration
    */
   public SubscriptionClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public SubscriptionClient(OkHttpClient httpClient, ApiConfig config) {

@@ -41,7 +41,7 @@ public class LlmClient {
    * @param config The SDK configuration
    */
   public LlmClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public LlmClient(OkHttpClient httpClient, ApiConfig config) {

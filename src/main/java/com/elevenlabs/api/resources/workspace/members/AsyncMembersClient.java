@@ -14,8 +14,10 @@ import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.workspace.members.requests.GetUsageLimitMembersRequest;
 import com.elevenlabs.api.resources.workspace.members.requests.UpdateMemberRequest;
 import com.elevenlabs.api.resources.workspace.members.requests.UpdateMemberUsageLimitRequestModel;
+import com.elevenlabs.api.types.GetMemberUsageLimitResponseModel;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.UpdateMemberUsageLimitResponseModel;
 import com.elevenlabs.api.types.UpdateWorkspaceMemberResponseModel;
@@ -39,6 +41,7 @@ public class AsyncMembersClient {
 
   private RequestConfig listConfig;
   private RequestConfig updateConfig;
+  private RequestConfig getUsageLimitConfig;
   private RequestConfig updateUsageLimitConfig;
 
   /**
@@ -48,7 +51,7 @@ public class AsyncMembersClient {
    * @param config The SDK configuration
    */
   public AsyncMembersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncMembersClient(OkHttpClient httpClient, ApiConfig config) {
@@ -129,6 +132,19 @@ public class AsyncMembersClient {
    */
   public AsyncMembersClient setUpdateConfig(RequestConfig config) {
     this.updateConfig = config;
+    return this;
+  }
+
+  /**
+   * Sets method-level configuration for {@code getUsageLimit}.
+   * Method-level overrides take precedence over service-level configuration but are
+   * overridden by request-level configurations.
+   *
+   * @param config The configuration overrides to apply at the method level
+   * @return This service instance for method chaining
+   */
+  public AsyncMembersClient setGetUsageLimitConfig(RequestConfig config) {
+    this.getUsageLimitConfig = config;
     return this;
   }
 
@@ -217,7 +233,81 @@ public class AsyncMembersClient {
   }
 
   /**
-   * Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+   * Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the <code>usage_limits_manage</code> workspace permission.
+   *
+   * @param userId String User ID of the target user.
+   * @return response of {@code CompletableFuture<GetMemberUsageLimitResponseModel>}
+   */
+  public CompletableFuture<GetMemberUsageLimitResponseModel> getUsageLimit(String userId) {
+    return this.getUsageLimit(userId, GetUsageLimitMembersRequest.builder().build());
+  }
+
+  /**
+   * Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the <code>usage_limits_manage</code> workspace permission.
+   *
+   * @param userId String User ID of the target user.
+   * @return response of {@code CompletableFuture<GetMemberUsageLimitResponseModel>}
+   */
+  public CompletableFuture<GetMemberUsageLimitResponseModel> getUsageLimit(
+    String userId,
+    RequestOptions requestOptions
+  ) {
+    return this.getUsageLimit(
+        userId,
+        GetUsageLimitMembersRequest.builder().build(),
+        requestOptions
+      );
+  }
+
+  /**
+   * Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the <code>usage_limits_manage</code> workspace permission.
+   *
+   * @param userId String User ID of the target user.
+   * @param requestParameters {@link GetUsageLimitMembersRequest} Request Parameters Object
+   * @return response of {@code CompletableFuture<GetMemberUsageLimitResponseModel>}
+   */
+  public CompletableFuture<GetMemberUsageLimitResponseModel> getUsageLimit(
+    String userId,
+    GetUsageLimitMembersRequest requestParameters
+  ) {
+    return this.getUsageLimit(userId, requestParameters, null);
+  }
+
+  /**
+   * Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the <code>usage_limits_manage</code> workspace permission.
+   *
+   * @param userId String User ID of the target user.
+   * @param requestParameters {@link GetUsageLimitMembersRequest} Request Parameters Object
+   * @return response of {@code CompletableFuture<GetMemberUsageLimitResponseModel>}
+   */
+  public CompletableFuture<GetMemberUsageLimitResponseModel> getUsageLimit(
+    String userId,
+    GetUsageLimitMembersRequest requestParameters,
+    RequestOptions requestOptions
+  ) {
+    return withRawResponse()
+      .getUsageLimit(userId, requestParameters, requestOptions)
+      .thenApply(response -> response.getData());
+  }
+
+  private Request buildGetUsageLimitRequest(
+    String userId,
+    GetUsageLimitMembersRequest requestParameters,
+    RequestConfig resolvedConfig
+  ) {
+    return new RequestBuilder(
+      HttpMethod.GET,
+      resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
+      "v1/workspace/members/{user_id}/usage-limit"
+    )
+      .setHeader("Accept", "application/json")
+      .setPathParameter("user_id", userId)
+      .applyRequestConfig(resolvedConfig)
+      .build();
+  }
+
+  /**
+   * Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the <code>usage_limits_manage</code> workspace permission.
    *
    * @param userId String User ID of the target user.
    * @param updateMemberUsageLimitRequestModel {@link UpdateMemberUsageLimitRequestModel} Request Body
@@ -231,7 +321,7 @@ public class AsyncMembersClient {
   }
 
   /**
-   * Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+   * Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the <code>usage_limits_manage</code> workspace permission.
    *
    * @param userId String User ID of the target user.
    * @param updateMemberUsageLimitRequestModel {@link UpdateMemberUsageLimitRequestModel} Request Body
@@ -364,7 +454,84 @@ public class AsyncMembersClient {
     }
 
     /**
-     * Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+     * Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the <code>usage_limits_manage</code> workspace permission.
+     *
+     * @param userId String User ID of the target user.
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<GetMemberUsageLimitResponseModel>>}
+     */
+    public CompletableFuture<
+      ElevenlabsApiHttpResponse<GetMemberUsageLimitResponseModel>
+    > getUsageLimit(String userId) {
+      return this.getUsageLimit(userId, GetUsageLimitMembersRequest.builder().build());
+    }
+
+    /**
+     * Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the <code>usage_limits_manage</code> workspace permission.
+     *
+     * @param userId String User ID of the target user.
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<GetMemberUsageLimitResponseModel>>}
+     */
+    public CompletableFuture<
+      ElevenlabsApiHttpResponse<GetMemberUsageLimitResponseModel>
+    > getUsageLimit(String userId, RequestOptions requestOptions) {
+      return this.getUsageLimit(
+          userId,
+          GetUsageLimitMembersRequest.builder().build(),
+          requestOptions
+        );
+    }
+
+    /**
+     * Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the <code>usage_limits_manage</code> workspace permission.
+     *
+     * @param userId String User ID of the target user.
+     * @param requestParameters {@link GetUsageLimitMembersRequest} Request Parameters Object
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<GetMemberUsageLimitResponseModel>>}
+     */
+    public CompletableFuture<
+      ElevenlabsApiHttpResponse<GetMemberUsageLimitResponseModel>
+    > getUsageLimit(String userId, GetUsageLimitMembersRequest requestParameters) {
+      return this.getUsageLimit(userId, requestParameters, null);
+    }
+
+    /**
+     * Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the <code>usage_limits_manage</code> workspace permission.
+     *
+     * @param userId String User ID of the target user.
+     * @param requestParameters {@link GetUsageLimitMembersRequest} Request Parameters Object
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<GetMemberUsageLimitResponseModel>>}
+     */
+    public CompletableFuture<
+      ElevenlabsApiHttpResponse<GetMemberUsageLimitResponseModel>
+    > getUsageLimit(
+      String userId,
+      GetUsageLimitMembersRequest requestParameters,
+      RequestOptions requestOptions
+    ) {
+      RequestConfig resolvedConfig = getResolvedConfig(
+        getUsageLimitConfig,
+        requestOptions == null ? null : requestOptions.toRequestConfig()
+      );
+      addErrorMapping(422, HttpValidationError.class, (message, code, body, rawResponse) ->
+        new UnprocessableEntityError((HttpValidationError) body, rawResponse)
+      );
+      Request request = buildGetUsageLimitRequest(userId, requestParameters, resolvedConfig);
+      CompletableFuture<Response> futureResponse = executeAsync(request, resolvedConfig);
+      return futureResponse.thenApplyAsync(response -> {
+        byte[] bodyBytes = ModelConverter.readBytes(response);
+        return new ElevenlabsApiHttpResponse<>(
+          response,
+          bodyBytes,
+          ModelConverter.convert(
+            bodyBytes,
+            new TypeReference<GetMemberUsageLimitResponseModel>() {}
+          )
+        );
+      });
+    }
+
+    /**
+     * Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the <code>usage_limits_manage</code> workspace permission.
      *
      * @param userId String User ID of the target user.
      * @param updateMemberUsageLimitRequestModel {@link UpdateMemberUsageLimitRequestModel} Request Body
@@ -380,7 +547,7 @@ public class AsyncMembersClient {
     }
 
     /**
-     * Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+     * Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the <code>usage_limits_manage</code> workspace permission.
      *
      * @param userId String User ID of the target user.
      * @param updateMemberUsageLimitRequestModel {@link UpdateMemberUsageLimitRequestModel} Request Body

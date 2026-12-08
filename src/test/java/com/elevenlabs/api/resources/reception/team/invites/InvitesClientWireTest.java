@@ -5,18 +5,21 @@ package com.elevenlabs.api.resources.reception.team.invites;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.elevenlabs.api.core.ApiConfig;
 import com.elevenlabs.api.core.ObjectMappers;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.reception.team.invites.requests.BodySmbCancelTeamInvite;
-import com.elevenlabs.api.resources.reception.team.invites.requests.CreateTeamInviteRequest;
+import com.elevenlabs.api.resources.reception.team.invites.requests.CreateInvitesRequest;
 import com.elevenlabs.api.resources.reception.team.invites.requests.ListInvitesRequest;
-import com.elevenlabs.api.resources.reception.team.invites.types.CreateTeamInviteRequestRole;
+import com.elevenlabs.api.types.CreateTeamInviteRequest;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.ReceptionTeamInviteResponse;
 import com.elevenlabs.api.types.SeatType;
 import com.elevenlabs.api.types.ValidationError;
+import com.fasterxml.jackson.databind.JsonNode;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import okhttp3.OkHttpClient;
@@ -34,6 +37,11 @@ import org.junit.jupiter.api.Test;
  * transport function since OkHttp has no equivalent global seam to intercept.
  */
 class InvitesClientWireTest {
+
+  private static final Comparator<JsonNode> NUMERIC_EQUIVALENCE = (expected, actual) ->
+    expected.isNumber() && actual.isNumber()
+      ? Double.compare(expected.doubleValue(), actual.doubleValue())
+      : (expected.equals(actual) ? 0 : 1);
 
   private MockWebServer server;
   private InvitesClient client;
@@ -130,10 +138,9 @@ class InvitesClientWireTest {
     );
 
     Map<String, String> result = client.create(
-      CreateTeamInviteRequest.builder()
+      CreateInvitesRequest.builder()
         .xiWorkspaceId("test-value")
-        .email("test-value")
-        .role(CreateTeamInviteRequestRole.WORKSPACE_ADMIN)
+        .body(CreateTeamInviteRequest.builder().email("test-value").build())
         .build()
     );
     assertEquals(
@@ -144,6 +151,12 @@ class InvitesClientWireTest {
     RecordedRequest recordedRequest = server.takeRequest();
     assertEquals("POST", recordedRequest.getMethod());
     assertEquals("test-value", recordedRequest.getHeader("xi-workspace-id"));
+    assertJsonEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        CreateTeamInviteRequest.builder().email("test-value").build()
+      ),
+      recordedRequest.getBody().readUtf8()
+    );
   }
 
   @Test
@@ -167,10 +180,9 @@ class InvitesClientWireTest {
 
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
       client.create(
-        CreateTeamInviteRequest.builder()
+        CreateInvitesRequest.builder()
           .xiWorkspaceId("test-value")
-          .email("test-value")
-          .role(CreateTeamInviteRequestRole.WORKSPACE_ADMIN)
+          .body(CreateTeamInviteRequest.builder().email("test-value").build())
           .build()
       )
     );
@@ -226,5 +238,14 @@ class InvitesClientWireTest {
       )
     );
     assertEquals(422, thrown.statusCode());
+  }
+
+  private static void assertJsonEquals(String expected, String actual) throws Exception {
+    JsonNode expectedNode = ObjectMappers.JSON_MAPPER.readTree(expected);
+    JsonNode actualNode = ObjectMappers.JSON_MAPPER.readTree(actual);
+    assertTrue(
+      expectedNode.equals(NUMERIC_EQUIVALENCE, actualNode),
+      () -> "expected: " + expected + " but was: " + actual
+    );
   }
 }

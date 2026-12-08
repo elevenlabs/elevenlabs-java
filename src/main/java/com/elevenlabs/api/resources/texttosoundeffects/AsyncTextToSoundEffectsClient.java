@@ -42,7 +42,7 @@ public class AsyncTextToSoundEffectsClient {
    * @param config The SDK configuration
    */
   public AsyncTextToSoundEffectsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTextToSoundEffectsClient(OkHttpClient httpClient, ApiConfig config) {

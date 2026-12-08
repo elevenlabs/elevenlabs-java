@@ -10,9 +10,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.elevenlabs.api.core.ApiConfig;
 import com.elevenlabs.api.core.ObjectMappers;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.dubbing.project.language.transcript.requests.BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost;
 import com.elevenlabs.api.resources.dubbing.project.language.transcript.requests.DubbingBulkTargetSegmentUpdateRequest;
 import com.elevenlabs.api.resources.dubbing.project.language.transcript.requests.GetTranscriptRequest;
-import com.elevenlabs.api.resources.dubbing.project.language.transcript.requests.RegenerateTranscriptRequest;
 import com.elevenlabs.api.types.DubbingBulkTargetSegmentUpdateResponse;
 import com.elevenlabs.api.types.DubbingRegenerateResponse;
 import com.elevenlabs.api.types.DubbingTargetSegmentUpdateRequest;
@@ -369,7 +369,8 @@ class TranscriptClientWireTest {
     DubbingRegenerateResponse result = client.regenerate(
       "test-value",
       "test-value",
-      RegenerateTranscriptRequest.builder().build()
+      BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+        .build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
@@ -390,6 +391,13 @@ class TranscriptClientWireTest {
       recordedRequest
         .getPath()
         .contains("/v1/dubbing/project/test-value/language/test-value/transcript/regenerate")
+    );
+    assertJsonEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+          .build()
+      ),
+      recordedRequest.getBody().readUtf8()
     );
   }
 
@@ -413,7 +421,12 @@ class TranscriptClientWireTest {
     );
 
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
-      client.regenerate("test-value", "test-value", RegenerateTranscriptRequest.builder().build())
+      client.regenerate(
+        "test-value",
+        "test-value",
+        BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+          .build()
+      )
     );
     assertEquals(422, thrown.statusCode());
   }

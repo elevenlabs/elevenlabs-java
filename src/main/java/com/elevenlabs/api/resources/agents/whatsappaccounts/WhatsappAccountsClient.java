@@ -49,7 +49,7 @@ public class WhatsappAccountsClient {
    * @param config The SDK configuration
    */
   public WhatsappAccountsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public WhatsappAccountsClient(OkHttpClient httpClient, ApiConfig config) {

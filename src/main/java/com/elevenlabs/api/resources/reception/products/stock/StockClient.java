@@ -44,7 +44,7 @@ public class StockClient {
    * @param config The SDK configuration
    */
   public StockClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public StockClient(OkHttpClient httpClient, ApiConfig config) {

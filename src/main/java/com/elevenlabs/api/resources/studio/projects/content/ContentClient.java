@@ -46,7 +46,7 @@ public class ContentClient {
    * @param config The SDK configuration
    */
   public ContentClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ContentClient(OkHttpClient httpClient, ApiConfig config) {

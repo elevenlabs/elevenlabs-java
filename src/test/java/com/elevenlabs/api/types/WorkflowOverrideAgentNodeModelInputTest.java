@@ -63,6 +63,99 @@ class WorkflowOverrideAgentNodeModelInputTest {
   }
 
   @Test
+  void roundTrips_omit_label() throws Exception {
+    WorkflowOverrideAgentNodeModelInput value = WorkflowOverrideAgentNodeModelInput.builder()
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .conversationConfig(
+        ConversationalConfigApiModelWorkflowOverrideInput.builder()
+          .asr(AsrConversationalConfigWorkflowOverride.builder().build())
+          .turn(TurnConfigWorkflowOverride.builder().build())
+          .tts(TtsConversationalConfigWorkflowOverrideInput.builder().build())
+          .conversation(ConversationConfigWorkflowOverrideInput.builder().build())
+          .languagePresets(
+            java.util.Map.of(
+              "key",
+              LanguagePresetInput.builder()
+                .overrides(ConversationConfigClientOverrideInput.builder().build())
+                .build()
+            )
+          )
+          .vad(VadConfigWorkflowOverride.builder().build())
+          .agent(AgentConfigApiModelWorkflowOverrideInput.builder().build())
+          .build()
+      )
+      .additionalPrompt("test-value")
+      .additionalKnowledgeBase(
+        java.util.List.of(
+          KnowledgeBaseLocator.builder()
+            .type(KnowledgeBaseDocumentType.FILE)
+            .name("test-value")
+            .id("test-value")
+            .usageMode(DocumentUsageModeEnum.PROMPT)
+            .build()
+        )
+      )
+      .additionalToolIds(java.util.List.of("test-value"))
+      .entryBehavior(EntryBehavior.GENERATE_IMMEDIATELY)
+      .allowInterruptionsOnEntry(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowOverrideAgentNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowOverrideAgentNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowOverrideAgentNodeModelInput value = WorkflowOverrideAgentNodeModelInput.builder()
+      .label((String) null)
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .conversationConfig(
+        ConversationalConfigApiModelWorkflowOverrideInput.builder()
+          .asr(AsrConversationalConfigWorkflowOverride.builder().build())
+          .turn(TurnConfigWorkflowOverride.builder().build())
+          .tts(TtsConversationalConfigWorkflowOverrideInput.builder().build())
+          .conversation(ConversationConfigWorkflowOverrideInput.builder().build())
+          .languagePresets(
+            java.util.Map.of(
+              "key",
+              LanguagePresetInput.builder()
+                .overrides(ConversationConfigClientOverrideInput.builder().build())
+                .build()
+            )
+          )
+          .vad(VadConfigWorkflowOverride.builder().build())
+          .agent(AgentConfigApiModelWorkflowOverrideInput.builder().build())
+          .build()
+      )
+      .additionalPrompt("test-value")
+      .additionalKnowledgeBase(
+        java.util.List.of(
+          KnowledgeBaseLocator.builder()
+            .type(KnowledgeBaseDocumentType.FILE)
+            .name("test-value")
+            .id("test-value")
+            .usageMode(DocumentUsageModeEnum.PROMPT)
+            .build()
+        )
+      )
+      .additionalToolIds(java.util.List.of("test-value"))
+      .entryBehavior(EntryBehavior.GENERATE_IMMEDIATELY)
+      .allowInterruptionsOnEntry(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowOverrideAgentNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowOverrideAgentNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
   void roundTrips_omit_position() throws Exception {
     WorkflowOverrideAgentNodeModelInput value = WorkflowOverrideAgentNodeModelInput.builder()
       .label("test-value")

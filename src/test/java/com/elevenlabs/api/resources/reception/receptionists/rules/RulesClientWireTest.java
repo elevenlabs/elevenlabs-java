@@ -62,6 +62,7 @@ class RulesClientWireTest {
               .priority(RulePriority.STRICT)
               .id("test-value")
               .createdAtUnix(1)
+              .updatedAtUnix(1)
               .build()
           )
         )
@@ -85,6 +86,7 @@ class RulesClientWireTest {
           .priority(RulePriority.STRICT)
           .id("test-value")
           .createdAtUnix(1)
+          .updatedAtUnix(1)
           .build()
       ),
       ObjectMappers.JSON_MAPPER.writeValueAsString(result)
@@ -145,6 +147,7 @@ class RulesClientWireTest {
               .priority(RulePriority.STRICT)
               .id("test-value")
               .createdAtUnix(1)
+              .updatedAtUnix(1)
               .build()
           )
         )
@@ -169,6 +172,7 @@ class RulesClientWireTest {
           .priority(RulePriority.STRICT)
           .id("test-value")
           .createdAtUnix(1)
+          .updatedAtUnix(1)
           .build()
       ),
       ObjectMappers.JSON_MAPPER.writeValueAsString(result)

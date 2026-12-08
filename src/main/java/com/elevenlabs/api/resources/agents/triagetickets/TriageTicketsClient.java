@@ -14,21 +14,21 @@ import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
-import com.elevenlabs.api.resources.agents.triagetickets.requests.AddTicketCommentRequestModel;
-import com.elevenlabs.api.resources.agents.triagetickets.requests.AddTurnCommentRequestModel;
-import com.elevenlabs.api.resources.agents.triagetickets.requests.CreateAgentConversationTicketRequestModel;
-import com.elevenlabs.api.resources.agents.triagetickets.requests.CreateManualTicketRequestModel;
 import com.elevenlabs.api.resources.agents.triagetickets.requests.DeleteTriageTicketsRequest;
 import com.elevenlabs.api.resources.agents.triagetickets.requests.GetTriageTicketsRequest;
 import com.elevenlabs.api.resources.agents.triagetickets.requests.ListAssignableUsersTriageTicketsRequest;
 import com.elevenlabs.api.resources.agents.triagetickets.requests.ListForWorkspaceTriageTicketsRequest;
 import com.elevenlabs.api.resources.agents.triagetickets.requests.ListTriageTicketsRequest;
-import com.elevenlabs.api.resources.agents.triagetickets.requests.MergeAgentConversationTicketsRequestModel;
-import com.elevenlabs.api.resources.agents.triagetickets.requests.PatchAgentConversationTicketRequestModel;
-import com.elevenlabs.api.types.AgentConversationTicketResponseModel;
+import com.elevenlabs.api.types.AddIssueCommentRequestModel;
+import com.elevenlabs.api.types.AddTurnCommentRequestModel;
+import com.elevenlabs.api.types.AgentIssueResponseModel;
 import com.elevenlabs.api.types.AssignableUserResponseModel;
-import com.elevenlabs.api.types.GetAgentConversationTicketsPageResponseModel;
+import com.elevenlabs.api.types.CreateAgentIssueRequestModel;
+import com.elevenlabs.api.types.CreateManualIssueRequestModel;
+import com.elevenlabs.api.types.GetAgentIssuesPageResponseModel;
 import com.elevenlabs.api.types.HttpValidationError;
+import com.elevenlabs.api.types.MergeAgentIssuesRequestModel;
+import com.elevenlabs.api.types.PatchAgentIssueRequestModel;
 import com.fasterxml.jackson.core.type.TypeReference;
 import java.util.List;
 import java.util.Optional;
@@ -65,7 +65,7 @@ public class TriageTicketsClient {
    * @param config The SDK configuration
    */
   public TriageTicketsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TriageTicketsClient(OkHttpClient httpClient, ApiConfig config) {
@@ -267,36 +267,33 @@ public class TriageTicketsClient {
   }
 
   /**
-   * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+   * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
    *
    * @param agentId String
-   * @return response of {@code GetAgentConversationTicketsPageResponseModel}
+   * @return response of {@code GetAgentIssuesPageResponseModel}
    */
-  public GetAgentConversationTicketsPageResponseModel list(String agentId) {
+  public GetAgentIssuesPageResponseModel list(String agentId) {
     return this.list(agentId, ListTriageTicketsRequest.builder().build());
   }
 
   /**
-   * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+   * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
    *
    * @param agentId String
-   * @return response of {@code GetAgentConversationTicketsPageResponseModel}
+   * @return response of {@code GetAgentIssuesPageResponseModel}
    */
-  public GetAgentConversationTicketsPageResponseModel list(
-    String agentId,
-    RequestOptions requestOptions
-  ) {
+  public GetAgentIssuesPageResponseModel list(String agentId, RequestOptions requestOptions) {
     return this.list(agentId, ListTriageTicketsRequest.builder().build(), requestOptions);
   }
 
   /**
-   * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+   * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
    *
    * @param agentId String
    * @param requestParameters {@link ListTriageTicketsRequest} Request Parameters Object
-   * @return response of {@code GetAgentConversationTicketsPageResponseModel}
+   * @return response of {@code GetAgentIssuesPageResponseModel}
    */
-  public GetAgentConversationTicketsPageResponseModel list(
+  public GetAgentIssuesPageResponseModel list(
     String agentId,
     ListTriageTicketsRequest requestParameters
   ) {
@@ -304,13 +301,13 @@ public class TriageTicketsClient {
   }
 
   /**
-   * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+   * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
    *
    * @param agentId String
    * @param requestParameters {@link ListTriageTicketsRequest} Request Parameters Object
-   * @return response of {@code GetAgentConversationTicketsPageResponseModel}
+   * @return response of {@code GetAgentIssuesPageResponseModel}
    */
-  public GetAgentConversationTicketsPageResponseModel list(
+  public GetAgentIssuesPageResponseModel list(
     String agentId,
     ListTriageTicketsRequest requestParameters,
     RequestOptions requestOptions
@@ -345,6 +342,10 @@ public class TriageTicketsClient {
       )
       .setOptionalQueryParameter("label", requestParameters.getLabel().orElse(null))
       .setOptionalQueryParameter(
+        "merged_into_issue_id",
+        requestParameters.getMergedIntoIssueId().orElse(null)
+      )
+      .setOptionalQueryParameter(
         "merged_into_ticket_id",
         requestParameters.getMergedIntoTicketId().orElse(null)
       )
@@ -369,36 +370,36 @@ public class TriageTicketsClient {
    * Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
    *
    * @param agentId String
-   * @param createManualTicketRequestModel {@link CreateManualTicketRequestModel} Request Body
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @param createManualIssueRequestModel {@link CreateManualIssueRequestModel} Request Body
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel createManual(
+  public AgentIssueResponseModel createManual(
     String agentId,
-    CreateManualTicketRequestModel createManualTicketRequestModel
+    CreateManualIssueRequestModel createManualIssueRequestModel
   ) {
-    return this.createManual(agentId, createManualTicketRequestModel, null);
+    return this.createManual(agentId, createManualIssueRequestModel, null);
   }
 
   /**
    * Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
    *
    * @param agentId String
-   * @param createManualTicketRequestModel {@link CreateManualTicketRequestModel} Request Body
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @param createManualIssueRequestModel {@link CreateManualIssueRequestModel} Request Body
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel createManual(
+  public AgentIssueResponseModel createManual(
     String agentId,
-    CreateManualTicketRequestModel createManualTicketRequestModel,
+    CreateManualIssueRequestModel createManualIssueRequestModel,
     RequestOptions requestOptions
   ) {
     return withRawResponse()
-      .createManual(agentId, createManualTicketRequestModel, requestOptions)
+      .createManual(agentId, createManualIssueRequestModel, requestOptions)
       .getData();
   }
 
   private Request buildCreateManualRequest(
     String agentId,
-    CreateManualTicketRequestModel createManualTicketRequestModel,
+    CreateManualIssueRequestModel createManualIssueRequestModel,
     RequestConfig resolvedConfig
   ) {
     return new RequestBuilder(
@@ -409,27 +410,25 @@ public class TriageTicketsClient {
       .setHeader("Accept", "application/json")
       .setPathParameter("agent_id", agentId)
       .applyRequestConfig(resolvedConfig)
-      .setJsonContent(createManualTicketRequestModel)
+      .setJsonContent(createManualIssueRequestModel)
       .build();
   }
 
   /**
    * List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
    *
-   * @return response of {@code GetAgentConversationTicketsPageResponseModel}
+   * @return response of {@code GetAgentIssuesPageResponseModel}
    */
-  public GetAgentConversationTicketsPageResponseModel listForWorkspace() {
+  public GetAgentIssuesPageResponseModel listForWorkspace() {
     return this.listForWorkspace(ListForWorkspaceTriageTicketsRequest.builder().build());
   }
 
   /**
    * List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
    *
-   * @return response of {@code GetAgentConversationTicketsPageResponseModel}
+   * @return response of {@code GetAgentIssuesPageResponseModel}
    */
-  public GetAgentConversationTicketsPageResponseModel listForWorkspace(
-    RequestOptions requestOptions
-  ) {
+  public GetAgentIssuesPageResponseModel listForWorkspace(RequestOptions requestOptions) {
     return this.listForWorkspace(
         ListForWorkspaceTriageTicketsRequest.builder().build(),
         requestOptions
@@ -440,9 +439,9 @@ public class TriageTicketsClient {
    * List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
    *
    * @param requestParameters {@link ListForWorkspaceTriageTicketsRequest} Request Parameters Object
-   * @return response of {@code GetAgentConversationTicketsPageResponseModel}
+   * @return response of {@code GetAgentIssuesPageResponseModel}
    */
-  public GetAgentConversationTicketsPageResponseModel listForWorkspace(
+  public GetAgentIssuesPageResponseModel listForWorkspace(
     ListForWorkspaceTriageTicketsRequest requestParameters
   ) {
     return this.listForWorkspace(requestParameters, null);
@@ -452,9 +451,9 @@ public class TriageTicketsClient {
    * List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
    *
    * @param requestParameters {@link ListForWorkspaceTriageTicketsRequest} Request Parameters Object
-   * @return response of {@code GetAgentConversationTicketsPageResponseModel}
+   * @return response of {@code GetAgentIssuesPageResponseModel}
    */
-  public GetAgentConversationTicketsPageResponseModel listForWorkspace(
+  public GetAgentIssuesPageResponseModel listForWorkspace(
     ListForWorkspaceTriageTicketsRequest requestParameters,
     RequestOptions requestOptions
   ) {
@@ -474,6 +473,10 @@ public class TriageTicketsClient {
       .applyRequestConfig(resolvedConfig)
       .setOptionalQueryParameter("page_size", requestParameters.getPageSize().orElse(null))
       .setOptionalQueryParameter("agent_id", requestParameters.getAgentId().orElse(null))
+      .setOptionalQueryParameter(
+        "conversation_id",
+        requestParameters.getConversationId().orElse(null)
+      )
       .setOptionalQueryParameter("sources", requestParameters.getSources().orElse(null))
       .setOptionalQueryParameter("priorities", requestParameters.getPriorities().orElse(null))
       .setOptionalQueryParameter("owner_user_id", requestParameters.getOwnerUserId().orElse(null))
@@ -482,6 +485,10 @@ public class TriageTicketsClient {
         requestParameters.getAssigneeUserId().orElse(null)
       )
       .setOptionalQueryParameter("label", requestParameters.getLabel().orElse(null))
+      .setOptionalQueryParameter(
+        "merged_into_issue_id",
+        requestParameters.getMergedIntoIssueId().orElse(null)
+      )
       .setOptionalQueryParameter(
         "merged_into_ticket_id",
         requestParameters.getMergedIntoTicketId().orElse(null)
@@ -506,32 +513,28 @@ public class TriageTicketsClient {
   /**
    * Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
    *
-   * @param createAgentConversationTicketRequestModel {@link CreateAgentConversationTicketRequestModel} Request Body
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @param createAgentIssueRequestModel {@link CreateAgentIssueRequestModel} Request Body
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel create(
-    CreateAgentConversationTicketRequestModel createAgentConversationTicketRequestModel
-  ) {
-    return this.create(createAgentConversationTicketRequestModel, null);
+  public AgentIssueResponseModel create(CreateAgentIssueRequestModel createAgentIssueRequestModel) {
+    return this.create(createAgentIssueRequestModel, null);
   }
 
   /**
    * Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
    *
-   * @param createAgentConversationTicketRequestModel {@link CreateAgentConversationTicketRequestModel} Request Body
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @param createAgentIssueRequestModel {@link CreateAgentIssueRequestModel} Request Body
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel create(
-    CreateAgentConversationTicketRequestModel createAgentConversationTicketRequestModel,
+  public AgentIssueResponseModel create(
+    CreateAgentIssueRequestModel createAgentIssueRequestModel,
     RequestOptions requestOptions
   ) {
-    return withRawResponse()
-      .create(createAgentConversationTicketRequestModel, requestOptions)
-      .getData();
+    return withRawResponse().create(createAgentIssueRequestModel, requestOptions).getData();
   }
 
   private Request buildCreateRequest(
-    CreateAgentConversationTicketRequestModel createAgentConversationTicketRequestModel,
+    CreateAgentIssueRequestModel createAgentIssueRequestModel,
     RequestConfig resolvedConfig
   ) {
     return new RequestBuilder(
@@ -541,7 +544,7 @@ public class TriageTicketsClient {
     )
       .setHeader("Accept", "application/json")
       .applyRequestConfig(resolvedConfig)
-      .setJsonContent(createAgentConversationTicketRequestModel)
+      .setJsonContent(createAgentIssueRequestModel)
       .build();
   }
 
@@ -626,9 +629,9 @@ public class TriageTicketsClient {
    * Get an agent issue by ID.
    *
    * @param agentqaTicketId String
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel get(String agentqaTicketId) {
+  public AgentIssueResponseModel get(String agentqaTicketId) {
     return this.get(agentqaTicketId, GetTriageTicketsRequest.builder().build());
   }
 
@@ -636,12 +639,9 @@ public class TriageTicketsClient {
    * Get an agent issue by ID.
    *
    * @param agentqaTicketId String
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel get(
-    String agentqaTicketId,
-    RequestOptions requestOptions
-  ) {
+  public AgentIssueResponseModel get(String agentqaTicketId, RequestOptions requestOptions) {
     return this.get(agentqaTicketId, GetTriageTicketsRequest.builder().build(), requestOptions);
   }
 
@@ -650,9 +650,9 @@ public class TriageTicketsClient {
    *
    * @param agentqaTicketId String
    * @param requestParameters {@link GetTriageTicketsRequest} Request Parameters Object
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel get(
+  public AgentIssueResponseModel get(
     String agentqaTicketId,
     GetTriageTicketsRequest requestParameters
   ) {
@@ -664,9 +664,9 @@ public class TriageTicketsClient {
    *
    * @param agentqaTicketId String
    * @param requestParameters {@link GetTriageTicketsRequest} Request Parameters Object
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel get(
+  public AgentIssueResponseModel get(
     String agentqaTicketId,
     GetTriageTicketsRequest requestParameters,
     RequestOptions requestOptions
@@ -694,25 +694,22 @@ public class TriageTicketsClient {
    * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param agentqaTicketId String
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel update(String agentqaTicketId) {
-    return this.update(agentqaTicketId, PatchAgentConversationTicketRequestModel.builder().build());
+  public AgentIssueResponseModel update(String agentqaTicketId) {
+    return this.update(agentqaTicketId, PatchAgentIssueRequestModel.builder().build());
   }
 
   /**
    * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param agentqaTicketId String
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel update(
-    String agentqaTicketId,
-    RequestOptions requestOptions
-  ) {
+  public AgentIssueResponseModel update(String agentqaTicketId, RequestOptions requestOptions) {
     return this.update(
         agentqaTicketId,
-        PatchAgentConversationTicketRequestModel.builder().build(),
+        PatchAgentIssueRequestModel.builder().build(),
         requestOptions
       );
   }
@@ -721,36 +718,36 @@ public class TriageTicketsClient {
    * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param agentqaTicketId String
-   * @param patchAgentConversationTicketRequestModel {@link PatchAgentConversationTicketRequestModel} Request Body
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @param patchAgentIssueRequestModel {@link PatchAgentIssueRequestModel} Request Body
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel update(
+  public AgentIssueResponseModel update(
     String agentqaTicketId,
-    PatchAgentConversationTicketRequestModel patchAgentConversationTicketRequestModel
+    PatchAgentIssueRequestModel patchAgentIssueRequestModel
   ) {
-    return this.update(agentqaTicketId, patchAgentConversationTicketRequestModel, null);
+    return this.update(agentqaTicketId, patchAgentIssueRequestModel, null);
   }
 
   /**
    * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param agentqaTicketId String
-   * @param patchAgentConversationTicketRequestModel {@link PatchAgentConversationTicketRequestModel} Request Body
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @param patchAgentIssueRequestModel {@link PatchAgentIssueRequestModel} Request Body
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel update(
+  public AgentIssueResponseModel update(
     String agentqaTicketId,
-    PatchAgentConversationTicketRequestModel patchAgentConversationTicketRequestModel,
+    PatchAgentIssueRequestModel patchAgentIssueRequestModel,
     RequestOptions requestOptions
   ) {
     return withRawResponse()
-      .update(agentqaTicketId, patchAgentConversationTicketRequestModel, requestOptions)
+      .update(agentqaTicketId, patchAgentIssueRequestModel, requestOptions)
       .getData();
   }
 
   private Request buildUpdateRequest(
     String agentqaTicketId,
-    PatchAgentConversationTicketRequestModel patchAgentConversationTicketRequestModel,
+    PatchAgentIssueRequestModel patchAgentIssueRequestModel,
     RequestConfig resolvedConfig
   ) {
     return new RequestBuilder(
@@ -761,7 +758,7 @@ public class TriageTicketsClient {
       .setHeader("Accept", "application/json")
       .setPathParameter("agentqa_ticket_id", agentqaTicketId)
       .applyRequestConfig(resolvedConfig)
-      .setJsonContent(patchAgentConversationTicketRequestModel)
+      .setJsonContent(patchAgentIssueRequestModel)
       .build();
   }
 
@@ -830,36 +827,36 @@ public class TriageTicketsClient {
    * Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
    *
    * @param agentqaTicketId String
-   * @param addTicketCommentRequestModel {@link AddTicketCommentRequestModel} Request Body
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @param addIssueCommentRequestModel {@link AddIssueCommentRequestModel} Request Body
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel addComment(
+  public AgentIssueResponseModel addComment(
     String agentqaTicketId,
-    AddTicketCommentRequestModel addTicketCommentRequestModel
+    AddIssueCommentRequestModel addIssueCommentRequestModel
   ) {
-    return this.addComment(agentqaTicketId, addTicketCommentRequestModel, null);
+    return this.addComment(agentqaTicketId, addIssueCommentRequestModel, null);
   }
 
   /**
    * Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
    *
    * @param agentqaTicketId String
-   * @param addTicketCommentRequestModel {@link AddTicketCommentRequestModel} Request Body
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @param addIssueCommentRequestModel {@link AddIssueCommentRequestModel} Request Body
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel addComment(
+  public AgentIssueResponseModel addComment(
     String agentqaTicketId,
-    AddTicketCommentRequestModel addTicketCommentRequestModel,
+    AddIssueCommentRequestModel addIssueCommentRequestModel,
     RequestOptions requestOptions
   ) {
     return withRawResponse()
-      .addComment(agentqaTicketId, addTicketCommentRequestModel, requestOptions)
+      .addComment(agentqaTicketId, addIssueCommentRequestModel, requestOptions)
       .getData();
   }
 
   private Request buildAddCommentRequest(
     String agentqaTicketId,
-    AddTicketCommentRequestModel addTicketCommentRequestModel,
+    AddIssueCommentRequestModel addIssueCommentRequestModel,
     RequestConfig resolvedConfig
   ) {
     return new RequestBuilder(
@@ -870,7 +867,7 @@ public class TriageTicketsClient {
       .setHeader("Accept", "application/json")
       .setPathParameter("agentqa_ticket_id", agentqaTicketId)
       .applyRequestConfig(resolvedConfig)
-      .setJsonContent(addTicketCommentRequestModel)
+      .setJsonContent(addIssueCommentRequestModel)
       .build();
   }
 
@@ -878,36 +875,36 @@ public class TriageTicketsClient {
    * Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
    *
    * @param agentqaTicketId String
-   * @param mergeAgentConversationTicketsRequestModel {@link MergeAgentConversationTicketsRequestModel} Request Body
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @param mergeAgentIssuesRequestModel {@link MergeAgentIssuesRequestModel} Request Body
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel merge(
+  public AgentIssueResponseModel merge(
     String agentqaTicketId,
-    MergeAgentConversationTicketsRequestModel mergeAgentConversationTicketsRequestModel
+    MergeAgentIssuesRequestModel mergeAgentIssuesRequestModel
   ) {
-    return this.merge(agentqaTicketId, mergeAgentConversationTicketsRequestModel, null);
+    return this.merge(agentqaTicketId, mergeAgentIssuesRequestModel, null);
   }
 
   /**
    * Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
    *
    * @param agentqaTicketId String
-   * @param mergeAgentConversationTicketsRequestModel {@link MergeAgentConversationTicketsRequestModel} Request Body
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @param mergeAgentIssuesRequestModel {@link MergeAgentIssuesRequestModel} Request Body
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel merge(
+  public AgentIssueResponseModel merge(
     String agentqaTicketId,
-    MergeAgentConversationTicketsRequestModel mergeAgentConversationTicketsRequestModel,
+    MergeAgentIssuesRequestModel mergeAgentIssuesRequestModel,
     RequestOptions requestOptions
   ) {
     return withRawResponse()
-      .merge(agentqaTicketId, mergeAgentConversationTicketsRequestModel, requestOptions)
+      .merge(agentqaTicketId, mergeAgentIssuesRequestModel, requestOptions)
       .getData();
   }
 
   private Request buildMergeRequest(
     String agentqaTicketId,
-    MergeAgentConversationTicketsRequestModel mergeAgentConversationTicketsRequestModel,
+    MergeAgentIssuesRequestModel mergeAgentIssuesRequestModel,
     RequestConfig resolvedConfig
   ) {
     return new RequestBuilder(
@@ -918,7 +915,7 @@ public class TriageTicketsClient {
       .setHeader("Accept", "application/json")
       .setPathParameter("agentqa_ticket_id", agentqaTicketId)
       .applyRequestConfig(resolvedConfig)
-      .setJsonContent(mergeAgentConversationTicketsRequestModel)
+      .setJsonContent(mergeAgentIssuesRequestModel)
       .build();
   }
 
@@ -927,9 +924,9 @@ public class TriageTicketsClient {
    *
    * @param agentqaTicketId String
    * @param addTurnCommentRequestModel {@link AddTurnCommentRequestModel} Request Body
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel addTurnComment(
+  public AgentIssueResponseModel addTurnComment(
     String agentqaTicketId,
     AddTurnCommentRequestModel addTurnCommentRequestModel
   ) {
@@ -941,9 +938,9 @@ public class TriageTicketsClient {
    *
    * @param agentqaTicketId String
    * @param addTurnCommentRequestModel {@link AddTurnCommentRequestModel} Request Body
-   * @return response of {@code AgentConversationTicketResponseModel}
+   * @return response of {@code AgentIssueResponseModel}
    */
-  public AgentConversationTicketResponseModel addTurnComment(
+  public AgentIssueResponseModel addTurnComment(
     String agentqaTicketId,
     AddTurnCommentRequestModel addTurnCommentRequestModel,
     RequestOptions requestOptions
@@ -987,24 +984,22 @@ public class TriageTicketsClient {
   public class WithRawResponse {
 
     /**
-     * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+     * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
      *
      * @param agentId String
-     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel> list(
-      String agentId
-    ) {
+    public ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel> list(String agentId) {
       return this.list(agentId, ListTriageTicketsRequest.builder().build());
     }
 
     /**
-     * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+     * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
      *
      * @param agentId String
-     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel> list(
+    public ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel> list(
       String agentId,
       RequestOptions requestOptions
     ) {
@@ -1012,13 +1007,13 @@ public class TriageTicketsClient {
     }
 
     /**
-     * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+     * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
      *
      * @param agentId String
      * @param requestParameters {@link ListTriageTicketsRequest} Request Parameters Object
-     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel> list(
+    public ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel> list(
       String agentId,
       ListTriageTicketsRequest requestParameters
     ) {
@@ -1026,13 +1021,13 @@ public class TriageTicketsClient {
     }
 
     /**
-     * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+     * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
      *
      * @param agentId String
      * @param requestParameters {@link ListTriageTicketsRequest} Request Parameters Object
-     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel> list(
+    public ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel> list(
       String agentId,
       ListTriageTicketsRequest requestParameters,
       RequestOptions requestOptions
@@ -1050,10 +1045,7 @@ public class TriageTicketsClient {
       return new ElevenlabsApiHttpResponse<>(
         response,
         bodyBytes,
-        ModelConverter.convert(
-          bodyBytes,
-          new TypeReference<GetAgentConversationTicketsPageResponseModel>() {}
-        )
+        ModelConverter.convert(bodyBytes, new TypeReference<GetAgentIssuesPageResponseModel>() {})
       );
     }
 
@@ -1061,26 +1053,26 @@ public class TriageTicketsClient {
      * Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
      *
      * @param agentId String
-     * @param createManualTicketRequestModel {@link CreateManualTicketRequestModel} Request Body
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @param createManualIssueRequestModel {@link CreateManualIssueRequestModel} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> createManual(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> createManual(
       String agentId,
-      CreateManualTicketRequestModel createManualTicketRequestModel
+      CreateManualIssueRequestModel createManualIssueRequestModel
     ) {
-      return this.createManual(agentId, createManualTicketRequestModel, null);
+      return this.createManual(agentId, createManualIssueRequestModel, null);
     }
 
     /**
      * Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
      *
      * @param agentId String
-     * @param createManualTicketRequestModel {@link CreateManualTicketRequestModel} Request Body
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @param createManualIssueRequestModel {@link CreateManualIssueRequestModel} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> createManual(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> createManual(
       String agentId,
-      CreateManualTicketRequestModel createManualTicketRequestModel,
+      CreateManualIssueRequestModel createManualIssueRequestModel,
       RequestOptions requestOptions
     ) {
       RequestConfig resolvedConfig = getResolvedConfig(
@@ -1092,7 +1084,7 @@ public class TriageTicketsClient {
       );
       Request request = buildCreateManualRequest(
         agentId,
-        createManualTicketRequestModel,
+        createManualIssueRequestModel,
         resolvedConfig
       );
       Response response = execute(request, resolvedConfig);
@@ -1100,30 +1092,25 @@ public class TriageTicketsClient {
       return new ElevenlabsApiHttpResponse<>(
         response,
         bodyBytes,
-        ModelConverter.convert(
-          bodyBytes,
-          new TypeReference<AgentConversationTicketResponseModel>() {}
-        )
+        ModelConverter.convert(bodyBytes, new TypeReference<AgentIssueResponseModel>() {})
       );
     }
 
     /**
      * List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
      *
-     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<
-      GetAgentConversationTicketsPageResponseModel
-    > listForWorkspace() {
+    public ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel> listForWorkspace() {
       return this.listForWorkspace(ListForWorkspaceTriageTicketsRequest.builder().build());
     }
 
     /**
      * List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
      *
-     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel> listForWorkspace(
+    public ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel> listForWorkspace(
       RequestOptions requestOptions
     ) {
       return this.listForWorkspace(
@@ -1136,9 +1123,9 @@ public class TriageTicketsClient {
      * List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
      *
      * @param requestParameters {@link ListForWorkspaceTriageTicketsRequest} Request Parameters Object
-     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel> listForWorkspace(
+    public ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel> listForWorkspace(
       ListForWorkspaceTriageTicketsRequest requestParameters
     ) {
       return this.listForWorkspace(requestParameters, null);
@@ -1148,9 +1135,9 @@ public class TriageTicketsClient {
      * List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
      *
      * @param requestParameters {@link ListForWorkspaceTriageTicketsRequest} Request Parameters Object
-     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<GetAgentConversationTicketsPageResponseModel> listForWorkspace(
+    public ElevenlabsApiHttpResponse<GetAgentIssuesPageResponseModel> listForWorkspace(
       ListForWorkspaceTriageTicketsRequest requestParameters,
       RequestOptions requestOptions
     ) {
@@ -1167,33 +1154,30 @@ public class TriageTicketsClient {
       return new ElevenlabsApiHttpResponse<>(
         response,
         bodyBytes,
-        ModelConverter.convert(
-          bodyBytes,
-          new TypeReference<GetAgentConversationTicketsPageResponseModel>() {}
-        )
+        ModelConverter.convert(bodyBytes, new TypeReference<GetAgentIssuesPageResponseModel>() {})
       );
     }
 
     /**
      * Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
      *
-     * @param createAgentConversationTicketRequestModel {@link CreateAgentConversationTicketRequestModel} Request Body
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @param createAgentIssueRequestModel {@link CreateAgentIssueRequestModel} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> create(
-      CreateAgentConversationTicketRequestModel createAgentConversationTicketRequestModel
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> create(
+      CreateAgentIssueRequestModel createAgentIssueRequestModel
     ) {
-      return this.create(createAgentConversationTicketRequestModel, null);
+      return this.create(createAgentIssueRequestModel, null);
     }
 
     /**
      * Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
      *
-     * @param createAgentConversationTicketRequestModel {@link CreateAgentConversationTicketRequestModel} Request Body
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @param createAgentIssueRequestModel {@link CreateAgentIssueRequestModel} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> create(
-      CreateAgentConversationTicketRequestModel createAgentConversationTicketRequestModel,
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> create(
+      CreateAgentIssueRequestModel createAgentIssueRequestModel,
       RequestOptions requestOptions
     ) {
       RequestConfig resolvedConfig = getResolvedConfig(
@@ -1203,19 +1187,13 @@ public class TriageTicketsClient {
       addErrorMapping(422, HttpValidationError.class, (message, code, body, rawResponse) ->
         new UnprocessableEntityError((HttpValidationError) body, rawResponse)
       );
-      Request request = buildCreateRequest(
-        createAgentConversationTicketRequestModel,
-        resolvedConfig
-      );
+      Request request = buildCreateRequest(createAgentIssueRequestModel, resolvedConfig);
       Response response = execute(request, resolvedConfig);
       byte[] bodyBytes = ModelConverter.readBytes(response);
       return new ElevenlabsApiHttpResponse<>(
         response,
         bodyBytes,
-        ModelConverter.convert(
-          bodyBytes,
-          new TypeReference<AgentConversationTicketResponseModel>() {}
-        )
+        ModelConverter.convert(bodyBytes, new TypeReference<AgentIssueResponseModel>() {})
       );
     }
 
@@ -1298,11 +1276,9 @@ public class TriageTicketsClient {
      * Get an agent issue by ID.
      *
      * @param agentqaTicketId String
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> get(
-      String agentqaTicketId
-    ) {
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> get(String agentqaTicketId) {
       return this.get(agentqaTicketId, GetTriageTicketsRequest.builder().build());
     }
 
@@ -1310,9 +1286,9 @@ public class TriageTicketsClient {
      * Get an agent issue by ID.
      *
      * @param agentqaTicketId String
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> get(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> get(
       String agentqaTicketId,
       RequestOptions requestOptions
     ) {
@@ -1324,9 +1300,9 @@ public class TriageTicketsClient {
      *
      * @param agentqaTicketId String
      * @param requestParameters {@link GetTriageTicketsRequest} Request Parameters Object
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> get(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> get(
       String agentqaTicketId,
       GetTriageTicketsRequest requestParameters
     ) {
@@ -1338,9 +1314,9 @@ public class TriageTicketsClient {
      *
      * @param agentqaTicketId String
      * @param requestParameters {@link GetTriageTicketsRequest} Request Parameters Object
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> get(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> get(
       String agentqaTicketId,
       GetTriageTicketsRequest requestParameters,
       RequestOptions requestOptions
@@ -1358,10 +1334,7 @@ public class TriageTicketsClient {
       return new ElevenlabsApiHttpResponse<>(
         response,
         bodyBytes,
-        ModelConverter.convert(
-          bodyBytes,
-          new TypeReference<AgentConversationTicketResponseModel>() {}
-        )
+        ModelConverter.convert(bodyBytes, new TypeReference<AgentIssueResponseModel>() {})
       );
     }
 
@@ -1369,30 +1342,25 @@ public class TriageTicketsClient {
      * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
      *
      * @param agentqaTicketId String
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> update(
-      String agentqaTicketId
-    ) {
-      return this.update(
-          agentqaTicketId,
-          PatchAgentConversationTicketRequestModel.builder().build()
-        );
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> update(String agentqaTicketId) {
+      return this.update(agentqaTicketId, PatchAgentIssueRequestModel.builder().build());
     }
 
     /**
      * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
      *
      * @param agentqaTicketId String
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> update(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> update(
       String agentqaTicketId,
       RequestOptions requestOptions
     ) {
       return this.update(
           agentqaTicketId,
-          PatchAgentConversationTicketRequestModel.builder().build(),
+          PatchAgentIssueRequestModel.builder().build(),
           requestOptions
         );
     }
@@ -1401,26 +1369,26 @@ public class TriageTicketsClient {
      * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
      *
      * @param agentqaTicketId String
-     * @param patchAgentConversationTicketRequestModel {@link PatchAgentConversationTicketRequestModel} Request Body
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @param patchAgentIssueRequestModel {@link PatchAgentIssueRequestModel} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> update(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> update(
       String agentqaTicketId,
-      PatchAgentConversationTicketRequestModel patchAgentConversationTicketRequestModel
+      PatchAgentIssueRequestModel patchAgentIssueRequestModel
     ) {
-      return this.update(agentqaTicketId, patchAgentConversationTicketRequestModel, null);
+      return this.update(agentqaTicketId, patchAgentIssueRequestModel, null);
     }
 
     /**
      * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
      *
      * @param agentqaTicketId String
-     * @param patchAgentConversationTicketRequestModel {@link PatchAgentConversationTicketRequestModel} Request Body
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @param patchAgentIssueRequestModel {@link PatchAgentIssueRequestModel} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> update(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> update(
       String agentqaTicketId,
-      PatchAgentConversationTicketRequestModel patchAgentConversationTicketRequestModel,
+      PatchAgentIssueRequestModel patchAgentIssueRequestModel,
       RequestOptions requestOptions
     ) {
       RequestConfig resolvedConfig = getResolvedConfig(
@@ -1432,7 +1400,7 @@ public class TriageTicketsClient {
       );
       Request request = buildUpdateRequest(
         agentqaTicketId,
-        patchAgentConversationTicketRequestModel,
+        patchAgentIssueRequestModel,
         resolvedConfig
       );
       Response response = execute(request, resolvedConfig);
@@ -1440,10 +1408,7 @@ public class TriageTicketsClient {
       return new ElevenlabsApiHttpResponse<>(
         response,
         bodyBytes,
-        ModelConverter.convert(
-          bodyBytes,
-          new TypeReference<AgentConversationTicketResponseModel>() {}
-        )
+        ModelConverter.convert(bodyBytes, new TypeReference<AgentIssueResponseModel>() {})
       );
     }
 
@@ -1517,26 +1482,26 @@ public class TriageTicketsClient {
      * Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
      *
      * @param agentqaTicketId String
-     * @param addTicketCommentRequestModel {@link AddTicketCommentRequestModel} Request Body
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @param addIssueCommentRequestModel {@link AddIssueCommentRequestModel} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> addComment(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> addComment(
       String agentqaTicketId,
-      AddTicketCommentRequestModel addTicketCommentRequestModel
+      AddIssueCommentRequestModel addIssueCommentRequestModel
     ) {
-      return this.addComment(agentqaTicketId, addTicketCommentRequestModel, null);
+      return this.addComment(agentqaTicketId, addIssueCommentRequestModel, null);
     }
 
     /**
      * Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
      *
      * @param agentqaTicketId String
-     * @param addTicketCommentRequestModel {@link AddTicketCommentRequestModel} Request Body
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @param addIssueCommentRequestModel {@link AddIssueCommentRequestModel} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> addComment(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> addComment(
       String agentqaTicketId,
-      AddTicketCommentRequestModel addTicketCommentRequestModel,
+      AddIssueCommentRequestModel addIssueCommentRequestModel,
       RequestOptions requestOptions
     ) {
       RequestConfig resolvedConfig = getResolvedConfig(
@@ -1548,7 +1513,7 @@ public class TriageTicketsClient {
       );
       Request request = buildAddCommentRequest(
         agentqaTicketId,
-        addTicketCommentRequestModel,
+        addIssueCommentRequestModel,
         resolvedConfig
       );
       Response response = execute(request, resolvedConfig);
@@ -1556,10 +1521,7 @@ public class TriageTicketsClient {
       return new ElevenlabsApiHttpResponse<>(
         response,
         bodyBytes,
-        ModelConverter.convert(
-          bodyBytes,
-          new TypeReference<AgentConversationTicketResponseModel>() {}
-        )
+        ModelConverter.convert(bodyBytes, new TypeReference<AgentIssueResponseModel>() {})
       );
     }
 
@@ -1567,26 +1529,26 @@ public class TriageTicketsClient {
      * Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
      *
      * @param agentqaTicketId String
-     * @param mergeAgentConversationTicketsRequestModel {@link MergeAgentConversationTicketsRequestModel} Request Body
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @param mergeAgentIssuesRequestModel {@link MergeAgentIssuesRequestModel} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> merge(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> merge(
       String agentqaTicketId,
-      MergeAgentConversationTicketsRequestModel mergeAgentConversationTicketsRequestModel
+      MergeAgentIssuesRequestModel mergeAgentIssuesRequestModel
     ) {
-      return this.merge(agentqaTicketId, mergeAgentConversationTicketsRequestModel, null);
+      return this.merge(agentqaTicketId, mergeAgentIssuesRequestModel, null);
     }
 
     /**
      * Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
      *
      * @param agentqaTicketId String
-     * @param mergeAgentConversationTicketsRequestModel {@link MergeAgentConversationTicketsRequestModel} Request Body
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @param mergeAgentIssuesRequestModel {@link MergeAgentIssuesRequestModel} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> merge(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> merge(
       String agentqaTicketId,
-      MergeAgentConversationTicketsRequestModel mergeAgentConversationTicketsRequestModel,
+      MergeAgentIssuesRequestModel mergeAgentIssuesRequestModel,
       RequestOptions requestOptions
     ) {
       RequestConfig resolvedConfig = getResolvedConfig(
@@ -1598,7 +1560,7 @@ public class TriageTicketsClient {
       );
       Request request = buildMergeRequest(
         agentqaTicketId,
-        mergeAgentConversationTicketsRequestModel,
+        mergeAgentIssuesRequestModel,
         resolvedConfig
       );
       Response response = execute(request, resolvedConfig);
@@ -1606,10 +1568,7 @@ public class TriageTicketsClient {
       return new ElevenlabsApiHttpResponse<>(
         response,
         bodyBytes,
-        ModelConverter.convert(
-          bodyBytes,
-          new TypeReference<AgentConversationTicketResponseModel>() {}
-        )
+        ModelConverter.convert(bodyBytes, new TypeReference<AgentIssueResponseModel>() {})
       );
     }
 
@@ -1618,9 +1577,9 @@ public class TriageTicketsClient {
      *
      * @param agentqaTicketId String
      * @param addTurnCommentRequestModel {@link AddTurnCommentRequestModel} Request Body
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> addTurnComment(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> addTurnComment(
       String agentqaTicketId,
       AddTurnCommentRequestModel addTurnCommentRequestModel
     ) {
@@ -1632,9 +1591,9 @@ public class TriageTicketsClient {
      *
      * @param agentqaTicketId String
      * @param addTurnCommentRequestModel {@link AddTurnCommentRequestModel} Request Body
-     * @return response of {@code ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel>}
+     * @return response of {@code ElevenlabsApiHttpResponse<AgentIssueResponseModel>}
      */
-    public ElevenlabsApiHttpResponse<AgentConversationTicketResponseModel> addTurnComment(
+    public ElevenlabsApiHttpResponse<AgentIssueResponseModel> addTurnComment(
       String agentqaTicketId,
       AddTurnCommentRequestModel addTurnCommentRequestModel,
       RequestOptions requestOptions
@@ -1656,10 +1615,7 @@ public class TriageTicketsClient {
       return new ElevenlabsApiHttpResponse<>(
         response,
         bodyBytes,
-        ModelConverter.convert(
-          bodyBytes,
-          new TypeReference<AgentConversationTicketResponseModel>() {}
-        )
+        ModelConverter.convert(bodyBytes, new TypeReference<AgentIssueResponseModel>() {})
       );
     }
   }

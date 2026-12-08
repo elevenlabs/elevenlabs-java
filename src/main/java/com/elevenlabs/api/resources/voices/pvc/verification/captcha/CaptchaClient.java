@@ -48,7 +48,7 @@ public class CaptchaClient {
    * @param config The SDK configuration
    */
   public CaptchaClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public CaptchaClient(OkHttpClient httpClient, ApiConfig config) {

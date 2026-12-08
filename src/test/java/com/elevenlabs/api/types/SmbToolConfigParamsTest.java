@@ -744,6 +744,19 @@ class SmbToolConfigParamsTest {
   }
 
   @Test
+  void roundTrips_branch_getConversationDetails() throws Exception {
+    SmbToolConfigParams value = SmbToolConfigParams.getConversationDetails(
+      GetConversationDetailsParams.builder().build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SmbToolConfigParams roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SmbToolConfigParams.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
   void roundTrips_branch_createAgentProcedure() throws Exception {
     SmbToolConfigParams value = SmbToolConfigParams.createAgentProcedure(
       CreateAgentProcedureParams.builder().build()
@@ -786,6 +799,58 @@ class SmbToolConfigParamsTest {
   void roundTrips_branch_listHolidays() throws Exception {
     SmbToolConfigParams value = SmbToolConfigParams.listHolidays(
       ListHolidaysParams.builder().build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SmbToolConfigParams roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SmbToolConfigParams.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_listKnowledgeGaps() throws Exception {
+    SmbToolConfigParams value = SmbToolConfigParams.listKnowledgeGaps(
+      ListKnowledgeGapsParams.builder().build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SmbToolConfigParams roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SmbToolConfigParams.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_answerKnowledgeGap() throws Exception {
+    SmbToolConfigParams value = SmbToolConfigParams.answerKnowledgeGap(
+      AnswerKnowledgeGapParams.builder().build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SmbToolConfigParams roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SmbToolConfigParams.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_listNewActivity() throws Exception {
+    SmbToolConfigParams value = SmbToolConfigParams.listNewActivity(
+      ListNewActivityParams.builder().build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SmbToolConfigParams roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SmbToolConfigParams.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_markActivityRead() throws Exception {
+    SmbToolConfigParams value = SmbToolConfigParams.markActivityRead(
+      MarkActivityReadParams.builder().build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SmbToolConfigParams roundTripped = ObjectMappers.JSON_MAPPER.readValue(

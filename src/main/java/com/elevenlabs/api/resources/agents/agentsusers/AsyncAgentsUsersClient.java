@@ -42,7 +42,7 @@ public class AsyncAgentsUsersClient {
    * @param config The SDK configuration
    */
   public AsyncAgentsUsersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncAgentsUsersClient(OkHttpClient httpClient, ApiConfig config) {

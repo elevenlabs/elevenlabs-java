@@ -42,7 +42,7 @@ public class DeliverablesClient {
    * @param config The SDK configuration
    */
   public DeliverablesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public DeliverablesClient(OkHttpClient httpClient, ApiConfig config) {

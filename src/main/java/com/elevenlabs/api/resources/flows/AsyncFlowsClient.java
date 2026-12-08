@@ -39,7 +39,7 @@ public class AsyncFlowsClient {
    * @param config The SDK configuration
    */
   public AsyncFlowsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncFlowsClient(OkHttpClient httpClient, ApiConfig config) {

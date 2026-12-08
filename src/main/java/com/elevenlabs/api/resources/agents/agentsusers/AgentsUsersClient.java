@@ -42,7 +42,7 @@ public class AgentsUsersClient {
    * @param config The SDK configuration
    */
   public AgentsUsersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AgentsUsersClient(OkHttpClient httpClient, ApiConfig config) {

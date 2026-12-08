@@ -55,7 +55,7 @@ public class AsyncServicesClient {
    * @param config The SDK configuration
    */
   public AsyncServicesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncServicesClient(OkHttpClient httpClient, ApiConfig config) {

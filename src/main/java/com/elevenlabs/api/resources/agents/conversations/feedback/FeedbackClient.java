@@ -41,7 +41,7 @@ public class FeedbackClient {
    * @param config The SDK configuration
    */
   public FeedbackClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public FeedbackClient(OkHttpClient httpClient, ApiConfig config) {

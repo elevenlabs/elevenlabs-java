@@ -58,7 +58,7 @@ public class RealtimeClient {
    * @param config The SDK configuration
    */
   public RealtimeClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public RealtimeClient(OkHttpClient httpClient, ApiConfig config) {

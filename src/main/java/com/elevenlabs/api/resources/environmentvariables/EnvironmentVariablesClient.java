@@ -51,7 +51,7 @@ public class EnvironmentVariablesClient {
    * @param config The SDK configuration
    */
   public EnvironmentVariablesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public EnvironmentVariablesClient(OkHttpClient httpClient, ApiConfig config) {

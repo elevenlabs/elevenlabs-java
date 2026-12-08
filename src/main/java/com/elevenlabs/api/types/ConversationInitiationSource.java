@@ -37,6 +37,30 @@ public final class ConversationInitiationSource {
     Value.PYTHON_SDK,
     "python_sdk"
   );
+  public static final ConversationInitiationSource DOTNET_SDK = new ConversationInitiationSource(
+    Value.DOTNET_SDK,
+    "dotnet_sdk"
+  );
+  public static final ConversationInitiationSource GO_SDK = new ConversationInitiationSource(
+    Value.GO_SDK,
+    "go_sdk"
+  );
+  public static final ConversationInitiationSource JAVA_SDK = new ConversationInitiationSource(
+    Value.JAVA_SDK,
+    "java_sdk"
+  );
+  public static final ConversationInitiationSource PHP_SDK = new ConversationInitiationSource(
+    Value.PHP_SDK,
+    "php_sdk"
+  );
+  public static final ConversationInitiationSource RUBY_SDK = new ConversationInitiationSource(
+    Value.RUBY_SDK,
+    "ruby_sdk"
+  );
+  public static final ConversationInitiationSource RUST_SDK = new ConversationInitiationSource(
+    Value.RUST_SDK,
+    "rust_sdk"
+  );
   public static final ConversationInitiationSource WIDGET = new ConversationInitiationSource(
     Value.WIDGET,
     "widget"
@@ -163,6 +187,18 @@ public final class ConversationInitiationSource {
         return visitor.visitJsSdk();
       case PYTHON_SDK:
         return visitor.visitPythonSdk();
+      case DOTNET_SDK:
+        return visitor.visitDotnetSdk();
+      case GO_SDK:
+        return visitor.visitGoSdk();
+      case JAVA_SDK:
+        return visitor.visitJavaSdk();
+      case PHP_SDK:
+        return visitor.visitPhpSdk();
+      case RUBY_SDK:
+        return visitor.visitRubySdk();
+      case RUST_SDK:
+        return visitor.visitRustSdk();
       case WIDGET:
         return visitor.visitWidget();
       case SIP_TRUNK:
@@ -237,6 +273,18 @@ public final class ConversationInitiationSource {
         return JS_SDK;
       case "python_sdk":
         return PYTHON_SDK;
+      case "dotnet_sdk":
+        return DOTNET_SDK;
+      case "go_sdk":
+        return GO_SDK;
+      case "java_sdk":
+        return JAVA_SDK;
+      case "php_sdk":
+        return PHP_SDK;
+      case "ruby_sdk":
+        return RUBY_SDK;
+      case "rust_sdk":
+        return RUST_SDK;
       case "widget":
         return WIDGET;
       case "sip_trunk":
@@ -298,6 +346,12 @@ public final class ConversationInitiationSource {
     REACT_SDK,
     JS_SDK,
     PYTHON_SDK,
+    DOTNET_SDK,
+    GO_SDK,
+    JAVA_SDK,
+    PHP_SDK,
+    RUBY_SDK,
+    RUST_SDK,
     WIDGET,
     SIP_TRUNK,
     TWILIO,
@@ -333,6 +387,12 @@ public final class ConversationInitiationSource {
     T visitReactSdk();
     T visitJsSdk();
     T visitPythonSdk();
+    T visitDotnetSdk();
+    T visitGoSdk();
+    T visitJavaSdk();
+    T visitPhpSdk();
+    T visitRubySdk();
+    T visitRustSdk();
     T visitWidget();
     T visitSipTrunk();
     T visitTwilio();

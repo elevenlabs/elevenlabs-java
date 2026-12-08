@@ -53,7 +53,7 @@ public class AsyncTranscriptClient {
    * @param config The SDK configuration
    */
   public AsyncTranscriptClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTranscriptClient(OkHttpClient httpClient, ApiConfig config) {

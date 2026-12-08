@@ -44,7 +44,7 @@ public class AsyncAnalysisClient {
    * @param config The SDK configuration
    */
   public AsyncAnalysisClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncAnalysisClient(OkHttpClient httpClient, ApiConfig config) {

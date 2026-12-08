@@ -73,7 +73,7 @@ public class OutboundCampaignsClient {
    * @param config The SDK configuration
    */
   public OutboundCampaignsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public OutboundCampaignsClient(OkHttpClient httpClient, ApiConfig config) {

@@ -58,7 +58,7 @@ public class AsyncSamplesClient {
    * @param config The SDK configuration
    */
   public AsyncSamplesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncSamplesClient(OkHttpClient httpClient, ApiConfig config) {

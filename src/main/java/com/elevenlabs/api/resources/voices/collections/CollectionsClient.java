@@ -57,7 +57,7 @@ public class CollectionsClient {
    * @param config The SDK configuration
    */
   public CollectionsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public CollectionsClient(OkHttpClient httpClient, ApiConfig config) {

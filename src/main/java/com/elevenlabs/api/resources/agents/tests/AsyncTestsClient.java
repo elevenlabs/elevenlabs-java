@@ -64,7 +64,7 @@ public class AsyncTestsClient {
    * @param config The SDK configuration
    */
   public AsyncTestsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTestsClient(OkHttpClient httpClient, ApiConfig config) {

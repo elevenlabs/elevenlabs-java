@@ -52,7 +52,7 @@ public class AsyncHolidaysClient {
    * @param config The SDK configuration
    */
   public AsyncHolidaysClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncHolidaysClient(OkHttpClient httpClient, ApiConfig config) {

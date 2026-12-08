@@ -44,7 +44,7 @@ public class AsyncLanguagesClient {
    * @param config The SDK configuration
    */
   public AsyncLanguagesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncLanguagesClient(OkHttpClient httpClient, ApiConfig config) {

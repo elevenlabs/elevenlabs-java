@@ -42,7 +42,7 @@ public class AsyncWaveformClient {
    * @param config The SDK configuration
    */
   public AsyncWaveformClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncWaveformClient(OkHttpClient httpClient, ApiConfig config) {

@@ -58,7 +58,7 @@ public class BatchCallsClient {
    * @param config The SDK configuration
    */
   public BatchCallsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public BatchCallsClient(OkHttpClient httpClient, ApiConfig config) {

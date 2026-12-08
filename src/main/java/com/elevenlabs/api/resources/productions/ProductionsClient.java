@@ -33,7 +33,7 @@ public class ProductionsClient {
    * @param config The SDK configuration
    */
   public ProductionsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ProductionsClient(OkHttpClient httpClient, ApiConfig config) {

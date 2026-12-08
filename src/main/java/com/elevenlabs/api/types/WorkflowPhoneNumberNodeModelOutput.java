@@ -29,6 +29,7 @@ public final class WorkflowPhoneNumberNodeModelOutput {
   private final boolean sipReferPlayDialtone;
   private final UuiTransferConfig uui;
   private final WorkflowPhoneNumberNodeModelOutputPostDialDigits postDialDigits;
+  private final String label;
   private final PositionOutput position;
   private final List<String> edgeOrder;
   private final List<WorkflowPhoneNumberNodeModelOutputProviderConfigsItem> providerConfigs;
@@ -41,6 +42,7 @@ public final class WorkflowPhoneNumberNodeModelOutput {
     this.sipReferPlayDialtone = builder.sipReferPlayDialtone;
     this.uui = builder.uui;
     this.postDialDigits = builder.postDialDigits;
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
     this.providerConfigs = builder.providerConfigs;
@@ -90,6 +92,15 @@ public final class WorkflowPhoneNumberNodeModelOutput {
     return postDialDigits;
   }
 
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonInclude(JsonInclude.Include.ALWAYS)
+  @JsonProperty("label")
+  public String getLabel() {
+    return label;
+  }
+
   @JsonProperty("position")
   public PositionOutput getPosition() {
     return position;
@@ -133,6 +144,7 @@ public final class WorkflowPhoneNumberNodeModelOutput {
       Objects.equals(sipReferPlayDialtone, that.sipReferPlayDialtone) &&
       Objects.equals(uui, that.uui) &&
       Objects.equals(postDialDigits, that.postDialDigits) &&
+      Objects.equals(label, that.label) &&
       Objects.equals(position, that.position) &&
       Objects.equals(edgeOrder, that.edgeOrder) &&
       Objects.equals(providerConfigs, that.providerConfigs)
@@ -148,6 +160,7 @@ public final class WorkflowPhoneNumberNodeModelOutput {
       this.sipReferPlayDialtone,
       this.uui,
       this.postDialDigits,
+      this.label,
       this.position,
       this.edgeOrder,
       this.providerConfigs
@@ -214,6 +227,8 @@ public final class WorkflowPhoneNumberNodeModelOutput {
 
     _FinalStage postDialDigits(WorkflowPhoneNumberNodeModelOutputPostDialDigits postDialDigits);
 
+    _FinalStage label(String label);
+
     _FinalStage edgeOrder(List<String> edgeOrder);
 
     _FinalStage addEdgeOrder(String edgeOrder);
@@ -250,6 +265,7 @@ public final class WorkflowPhoneNumberNodeModelOutput {
     private boolean sipReferPlayDialtone = true;
     private UuiTransferConfig uui;
     private WorkflowPhoneNumberNodeModelOutputPostDialDigits postDialDigits;
+    private String label;
     private PositionOutput position;
     private List<String> edgeOrder = new ArrayList<>();
     private List<WorkflowPhoneNumberNodeModelOutputProviderConfigsItem> providerConfigs =
@@ -267,6 +283,7 @@ public final class WorkflowPhoneNumberNodeModelOutput {
       sipReferPlayDialtone(other.getSipReferPlayDialtone());
       uui(other.getUui());
       postDialDigits(other.getPostDialDigits());
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
       providerConfigs(other.getProviderConfigs());
@@ -349,6 +366,13 @@ public final class WorkflowPhoneNumberNodeModelOutput {
       WorkflowPhoneNumberNodeModelOutputPostDialDigits postDialDigits
     ) {
       this.postDialDigits = postDialDigits;
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("label")
+    public _FinalStage label(String label) {
+      this.label = label;
       return this;
     }
 

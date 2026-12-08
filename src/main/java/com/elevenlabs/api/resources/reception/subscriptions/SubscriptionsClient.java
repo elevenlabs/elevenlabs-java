@@ -50,7 +50,7 @@ public class SubscriptionsClient {
    * @param config The SDK configuration
    */
   public SubscriptionsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public SubscriptionsClient(OkHttpClient httpClient, ApiConfig config) {

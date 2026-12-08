@@ -11,6 +11,7 @@ import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.user.requests.GetUserRequest;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.User;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -42,7 +43,7 @@ public class AsyncRawUserClient {
    * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<User>>}
    */
   public CompletableFuture<ElevenlabsApiHttpResponse<User>> get() {
-    return this.get(null);
+    return this.get(GetUserRequest.builder().build());
   }
 
   /**
@@ -51,6 +52,29 @@ public class AsyncRawUserClient {
    * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<User>>}
    */
   public CompletableFuture<ElevenlabsApiHttpResponse<User>> get(RequestOptions requestOptions) {
-    return delegate.get(requestOptions);
+    return this.get(GetUserRequest.builder().build(), requestOptions);
+  }
+
+  /**
+   * Gets information about the user
+   *
+   * @param requestParameters {@link GetUserRequest} Request Parameters Object
+   * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<User>>}
+   */
+  public CompletableFuture<ElevenlabsApiHttpResponse<User>> get(GetUserRequest requestParameters) {
+    return this.get(requestParameters, null);
+  }
+
+  /**
+   * Gets information about the user
+   *
+   * @param requestParameters {@link GetUserRequest} Request Parameters Object
+   * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<User>>}
+   */
+  public CompletableFuture<ElevenlabsApiHttpResponse<User>> get(
+    GetUserRequest requestParameters,
+    RequestOptions requestOptions
+  ) {
+    return delegate.get(requestParameters, requestOptions);
   }
 }

@@ -43,6 +43,7 @@ public class SystemToolConfigInputParamsValidator
       s -> new Violation[0],
       p -> new Violation[0],
       v -> new Violation[0],
+      u -> new UpdateStateToolConfigInputValidator().optional().validate(u),
       k -> new Violation[0],
       k -> new Violation[0],
       s -> new Violation[0],

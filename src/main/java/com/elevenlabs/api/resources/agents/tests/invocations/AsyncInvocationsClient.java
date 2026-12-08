@@ -51,7 +51,7 @@ public class AsyncInvocationsClient {
    * @param config The SDK configuration
    */
   public AsyncInvocationsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncInvocationsClient(OkHttpClient httpClient, ApiConfig config) {

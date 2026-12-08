@@ -70,7 +70,7 @@ public class MusicClient {
    * @param config The SDK configuration
    */
   public MusicClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public MusicClient(OkHttpClient httpClient, ApiConfig config) {

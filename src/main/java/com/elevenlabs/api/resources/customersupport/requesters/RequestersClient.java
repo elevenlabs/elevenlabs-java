@@ -45,7 +45,7 @@ public class RequestersClient {
    * @param config The SDK configuration
    */
   public RequestersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public RequestersClient(OkHttpClient httpClient, ApiConfig config) {

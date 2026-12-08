@@ -42,7 +42,7 @@ public class PreviewClient {
    * @param config The SDK configuration
    */
   public PreviewClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public PreviewClient(OkHttpClient httpClient, ApiConfig config) {

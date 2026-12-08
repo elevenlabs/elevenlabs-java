@@ -54,7 +54,7 @@ public class KnowledgeSourcesClient {
    * @param config The SDK configuration
    */
   public KnowledgeSourcesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public KnowledgeSourcesClient(OkHttpClient httpClient, ApiConfig config) {

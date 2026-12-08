@@ -47,7 +47,7 @@ public class BillingClient {
    * @param config The SDK configuration
    */
   public BillingClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public BillingClient(OkHttpClient httpClient, ApiConfig config) {

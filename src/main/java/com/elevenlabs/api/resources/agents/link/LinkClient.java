@@ -42,7 +42,7 @@ public class LinkClient {
    * @param config The SDK configuration
    */
   public LinkClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public LinkClient(OkHttpClient httpClient, ApiConfig config) {

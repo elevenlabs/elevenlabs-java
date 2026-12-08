@@ -3,7 +3,7 @@
  */
 package com.elevenlabs.api.types;
 
-import com.elevenlabs.api.core.OneOf11;
+import com.elevenlabs.api.core.OneOf12;
 import com.elevenlabs.api.core.OneOfJsonDeserializer;
 import com.elevenlabs.api.core.OneOfJsonSerializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -13,7 +13,7 @@ import java.util.Optional;
 @JsonSerialize(using = OneOfJsonSerializer.class)
 @JsonDeserialize(using = OneOfJsonDeserializer.class)
 public class SystemToolConfigInputParams
-  extends OneOf11<
+  extends OneOf12<
     EndCallToolConfig,
     LanguageDetectionToolConfig,
     TransferToAgentToolConfigInput,
@@ -21,6 +21,7 @@ public class SystemToolConfigInputParams
     SkipTurnToolConfig,
     PlayDtmfToolConfig,
     VoicemailDetectionToolConfig,
+    UpdateStateToolConfigInput,
     KnowledgeBaseRagToolConfig,
     KnowledgeBaseToolConfig,
     StartProcedureToolConfig,
@@ -36,11 +37,11 @@ public class SystemToolConfigInputParams
       case "end_call":
         return 0;
       case "end_procedure":
-        return 10;
+        return 11;
       case "knowledge_base":
-        return 8;
+        return 9;
       case "knowledge_base_rag":
-        return 7;
+        return 8;
       case "language_detection":
         return 1;
       case "play_keypad_touch_tone":
@@ -48,11 +49,13 @@ public class SystemToolConfigInputParams
       case "skip_turn":
         return 4;
       case "start_procedure":
-        return 9;
+        return 10;
       case "transfer_to_agent":
         return 2;
       case "transfer_to_number":
         return 3;
+      case "update_state":
+        return 7;
       case "voicemail_detection":
         return 6;
       default:
@@ -69,7 +72,7 @@ public class SystemToolConfigInputParams
 
   private SystemToolConfigInputParams(int index, Object value) {
     super(index, value);
-    this.unknown = index < 0 || index >= 11;
+    this.unknown = index < 0 || index >= 12;
     this.unknownValue = unknown ? value : null;
   }
 
@@ -90,6 +93,7 @@ public class SystemToolConfigInputParams
       skipTurn -> visitor.visitSkipTurn(skipTurn),
       playKeypadTouchTone -> visitor.visitPlayKeypadTouchTone(playKeypadTouchTone),
       voicemailDetection -> visitor.visitVoicemailDetection(voicemailDetection),
+      updateState -> visitor.visitUpdateState(updateState),
       knowledgeBaseRag -> visitor.visitKnowledgeBaseRag(knowledgeBaseRag),
       knowledgeBase -> visitor.visitKnowledgeBase(knowledgeBase),
       startProcedure -> visitor.visitStartProcedure(startProcedure),
@@ -183,52 +187,64 @@ public class SystemToolConfigInputParams
     return Optional.ofNullable(getValue6());
   }
 
-  public static SystemToolConfigInputParams knowledgeBaseRag(KnowledgeBaseRagToolConfig value) {
+  public static SystemToolConfigInputParams updateState(UpdateStateToolConfigInput value) {
     return new SystemToolConfigInputParams(7, value);
   }
 
-  public boolean isKnowledgeBaseRag() {
+  public boolean isUpdateState() {
     return getValue7() != null;
   }
 
-  public Optional<KnowledgeBaseRagToolConfig> getKnowledgeBaseRag() {
+  public Optional<UpdateStateToolConfigInput> getUpdateState() {
     return Optional.ofNullable(getValue7());
   }
 
-  public static SystemToolConfigInputParams knowledgeBase(KnowledgeBaseToolConfig value) {
+  public static SystemToolConfigInputParams knowledgeBaseRag(KnowledgeBaseRagToolConfig value) {
     return new SystemToolConfigInputParams(8, value);
   }
 
-  public boolean isKnowledgeBase() {
+  public boolean isKnowledgeBaseRag() {
     return getValue8() != null;
   }
 
-  public Optional<KnowledgeBaseToolConfig> getKnowledgeBase() {
+  public Optional<KnowledgeBaseRagToolConfig> getKnowledgeBaseRag() {
     return Optional.ofNullable(getValue8());
   }
 
-  public static SystemToolConfigInputParams startProcedure(StartProcedureToolConfig value) {
+  public static SystemToolConfigInputParams knowledgeBase(KnowledgeBaseToolConfig value) {
     return new SystemToolConfigInputParams(9, value);
   }
 
-  public boolean isStartProcedure() {
+  public boolean isKnowledgeBase() {
     return getValue9() != null;
   }
 
-  public Optional<StartProcedureToolConfig> getStartProcedure() {
+  public Optional<KnowledgeBaseToolConfig> getKnowledgeBase() {
     return Optional.ofNullable(getValue9());
   }
 
-  public static SystemToolConfigInputParams endProcedure(EndProcedureToolConfig value) {
+  public static SystemToolConfigInputParams startProcedure(StartProcedureToolConfig value) {
     return new SystemToolConfigInputParams(10, value);
   }
 
-  public boolean isEndProcedure() {
+  public boolean isStartProcedure() {
     return getValue10() != null;
   }
 
-  public Optional<EndProcedureToolConfig> getEndProcedure() {
+  public Optional<StartProcedureToolConfig> getStartProcedure() {
     return Optional.ofNullable(getValue10());
+  }
+
+  public static SystemToolConfigInputParams endProcedure(EndProcedureToolConfig value) {
+    return new SystemToolConfigInputParams(11, value);
+  }
+
+  public boolean isEndProcedure() {
+    return getValue11() != null;
+  }
+
+  public Optional<EndProcedureToolConfig> getEndProcedure() {
+    return Optional.ofNullable(getValue11());
   }
 
   public boolean _isUnknown() {
@@ -253,6 +269,8 @@ public class SystemToolConfigInputParams
     T visitPlayKeypadTouchTone(PlayDtmfToolConfig playKeypadTouchTone);
 
     T visitVoicemailDetection(VoicemailDetectionToolConfig voicemailDetection);
+
+    T visitUpdateState(UpdateStateToolConfigInput updateState);
 
     T visitKnowledgeBaseRag(KnowledgeBaseRagToolConfig knowledgeBaseRag);
 

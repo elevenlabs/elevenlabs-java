@@ -48,7 +48,7 @@ public class SpeakersClient {
    * @param config The SDK configuration
    */
   public SpeakersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public SpeakersClient(OkHttpClient httpClient, ApiConfig config) {

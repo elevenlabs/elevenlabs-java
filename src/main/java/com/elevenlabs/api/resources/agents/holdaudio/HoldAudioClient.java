@@ -49,7 +49,7 @@ public class HoldAudioClient {
    * @param config The SDK configuration
    */
   public HoldAudioClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public HoldAudioClient(OkHttpClient httpClient, ApiConfig config) {

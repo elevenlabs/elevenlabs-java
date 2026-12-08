@@ -23,28 +23,37 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class WorkflowOverrideAgentNodeModelOutput {
 
+  private final String label;
   private final PositionOutput position;
   private final List<String> edgeOrder;
   private final ConversationalConfigApiModelWorkflowOverrideOutput conversationConfig;
   private final String additionalPrompt;
   private final List<KnowledgeBaseLocator> additionalKnowledgeBase;
   private final List<String> additionalToolIds;
-  private final String label;
   private final EntryBehavior entryBehavior;
   private final boolean allowInterruptionsOnEntry;
   private final Map<String, Object> additionalProperties;
 
   private WorkflowOverrideAgentNodeModelOutput(Builder builder) {
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
     this.conversationConfig = builder.conversationConfig;
     this.additionalPrompt = builder.additionalPrompt;
     this.additionalKnowledgeBase = builder.additionalKnowledgeBase;
     this.additionalToolIds = builder.additionalToolIds;
-    this.label = builder.label;
     this.entryBehavior = builder.entryBehavior;
     this.allowInterruptionsOnEntry = builder.allowInterruptionsOnEntry;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonInclude(JsonInclude.Include.ALWAYS)
+  @JsonProperty("label")
+  public String getLabel() {
+    return label;
   }
 
   @JsonProperty("position")
@@ -89,14 +98,6 @@ public final class WorkflowOverrideAgentNodeModelOutput {
     return additionalToolIds;
   }
 
-  /**
-   * @return Human-readable label for the node used throughout the UI.
-   */
-  @JsonProperty("label")
-  public String getLabel() {
-    return label;
-  }
-
   @JsonProperty("entry_behavior")
   public EntryBehavior getEntryBehavior() {
     return entryBehavior;
@@ -126,13 +127,13 @@ public final class WorkflowOverrideAgentNodeModelOutput {
     if (!(other instanceof WorkflowOverrideAgentNodeModelOutput)) return false;
     WorkflowOverrideAgentNodeModelOutput that = (WorkflowOverrideAgentNodeModelOutput) other;
     return (
+      Objects.equals(label, that.label) &&
       Objects.equals(position, that.position) &&
       Objects.equals(edgeOrder, that.edgeOrder) &&
       Objects.equals(conversationConfig, that.conversationConfig) &&
       Objects.equals(additionalPrompt, that.additionalPrompt) &&
       Objects.equals(additionalKnowledgeBase, that.additionalKnowledgeBase) &&
       Objects.equals(additionalToolIds, that.additionalToolIds) &&
-      Objects.equals(label, that.label) &&
       Objects.equals(entryBehavior, that.entryBehavior) &&
       Objects.equals(allowInterruptionsOnEntry, that.allowInterruptionsOnEntry)
     );
@@ -141,13 +142,13 @@ public final class WorkflowOverrideAgentNodeModelOutput {
   @java.lang.Override
   public int hashCode() {
     return Objects.hash(
+      this.label,
       this.position,
       this.edgeOrder,
       this.conversationConfig,
       this.additionalPrompt,
       this.additionalKnowledgeBase,
       this.additionalToolIds,
-      this.label,
       this.entryBehavior,
       this.allowInterruptionsOnEntry
     );
@@ -178,14 +179,7 @@ public final class WorkflowOverrideAgentNodeModelOutput {
     /**
      * Specific goal for this subagent. It will be added to the system prompt and can be used to further refine the agent's behavior in this specific context.
      */
-    LabelStage additionalPrompt(@NotNull String additionalPrompt);
-  }
-
-  public interface LabelStage {
-    /**
-     * Human-readable label for the node used throughout the UI.
-     */
-    EntryBehaviorStage label(@NotNull String label);
+    EntryBehaviorStage additionalPrompt(@NotNull String additionalPrompt);
   }
 
   public interface EntryBehaviorStage {
@@ -205,6 +199,8 @@ public final class WorkflowOverrideAgentNodeModelOutput {
     _FinalStage additionalProperty(String key, Object value);
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+    _FinalStage label(String label);
 
     _FinalStage edgeOrder(List<String> edgeOrder);
 
@@ -231,18 +227,17 @@ public final class WorkflowOverrideAgentNodeModelOutput {
       PositionStage,
       ConversationConfigStage,
       AdditionalPromptStage,
-      LabelStage,
       EntryBehaviorStage,
       AllowInterruptionsOnEntryStage,
       _FinalStage {
 
+    private String label;
     private PositionOutput position;
     private List<String> edgeOrder = new ArrayList<>();
     private ConversationalConfigApiModelWorkflowOverrideOutput conversationConfig;
     private String additionalPrompt;
     private List<KnowledgeBaseLocator> additionalKnowledgeBase = new ArrayList<>();
     private List<String> additionalToolIds = new ArrayList<>();
-    private String label;
     private EntryBehavior entryBehavior;
     private boolean allowInterruptionsOnEntry;
 
@@ -252,13 +247,13 @@ public final class WorkflowOverrideAgentNodeModelOutput {
     private Builder() {}
 
     public Builder from(WorkflowOverrideAgentNodeModelOutput other) {
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
       conversationConfig(other.getConversationConfig());
       additionalPrompt(other.getAdditionalPrompt());
       additionalKnowledgeBase(other.getAdditionalKnowledgeBase());
       additionalToolIds(other.getAdditionalToolIds());
-      label(other.getLabel());
       entryBehavior(other.getEntryBehavior());
       allowInterruptionsOnEntry(other.getAllowInterruptionsOnEntry());
       return this;
@@ -285,18 +280,11 @@ public final class WorkflowOverrideAgentNodeModelOutput {
 
     @java.lang.Override
     @JsonSetter("additional_prompt")
-    public LabelStage additionalPrompt(@NotNull String additionalPrompt) {
+    public EntryBehaviorStage additionalPrompt(@NotNull String additionalPrompt) {
       this.additionalPrompt = Objects.requireNonNull(
         additionalPrompt,
         "additionalPrompt must not be null"
       );
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("label")
-    public EntryBehaviorStage label(@NotNull String label) {
-      this.label = Objects.requireNonNull(label, "label must not be null");
       return this;
     }
 
@@ -311,6 +299,13 @@ public final class WorkflowOverrideAgentNodeModelOutput {
     @JsonSetter("allow_interruptions_on_entry")
     public _FinalStage allowInterruptionsOnEntry(boolean allowInterruptionsOnEntry) {
       this.allowInterruptionsOnEntry = allowInterruptionsOnEntry;
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("label")
+    public _FinalStage label(String label) {
+      this.label = label;
       return this;
     }
 

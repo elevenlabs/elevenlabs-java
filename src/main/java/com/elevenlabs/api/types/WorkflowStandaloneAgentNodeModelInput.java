@@ -25,6 +25,7 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class WorkflowStandaloneAgentNodeModelInput {
 
+  private final Optional<String> label;
   private final Optional<PositionInput> position;
   private final Optional<List<String>> edgeOrder;
   private final Optional<String> agentId;
@@ -38,6 +39,7 @@ public final class WorkflowStandaloneAgentNodeModelInput {
   private final Map<String, Object> additionalProperties;
 
   private WorkflowStandaloneAgentNodeModelInput(Builder builder) {
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
     this.agentId = builder.agentId;
@@ -49,6 +51,20 @@ public final class WorkflowStandaloneAgentNodeModelInput {
     this.preserveClientTtsOverrides = builder.preserveClientTtsOverrides;
     this.preserveVoiceSettings = builder.preserveVoiceSettings;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonIgnore
+  public Optional<String> getLabel() {
+    return label == null ? Optional.empty() : label;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("label")
+  private Optional<String> _getLabel() {
+    return label;
   }
 
   @JsonProperty("position")
@@ -168,6 +184,7 @@ public final class WorkflowStandaloneAgentNodeModelInput {
     if (!(other instanceof WorkflowStandaloneAgentNodeModelInput)) return false;
     WorkflowStandaloneAgentNodeModelInput that = (WorkflowStandaloneAgentNodeModelInput) other;
     return (
+      Objects.equals(label, that.label) &&
       Objects.equals(position, that.position) &&
       Objects.equals(edgeOrder, that.edgeOrder) &&
       Objects.equals(agentId, that.agentId) &&
@@ -184,6 +201,7 @@ public final class WorkflowStandaloneAgentNodeModelInput {
   @java.lang.Override
   public int hashCode() {
     return Objects.hash(
+      this.label,
       this.position,
       this.edgeOrder,
       this.agentId,
@@ -209,6 +227,7 @@ public final class WorkflowStandaloneAgentNodeModelInput {
   @JsonIgnoreProperties(value = { "type" }, ignoreUnknown = true)
   public static final class Builder {
 
+    private Optional<String> label = Optional.empty();
     private Optional<PositionInput> position = Optional.empty();
     private Optional<List<String>> edgeOrder = Optional.empty();
     private Optional<String> agentId = Optional.empty();
@@ -226,6 +245,7 @@ public final class WorkflowStandaloneAgentNodeModelInput {
     private Builder() {}
 
     public Builder from(WorkflowStandaloneAgentNodeModelInput other) {
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
       agentId(other.getAgentId());
@@ -236,6 +256,28 @@ public final class WorkflowStandaloneAgentNodeModelInput {
       enableTransferredAgentFirstMessage(other.getEnableTransferredAgentFirstMessage());
       preserveClientTtsOverrides(other.getPreserveClientTtsOverrides());
       preserveVoiceSettings(other.getPreserveVoiceSettings());
+      return this;
+    }
+
+    @JsonSetter(value = "label", nulls = Nulls.SKIP)
+    public Builder label(Optional<String> label) {
+      this.label = label;
+      return this;
+    }
+
+    public Builder label(String label) {
+      this.label = Optional.ofNullable(label);
+      return this;
+    }
+
+    public Builder label(Nullable<String> label) {
+      if (label.isNull()) {
+        this.label = null;
+      } else if (label.isEmpty()) {
+        this.label = Optional.empty();
+      } else {
+        this.label = Optional.of(label.get());
+      }
       return this;
     }
 

@@ -55,7 +55,7 @@ public class ProductsClient {
    * @param config The SDK configuration
    */
   public ProductsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ProductsClient(OkHttpClient httpClient, ApiConfig config) {

@@ -37,6 +37,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -166,6 +172,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -306,6 +318,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -435,6 +453,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -574,6 +598,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -708,6 +738,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -837,6 +873,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -977,6 +1019,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -1106,6 +1154,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -1246,6 +1300,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -1375,6 +1435,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -1515,6 +1581,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -1644,6 +1716,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -1784,6 +1862,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -1913,6 +1997,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -2053,6 +2143,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -2182,6 +2278,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -2317,6 +2419,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -2636,6 +2744,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -2765,6 +2879,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -2905,6 +3025,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -3034,6 +3160,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -3174,6 +3306,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -3303,6 +3441,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -3443,6 +3587,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -3563,6 +3713,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -3694,6 +3850,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -3802,6 +3964,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -3936,6 +4104,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -4076,6 +4250,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -4194,6 +4374,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -4318,6 +4504,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -4452,6 +4644,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -4592,6 +4790,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -4717,6 +4921,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -4853,6 +5063,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -4982,6 +5198,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
@@ -5122,6 +5344,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
                 .build()
             )
+            .updateState(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
             .endCall(
               SystemToolConfigInput.builder()
                 .name("test-value")
@@ -5241,6 +5469,12 @@ class PromptAgentApiModelWorkflowOverrideInputTest {
         .builtInTools(
           BuiltInToolsWorkflowOverrideInput.builder()
             .transferToAgent(
+              SystemToolConfigInput.builder()
+                .name("test-value")
+                .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+                .build()
+            )
+            .updateState(
               SystemToolConfigInput.builder()
                 .name("test-value")
                 .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))

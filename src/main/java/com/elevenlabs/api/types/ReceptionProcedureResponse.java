@@ -34,6 +34,7 @@ public final class ReceptionProcedureResponse {
   private final Optional<String> body;
   private final Optional<String> id;
   private final Optional<Integer> createdAtUnix;
+  private final Optional<Integer> updatedAtUnix;
   private final Optional<String> sourceKey;
   private final Optional<List<String>> missingTools;
   private final Map<String, Object> additionalProperties;
@@ -44,6 +45,7 @@ public final class ReceptionProcedureResponse {
     this.body = builder.body;
     this.id = builder.id;
     this.createdAtUnix = builder.createdAtUnix;
+    this.updatedAtUnix = builder.updatedAtUnix;
     this.sourceKey = builder.sourceKey;
     this.missingTools = builder.missingTools;
     this.additionalProperties = builder.additionalProperties;
@@ -84,6 +86,20 @@ public final class ReceptionProcedureResponse {
   }
 
   /**
+   * @return When the procedure was last edited, as a Unix timestamp in seconds; unset until its first edit.
+   */
+  @JsonIgnore
+  public Optional<Integer> getUpdatedAtUnix() {
+    return updatedAtUnix == null ? Optional.empty() : updatedAtUnix;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("updated_at_unix")
+  private Optional<Integer> _getUpdatedAtUnix() {
+    return updatedAtUnix;
+  }
+
+  /**
    * @return Set when the procedure was copied from an integration's template; null for procedures you create.
    */
   @JsonIgnore
@@ -121,6 +137,7 @@ public final class ReceptionProcedureResponse {
       Objects.equals(body, that.body) &&
       Objects.equals(id, that.id) &&
       Objects.equals(createdAtUnix, that.createdAtUnix) &&
+      Objects.equals(updatedAtUnix, that.updatedAtUnix) &&
       Objects.equals(sourceKey, that.sourceKey) &&
       Objects.equals(missingTools, that.missingTools)
     );
@@ -134,6 +151,7 @@ public final class ReceptionProcedureResponse {
       this.body,
       this.id,
       this.createdAtUnix,
+      this.updatedAtUnix,
       this.sourceKey,
       this.missingTools
     );
@@ -177,6 +195,12 @@ public final class ReceptionProcedureResponse {
 
     _FinalStage createdAtUnix(Integer createdAtUnix);
 
+    _FinalStage updatedAtUnix(Optional<Integer> updatedAtUnix);
+
+    _FinalStage updatedAtUnix(Integer updatedAtUnix);
+
+    _FinalStage updatedAtUnix(Nullable<Integer> updatedAtUnix);
+
     _FinalStage sourceKey(Optional<String> sourceKey);
 
     _FinalStage sourceKey(String sourceKey);
@@ -196,6 +220,7 @@ public final class ReceptionProcedureResponse {
     private Optional<String> body = Optional.empty();
     private Optional<String> id = Optional.empty();
     private Optional<Integer> createdAtUnix = Optional.empty();
+    private Optional<Integer> updatedAtUnix = Optional.empty();
     private Optional<String> sourceKey = Optional.empty();
     private Optional<List<String>> missingTools = Optional.empty();
 
@@ -210,6 +235,7 @@ public final class ReceptionProcedureResponse {
       body(other.getBody());
       id(other.getId());
       createdAtUnix(other.getCreatedAtUnix());
+      updatedAtUnix(other.getUpdatedAtUnix());
       sourceKey(other.getSourceKey());
       missingTools(other.getMissingTools());
       return this;
@@ -265,6 +291,31 @@ public final class ReceptionProcedureResponse {
     @java.lang.Override
     public _FinalStage createdAtUnix(Integer createdAtUnix) {
       this.createdAtUnix = Optional.ofNullable(createdAtUnix);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "updated_at_unix", nulls = Nulls.SKIP)
+    public _FinalStage updatedAtUnix(Optional<Integer> updatedAtUnix) {
+      this.updatedAtUnix = updatedAtUnix;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage updatedAtUnix(Integer updatedAtUnix) {
+      this.updatedAtUnix = Optional.ofNullable(updatedAtUnix);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage updatedAtUnix(Nullable<Integer> updatedAtUnix) {
+      if (updatedAtUnix.isNull()) {
+        this.updatedAtUnix = null;
+      } else if (updatedAtUnix.isEmpty()) {
+        this.updatedAtUnix = Optional.empty();
+      } else {
+        this.updatedAtUnix = Optional.of(updatedAtUnix.get());
+      }
       return this;
     }
 

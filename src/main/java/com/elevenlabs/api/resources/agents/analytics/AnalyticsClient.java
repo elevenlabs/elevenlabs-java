@@ -33,7 +33,7 @@ public class AnalyticsClient {
    * @param config The SDK configuration
    */
   public AnalyticsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AnalyticsClient(OkHttpClient httpClient, ApiConfig config) {

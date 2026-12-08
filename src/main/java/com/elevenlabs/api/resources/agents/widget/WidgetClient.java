@@ -45,7 +45,7 @@ public class WidgetClient {
    * @param config The SDK configuration
    */
   public WidgetClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public WidgetClient(OkHttpClient httpClient, ApiConfig config) {

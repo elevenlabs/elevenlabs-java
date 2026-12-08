@@ -41,6 +41,8 @@ public class ImageGenerationRequestValidator
       g -> new GptImage2RequestValidator().optional().validate(g),
       g -> new GptImage25SunburstRequestValidator().optional().validate(g),
       g -> new GptImage25FlareRequestValidator().optional().validate(g),
+      g -> new GptImage26SunburstRequestValidator().optional().validate(g),
+      g -> new GptImage26FlareRequestValidator().optional().validate(g),
       g -> new Gemini25FlashImageRequestValidator().optional().validate(g),
       g -> new Gemini3ProImageRequestValidator().optional().validate(g),
       g -> new Gemini31FlashImageRequestValidator().optional().validate(g),

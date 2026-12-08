@@ -33,6 +33,7 @@ public final class CustomGuardrailConfig {
   private final Optional<LlmServiceTier> serviceTier;
   private final Optional<Integer> historyMessageCount;
   private final Optional<CustomGuardrailConfigTriggerAction> triggerAction;
+  private final Optional<Boolean> includeRationale;
   private final Optional<Boolean> evaluateFullResponseOnly;
   private final Map<String, Object> additionalProperties;
 
@@ -45,6 +46,7 @@ public final class CustomGuardrailConfig {
     this.serviceTier = builder.serviceTier;
     this.historyMessageCount = builder.historyMessageCount;
     this.triggerAction = builder.triggerAction;
+    this.includeRationale = builder.includeRationale;
     this.evaluateFullResponseOnly = builder.evaluateFullResponseOnly;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -110,6 +112,14 @@ public final class CustomGuardrailConfig {
   }
 
   /**
+   * @return Have the LLM write a rationale before each decision. This improves accuracy and records why the guardrail triggered, but adds latency and token cost. Disabling is recommended only for simple rules or models with adaptive reasoning.
+   */
+  @JsonProperty("include_rationale")
+  public Optional<Boolean> getIncludeRationale() {
+    return includeRationale;
+  }
+
+  /**
    * @return Evaluate once against the complete non-TTS response instead of cumulative partials. Requires blocking mode.
    */
   @JsonProperty("evaluate_full_response_only")
@@ -136,6 +146,7 @@ public final class CustomGuardrailConfig {
       Objects.equals(serviceTier, that.serviceTier) &&
       Objects.equals(historyMessageCount, that.historyMessageCount) &&
       Objects.equals(triggerAction, that.triggerAction) &&
+      Objects.equals(includeRationale, that.includeRationale) &&
       Objects.equals(evaluateFullResponseOnly, that.evaluateFullResponseOnly)
     );
   }
@@ -151,6 +162,7 @@ public final class CustomGuardrailConfig {
       this.serviceTier,
       this.historyMessageCount,
       this.triggerAction,
+      this.includeRationale,
       this.evaluateFullResponseOnly
     );
   }
@@ -211,6 +223,10 @@ public final class CustomGuardrailConfig {
 
     _FinalStage triggerAction(CustomGuardrailConfigTriggerAction triggerAction);
 
+    _FinalStage includeRationale(Optional<Boolean> includeRationale);
+
+    _FinalStage includeRationale(Boolean includeRationale);
+
     _FinalStage evaluateFullResponseOnly(Optional<Boolean> evaluateFullResponseOnly);
 
     _FinalStage evaluateFullResponseOnly(Boolean evaluateFullResponseOnly);
@@ -227,6 +243,7 @@ public final class CustomGuardrailConfig {
     private Optional<LlmServiceTier> serviceTier = Optional.empty();
     private Optional<Integer> historyMessageCount = Optional.empty();
     private Optional<CustomGuardrailConfigTriggerAction> triggerAction = Optional.empty();
+    private Optional<Boolean> includeRationale = Optional.empty();
     private Optional<Boolean> evaluateFullResponseOnly = Optional.empty();
 
     @JsonAnySetter
@@ -243,6 +260,7 @@ public final class CustomGuardrailConfig {
       serviceTier(other.getServiceTier());
       historyMessageCount(other.getHistoryMessageCount());
       triggerAction(other.getTriggerAction());
+      includeRationale(other.getIncludeRationale());
       evaluateFullResponseOnly(other.getEvaluateFullResponseOnly());
       return this;
     }
@@ -336,6 +354,19 @@ public final class CustomGuardrailConfig {
     @java.lang.Override
     public _FinalStage triggerAction(CustomGuardrailConfigTriggerAction triggerAction) {
       this.triggerAction = Optional.ofNullable(triggerAction);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "include_rationale", nulls = Nulls.SKIP)
+    public _FinalStage includeRationale(Optional<Boolean> includeRationale) {
+      this.includeRationale = includeRationale;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage includeRationale(Boolean includeRationale) {
+      this.includeRationale = Optional.ofNullable(includeRationale);
       return this;
     }
 

@@ -42,6 +42,11 @@ public class BuiltInToolsInputValidator extends AbstractModelValidator<BuiltInTo
           .validate(builtInToolsInput.getTransferToAgent().orElse(null))
       )
       .add(
+        new SystemToolConfigInputValidator("updateState")
+          .optional()
+          .validate(builtInToolsInput.getUpdateState().orElse(null))
+      )
+      .add(
         new SystemToolConfigInputValidator("endCall")
           .optional()
           .validate(builtInToolsInput.getEndCall().orElse(null))

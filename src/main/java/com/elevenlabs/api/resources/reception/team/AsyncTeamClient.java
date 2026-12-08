@@ -35,7 +35,7 @@ public class AsyncTeamClient {
    * @param config The SDK configuration
    */
   public AsyncTeamClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTeamClient(OkHttpClient httpClient, ApiConfig config) {

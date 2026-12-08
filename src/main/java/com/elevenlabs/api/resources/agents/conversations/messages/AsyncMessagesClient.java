@@ -44,7 +44,7 @@ public class AsyncMessagesClient {
    * @param config The SDK configuration
    */
   public AsyncMessagesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncMessagesClient(OkHttpClient httpClient, ApiConfig config) {

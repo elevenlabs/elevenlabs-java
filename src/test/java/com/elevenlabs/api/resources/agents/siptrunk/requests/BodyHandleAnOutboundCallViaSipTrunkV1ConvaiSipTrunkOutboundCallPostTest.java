@@ -48,6 +48,7 @@ class BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPostTest {
             .twilioMachineDetection(TwilioMachineDetectionConfig.builder().build())
             .build()
         )
+        .async(true)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost roundTripped =
@@ -72,6 +73,7 @@ class BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPostTest {
             .twilioMachineDetection(TwilioMachineDetectionConfig.builder().build())
             .build()
         )
+        .async(true)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost roundTripped =
@@ -101,6 +103,45 @@ class BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPostTest {
             .procedureIds(java.util.List.of("test-value"))
             .startProcedureIds(java.util.List.of("test-value"))
             .dynamicVariables(java.util.Map.of())
+            .build()
+        )
+        .async(true)
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_async() throws Exception {
+    BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost value =
+      BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost.builder()
+        .agentId("test-value")
+        .agentPhoneNumberId("test-value")
+        .toNumber("test-value")
+        .conversationInitiationClientData(
+          ConversationInitiationClientDataRequestInput.builder()
+            .conversationConfigOverride(ConversationConfigClientOverrideInput.builder().build())
+            .customLlmExtraBody(java.util.Map.of())
+            .userId("test-value")
+            .sourceInfo(ConversationInitiationSourceInfo.builder().build())
+            .branchId("test-value")
+            .environment("test-value")
+            .startingWorkflowNodeId("test-value")
+            .procedureIds(java.util.List.of("test-value"))
+            .startProcedureIds(java.util.List.of("test-value"))
+            .dynamicVariables(java.util.Map.of())
+            .build()
+        )
+        .telephonyCallConfig(
+          TelephonyCallConfigInput.builder()
+            .ringingTimeoutSecs(1)
+            .twilioCallRecordingEnabled(true)
+            .twilioMachineDetection(TwilioMachineDetectionConfig.builder().build())
             .build()
         )
         .build();

@@ -53,7 +53,7 @@ public class DocumentClient {
    * @param config The SDK configuration
    */
   public DocumentClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public DocumentClient(OkHttpClient httpClient, ApiConfig config) {

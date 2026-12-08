@@ -50,7 +50,7 @@ public class AsyncCrawlJobsClient {
    * @param config The SDK configuration
    */
   public AsyncCrawlJobsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncCrawlJobsClient(OkHttpClient httpClient, ApiConfig config) {

@@ -42,7 +42,7 @@ public class UsersClient {
    * @param config The SDK configuration
    */
   public UsersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public UsersClient(OkHttpClient httpClient, ApiConfig config) {

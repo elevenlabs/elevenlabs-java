@@ -42,7 +42,7 @@ public class AuditLogsClient {
    * @param config The SDK configuration
    */
   public AuditLogsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AuditLogsClient(OkHttpClient httpClient, ApiConfig config) {

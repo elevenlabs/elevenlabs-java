@@ -5,13 +5,17 @@ package com.elevenlabs.api.resources.workspace.groups;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.elevenlabs.api.core.ApiConfig;
 import com.elevenlabs.api.core.ObjectMappers;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.workspace.groups.requests.SearchGroupsRequest;
+import com.elevenlabs.api.resources.workspace.groups.requests.UpdateWorkspaceGroupUsageLimitRequestModel;
+import com.elevenlabs.api.resources.workspace.groups.types.UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.ScimGroupResponseModel;
+import com.elevenlabs.api.types.UpdateWorkspaceGroupUsageLimitResponseModel;
 import com.elevenlabs.api.types.ValidationError;
 import com.elevenlabs.api.types.WorkspaceGroupByNameResponseModel;
 import com.elevenlabs.api.types.WorkspaceGroupPermission;
@@ -21,6 +25,8 @@ import com.elevenlabs.api.types.WorkspaceGroupResponseModelGroupDubbingConcurren
 import com.elevenlabs.api.types.WorkspaceGroupResponseModelGroupMusicConcurrencyLimit;
 import com.elevenlabs.api.types.WorkspaceGroupResponseModelGroupPvcLimit;
 import com.elevenlabs.api.types.WorkspaceGroupResponseModelGroupUsageLimit;
+import com.fasterxml.jackson.databind.JsonNode;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import okhttp3.OkHttpClient;
@@ -38,6 +44,11 @@ import org.junit.jupiter.api.Test;
  * transport function since OkHttp has no equivalent global seam to intercept.
  */
 class GroupsClientWireTest {
+
+  private static final Comparator<JsonNode> NUMERIC_EQUIVALENCE = (expected, actual) ->
+    expected.isNumber() && actual.isNumber()
+      ? Double.compare(expected.doubleValue(), actual.doubleValue())
+      : (expected.equals(actual) ? 0 : 1);
 
   private MockWebServer server;
   private GroupsClient client;
@@ -208,5 +219,86 @@ class GroupsClientWireTest {
       client.search(SearchGroupsRequest.builder().name("test-value").build())
     );
     assertEquals(422, thrown.statusCode());
+  }
+
+  @Test
+  void updateUsageLimit_sendsExpectedRequest() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(200)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            UpdateWorkspaceGroupUsageLimitResponseModel.builder().status("test-value").build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    UpdateWorkspaceGroupUsageLimitResponseModel result = client.updateUsageLimit(
+      "test-value",
+      UpdateWorkspaceGroupUsageLimitRequestModel.builder()
+        .usageLimit(UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit.of(0))
+        .build()
+    );
+    assertEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        UpdateWorkspaceGroupUsageLimitResponseModel.builder().status("test-value").build()
+      ),
+      ObjectMappers.JSON_MAPPER.writeValueAsString(result)
+    );
+
+    RecordedRequest recordedRequest = server.takeRequest();
+    assertEquals("PUT", recordedRequest.getMethod());
+    assertEquals(
+      true,
+      recordedRequest.getPath().contains("/v1/workspace/groups/test-value/usage-limit")
+    );
+    assertJsonEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        UpdateWorkspaceGroupUsageLimitRequestModel.builder()
+          .usageLimit(UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit.of(0))
+          .build()
+      ),
+      recordedRequest.getBody().readUtf8()
+    );
+  }
+
+  @Test
+  void updateUsageLimit_throwsOnErrorResponse() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(422)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            HttpValidationError.builder()
+              .detail(
+                java.util.List.of(
+                  ValidationError.builder().msg("test-value").type("test-value").build()
+                )
+              )
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
+      client.updateUsageLimit(
+        "test-value",
+        UpdateWorkspaceGroupUsageLimitRequestModel.builder()
+          .usageLimit(UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit.of(0))
+          .build()
+      )
+    );
+    assertEquals(422, thrown.statusCode());
+  }
+
+  private static void assertJsonEquals(String expected, String actual) throws Exception {
+    JsonNode expectedNode = ObjectMappers.JSON_MAPPER.readTree(expected);
+    JsonNode actualNode = ObjectMappers.JSON_MAPPER.readTree(actual);
+    assertTrue(
+      expectedNode.equals(NUMERIC_EQUIVALENCE, actualNode),
+      () -> "expected: " + expected + " but was: " + actual
+    );
   }
 }

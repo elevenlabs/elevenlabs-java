@@ -10,8 +10,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.elevenlabs.api.core.ApiConfig;
 import com.elevenlabs.api.core.ObjectMappers;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.workspace.members.requests.GetUsageLimitMembersRequest;
 import com.elevenlabs.api.resources.workspace.members.requests.UpdateMemberRequest;
 import com.elevenlabs.api.resources.workspace.members.requests.UpdateMemberUsageLimitRequestModel;
+import com.elevenlabs.api.types.GetMemberUsageLimitResponseModel;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.SeatType;
 import com.elevenlabs.api.types.UpdateMemberUsageLimitResponseModel;
@@ -200,6 +202,63 @@ class MembersClientWireTest {
           .allowDowngradeToBasicSeat(true)
           .build()
       )
+    );
+    assertEquals(422, thrown.statusCode());
+  }
+
+  @Test
+  void getUsageLimit_sendsExpectedRequest() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(200)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            GetMemberUsageLimitResponseModel.builder().usageLimit(1).build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    GetMemberUsageLimitResponseModel result = client.getUsageLimit(
+      "test-value",
+      GetUsageLimitMembersRequest.builder().build()
+    );
+    assertEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        GetMemberUsageLimitResponseModel.builder().usageLimit(1).build()
+      ),
+      ObjectMappers.JSON_MAPPER.writeValueAsString(result)
+    );
+
+    RecordedRequest recordedRequest = server.takeRequest();
+    assertEquals("GET", recordedRequest.getMethod());
+    assertEquals(
+      true,
+      recordedRequest.getPath().contains("/v1/workspace/members/test-value/usage-limit")
+    );
+  }
+
+  @Test
+  void getUsageLimit_throwsOnErrorResponse() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(422)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            HttpValidationError.builder()
+              .detail(
+                java.util.List.of(
+                  ValidationError.builder().msg("test-value").type("test-value").build()
+                )
+              )
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
+      client.getUsageLimit("test-value", GetUsageLimitMembersRequest.builder().build())
     );
     assertEquals(422, thrown.statusCode());
   }

@@ -45,7 +45,7 @@ public class AsyncWidgetClient {
    * @param config The SDK configuration
    */
   public AsyncWidgetClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncWidgetClient(OkHttpClient httpClient, ApiConfig config) {

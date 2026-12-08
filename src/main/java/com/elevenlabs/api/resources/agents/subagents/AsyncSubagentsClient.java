@@ -42,7 +42,7 @@ public class AsyncSubagentsClient {
    * @param config The SDK configuration
    */
   public AsyncSubagentsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncSubagentsClient(OkHttpClient httpClient, ApiConfig config) {

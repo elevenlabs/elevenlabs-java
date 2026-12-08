@@ -54,7 +54,7 @@ public class AsyncReceptionistsClient {
    * @param config The SDK configuration
    */
   public AsyncReceptionistsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncReceptionistsClient(OkHttpClient httpClient, ApiConfig config) {

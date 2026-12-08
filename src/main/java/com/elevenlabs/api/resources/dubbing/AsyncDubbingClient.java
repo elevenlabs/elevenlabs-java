@@ -62,7 +62,7 @@ public class AsyncDubbingClient {
    * @param config The SDK configuration
    */
   public AsyncDubbingClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncDubbingClient(OkHttpClient httpClient, ApiConfig config) {

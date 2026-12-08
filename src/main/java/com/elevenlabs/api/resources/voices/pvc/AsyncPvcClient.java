@@ -52,7 +52,7 @@ public class AsyncPvcClient {
    * @param config The SDK configuration
    */
   public AsyncPvcClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncPvcClient(OkHttpClient httpClient, ApiConfig config) {

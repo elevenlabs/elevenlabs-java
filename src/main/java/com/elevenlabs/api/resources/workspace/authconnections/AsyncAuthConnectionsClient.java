@@ -50,7 +50,7 @@ public class AsyncAuthConnectionsClient {
    * @param config The SDK configuration
    */
   public AsyncAuthConnectionsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncAuthConnectionsClient(OkHttpClient httpClient, ApiConfig config) {

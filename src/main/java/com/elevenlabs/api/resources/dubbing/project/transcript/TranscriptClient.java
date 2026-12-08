@@ -53,7 +53,7 @@ public class TranscriptClient {
    * @param config The SDK configuration
    */
   public TranscriptClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TranscriptClient(OkHttpClient httpClient, ApiConfig config) {

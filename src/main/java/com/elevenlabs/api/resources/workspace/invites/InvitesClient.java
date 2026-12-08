@@ -47,7 +47,7 @@ public class InvitesClient {
    * @param config The SDK configuration
    */
   public InvitesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public InvitesClient(OkHttpClient httpClient, ApiConfig config) {

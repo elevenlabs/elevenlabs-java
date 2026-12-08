@@ -43,7 +43,7 @@ public class SingleUseClient {
    * @param config The SDK configuration
    */
   public SingleUseClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public SingleUseClient(OkHttpClient httpClient, ApiConfig config) {

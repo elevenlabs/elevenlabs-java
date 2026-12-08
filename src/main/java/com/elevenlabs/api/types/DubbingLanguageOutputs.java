@@ -38,7 +38,7 @@ public final class DubbingLanguageOutputs {
   }
 
   /**
-   * @return Signed URL for the dubbed lossless audio track, in FLAC. The link expires one hour after it is issued; re-read the language target for a fresh one.
+   * @return Signed URL for the dubbed lossless audio track, in FLAC. The link is valid for at least one hour after it is issued; re-read the language target for a fresh one.
    */
   @JsonIgnore
   public Optional<String> getLosslessAudio() {
@@ -52,7 +52,7 @@ public final class DubbingLanguageOutputs {
   }
 
   /**
-   * @return Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link expires one hour after it is issued.
+   * @return Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link is valid for at least one hour after it is issued.
    */
   @JsonIgnore
   public Optional<String> getSubtitles() {

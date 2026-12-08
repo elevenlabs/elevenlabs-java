@@ -46,7 +46,7 @@ public class AsyncEnvironmentsClient {
    * @param config The SDK configuration
    */
   public AsyncEnvironmentsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncEnvironmentsClient(OkHttpClient httpClient, ApiConfig config) {

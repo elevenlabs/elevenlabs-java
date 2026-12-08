@@ -24,6 +24,7 @@ class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPostTest {
         .title("test-value")
         .description("test-value")
         .requestedReviewerUserIds(java.util.List.of("test-value"))
+        .issueId("test-value")
         .triageTicketId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -43,6 +44,7 @@ class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPostTest {
         .targetBranchId("test-value")
         .title("test-value")
         .requestedReviewerUserIds(java.util.List.of("test-value"))
+        .issueId("test-value")
         .triageTicketId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -62,6 +64,7 @@ class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPostTest {
         .targetBranchId("test-value")
         .title("test-value")
         .description("test-value")
+        .issueId("test-value")
         .triageTicketId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -82,6 +85,48 @@ class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPostTest {
         .title("test-value")
         .description("test-value")
         .requestedReviewerUserIds((java.util.List<String>) null)
+        .issueId("test-value")
+        .triageTicketId("test-value")
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_issueId() throws Exception {
+    BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost value =
+      BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost.builder()
+        .sourceBranchId("test-value")
+        .targetBranchId("test-value")
+        .title("test-value")
+        .description("test-value")
+        .requestedReviewerUserIds(java.util.List.of("test-value"))
+        .triageTicketId("test-value")
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_issueId() throws Exception {
+    BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost value =
+      BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost.builder()
+        .sourceBranchId("test-value")
+        .targetBranchId("test-value")
+        .title("test-value")
+        .description("test-value")
+        .requestedReviewerUserIds(java.util.List.of("test-value"))
+        .issueId((String) null)
         .triageTicketId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -102,6 +147,7 @@ class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPostTest {
         .title("test-value")
         .description("test-value")
         .requestedReviewerUserIds(java.util.List.of("test-value"))
+        .issueId("test-value")
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost roundTripped =
@@ -121,6 +167,7 @@ class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPostTest {
         .title("test-value")
         .description("test-value")
         .requestedReviewerUserIds(java.util.List.of("test-value"))
+        .issueId("test-value")
         .triageTicketId((String) null)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

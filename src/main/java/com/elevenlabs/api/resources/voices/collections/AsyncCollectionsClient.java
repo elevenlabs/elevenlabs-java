@@ -57,7 +57,7 @@ public class AsyncCollectionsClient {
    * @param config The SDK configuration
    */
   public AsyncCollectionsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncCollectionsClient(OkHttpClient httpClient, ApiConfig config) {

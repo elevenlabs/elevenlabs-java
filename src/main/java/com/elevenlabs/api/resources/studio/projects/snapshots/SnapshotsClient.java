@@ -51,7 +51,7 @@ public class SnapshotsClient {
    * @param config The SDK configuration
    */
   public SnapshotsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public SnapshotsClient(OkHttpClient httpClient, ApiConfig config) {

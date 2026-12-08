@@ -45,7 +45,7 @@ public class AsyncWhatsappClient {
    * @param config The SDK configuration
    */
   public AsyncWhatsappClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncWhatsappClient(OkHttpClient httpClient, ApiConfig config) {

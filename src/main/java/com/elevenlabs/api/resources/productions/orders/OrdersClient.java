@@ -63,7 +63,7 @@ public class OrdersClient {
    * @param config The SDK configuration
    */
   public OrdersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public OrdersClient(OkHttpClient httpClient, ApiConfig config) {

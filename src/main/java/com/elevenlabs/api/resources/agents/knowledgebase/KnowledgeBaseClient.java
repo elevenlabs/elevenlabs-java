@@ -59,7 +59,7 @@ public class KnowledgeBaseClient {
    * @param config The SDK configuration
    */
   public KnowledgeBaseClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public KnowledgeBaseClient(OkHttpClient httpClient, ApiConfig config) {

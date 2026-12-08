@@ -19,6 +19,38 @@ class WorkflowStartProcedureNodeModelInputTest {
   void roundTrips_fully_populated() throws Exception {
     WorkflowStartProcedureNodeModelInput value = WorkflowStartProcedureNodeModelInput.builder()
       .procedureId("test-value")
+      .label("test-value")
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowStartProcedureNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowStartProcedureNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_label() throws Exception {
+    WorkflowStartProcedureNodeModelInput value = WorkflowStartProcedureNodeModelInput.builder()
+      .procedureId("test-value")
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowStartProcedureNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowStartProcedureNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowStartProcedureNodeModelInput value = WorkflowStartProcedureNodeModelInput.builder()
+      .procedureId("test-value")
+      .label((String) null)
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .build();
@@ -34,6 +66,7 @@ class WorkflowStartProcedureNodeModelInputTest {
   void roundTrips_omit_position() throws Exception {
     WorkflowStartProcedureNodeModelInput value = WorkflowStartProcedureNodeModelInput.builder()
       .procedureId("test-value")
+      .label("test-value")
       .edgeOrder(java.util.List.of("test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -48,6 +81,7 @@ class WorkflowStartProcedureNodeModelInputTest {
   void roundTrips_omit_edgeOrder() throws Exception {
     WorkflowStartProcedureNodeModelInput value = WorkflowStartProcedureNodeModelInput.builder()
       .procedureId("test-value")
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

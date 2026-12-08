@@ -57,7 +57,7 @@ public class McpServersClient {
    * @param config The SDK configuration
    */
   public McpServersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public McpServersClient(OkHttpClient httpClient, ApiConfig config) {

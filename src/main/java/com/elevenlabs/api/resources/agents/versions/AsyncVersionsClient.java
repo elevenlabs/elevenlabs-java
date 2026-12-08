@@ -42,7 +42,7 @@ public class AsyncVersionsClient {
    * @param config The SDK configuration
    */
   public AsyncVersionsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncVersionsClient(OkHttpClient httpClient, ApiConfig config) {

@@ -54,7 +54,7 @@ public class ReceptionistsClient {
    * @param config The SDK configuration
    */
   public ReceptionistsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ReceptionistsClient(OkHttpClient httpClient, ApiConfig config) {

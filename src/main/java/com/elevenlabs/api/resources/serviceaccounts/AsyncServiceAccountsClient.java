@@ -47,7 +47,7 @@ public class AsyncServiceAccountsClient {
    * @param config The SDK configuration
    */
   public AsyncServiceAccountsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncServiceAccountsClient(OkHttpClient httpClient, ApiConfig config) {

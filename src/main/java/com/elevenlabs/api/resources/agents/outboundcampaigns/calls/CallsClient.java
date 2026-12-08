@@ -46,7 +46,7 @@ public class CallsClient {
    * @param config The SDK configuration
    */
   public CallsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public CallsClient(OkHttpClient httpClient, ApiConfig config) {

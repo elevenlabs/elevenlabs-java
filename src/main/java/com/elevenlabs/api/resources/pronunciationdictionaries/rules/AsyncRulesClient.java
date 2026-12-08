@@ -46,7 +46,7 @@ public class AsyncRulesClient {
    * @param config The SDK configuration
    */
   public AsyncRulesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncRulesClient(OkHttpClient httpClient, ApiConfig config) {

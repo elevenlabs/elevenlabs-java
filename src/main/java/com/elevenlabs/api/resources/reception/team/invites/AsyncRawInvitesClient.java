@@ -12,7 +12,7 @@ import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.reception.team.invites.requests.BodySmbCancelTeamInvite;
-import com.elevenlabs.api.resources.reception.team.invites.requests.CreateTeamInviteRequest;
+import com.elevenlabs.api.resources.reception.team.invites.requests.CreateInvitesRequest;
 import com.elevenlabs.api.resources.reception.team.invites.requests.ListInvitesRequest;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.ReceptionTeamInviteResponse;
@@ -69,11 +69,11 @@ public class AsyncRawInvitesClient {
   /**
    * Email an invite to join the workspace. A pending invite takes a seat, so this is refused once members and invites reach the plan's team limit.
    *
-   * @param requestParameters {@link CreateTeamInviteRequest} Request Parameters Object
+   * @param requestParameters {@link CreateInvitesRequest} Request Parameters Object
    * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<Map<String, String>>>}
    */
   public CompletableFuture<ElevenlabsApiHttpResponse<Map<String, String>>> create(
-    CreateTeamInviteRequest requestParameters
+    CreateInvitesRequest requestParameters
   ) {
     return this.create(requestParameters, null);
   }
@@ -81,11 +81,11 @@ public class AsyncRawInvitesClient {
   /**
    * Email an invite to join the workspace. A pending invite takes a seat, so this is refused once members and invites reach the plan's team limit.
    *
-   * @param requestParameters {@link CreateTeamInviteRequest} Request Parameters Object
+   * @param requestParameters {@link CreateInvitesRequest} Request Parameters Object
    * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<Map<String, String>>>}
    */
   public CompletableFuture<ElevenlabsApiHttpResponse<Map<String, String>>> create(
-    CreateTeamInviteRequest requestParameters,
+    CreateInvitesRequest requestParameters,
     RequestOptions requestOptions
   ) {
     return delegate.create(requestParameters, requestOptions);

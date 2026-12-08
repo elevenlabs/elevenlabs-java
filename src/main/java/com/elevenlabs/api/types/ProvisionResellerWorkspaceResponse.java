@@ -34,6 +34,7 @@ public final class ProvisionResellerWorkspaceResponse {
   private final int createdAtUnix;
   private final Optional<ResellerWorkspaceSubscription> subscription;
   private final Optional<Boolean> chargeCustomer;
+  private final Optional<Boolean> canDelete;
   private final Optional<Boolean> hasPaymentIssue;
   private final Optional<String> ownerEmail;
   private final Optional<Integer> onboardingCompletedAtUnix;
@@ -50,6 +51,7 @@ public final class ProvisionResellerWorkspaceResponse {
     this.createdAtUnix = builder.createdAtUnix;
     this.subscription = builder.subscription;
     this.chargeCustomer = builder.chargeCustomer;
+    this.canDelete = builder.canDelete;
     this.hasPaymentIssue = builder.hasPaymentIssue;
     this.ownerEmail = builder.ownerEmail;
     this.onboardingCompletedAtUnix = builder.onboardingCompletedAtUnix;
@@ -103,6 +105,14 @@ public final class ProvisionResellerWorkspaceResponse {
   @JsonProperty("charge_customer")
   public Optional<Boolean> getChargeCustomer() {
     return chargeCustomer;
+  }
+
+  /**
+   * @return Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.
+   */
+  @JsonProperty("can_delete")
+  public Optional<Boolean> getCanDelete() {
+    return canDelete;
   }
 
   /**
@@ -173,6 +183,7 @@ public final class ProvisionResellerWorkspaceResponse {
       Objects.equals(createdAtUnix, that.createdAtUnix) &&
       Objects.equals(subscription, that.subscription) &&
       Objects.equals(chargeCustomer, that.chargeCustomer) &&
+      Objects.equals(canDelete, that.canDelete) &&
       Objects.equals(hasPaymentIssue, that.hasPaymentIssue) &&
       Objects.equals(ownerEmail, that.ownerEmail) &&
       Objects.equals(onboardingCompletedAtUnix, that.onboardingCompletedAtUnix) &&
@@ -192,6 +203,7 @@ public final class ProvisionResellerWorkspaceResponse {
       this.createdAtUnix,
       this.subscription,
       this.chargeCustomer,
+      this.canDelete,
       this.hasPaymentIssue,
       this.ownerEmail,
       this.onboardingCompletedAtUnix,
@@ -248,6 +260,10 @@ public final class ProvisionResellerWorkspaceResponse {
 
     _FinalStage chargeCustomer(Boolean chargeCustomer);
 
+    _FinalStage canDelete(Optional<Boolean> canDelete);
+
+    _FinalStage canDelete(Boolean canDelete);
+
     _FinalStage hasPaymentIssue(Optional<Boolean> hasPaymentIssue);
 
     _FinalStage hasPaymentIssue(Boolean hasPaymentIssue);
@@ -291,6 +307,7 @@ public final class ProvisionResellerWorkspaceResponse {
     private int createdAtUnix;
     private Optional<ResellerWorkspaceSubscription> subscription = Optional.empty();
     private Optional<Boolean> chargeCustomer = Optional.empty();
+    private Optional<Boolean> canDelete = Optional.empty();
     private Optional<Boolean> hasPaymentIssue = Optional.empty();
     private Optional<String> ownerEmail = Optional.empty();
     private Optional<Integer> onboardingCompletedAtUnix = Optional.empty();
@@ -311,6 +328,7 @@ public final class ProvisionResellerWorkspaceResponse {
       createdAtUnix(other.getCreatedAtUnix());
       subscription(other.getSubscription());
       chargeCustomer(other.getChargeCustomer());
+      canDelete(other.getCanDelete());
       hasPaymentIssue(other.getHasPaymentIssue());
       ownerEmail(other.getOwnerEmail());
       onboardingCompletedAtUnix(other.getOnboardingCompletedAtUnix());
@@ -384,6 +402,19 @@ public final class ProvisionResellerWorkspaceResponse {
     @java.lang.Override
     public _FinalStage chargeCustomer(Boolean chargeCustomer) {
       this.chargeCustomer = Optional.ofNullable(chargeCustomer);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "can_delete", nulls = Nulls.SKIP)
+    public _FinalStage canDelete(Optional<Boolean> canDelete) {
+      this.canDelete = canDelete;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage canDelete(Boolean canDelete) {
+      this.canDelete = Optional.ofNullable(canDelete);
       return this;
     }
 

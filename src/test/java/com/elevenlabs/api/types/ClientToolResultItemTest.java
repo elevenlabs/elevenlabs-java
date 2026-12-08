@@ -22,6 +22,21 @@ class ClientToolResultItemTest {
       .result("test-value")
       .isError(true)
       .errorType(ClientToolResultItemErrorType.USER_REJECTED)
+      .files(
+        java.util.List.of(
+          FileContentPart.builder()
+            .source(
+              FileContentPartSource.base64(
+                Base64FileSource.builder()
+                  .filename("test-value")
+                  .mediaType(FileInputMimeType.IMAGE_PNG)
+                  .data("test-value")
+                  .build()
+              )
+            )
+            .build()
+        )
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ClientToolResultItem roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -37,6 +52,21 @@ class ClientToolResultItemTest {
       .toolCallId("test-value")
       .result("test-value")
       .isError(true)
+      .files(
+        java.util.List.of(
+          FileContentPart.builder()
+            .source(
+              FileContentPartSource.base64(
+                Base64FileSource.builder()
+                  .filename("test-value")
+                  .mediaType(FileInputMimeType.IMAGE_PNG)
+                  .data("test-value")
+                  .build()
+              )
+            )
+            .build()
+        )
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ClientToolResultItem roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -53,6 +83,37 @@ class ClientToolResultItemTest {
       .result("test-value")
       .isError(true)
       .errorType((ClientToolResultItemErrorType) null)
+      .files(
+        java.util.List.of(
+          FileContentPart.builder()
+            .source(
+              FileContentPartSource.base64(
+                Base64FileSource.builder()
+                  .filename("test-value")
+                  .mediaType(FileInputMimeType.IMAGE_PNG)
+                  .data("test-value")
+                  .build()
+              )
+            )
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ClientToolResultItem roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ClientToolResultItem.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_files() throws Exception {
+    ClientToolResultItem value = ClientToolResultItem.builder()
+      .toolCallId("test-value")
+      .result("test-value")
+      .isError(true)
+      .errorType(ClientToolResultItemErrorType.USER_REJECTED)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ClientToolResultItem roundTripped = ObjectMappers.JSON_MAPPER.readValue(

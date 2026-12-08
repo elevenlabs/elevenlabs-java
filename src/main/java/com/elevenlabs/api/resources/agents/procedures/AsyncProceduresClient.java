@@ -61,7 +61,7 @@ public class AsyncProceduresClient {
    * @param config The SDK configuration
    */
   public AsyncProceduresClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncProceduresClient(OkHttpClient httpClient, ApiConfig config) {

@@ -55,7 +55,7 @@ public class AsyncFinetunesClient {
    * @param config The SDK configuration
    */
   public AsyncFinetunesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncFinetunesClient(OkHttpClient httpClient, ApiConfig config) {

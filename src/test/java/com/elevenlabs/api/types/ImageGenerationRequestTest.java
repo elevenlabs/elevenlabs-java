@@ -173,6 +173,70 @@ class ImageGenerationRequestTest {
   }
 
   @Test
+  void roundTrips_branch_gptImage2_6Sunburst() throws Exception {
+    ImageGenerationRequest value = ImageGenerationRequest.gptImage2_6Sunburst(
+      GptImage26SunburstRequest.builder()
+        .prompt("test-value")
+        .webhook(WebhookTarget.all(WebhookTargetAll.builder().build()))
+        .images(
+          java.util.List.of(
+            ImageReference.generation(
+              GenerationReference.builder().generationId("test-value").build()
+            )
+          )
+        )
+        .mask(
+          ImageReference.generation(
+            GenerationReference.builder().generationId("test-value").build()
+          )
+        )
+        .quality(GptImage26SunburstRequestQuality.LOW)
+        .aspectRatio(GptImage26SunburstRequestAspectRatio.AUTO)
+        .resolution(GptImage26SunburstRequestResolution._1_K)
+        .background(GptImage26SunburstRequestBackground.TRANSPARENT)
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ImageGenerationRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ImageGenerationRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_gptImage2_6Flare() throws Exception {
+    ImageGenerationRequest value = ImageGenerationRequest.gptImage2_6Flare(
+      GptImage26FlareRequest.builder()
+        .prompt("test-value")
+        .webhook(WebhookTarget.all(WebhookTargetAll.builder().build()))
+        .images(
+          java.util.List.of(
+            ImageReference.generation(
+              GenerationReference.builder().generationId("test-value").build()
+            )
+          )
+        )
+        .mask(
+          ImageReference.generation(
+            GenerationReference.builder().generationId("test-value").build()
+          )
+        )
+        .quality(GptImage26FlareRequestQuality.LOW)
+        .aspectRatio(GptImage26FlareRequestAspectRatio.AUTO)
+        .resolution(GptImage26FlareRequestResolution._1_K)
+        .background(GptImage26FlareRequestBackground.TRANSPARENT)
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ImageGenerationRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ImageGenerationRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
   void roundTrips_branch_gemini2_5FlashImage() throws Exception {
     ImageGenerationRequest value = ImageGenerationRequest.gemini2_5FlashImage(
       Gemini25FlashImageRequest.builder()

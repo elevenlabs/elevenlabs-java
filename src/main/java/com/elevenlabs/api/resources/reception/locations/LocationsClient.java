@@ -52,7 +52,7 @@ public class LocationsClient {
    * @param config The SDK configuration
    */
   public LocationsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public LocationsClient(OkHttpClient httpClient, ApiConfig config) {

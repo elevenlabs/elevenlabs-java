@@ -4121,7 +4121,7 @@ client.dubbing().project().language().transcript().updateSegments(
 </dl>
 </details>
 
-<details><summary><code>client.dubbing.project.language.transcript.regenerate(projectId, languageId, requestParameters) -> DubbingRegenerateResponse</code></summary>
+<details><summary><code>client.dubbing.project.language.transcript.regenerate(projectId, languageId, bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) -> DubbingRegenerateResponse</code></summary>
 <dl>
 <dd>
 
@@ -4152,7 +4152,7 @@ Enterprise only. Re-dub a target from its edited transcript, re-synthesizing onl
 client.dubbing().project().language().transcript().regenerate(
     projectId,
     languageId,
-    requestParameters
+    bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
 );
 ```
 
@@ -4185,7 +4185,7 @@ client.dubbing().project().language().transcript().regenerate(
 <dl>
 <dd>
 
-**requestParameters:** `RegenerateTranscriptRequest` — _optional_ Request Parameters Object
+**bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost:** `BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost` — _optional_ Request Body
 
 </dd>
 </dl>
@@ -11237,9 +11237,9 @@ client.agents().users().list(requestParameters);
 </dl>
 </details>
 
-## Agents TriageTickets
+## Agents Issues
 
-<details><summary><code>client.agents.triageTickets.list(agentId, requestParameters) -> GetAgentConversationTicketsPageResponseModel</code></summary>
+<details><summary><code>client.agents.issues.list(agentId, requestParameters) -> GetAgentIssuesPageResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -11251,7 +11251,713 @@ client.agents().users().list(requestParameters);
 <dl>
 <dd>
 
-List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().issues().list(
+    agentId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agentId:** `String`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `ListIssuesRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.issues.createManual(agentId, createManualIssueRequestModel) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().issues().createManual(
+    agentId,
+    createManualIssueRequestModel
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agentId:** `String`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**createManualIssueRequestModel:** `CreateManualIssueRequestModel` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.issues.listForWorkspace(requestParameters) -> GetAgentIssuesPageResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().issues().listForWorkspace(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `ListForWorkspaceIssuesRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.issues.create(createAgentIssueRequestModel) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().issues().create(createAgentIssueRequestModel);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**createAgentIssueRequestModel:** `CreateAgentIssueRequestModel` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.issues.listAssignableUsers(agentId, requestParameters) -> List&lt;AssignableUserResponseModel&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().issues().listAssignableUsers(
+    agentId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agentId:** `String`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `ListAssignableUsersIssuesRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.issues.get(issueId, requestParameters) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get an agent issue by ID.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().issues().get(
+    issueId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issueId:** `String`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `GetIssuesRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.issues.update(issueId, patchAgentIssueRequestModel) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().issues().update(
+    issueId,
+    patchAgentIssueRequestModel
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issueId:** `String`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**patchAgentIssueRequestModel:** `PatchAgentIssueRequestModel` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.issues.delete(issueId, requestParameters)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an agent issue. Restricted to the issue creator or a workspace admin.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().issues().delete(
+    issueId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issueId:** `String`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `DeleteIssuesRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.issues.addComment(issueId, addIssueCommentRequestModel) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().issues().addComment(
+    issueId,
+    addIssueCommentRequestModel
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issueId:** `String`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**addIssueCommentRequestModel:** `AddIssueCommentRequestModel` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.issues.merge(issueId, mergeAgentIssuesRequestModel) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().issues().merge(
+    issueId,
+    mergeAgentIssuesRequestModel
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issueId:** `String`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mergeAgentIssuesRequestModel:** `MergeAgentIssuesRequestModel` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.issues.addTurnComment(issueId, addTurnCommentRequestModel) -> AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().issues().addTurnComment(
+    issueId,
+    addTurnCommentRequestModel
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issueId:** `String`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**addTurnCommentRequestModel:** `AddTurnCommentRequestModel` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## Agents TriageTickets
+
+<details><summary><code>client.agents.triageTickets.list(agentId, requestParameters) -> GetAgentIssuesPageResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**Deprecated.** List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
 
 </dd>
 </dl>
@@ -11305,7 +12011,7 @@ client.agents().triageTickets().list(
 </dl>
 </details>
 
-<details><summary><code>client.agents.triageTickets.createManual(agentId, createManualTicketRequestModel) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.agents.triageTickets.createManual(agentId, createManualIssueRequestModel) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -11317,7 +12023,7 @@ client.agents().triageTickets().list(
 <dl>
 <dd>
 
-Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+**Deprecated.** Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 
 </dd>
 </dl>
@@ -11335,7 +12041,7 @@ Manually raise a follow-up issue against an agent, not tied to any conversation 
 ```java
 client.agents().triageTickets().createManual(
     agentId,
-    createManualTicketRequestModel
+    createManualIssueRequestModel
 );
 ```
 
@@ -11360,7 +12066,7 @@ client.agents().triageTickets().createManual(
 <dl>
 <dd>
 
-**createManualTicketRequestModel:** `CreateManualTicketRequestModel` — Request Body
+**createManualIssueRequestModel:** `CreateManualIssueRequestModel` — Request Body
 
 </dd>
 </dl>
@@ -11371,7 +12077,7 @@ client.agents().triageTickets().createManual(
 </dl>
 </details>
 
-<details><summary><code>client.agents.triageTickets.listForWorkspace(requestParameters) -> GetAgentConversationTicketsPageResponseModel</code></summary>
+<details><summary><code>client.agents.triageTickets.listForWorkspace(requestParameters) -> GetAgentIssuesPageResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -11383,7 +12089,7 @@ client.agents().triageTickets().createManual(
 <dl>
 <dd>
 
-List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
+**Deprecated.** List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
 
 </dd>
 </dl>
@@ -11426,7 +12132,7 @@ client.agents().triageTickets().listForWorkspace(requestParameters);
 </dl>
 </details>
 
-<details><summary><code>client.agents.triageTickets.create(createAgentConversationTicketRequestModel) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.agents.triageTickets.create(createAgentIssueRequestModel) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -11438,7 +12144,7 @@ client.agents().triageTickets().listForWorkspace(requestParameters);
 <dl>
 <dd>
 
-Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+**Deprecated.** Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 
 </dd>
 </dl>
@@ -11454,7 +12160,7 @@ Raise an issue about an agent's performance on a conversation, to work on with A
 <dd>
 
 ```java
-client.agents().triageTickets().create(createAgentConversationTicketRequestModel);
+client.agents().triageTickets().create(createAgentIssueRequestModel);
 ```
 
 </dd>
@@ -11470,7 +12176,7 @@ client.agents().triageTickets().create(createAgentConversationTicketRequestModel
 <dl>
 <dd>
 
-**createAgentConversationTicketRequestModel:** `CreateAgentConversationTicketRequestModel` — Request Body
+**createAgentIssueRequestModel:** `CreateAgentIssueRequestModel` — Request Body
 
 </dd>
 </dl>
@@ -11493,7 +12199,7 @@ client.agents().triageTickets().create(createAgentConversationTicketRequestModel
 <dl>
 <dd>
 
-All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
+**Deprecated.** All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
 
 </dd>
 </dl>
@@ -11547,7 +12253,7 @@ client.agents().triageTickets().listAssignableUsers(
 </dl>
 </details>
 
-<details><summary><code>client.agents.triageTickets.get(agentqaTicketId, requestParameters) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.agents.triageTickets.get(agentqaTicketId, requestParameters) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -11559,7 +12265,7 @@ client.agents().triageTickets().listAssignableUsers(
 <dl>
 <dd>
 
-Get an agent issue by ID.
+**Deprecated.** Get an agent issue by ID.
 
 </dd>
 </dl>
@@ -11613,7 +12319,7 @@ client.agents().triageTickets().get(
 </dl>
 </details>
 
-<details><summary><code>client.agents.triageTickets.update(agentqaTicketId, patchAgentConversationTicketRequestModel) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.agents.triageTickets.update(agentqaTicketId, patchAgentIssueRequestModel) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -11625,7 +12331,7 @@ client.agents().triageTickets().get(
 <dl>
 <dd>
 
-Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+**Deprecated.** Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 
 </dd>
 </dl>
@@ -11643,7 +12349,7 @@ Update an agent issue's title, comment, status, priority, and/or assignee. Requi
 ```java
 client.agents().triageTickets().update(
     agentqaTicketId,
-    patchAgentConversationTicketRequestModel
+    patchAgentIssueRequestModel
 );
 ```
 
@@ -11668,7 +12374,7 @@ client.agents().triageTickets().update(
 <dl>
 <dd>
 
-**patchAgentConversationTicketRequestModel:** `PatchAgentConversationTicketRequestModel` — Request Body
+**patchAgentIssueRequestModel:** `PatchAgentIssueRequestModel` — Request Body
 
 </dd>
 </dl>
@@ -11691,7 +12397,7 @@ client.agents().triageTickets().update(
 <dl>
 <dd>
 
-Delete an agent issue. Restricted to the issue creator or a workspace admin.
+**Deprecated.** Delete an agent issue. Restricted to the issue creator or a workspace admin.
 
 </dd>
 </dl>
@@ -11745,7 +12451,7 @@ client.agents().triageTickets().delete(
 </dl>
 </details>
 
-<details><summary><code>client.agents.triageTickets.addComment(agentqaTicketId, addTicketCommentRequestModel) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.agents.triageTickets.addComment(agentqaTicketId, addIssueCommentRequestModel) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -11757,7 +12463,7 @@ client.agents().triageTickets().delete(
 <dl>
 <dd>
 
-Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+**Deprecated.** Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 
 </dd>
 </dl>
@@ -11775,7 +12481,7 @@ Append a comment discussing how to resolve the agent issue. Requires viewer acce
 ```java
 client.agents().triageTickets().addComment(
     agentqaTicketId,
-    addTicketCommentRequestModel
+    addIssueCommentRequestModel
 );
 ```
 
@@ -11800,7 +12506,7 @@ client.agents().triageTickets().addComment(
 <dl>
 <dd>
 
-**addTicketCommentRequestModel:** `AddTicketCommentRequestModel` — Request Body
+**addIssueCommentRequestModel:** `AddIssueCommentRequestModel` — Request Body
 
 </dd>
 </dl>
@@ -11811,7 +12517,7 @@ client.agents().triageTickets().addComment(
 </dl>
 </details>
 
-<details><summary><code>client.agents.triageTickets.merge(agentqaTicketId, mergeAgentConversationTicketsRequestModel) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.agents.triageTickets.merge(agentqaTicketId, mergeAgentIssuesRequestModel) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -11823,7 +12529,7 @@ client.agents().triageTickets().addComment(
 <dl>
 <dd>
 
-Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+**Deprecated.** Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 
 </dd>
 </dl>
@@ -11841,7 +12547,7 @@ Merge other open issues of the same agent into this pending, in-progress, or res
 ```java
 client.agents().triageTickets().merge(
     agentqaTicketId,
-    mergeAgentConversationTicketsRequestModel
+    mergeAgentIssuesRequestModel
 );
 ```
 
@@ -11866,7 +12572,7 @@ client.agents().triageTickets().merge(
 <dl>
 <dd>
 
-**mergeAgentConversationTicketsRequestModel:** `MergeAgentConversationTicketsRequestModel` — Request Body
+**mergeAgentIssuesRequestModel:** `MergeAgentIssuesRequestModel` — Request Body
 
 </dd>
 </dl>
@@ -11877,7 +12583,7 @@ client.agents().triageTickets().merge(
 </dl>
 </details>
 
-<details><summary><code>client.agents.triageTickets.addTurnComment(agentqaTicketId, addTurnCommentRequestModel) -> AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>client.agents.triageTickets.addTurnComment(agentqaTicketId, addTurnCommentRequestModel) -> AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -11889,7 +12595,7 @@ client.agents().triageTickets().merge(
 <dl>
 <dd>
 
-Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+**Deprecated.** Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 
 </dd>
 </dl>
@@ -21472,7 +22178,7 @@ client.textToVoice().preview().stream(
 
 ## User
 
-<details><summary><code>client.user.get() -> User</code></summary>
+<details><summary><code>client.user.get(requestParameters) -> User</code></summary>
 <dl>
 <dd>
 
@@ -21500,8 +22206,23 @@ Gets information about the user
 <dd>
 
 ```java
-client.user().get();
+client.user().get(requestParameters);
 ```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `GetUserRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -25453,7 +26174,7 @@ client.reception().team().invites().create(requestParameters);
 <dl>
 <dd>
 
-**requestParameters:** `CreateTeamInviteRequest` — Request Parameters Object
+**requestParameters:** `CreateInvitesRequest` — Request Parameters Object
 
 </dd>
 </dl>
@@ -28590,6 +29311,347 @@ client.reception().workspaces().completeOnboarding(
 </dl>
 </details>
 
+## Reception Workspaces Team
+
+<details><summary><code>client.reception.workspaces.team.get(workspaceId, requestParameters) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The workspace's members, pending invites and team cap.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().team().get(
+    workspaceId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `GetTeamRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.invite(workspaceId, createTeamInviteRequest) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().team().invite(
+    workspaceId,
+    createTeamInviteRequest
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**createTeamInviteRequest:** `CreateTeamInviteRequest` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.resendInvite(workspaceId, bodySmbResellerResendWorkspaceInvite) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email a pending invite again. Returns the updated team.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().team().resendInvite(
+    workspaceId,
+    bodySmbResellerResendWorkspaceInvite
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**bodySmbResellerResendWorkspaceInvite:** `BodySmbResellerResendWorkspaceInvite` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.revokeInvite(workspaceId, bodySmbResellerRevokeWorkspaceInvite) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancel a pending invite, freeing its seat. Returns the updated team.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().team().revokeInvite(
+    workspaceId,
+    bodySmbResellerRevokeWorkspaceInvite
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**bodySmbResellerRevokeWorkspaceInvite:** `BodySmbResellerRevokeWorkspaceInvite` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.removeMember(workspaceId, userId, requestParameters) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().team().removeMember(
+    workspaceId,
+    userId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userId:** `String` — User ID of the member to remove
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `RemoveMemberTeamRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
 ## Reception Subscriptions
 
 <details><summary><code>client.reception.subscriptions.assign(workspaceId, assignResellerTierRequest) -> Map&lt;String, String&gt;</code></summary>
@@ -28964,6 +30026,270 @@ client.reception().tiers().list();
 </dl>
 </details>
 
+## Reception EmailBranding
+
+<details><summary><code>client.reception.emailBranding.get() -> ResellerEmailBranding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The language and colors of the emails sent for you
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().emailBranding().get();
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.emailBranding.update(resellerEmailBrandingUpdate) -> ResellerEmailBranding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the language and colors of the emails sent for you. Fields left out keep their stored values; send null to clear a color. The support email has its own route (PUT /reseller/support-email). Refused while branding is off, when every email is Reception's, in English.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().emailBranding().update(resellerEmailBrandingUpdate);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**resellerEmailBrandingUpdate:** `ResellerEmailBrandingUpdate` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## Reception WelcomeEmail
+
+<details><summary><code>client.reception.welcomeEmail.get(requestParameters) -> ResellerWelcomeEmailResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The welcome email sent to businesses you create for `language` (the current email language when left out), and whether it is the default
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().welcomeEmail().get(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `GetWelcomeEmailRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.welcomeEmail.update(requestParameters) -> ResellerWelcomeEmailResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace the welcome email sent to businesses you create, for `language` (the current email language when left out). Each language keeps its own text.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().welcomeEmail().update(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `ResellerWelcomeCopyRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.welcomeEmail.reset(requestParameters) -> ResellerWelcomeEmailResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Go back to the default welcome email for `language` (the current email language when left out)
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().welcomeEmail().reset(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `ResetWelcomeEmailRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
 ## Reception Billing
 
 <details><summary><code>client.reception.billing.listInvoices(requestParameters) -> ResellerInvoicesResponse</code></summary>
@@ -29117,6 +30443,184 @@ List the next workspace renewals the reseller's card will be charged for, soones
 ```java
 client.reception().billing().listUpcomingPayments();
 ```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## Reception BulkOperations
+
+<details><summary><code>client.reception.bulkOperations.list(requestParameters) -> BulkOperationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The reseller's bulk operations, newest first, without their rows.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().bulkOperations().list(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `ListBulkOperationsRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.bulkOperations.create(createBulkOperationRequest) -> BulkOperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().bulkOperations().create(createBulkOperationRequest);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**createBulkOperationRequest:** `CreateBulkOperationRequest` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.bulkOperations.get(batchId, requestParameters) -> BulkOperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A bulk operation's status and every row's outcome.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().bulkOperations().get(
+    batchId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**batchId:** `String` — ID of the bulk operation.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `GetBulkOperationsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -30080,6 +31584,72 @@ client.workspace().groups().search(requestParameters);
 </dl>
 </details>
 
+<details><summary><code>client.workspace.groups.updateUsageLimit(groupId, updateWorkspaceGroupUsageLimitRequestModel) -> UpdateWorkspaceGroupUsageLimitResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.workspace().groups().updateUsageLimit(
+    groupId,
+    updateWorkspaceGroupUsageLimitRequestModel
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**groupId:** `String` — The ID of the target group.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**updateWorkspaceGroupUsageLimitRequestModel:** `UpdateWorkspaceGroupUsageLimitRequestModel` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
 ## Workspace Groups Members
 
 <details><summary><code>client.workspace.groups.members.remove(groupId, bodyDeleteMemberFromUserGroupV1WorkspaceGroupsGroupIdMembersRemovePost) -> DeleteWorkspaceGroupMemberResponseModel</code></summary>
@@ -30311,6 +31881,72 @@ client.workspace().members().update(updateMemberRequest);
 </dl>
 </details>
 
+<details><summary><code>client.workspace.members.getUsageLimit(userId, requestParameters) -> GetMemberUsageLimitResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.workspace().members().getUsageLimit(
+    userId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**userId:** `String` — User ID of the target user.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `GetUsageLimitMembersRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.workspace.members.updateUsageLimit(userId, updateMemberUsageLimitRequestModel) -> UpdateMemberUsageLimitResponseModel</code></summary>
 <dl>
 <dd>
@@ -30323,7 +31959,7 @@ client.workspace().members().update(updateMemberRequest);
 <dl>
 <dd>
 
-Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 
 </dd>
 </dl>
@@ -31288,760 +32924,6 @@ client.webhooks().redeliver(
 <dd>
 
 **requestParameters:** `RedeliverWebhooksRequest` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-## Music
-
-<details><summary><code>client.music.videoToMusic(requestParameters) -> InputStream</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Generate background music from one or more video files. Videos are combined in order. Optional description and style tags influence the generated music.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.music().videoToMusic(requestParameters);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestParameters:** `VideoToMusicMusicRequest` — Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.compose(requestParameters) -> InputStream</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Compose a song from a prompt or a composition plan.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.music().compose(requestParameters);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestParameters:** `BodyComposeMusicV1MusicPost` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.composeDetailed(requestParameters) -> InputStream</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Compose a song from a prompt or a composition plan.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.music().composeDetailed(requestParameters);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestParameters:** `BodyComposeMusicWithADetailedResponseV1MusicDetailedPost` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.composeDetailedStream(requestParameters) -> SseStream&lt;String&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Stream a song and its detailed metadata using Server-Sent Events (SSE).
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.music().composeDetailedStream(requestParameters);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestParameters:** `BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.stream(requestParameters) -> InputStream</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Stream a composed song from a prompt or a composition plan.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.music().stream(requestParameters);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestParameters:** `BodyStreamComposedMusicV1MusicStreamPost` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.upload(bodyUploadMusicV1MusicUploadPost) -> MusicUploadResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Upload a music file to be later used for inpainting. Price for uploading is the same as the one for song generation. All uploaded content gets inspected for copyright infringement. If copyrighted content is detected, half of the request cost is still charged.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.music().upload(bodyUploadMusicV1MusicUploadPost);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**bodyUploadMusicV1MusicUploadPost:** `BodyUploadMusicV1MusicUploadPost` — Request Body
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.separateStems(requestParameters) -> InputStream</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Separate an audio file into individual stems. This endpoint might have high latency, depending on the length of the audio file.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.music().separateStems(requestParameters);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestParameters:** `SeparateStemsMusicRequest` — Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-## Music CompositionPlan
-
-<details><summary><code>client.music.compositionPlan.create(requestParameters) -> CreateCompositionPlanResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a composition plan for music generation. Usage of this endpoint does not cost any credits but is subject to rate limiting depending on your tier.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.music().compositionPlan().create(requestParameters);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestParameters:** `BodyGenerateCompositionPlanV1MusicPlanPost` — Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-## Music Finetunes
-
-<details><summary><code>client.music.finetunes.list(requestParameters) -> MusicFinetunePageResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-List music finetunes accessible to you (your own, workspace-shared, and ElevenLabs-curated), with optional filtering, sorting, and cursor pagination.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.music().finetunes().list(requestParameters);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestParameters:** `ListFinetunesRequest` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.finetunes.create(bodyCreateMusicFinetuneV1MusicFinetunesPost) -> MusicFinetuneResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a new music finetune
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.music().finetunes().create(bodyCreateMusicFinetuneV1MusicFinetunesPost);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**bodyCreateMusicFinetuneV1MusicFinetunesPost:** `BodyCreateMusicFinetuneV1MusicFinetunesPost` — Request Body
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.finetunes.get(finetuneId, requestParameters) -> MusicFinetuneResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Get a music finetune.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.music().finetunes().get(
-    finetuneId,
-    requestParameters
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**finetuneId:** `String`
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestParameters:** `GetFinetunesRequest` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.finetunes.update(finetuneId, updateMusicFinetuneRequestModel) -> MusicFinetuneResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Update a music finetune.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.music().finetunes().update(
-    finetuneId,
-    updateMusicFinetuneRequestModel
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**finetuneId:** `String`
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**updateMusicFinetuneRequestModel:** `UpdateMusicFinetuneRequestModel` — Request Body
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.music.finetunes.delete(finetuneId, requestParameters) -> MusicFinetuneResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Delete a music finetune
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.music().finetunes().delete(
-    finetuneId,
-    requestParameters
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**finetuneId:** `String`
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestParameters:** `DeleteFinetunesRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -33926,6 +34808,760 @@ client.environments().delete(
 <dd>
 
 **requestParameters:** `DeleteEnvironmentsRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## Music
+
+<details><summary><code>client.music.videoToMusic(requestParameters) -> InputStream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Generate background music from one or more video files. Videos are combined in order. Optional description and style tags influence the generated music.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.music().videoToMusic(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `VideoToMusicMusicRequest` — Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.compose(requestParameters) -> InputStream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Compose a song from a prompt or a composition plan.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.music().compose(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `BodyComposeMusicV1MusicPost` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.composeDetailed(requestParameters) -> InputStream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Compose a song from a prompt or a composition plan.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.music().composeDetailed(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `BodyComposeMusicWithADetailedResponseV1MusicDetailedPost` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.composeDetailedStream(requestParameters) -> SseStream&lt;String&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream a song and its detailed metadata using Server-Sent Events (SSE).
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.music().composeDetailedStream(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.stream(requestParameters) -> InputStream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream a composed song from a prompt or a composition plan.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.music().stream(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `BodyStreamComposedMusicV1MusicStreamPost` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.upload(bodyUploadMusicV1MusicUploadPost) -> MusicUploadResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Upload a music file to be later used for inpainting. Price for uploading is the same as the one for song generation. All uploaded content gets inspected for copyright infringement. If copyrighted content is detected, half of the request cost is still charged.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.music().upload(bodyUploadMusicV1MusicUploadPost);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**bodyUploadMusicV1MusicUploadPost:** `BodyUploadMusicV1MusicUploadPost` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.separateStems(requestParameters) -> InputStream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Separate an audio file into individual stems. This endpoint might have high latency, depending on the length of the audio file.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.music().separateStems(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `SeparateStemsMusicRequest` — Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## Music CompositionPlan
+
+<details><summary><code>client.music.compositionPlan.create(requestParameters) -> CreateCompositionPlanResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a composition plan for music generation. Usage of this endpoint does not cost any credits but is subject to rate limiting depending on your tier.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.music().compositionPlan().create(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `BodyGenerateCompositionPlanV1MusicPlanPost` — Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## Music Finetunes
+
+<details><summary><code>client.music.finetunes.list(requestParameters) -> MusicFinetunePageResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List music finetunes accessible to you (your own, workspace-shared, and ElevenLabs-curated), with optional filtering, sorting, and cursor pagination.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.music().finetunes().list(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `ListFinetunesRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.finetunes.create(bodyCreateMusicFinetuneV1MusicFinetunesPost) -> MusicFinetuneResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new music finetune
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.music().finetunes().create(bodyCreateMusicFinetuneV1MusicFinetunesPost);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**bodyCreateMusicFinetuneV1MusicFinetunesPost:** `BodyCreateMusicFinetuneV1MusicFinetunesPost` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.finetunes.get(finetuneId, requestParameters) -> MusicFinetuneResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a music finetune.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.music().finetunes().get(
+    finetuneId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**finetuneId:** `String`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `GetFinetunesRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.finetunes.update(finetuneId, updateMusicFinetuneRequestModel) -> MusicFinetuneResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a music finetune.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.music().finetunes().update(
+    finetuneId,
+    updateMusicFinetuneRequestModel
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**finetuneId:** `String`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**updateMusicFinetuneRequestModel:** `UpdateMusicFinetuneRequestModel` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.music.finetunes.delete(finetuneId, requestParameters) -> MusicFinetuneResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a music finetune
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.music().finetunes().delete(
+    finetuneId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**finetuneId:** `String`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `DeleteFinetunesRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>

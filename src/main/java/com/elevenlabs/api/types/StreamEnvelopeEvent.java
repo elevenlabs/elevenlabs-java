@@ -3,7 +3,7 @@
  */
 package com.elevenlabs.api.types;
 
-import com.elevenlabs.api.core.OneOf7;
+import com.elevenlabs.api.core.OneOf11;
 import com.elevenlabs.api.core.OneOfJsonDeserializer;
 import com.elevenlabs.api.core.OneOfJsonSerializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -13,14 +13,18 @@ import java.util.Optional;
 @JsonSerialize(using = OneOfJsonSerializer.class)
 @JsonDeserialize(using = OneOfJsonDeserializer.class)
 public class StreamEnvelopeEvent
-  extends OneOf7<
+  extends OneOf11<
     StreamEndedEvent,
     AgentChatResponsePartClientEvent,
     AgentReasoningResponsePartClientEvent,
     AgentResponseClientEvent,
     AgentToolRequestStreamedEvent,
     AgentToolResponseStreamedEvent,
-    ClientToolCallEvent
+    ClientToolCallEvent,
+    ContextUsageClientEvent,
+    McpToolCallClientEvent,
+    AgentToolResponseFullPayloadStreamedEvent,
+    AgentResponseMetadataStreamedEvent
   > {
 
   private static int getDiscriminatorIndex(com.fasterxml.jackson.databind.JsonNode node) {
@@ -35,12 +39,20 @@ public class StreamEnvelopeEvent
         return 2;
       case "agent_response":
         return 3;
+      case "agent_response_metadata":
+        return 10;
       case "agent_tool_request":
         return 4;
       case "agent_tool_response":
         return 5;
+      case "agent_tool_response_full_payload":
+        return 9;
       case "client_tool_call":
         return 6;
+      case "context_usage":
+        return 7;
+      case "mcp_tool_call":
+        return 8;
       case "stream_ended":
         return 0;
       default:
@@ -57,7 +69,7 @@ public class StreamEnvelopeEvent
 
   private StreamEnvelopeEvent(int index, Object value) {
     super(index, value);
-    this.unknown = index < 0 || index >= 7;
+    this.unknown = index < 0 || index >= 11;
     this.unknownValue = unknown ? value : null;
   }
 
@@ -78,7 +90,12 @@ public class StreamEnvelopeEvent
       agentResponse -> visitor.visitAgentResponse(agentResponse),
       agentToolRequest -> visitor.visitAgentToolRequest(agentToolRequest),
       agentToolResponse -> visitor.visitAgentToolResponse(agentToolResponse),
-      clientToolCall -> visitor.visitClientToolCall(clientToolCall)
+      clientToolCall -> visitor.visitClientToolCall(clientToolCall),
+      contextUsage -> visitor.visitContextUsage(contextUsage),
+      mcpToolCall -> visitor.visitMcpToolCall(mcpToolCall),
+      agentToolResponseFullPayload ->
+        visitor.visitAgentToolResponseFullPayload(agentToolResponseFullPayload),
+      agentResponseMetadata -> visitor.visitAgentResponseMetadata(agentResponseMetadata)
     );
   }
 
@@ -168,6 +185,58 @@ public class StreamEnvelopeEvent
     return Optional.ofNullable(getValue6());
   }
 
+  public static StreamEnvelopeEvent contextUsage(ContextUsageClientEvent value) {
+    return new StreamEnvelopeEvent(7, value);
+  }
+
+  public boolean isContextUsage() {
+    return getValue7() != null;
+  }
+
+  public Optional<ContextUsageClientEvent> getContextUsage() {
+    return Optional.ofNullable(getValue7());
+  }
+
+  public static StreamEnvelopeEvent mcpToolCall(McpToolCallClientEvent value) {
+    return new StreamEnvelopeEvent(8, value);
+  }
+
+  public boolean isMcpToolCall() {
+    return getValue8() != null;
+  }
+
+  public Optional<McpToolCallClientEvent> getMcpToolCall() {
+    return Optional.ofNullable(getValue8());
+  }
+
+  public static StreamEnvelopeEvent agentToolResponseFullPayload(
+    AgentToolResponseFullPayloadStreamedEvent value
+  ) {
+    return new StreamEnvelopeEvent(9, value);
+  }
+
+  public boolean isAgentToolResponseFullPayload() {
+    return getValue9() != null;
+  }
+
+  public Optional<AgentToolResponseFullPayloadStreamedEvent> getAgentToolResponseFullPayload() {
+    return Optional.ofNullable(getValue9());
+  }
+
+  public static StreamEnvelopeEvent agentResponseMetadata(
+    AgentResponseMetadataStreamedEvent value
+  ) {
+    return new StreamEnvelopeEvent(10, value);
+  }
+
+  public boolean isAgentResponseMetadata() {
+    return getValue10() != null;
+  }
+
+  public Optional<AgentResponseMetadataStreamedEvent> getAgentResponseMetadata() {
+    return Optional.ofNullable(getValue10());
+  }
+
   public boolean _isUnknown() {
     return unknown;
   }
@@ -192,6 +261,16 @@ public class StreamEnvelopeEvent
     T visitAgentToolResponse(AgentToolResponseStreamedEvent agentToolResponse);
 
     T visitClientToolCall(ClientToolCallEvent clientToolCall);
+
+    T visitContextUsage(ContextUsageClientEvent contextUsage);
+
+    T visitMcpToolCall(McpToolCallClientEvent mcpToolCall);
+
+    T visitAgentToolResponseFullPayload(
+      AgentToolResponseFullPayloadStreamedEvent agentToolResponseFullPayload
+    );
+
+    T visitAgentResponseMetadata(AgentResponseMetadataStreamedEvent agentResponseMetadata);
 
     T _visitUnknown(Object unknownType);
   }

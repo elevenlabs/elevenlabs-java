@@ -61,7 +61,7 @@ public class ProceduresClient {
    * @param config The SDK configuration
    */
   public ProceduresClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ProceduresClient(OkHttpClient httpClient, ApiConfig config) {

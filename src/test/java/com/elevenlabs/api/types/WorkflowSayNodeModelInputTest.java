@@ -18,12 +18,64 @@ class WorkflowSayNodeModelInputTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     WorkflowSayNodeModelInput value = WorkflowSayNodeModelInput.builder()
-      .label("test-value")
       .message(
         WorkflowSayNodeModelInputMessage.literal(
           SayNodeLiteralMessageInput.builder().text("test-value").build()
         )
       )
+      .label("test-value")
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .conversationConfig(
+        ConversationalConfigApiModelWorkflowOverrideInput.builder()
+          .asr(AsrConversationalConfigWorkflowOverride.builder().build())
+          .turn(TurnConfigWorkflowOverride.builder().build())
+          .tts(TtsConversationalConfigWorkflowOverrideInput.builder().build())
+          .conversation(ConversationConfigWorkflowOverrideInput.builder().build())
+          .languagePresets(
+            java.util.Map.of(
+              "key",
+              LanguagePresetInput.builder()
+                .overrides(ConversationConfigClientOverrideInput.builder().build())
+                .build()
+            )
+          )
+          .vad(VadConfigWorkflowOverride.builder().build())
+          .agent(AgentConfigApiModelWorkflowOverrideInput.builder().build())
+          .build()
+      )
+      .additionalPrompt("test-value")
+      .additionalKnowledgeBase(
+        java.util.List.of(
+          KnowledgeBaseLocator.builder()
+            .type(KnowledgeBaseDocumentType.FILE)
+            .name("test-value")
+            .id("test-value")
+            .usageMode(DocumentUsageModeEnum.PROMPT)
+            .build()
+        )
+      )
+      .additionalToolIds(java.util.List.of("test-value"))
+      .waitForSpeechCompletion(true)
+      .waitForUserResponse(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowSayNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowSayNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowSayNodeModelInput value = WorkflowSayNodeModelInput.builder()
+      .message(
+        WorkflowSayNodeModelInputMessage.literal(
+          SayNodeLiteralMessageInput.builder().text("test-value").build()
+        )
+      )
+      .label((String) null)
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .conversationConfig(
@@ -70,12 +122,12 @@ class WorkflowSayNodeModelInputTest {
   @Test
   void roundTrips_omit_position() throws Exception {
     WorkflowSayNodeModelInput value = WorkflowSayNodeModelInput.builder()
-      .label("test-value")
       .message(
         WorkflowSayNodeModelInputMessage.literal(
           SayNodeLiteralMessageInput.builder().text("test-value").build()
         )
       )
+      .label("test-value")
       .edgeOrder(java.util.List.of("test-value"))
       .conversationConfig(
         ConversationalConfigApiModelWorkflowOverrideInput.builder()
@@ -121,12 +173,12 @@ class WorkflowSayNodeModelInputTest {
   @Test
   void roundTrips_omit_edgeOrder() throws Exception {
     WorkflowSayNodeModelInput value = WorkflowSayNodeModelInput.builder()
-      .label("test-value")
       .message(
         WorkflowSayNodeModelInputMessage.literal(
           SayNodeLiteralMessageInput.builder().text("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .conversationConfig(
         ConversationalConfigApiModelWorkflowOverrideInput.builder()
@@ -172,12 +224,12 @@ class WorkflowSayNodeModelInputTest {
   @Test
   void roundTrips_omit_conversationConfig() throws Exception {
     WorkflowSayNodeModelInput value = WorkflowSayNodeModelInput.builder()
-      .label("test-value")
       .message(
         WorkflowSayNodeModelInputMessage.literal(
           SayNodeLiteralMessageInput.builder().text("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .additionalPrompt("test-value")
@@ -206,12 +258,12 @@ class WorkflowSayNodeModelInputTest {
   @Test
   void roundTrips_omit_additionalPrompt() throws Exception {
     WorkflowSayNodeModelInput value = WorkflowSayNodeModelInput.builder()
-      .label("test-value")
       .message(
         WorkflowSayNodeModelInputMessage.literal(
           SayNodeLiteralMessageInput.builder().text("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .conversationConfig(
@@ -257,12 +309,12 @@ class WorkflowSayNodeModelInputTest {
   @Test
   void roundTrips_omit_additionalKnowledgeBase() throws Exception {
     WorkflowSayNodeModelInput value = WorkflowSayNodeModelInput.builder()
-      .label("test-value")
       .message(
         WorkflowSayNodeModelInputMessage.literal(
           SayNodeLiteralMessageInput.builder().text("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .conversationConfig(
@@ -299,12 +351,12 @@ class WorkflowSayNodeModelInputTest {
   @Test
   void roundTrips_omit_additionalToolIds() throws Exception {
     WorkflowSayNodeModelInput value = WorkflowSayNodeModelInput.builder()
-      .label("test-value")
       .message(
         WorkflowSayNodeModelInputMessage.literal(
           SayNodeLiteralMessageInput.builder().text("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .conversationConfig(
@@ -350,12 +402,12 @@ class WorkflowSayNodeModelInputTest {
   @Test
   void roundTrips_omit_waitForSpeechCompletion() throws Exception {
     WorkflowSayNodeModelInput value = WorkflowSayNodeModelInput.builder()
-      .label("test-value")
       .message(
         WorkflowSayNodeModelInputMessage.literal(
           SayNodeLiteralMessageInput.builder().text("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .conversationConfig(
@@ -401,12 +453,12 @@ class WorkflowSayNodeModelInputTest {
   @Test
   void roundTrips_omit_waitForUserResponse() throws Exception {
     WorkflowSayNodeModelInput value = WorkflowSayNodeModelInput.builder()
-      .label("test-value")
       .message(
         WorkflowSayNodeModelInputMessage.literal(
           SayNodeLiteralMessageInput.builder().text("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .conversationConfig(

@@ -46,7 +46,7 @@ public class AsyncResourcesClient {
    * @param config The SDK configuration
    */
   public AsyncResourcesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncResourcesClient(OkHttpClient httpClient, ApiConfig config) {

@@ -41,7 +41,7 @@ public class AsyncAudioEffectsClient {
    * @param config The SDK configuration
    */
   public AsyncAudioEffectsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncAudioEffectsClient(OkHttpClient httpClient, ApiConfig config) {

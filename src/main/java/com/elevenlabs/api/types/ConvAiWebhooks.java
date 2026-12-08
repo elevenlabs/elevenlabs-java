@@ -28,6 +28,7 @@ public final class ConvAiWebhooks {
   private final Optional<String> postCallWebhookId;
   private final Optional<List<WebhookEventType>> events;
   private final Optional<WebhookTranscriptFormat> transcriptFormat;
+  private final Optional<Boolean> includeEnvelope;
   private final Optional<Boolean> excludeTranscript;
   private final Optional<Boolean> sendAudio;
   private final Map<String, Object> additionalProperties;
@@ -36,6 +37,7 @@ public final class ConvAiWebhooks {
     this.postCallWebhookId = builder.postCallWebhookId;
     this.events = builder.events;
     this.transcriptFormat = builder.transcriptFormat;
+    this.includeEnvelope = builder.includeEnvelope;
     this.excludeTranscript = builder.excludeTranscript;
     this.sendAudio = builder.sendAudio;
     this.additionalProperties = builder.additionalProperties;
@@ -63,6 +65,14 @@ public final class ConvAiWebhooks {
   @JsonProperty("transcript_format")
   public Optional<WebhookTranscriptFormat> getTranscriptFormat() {
     return transcriptFormat;
+  }
+
+  /**
+   * @return When the transcript format is OpenTelemetry, send the webhook envelope around the OTLP export. Set false to POST the export itself. Stored as true for every other transcript format.
+   */
+  @JsonProperty("include_envelope")
+  public Optional<Boolean> getIncludeEnvelope() {
+    return includeEnvelope;
   }
 
   /**
@@ -101,6 +111,7 @@ public final class ConvAiWebhooks {
       Objects.equals(postCallWebhookId, that.postCallWebhookId) &&
       Objects.equals(events, that.events) &&
       Objects.equals(transcriptFormat, that.transcriptFormat) &&
+      Objects.equals(includeEnvelope, that.includeEnvelope) &&
       Objects.equals(excludeTranscript, that.excludeTranscript) &&
       Objects.equals(sendAudio, that.sendAudio)
     );
@@ -112,6 +123,7 @@ public final class ConvAiWebhooks {
       this.postCallWebhookId,
       this.events,
       this.transcriptFormat,
+      this.includeEnvelope,
       this.excludeTranscript,
       this.sendAudio
     );
@@ -132,6 +144,7 @@ public final class ConvAiWebhooks {
     private Optional<String> postCallWebhookId = Optional.empty();
     private Optional<List<WebhookEventType>> events = Optional.empty();
     private Optional<WebhookTranscriptFormat> transcriptFormat = Optional.empty();
+    private Optional<Boolean> includeEnvelope = Optional.empty();
     private Optional<Boolean> excludeTranscript = Optional.empty();
     private Optional<Boolean> sendAudio = Optional.empty();
 
@@ -144,6 +157,7 @@ public final class ConvAiWebhooks {
       postCallWebhookId(other.getPostCallWebhookId());
       events(other.getEvents());
       transcriptFormat(other.getTranscriptFormat());
+      includeEnvelope(other.getIncludeEnvelope());
       excludeTranscript(other.getExcludeTranscript());
       sendAudio(other.getSendAudio());
       return this;
@@ -190,6 +204,17 @@ public final class ConvAiWebhooks {
 
     public Builder transcriptFormat(WebhookTranscriptFormat transcriptFormat) {
       this.transcriptFormat = Optional.ofNullable(transcriptFormat);
+      return this;
+    }
+
+    @JsonSetter(value = "include_envelope", nulls = Nulls.SKIP)
+    public Builder includeEnvelope(Optional<Boolean> includeEnvelope) {
+      this.includeEnvelope = includeEnvelope;
+      return this;
+    }
+
+    public Builder includeEnvelope(Boolean includeEnvelope) {
+      this.includeEnvelope = Optional.ofNullable(includeEnvelope);
       return this;
     }
 

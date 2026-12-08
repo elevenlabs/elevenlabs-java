@@ -4,8 +4,11 @@
 package com.elevenlabs.api.types;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -28,11 +31,13 @@ import java.util.Optional;
 public final class SpeakerNames {
 
   private final Optional<SpeakerNamesMessageType> messageType;
+  private final Optional<Integer> channelIndex;
   private final Map<String, String> speakerNames;
   private final Map<String, Object> additionalProperties;
 
   private SpeakerNames(Builder builder) {
     this.messageType = builder.messageType;
+    this.channelIndex = builder.channelIndex;
     this.speakerNames = builder.speakerNames;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -40,6 +45,20 @@ public final class SpeakerNames {
   @JsonProperty("message_type")
   public Optional<SpeakerNamesMessageType> getMessageType() {
     return messageType;
+  }
+
+  /**
+   * @return Zero-based audio channel index, present on multichannel sessions.
+   */
+  @JsonIgnore
+  public Optional<Integer> getChannelIndex() {
+    return channelIndex == null ? Optional.empty() : channelIndex;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("channel_index")
+  private Optional<Integer> _getChannelIndex() {
+    return channelIndex;
   }
 
   @JsonProperty("speaker_names")
@@ -59,13 +78,14 @@ public final class SpeakerNames {
     SpeakerNames that = (SpeakerNames) other;
     return (
       Objects.equals(messageType, that.messageType) &&
+      Objects.equals(channelIndex, that.channelIndex) &&
       Objects.equals(speakerNames, that.speakerNames)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.messageType, this.speakerNames);
+    return Objects.hash(this.messageType, this.channelIndex, this.speakerNames);
   }
 
   @java.lang.Override
@@ -81,6 +101,7 @@ public final class SpeakerNames {
   public static final class Builder {
 
     private Optional<SpeakerNamesMessageType> messageType = Optional.empty();
+    private Optional<Integer> channelIndex = Optional.empty();
     private Map<String, String> speakerNames = new LinkedHashMap<>();
 
     @JsonAnySetter
@@ -90,6 +111,7 @@ public final class SpeakerNames {
 
     public Builder from(SpeakerNames other) {
       messageType(other.getMessageType());
+      channelIndex(other.getChannelIndex());
       speakerNames(other.getSpeakerNames());
       return this;
     }
@@ -102,6 +124,28 @@ public final class SpeakerNames {
 
     public Builder messageType(SpeakerNamesMessageType messageType) {
       this.messageType = Optional.ofNullable(messageType);
+      return this;
+    }
+
+    @JsonSetter(value = "channel_index", nulls = Nulls.SKIP)
+    public Builder channelIndex(Optional<Integer> channelIndex) {
+      this.channelIndex = channelIndex;
+      return this;
+    }
+
+    public Builder channelIndex(Integer channelIndex) {
+      this.channelIndex = Optional.ofNullable(channelIndex);
+      return this;
+    }
+
+    public Builder channelIndex(Nullable<Integer> channelIndex) {
+      if (channelIndex.isNull()) {
+        this.channelIndex = null;
+      } else if (channelIndex.isEmpty()) {
+        this.channelIndex = Optional.empty();
+      } else {
+        this.channelIndex = Optional.of(channelIndex.get());
+      }
       return this;
     }
 

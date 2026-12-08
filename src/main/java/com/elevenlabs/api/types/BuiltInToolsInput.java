@@ -31,6 +31,7 @@ import java.util.Optional;
 public final class BuiltInToolsInput {
 
   private final Optional<SystemToolConfigInput> transferToAgent;
+  private final Optional<SystemToolConfigInput> updateState;
   private final Optional<SystemToolConfigInput> endCall;
   private final Optional<SystemToolConfigInput> languageDetection;
   private final Optional<SystemToolConfigInput> transferToNumber;
@@ -41,6 +42,7 @@ public final class BuiltInToolsInput {
 
   private BuiltInToolsInput(Builder builder) {
     this.transferToAgent = builder.transferToAgent;
+    this.updateState = builder.updateState;
     this.endCall = builder.endCall;
     this.languageDetection = builder.languageDetection;
     this.transferToNumber = builder.transferToNumber;
@@ -62,6 +64,14 @@ public final class BuiltInToolsInput {
   @JsonProperty("transfer_to_agent")
   private Optional<SystemToolConfigInput> _getTransferToAgent() {
     return transferToAgent;
+  }
+
+  /**
+   * @return The update state tool
+   */
+  @JsonProperty("update_state")
+  public Optional<SystemToolConfigInput> getUpdateState() {
+    return updateState;
   }
 
   /**
@@ -124,6 +134,7 @@ public final class BuiltInToolsInput {
     BuiltInToolsInput that = (BuiltInToolsInput) other;
     return (
       Objects.equals(transferToAgent, that.transferToAgent) &&
+      Objects.equals(updateState, that.updateState) &&
       Objects.equals(endCall, that.endCall) &&
       Objects.equals(languageDetection, that.languageDetection) &&
       Objects.equals(transferToNumber, that.transferToNumber) &&
@@ -137,6 +148,7 @@ public final class BuiltInToolsInput {
   public int hashCode() {
     return Objects.hash(
       this.transferToAgent,
+      this.updateState,
       this.endCall,
       this.languageDetection,
       this.transferToNumber,
@@ -159,6 +171,7 @@ public final class BuiltInToolsInput {
   public static final class Builder {
 
     private Optional<SystemToolConfigInput> transferToAgent = Optional.empty();
+    private Optional<SystemToolConfigInput> updateState = Optional.empty();
     private Optional<SystemToolConfigInput> endCall = Optional.empty();
     private Optional<SystemToolConfigInput> languageDetection = Optional.empty();
     private Optional<SystemToolConfigInput> transferToNumber = Optional.empty();
@@ -173,6 +186,7 @@ public final class BuiltInToolsInput {
 
     public Builder from(BuiltInToolsInput other) {
       transferToAgent(other.getTransferToAgent());
+      updateState(other.getUpdateState());
       endCall(other.getEndCall());
       languageDetection(other.getLanguageDetection());
       transferToNumber(other.getTransferToNumber());
@@ -201,6 +215,17 @@ public final class BuiltInToolsInput {
       } else {
         this.transferToAgent = Optional.of(transferToAgent.get());
       }
+      return this;
+    }
+
+    @JsonSetter(value = "update_state", nulls = Nulls.SKIP)
+    public Builder updateState(Optional<SystemToolConfigInput> updateState) {
+      this.updateState = updateState;
+      return this;
+    }
+
+    public Builder updateState(SystemToolConfigInput updateState) {
+      this.updateState = Optional.ofNullable(updateState);
       return this;
     }
 

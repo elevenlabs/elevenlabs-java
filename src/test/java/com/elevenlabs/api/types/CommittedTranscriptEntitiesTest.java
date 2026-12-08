@@ -20,6 +20,7 @@ class CommittedTranscriptEntitiesTest {
     CommittedTranscriptEntities value = CommittedTranscriptEntities.builder()
       .text("test-value")
       .messageType(CommittedTranscriptEntitiesMessageType.COMMITTED_TRANSCRIPT_ENTITIES)
+      .channelIndex(1)
       .entities(
         java.util.List.of(
           CommittedTranscriptEntitiesEntitiesItem.builder()
@@ -43,6 +44,56 @@ class CommittedTranscriptEntitiesTest {
   void roundTrips_omit_messageType() throws Exception {
     CommittedTranscriptEntities value = CommittedTranscriptEntities.builder()
       .text("test-value")
+      .channelIndex(1)
+      .entities(
+        java.util.List.of(
+          CommittedTranscriptEntitiesEntitiesItem.builder()
+            .text("test-value")
+            .entityType("test-value")
+            .startChar(1)
+            .endChar(1)
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    CommittedTranscriptEntities roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      CommittedTranscriptEntities.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_channelIndex() throws Exception {
+    CommittedTranscriptEntities value = CommittedTranscriptEntities.builder()
+      .text("test-value")
+      .messageType(CommittedTranscriptEntitiesMessageType.COMMITTED_TRANSCRIPT_ENTITIES)
+      .entities(
+        java.util.List.of(
+          CommittedTranscriptEntitiesEntitiesItem.builder()
+            .text("test-value")
+            .entityType("test-value")
+            .startChar(1)
+            .endChar(1)
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    CommittedTranscriptEntities roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      CommittedTranscriptEntities.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_channelIndex() throws Exception {
+    CommittedTranscriptEntities value = CommittedTranscriptEntities.builder()
+      .text("test-value")
+      .messageType(CommittedTranscriptEntitiesMessageType.COMMITTED_TRANSCRIPT_ENTITIES)
+      .channelIndex((Integer) null)
       .entities(
         java.util.List.of(
           CommittedTranscriptEntitiesEntitiesItem.builder()
@@ -67,6 +118,7 @@ class CommittedTranscriptEntitiesTest {
     CommittedTranscriptEntities value = CommittedTranscriptEntities.builder()
       .text("test-value")
       .messageType(CommittedTranscriptEntitiesMessageType.COMMITTED_TRANSCRIPT_ENTITIES)
+      .channelIndex(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     CommittedTranscriptEntities roundTripped = ObjectMappers.JSON_MAPPER.readValue(

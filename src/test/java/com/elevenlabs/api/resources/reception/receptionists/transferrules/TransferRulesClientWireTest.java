@@ -62,6 +62,7 @@ class TransferRulesClientWireTest {
               .postDialDigits("test-value")
               .id("test-value")
               .createdAtUnix(1)
+              .updatedAtUnix(1)
               .build()
           )
         )
@@ -87,6 +88,7 @@ class TransferRulesClientWireTest {
           .postDialDigits("test-value")
           .id("test-value")
           .createdAtUnix(1)
+          .updatedAtUnix(1)
           .build()
       ),
       ObjectMappers.JSON_MAPPER.writeValueAsString(result)
@@ -151,6 +153,7 @@ class TransferRulesClientWireTest {
               .postDialDigits("test-value")
               .id("test-value")
               .createdAtUnix(1)
+              .updatedAtUnix(1)
               .build()
           )
         )
@@ -177,6 +180,7 @@ class TransferRulesClientWireTest {
           .postDialDigits("test-value")
           .id("test-value")
           .createdAtUnix(1)
+          .updatedAtUnix(1)
           .build()
       ),
       ObjectMappers.JSON_MAPPER.writeValueAsString(result)

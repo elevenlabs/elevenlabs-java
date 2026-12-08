@@ -33,7 +33,7 @@ public class AsyncTokensClient {
    * @param config The SDK configuration
    */
   public AsyncTokensClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTokensClient(OkHttpClient httpClient, ApiConfig config) {

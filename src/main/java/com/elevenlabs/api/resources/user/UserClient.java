@@ -14,6 +14,7 @@ import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.user.requests.GetUserRequest;
 import com.elevenlabs.api.resources.user.subscription.SubscriptionClient;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.User;
@@ -44,7 +45,7 @@ public class UserClient {
    * @param config The SDK configuration
    */
   public UserClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public UserClient(OkHttpClient httpClient, ApiConfig config) {
@@ -123,7 +124,7 @@ public class UserClient {
    * @return response of {@code User}
    */
   public User get() {
-    return this.get(null);
+    return this.get(GetUserRequest.builder().build());
   }
 
   /**
@@ -132,10 +133,30 @@ public class UserClient {
    * @return response of {@code User}
    */
   public User get(RequestOptions requestOptions) {
-    return withRawResponse().get(requestOptions).getData();
+    return this.get(GetUserRequest.builder().build(), requestOptions);
   }
 
-  private Request buildGetRequest(RequestConfig resolvedConfig) {
+  /**
+   * Gets information about the user
+   *
+   * @param requestParameters {@link GetUserRequest} Request Parameters Object
+   * @return response of {@code User}
+   */
+  public User get(GetUserRequest requestParameters) {
+    return this.get(requestParameters, null);
+  }
+
+  /**
+   * Gets information about the user
+   *
+   * @param requestParameters {@link GetUserRequest} Request Parameters Object
+   * @return response of {@code User}
+   */
+  public User get(GetUserRequest requestParameters, RequestOptions requestOptions) {
+    return withRawResponse().get(requestParameters, requestOptions).getData();
+  }
+
+  private Request buildGetRequest(GetUserRequest requestParameters, RequestConfig resolvedConfig) {
     return new RequestBuilder(
       HttpMethod.GET,
       resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
@@ -143,6 +164,10 @@ public class UserClient {
     )
       .setHeader("Accept", "application/json")
       .applyRequestConfig(resolvedConfig)
+      .setOptionalQueryParameter(
+        "include_picture",
+        requestParameters.getIncludePicture().orElse(null)
+      )
       .build();
   }
 
@@ -168,7 +193,7 @@ public class UserClient {
      * @return response of {@code ElevenlabsApiHttpResponse<User>}
      */
     public ElevenlabsApiHttpResponse<User> get() {
-      return this.get(null);
+      return this.get(GetUserRequest.builder().build());
     }
 
     /**
@@ -177,6 +202,29 @@ public class UserClient {
      * @return response of {@code ElevenlabsApiHttpResponse<User>}
      */
     public ElevenlabsApiHttpResponse<User> get(RequestOptions requestOptions) {
+      return this.get(GetUserRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Gets information about the user
+     *
+     * @param requestParameters {@link GetUserRequest} Request Parameters Object
+     * @return response of {@code ElevenlabsApiHttpResponse<User>}
+     */
+    public ElevenlabsApiHttpResponse<User> get(GetUserRequest requestParameters) {
+      return this.get(requestParameters, null);
+    }
+
+    /**
+     * Gets information about the user
+     *
+     * @param requestParameters {@link GetUserRequest} Request Parameters Object
+     * @return response of {@code ElevenlabsApiHttpResponse<User>}
+     */
+    public ElevenlabsApiHttpResponse<User> get(
+      GetUserRequest requestParameters,
+      RequestOptions requestOptions
+    ) {
       RequestConfig resolvedConfig = getResolvedConfig(
         getConfig,
         requestOptions == null ? null : requestOptions.toRequestConfig()
@@ -184,7 +232,7 @@ public class UserClient {
       addErrorMapping(422, HttpValidationError.class, (message, code, body, rawResponse) ->
         new UnprocessableEntityError((HttpValidationError) body, rawResponse)
       );
-      Request request = buildGetRequest(resolvedConfig);
+      Request request = buildGetRequest(requestParameters, resolvedConfig);
       Response response = execute(request, resolvedConfig);
       byte[] bodyBytes = ModelConverter.readBytes(response);
       return new ElevenlabsApiHttpResponse<>(

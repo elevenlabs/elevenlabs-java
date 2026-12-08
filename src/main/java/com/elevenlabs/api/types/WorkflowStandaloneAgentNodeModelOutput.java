@@ -23,6 +23,7 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class WorkflowStandaloneAgentNodeModelOutput {
 
+  private final String label;
   private final PositionOutput position;
   private final List<String> edgeOrder;
   private final String agentId;
@@ -36,6 +37,7 @@ public final class WorkflowStandaloneAgentNodeModelOutput {
   private final Map<String, Object> additionalProperties;
 
   private WorkflowStandaloneAgentNodeModelOutput(Builder builder) {
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
     this.agentId = builder.agentId;
@@ -47,6 +49,15 @@ public final class WorkflowStandaloneAgentNodeModelOutput {
     this.preserveClientTtsOverrides = builder.preserveClientTtsOverrides;
     this.preserveVoiceSettings = builder.preserveVoiceSettings;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonInclude(JsonInclude.Include.ALWAYS)
+  @JsonProperty("label")
+  public String getLabel() {
+    return label;
   }
 
   @JsonProperty("position")
@@ -146,6 +157,7 @@ public final class WorkflowStandaloneAgentNodeModelOutput {
     if (!(other instanceof WorkflowStandaloneAgentNodeModelOutput)) return false;
     WorkflowStandaloneAgentNodeModelOutput that = (WorkflowStandaloneAgentNodeModelOutput) other;
     return (
+      Objects.equals(label, that.label) &&
       Objects.equals(position, that.position) &&
       Objects.equals(edgeOrder, that.edgeOrder) &&
       Objects.equals(agentId, that.agentId) &&
@@ -162,6 +174,7 @@ public final class WorkflowStandaloneAgentNodeModelOutput {
   @java.lang.Override
   public int hashCode() {
     return Objects.hash(
+      this.label,
       this.position,
       this.edgeOrder,
       this.agentId,
@@ -227,6 +240,8 @@ public final class WorkflowStandaloneAgentNodeModelOutput {
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+    _FinalStage label(String label);
+
     _FinalStage edgeOrder(List<String> edgeOrder);
 
     _FinalStage addEdgeOrder(String edgeOrder);
@@ -252,6 +267,7 @@ public final class WorkflowStandaloneAgentNodeModelOutput {
       PreserveVoiceSettingsStage,
       _FinalStage {
 
+    private String label;
     private PositionOutput position;
     private List<String> edgeOrder = new ArrayList<>();
     private String agentId;
@@ -269,6 +285,7 @@ public final class WorkflowStandaloneAgentNodeModelOutput {
     private Builder() {}
 
     public Builder from(WorkflowStandaloneAgentNodeModelOutput other) {
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
       agentId(other.getAgentId());
@@ -318,6 +335,13 @@ public final class WorkflowStandaloneAgentNodeModelOutput {
     @JsonSetter("preserve_voice_settings")
     public _FinalStage preserveVoiceSettings(boolean preserveVoiceSettings) {
       this.preserveVoiceSettings = preserveVoiceSettings;
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("label")
+    public _FinalStage label(String label) {
+      this.label = label;
       return this;
     }
 

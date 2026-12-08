@@ -16,7 +16,9 @@ import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.workspace.groups.members.MembersClient;
 import com.elevenlabs.api.resources.workspace.groups.requests.SearchGroupsRequest;
+import com.elevenlabs.api.resources.workspace.groups.requests.UpdateWorkspaceGroupUsageLimitRequestModel;
 import com.elevenlabs.api.types.HttpValidationError;
+import com.elevenlabs.api.types.UpdateWorkspaceGroupUsageLimitResponseModel;
 import com.elevenlabs.api.types.WorkspaceGroupByNameResponseModel;
 import com.elevenlabs.api.types.WorkspaceGroupResponseModel;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -41,6 +43,7 @@ public class GroupsClient {
 
   private RequestConfig listConfig;
   private RequestConfig searchConfig;
+  private RequestConfig updateUsageLimitConfig;
 
   /**
    * Constructs a new instance of GroupsClient.
@@ -49,7 +52,7 @@ public class GroupsClient {
    * @param config The SDK configuration
    */
   public GroupsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public GroupsClient(OkHttpClient httpClient, ApiConfig config) {
@@ -136,6 +139,19 @@ public class GroupsClient {
   }
 
   /**
+   * Sets method-level configuration for {@code updateUsageLimit}.
+   * Method-level overrides take precedence over service-level configuration but are
+   * overridden by request-level configurations.
+   *
+   * @param config The configuration overrides to apply at the method level
+   * @return This service instance for method chaining
+   */
+  public GroupsClient setUpdateUsageLimitConfig(RequestConfig config) {
+    this.updateUsageLimitConfig = config;
+    return this;
+  }
+
+  /**
    * Get all groups in the workspace
    *
    * @return response of {@code Map<String, WorkspaceGroupResponseModel>}
@@ -199,6 +215,54 @@ public class GroupsClient {
       .setHeader("Accept", "application/json")
       .applyRequestConfig(resolvedConfig)
       .setQueryParameter("name", requestParameters.getName())
+      .build();
+  }
+
+  /**
+   * Sets the monthly credit usage limit of a billing group, or removes it with <code>unlimited</code>. Requires admin access.
+   *
+   * @param groupId String The ID of the target group.
+   * @param updateWorkspaceGroupUsageLimitRequestModel {@link UpdateWorkspaceGroupUsageLimitRequestModel} Request Body
+   * @return response of {@code UpdateWorkspaceGroupUsageLimitResponseModel}
+   */
+  public UpdateWorkspaceGroupUsageLimitResponseModel updateUsageLimit(
+    String groupId,
+    UpdateWorkspaceGroupUsageLimitRequestModel updateWorkspaceGroupUsageLimitRequestModel
+  ) {
+    return this.updateUsageLimit(groupId, updateWorkspaceGroupUsageLimitRequestModel, null);
+  }
+
+  /**
+   * Sets the monthly credit usage limit of a billing group, or removes it with <code>unlimited</code>. Requires admin access.
+   *
+   * @param groupId String The ID of the target group.
+   * @param updateWorkspaceGroupUsageLimitRequestModel {@link UpdateWorkspaceGroupUsageLimitRequestModel} Request Body
+   * @return response of {@code UpdateWorkspaceGroupUsageLimitResponseModel}
+   */
+  public UpdateWorkspaceGroupUsageLimitResponseModel updateUsageLimit(
+    String groupId,
+    UpdateWorkspaceGroupUsageLimitRequestModel updateWorkspaceGroupUsageLimitRequestModel,
+    RequestOptions requestOptions
+  ) {
+    return withRawResponse()
+      .updateUsageLimit(groupId, updateWorkspaceGroupUsageLimitRequestModel, requestOptions)
+      .getData();
+  }
+
+  private Request buildUpdateUsageLimitRequest(
+    String groupId,
+    UpdateWorkspaceGroupUsageLimitRequestModel updateWorkspaceGroupUsageLimitRequestModel,
+    RequestConfig resolvedConfig
+  ) {
+    return new RequestBuilder(
+      HttpMethod.PUT,
+      resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
+      "v1/workspace/groups/{group_id}/usage-limit"
+    )
+      .setHeader("Accept", "application/json")
+      .setPathParameter("group_id", groupId)
+      .applyRequestConfig(resolvedConfig)
+      .setJsonContent(updateWorkspaceGroupUsageLimitRequestModel)
       .build();
   }
 
@@ -293,6 +357,56 @@ public class GroupsClient {
         ModelConverter.convert(
           bodyBytes,
           new TypeReference<List<WorkspaceGroupByNameResponseModel>>() {}
+        )
+      );
+    }
+
+    /**
+     * Sets the monthly credit usage limit of a billing group, or removes it with <code>unlimited</code>. Requires admin access.
+     *
+     * @param groupId String The ID of the target group.
+     * @param updateWorkspaceGroupUsageLimitRequestModel {@link UpdateWorkspaceGroupUsageLimitRequestModel} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<UpdateWorkspaceGroupUsageLimitResponseModel>}
+     */
+    public ElevenlabsApiHttpResponse<UpdateWorkspaceGroupUsageLimitResponseModel> updateUsageLimit(
+      String groupId,
+      UpdateWorkspaceGroupUsageLimitRequestModel updateWorkspaceGroupUsageLimitRequestModel
+    ) {
+      return this.updateUsageLimit(groupId, updateWorkspaceGroupUsageLimitRequestModel, null);
+    }
+
+    /**
+     * Sets the monthly credit usage limit of a billing group, or removes it with <code>unlimited</code>. Requires admin access.
+     *
+     * @param groupId String The ID of the target group.
+     * @param updateWorkspaceGroupUsageLimitRequestModel {@link UpdateWorkspaceGroupUsageLimitRequestModel} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<UpdateWorkspaceGroupUsageLimitResponseModel>}
+     */
+    public ElevenlabsApiHttpResponse<UpdateWorkspaceGroupUsageLimitResponseModel> updateUsageLimit(
+      String groupId,
+      UpdateWorkspaceGroupUsageLimitRequestModel updateWorkspaceGroupUsageLimitRequestModel,
+      RequestOptions requestOptions
+    ) {
+      RequestConfig resolvedConfig = getResolvedConfig(
+        updateUsageLimitConfig,
+        requestOptions == null ? null : requestOptions.toRequestConfig()
+      );
+      addErrorMapping(422, HttpValidationError.class, (message, code, body, rawResponse) ->
+        new UnprocessableEntityError((HttpValidationError) body, rawResponse)
+      );
+      Request request = buildUpdateUsageLimitRequest(
+        groupId,
+        updateWorkspaceGroupUsageLimitRequestModel,
+        resolvedConfig
+      );
+      Response response = execute(request, resolvedConfig);
+      byte[] bodyBytes = ModelConverter.readBytes(response);
+      return new ElevenlabsApiHttpResponse<>(
+        response,
+        bodyBytes,
+        ModelConverter.convert(
+          bodyBytes,
+          new TypeReference<UpdateWorkspaceGroupUsageLimitResponseModel>() {}
         )
       );
     }

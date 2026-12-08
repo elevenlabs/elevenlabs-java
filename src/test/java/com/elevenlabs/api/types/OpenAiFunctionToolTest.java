@@ -21,6 +21,7 @@ class OpenAiFunctionToolTest {
       .name("test-value")
       .description("test-value")
       .parameters(java.util.Map.of())
+      .responseTimeoutSecs(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     OpenAiFunctionTool roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -35,6 +36,7 @@ class OpenAiFunctionToolTest {
     OpenAiFunctionTool value = OpenAiFunctionTool.builder()
       .name("test-value")
       .parameters(java.util.Map.of())
+      .responseTimeoutSecs(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     OpenAiFunctionTool roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -49,6 +51,38 @@ class OpenAiFunctionToolTest {
     OpenAiFunctionTool value = OpenAiFunctionTool.builder()
       .name("test-value")
       .description("test-value")
+      .responseTimeoutSecs(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    OpenAiFunctionTool roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      OpenAiFunctionTool.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_responseTimeoutSecs() throws Exception {
+    OpenAiFunctionTool value = OpenAiFunctionTool.builder()
+      .name("test-value")
+      .description("test-value")
+      .parameters(java.util.Map.of())
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    OpenAiFunctionTool roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      OpenAiFunctionTool.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_responseTimeoutSecs() throws Exception {
+    OpenAiFunctionTool value = OpenAiFunctionTool.builder()
+      .name("test-value")
+      .description("test-value")
+      .parameters(java.util.Map.of())
+      .responseTimeoutSecs((Integer) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     OpenAiFunctionTool roundTripped = ObjectMappers.JSON_MAPPER.readValue(

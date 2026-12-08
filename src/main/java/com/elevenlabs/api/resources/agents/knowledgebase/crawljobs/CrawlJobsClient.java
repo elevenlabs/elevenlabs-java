@@ -50,7 +50,7 @@ public class CrawlJobsClient {
    * @param config The SDK configuration
    */
   public CrawlJobsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public CrawlJobsClient(OkHttpClient httpClient, ApiConfig config) {

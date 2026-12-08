@@ -47,7 +47,7 @@ public class RunsClient {
    * @param config The SDK configuration
    */
   public RunsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public RunsClient(OkHttpClient httpClient, ApiConfig config) {

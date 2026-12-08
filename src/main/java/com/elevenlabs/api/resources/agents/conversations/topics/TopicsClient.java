@@ -42,7 +42,7 @@ public class TopicsClient {
    * @param config The SDK configuration
    */
   public TopicsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TopicsClient(OkHttpClient httpClient, ApiConfig config) {

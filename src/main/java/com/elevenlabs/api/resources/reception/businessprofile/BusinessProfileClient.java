@@ -44,7 +44,7 @@ public class BusinessProfileClient {
    * @param config The SDK configuration
    */
   public BusinessProfileClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public BusinessProfileClient(OkHttpClient httpClient, ApiConfig config) {

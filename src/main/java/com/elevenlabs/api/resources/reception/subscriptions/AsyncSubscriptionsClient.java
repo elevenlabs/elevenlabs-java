@@ -50,7 +50,7 @@ public class AsyncSubscriptionsClient {
    * @param config The SDK configuration
    */
   public AsyncSubscriptionsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncSubscriptionsClient(OkHttpClient httpClient, ApiConfig config) {

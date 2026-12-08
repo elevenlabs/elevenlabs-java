@@ -18,6 +18,66 @@ class WorkflowToolNodeModelInputTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     WorkflowToolNodeModelInput value = WorkflowToolNodeModelInput.builder()
+      .label("test-value")
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .tools(
+        java.util.List.of(
+          WorkflowToolLocator.builder()
+            .toolId("test-value")
+            .schemaOverrides(
+              java.util.Map.of(
+                "key",
+                WorkflowToolLocatorSchemaOverridesValue.constant(
+                  ConstantSchemaOverride.builder().build()
+                )
+              )
+            )
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowToolNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowToolNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_label() throws Exception {
+    WorkflowToolNodeModelInput value = WorkflowToolNodeModelInput.builder()
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .tools(
+        java.util.List.of(
+          WorkflowToolLocator.builder()
+            .toolId("test-value")
+            .schemaOverrides(
+              java.util.Map.of(
+                "key",
+                WorkflowToolLocatorSchemaOverridesValue.constant(
+                  ConstantSchemaOverride.builder().build()
+                )
+              )
+            )
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowToolNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowToolNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowToolNodeModelInput value = WorkflowToolNodeModelInput.builder()
+      .label((String) null)
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .tools(
@@ -47,6 +107,7 @@ class WorkflowToolNodeModelInputTest {
   @Test
   void roundTrips_omit_position() throws Exception {
     WorkflowToolNodeModelInput value = WorkflowToolNodeModelInput.builder()
+      .label("test-value")
       .edgeOrder(java.util.List.of("test-value"))
       .tools(
         java.util.List.of(
@@ -75,6 +136,7 @@ class WorkflowToolNodeModelInputTest {
   @Test
   void roundTrips_omit_edgeOrder() throws Exception {
     WorkflowToolNodeModelInput value = WorkflowToolNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .tools(
         java.util.List.of(
@@ -103,6 +165,7 @@ class WorkflowToolNodeModelInputTest {
   @Test
   void roundTrips_omit_tools() throws Exception {
     WorkflowToolNodeModelInput value = WorkflowToolNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .build();

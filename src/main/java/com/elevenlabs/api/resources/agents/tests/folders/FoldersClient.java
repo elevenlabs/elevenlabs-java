@@ -49,7 +49,7 @@ public class FoldersClient {
    * @param config The SDK configuration
    */
   public FoldersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public FoldersClient(OkHttpClient httpClient, ApiConfig config) {

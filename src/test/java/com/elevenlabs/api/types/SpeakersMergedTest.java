@@ -21,6 +21,7 @@ class SpeakersMergedTest {
       .fromSpeakerId("test-value")
       .toSpeakerId("test-value")
       .messageType(SpeakersMergedMessageType.SPEAKERS_MERGED)
+      .channelIndex(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeakersMerged roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SpeakersMerged.class);
@@ -32,6 +33,32 @@ class SpeakersMergedTest {
     SpeakersMerged value = SpeakersMerged.builder()
       .fromSpeakerId("test-value")
       .toSpeakerId("test-value")
+      .channelIndex(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SpeakersMerged roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SpeakersMerged.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_channelIndex() throws Exception {
+    SpeakersMerged value = SpeakersMerged.builder()
+      .fromSpeakerId("test-value")
+      .toSpeakerId("test-value")
+      .messageType(SpeakersMergedMessageType.SPEAKERS_MERGED)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SpeakersMerged roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SpeakersMerged.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_channelIndex() throws Exception {
+    SpeakersMerged value = SpeakersMerged.builder()
+      .fromSpeakerId("test-value")
+      .toSpeakerId("test-value")
+      .messageType(SpeakersMergedMessageType.SPEAKERS_MERGED)
+      .channelIndex((Integer) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeakersMerged roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SpeakersMerged.class);

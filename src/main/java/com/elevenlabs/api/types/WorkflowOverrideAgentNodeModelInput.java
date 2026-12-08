@@ -4,8 +4,11 @@
 package com.elevenlabs.api.types;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -17,34 +20,47 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import org.jetbrains.annotations.NotNull;
 
 @JsonDeserialize(builder = WorkflowOverrideAgentNodeModelInput.Builder.class)
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class WorkflowOverrideAgentNodeModelInput {
 
+  private final Optional<String> label;
   private final Optional<PositionInput> position;
   private final Optional<List<String>> edgeOrder;
   private final Optional<ConversationalConfigApiModelWorkflowOverrideInput> conversationConfig;
   private final Optional<String> additionalPrompt;
   private final Optional<List<KnowledgeBaseLocator>> additionalKnowledgeBase;
   private final Optional<List<String>> additionalToolIds;
-  private final String label;
   private final Optional<EntryBehavior> entryBehavior;
   private final Optional<Boolean> allowInterruptionsOnEntry;
   private final Map<String, Object> additionalProperties;
 
   private WorkflowOverrideAgentNodeModelInput(Builder builder) {
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
     this.conversationConfig = builder.conversationConfig;
     this.additionalPrompt = builder.additionalPrompt;
     this.additionalKnowledgeBase = builder.additionalKnowledgeBase;
     this.additionalToolIds = builder.additionalToolIds;
-    this.label = builder.label;
     this.entryBehavior = builder.entryBehavior;
     this.allowInterruptionsOnEntry = builder.allowInterruptionsOnEntry;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonIgnore
+  public Optional<String> getLabel() {
+    return label == null ? Optional.empty() : label;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("label")
+  private Optional<String> _getLabel() {
+    return label;
   }
 
   @JsonProperty("position")
@@ -89,14 +105,6 @@ public final class WorkflowOverrideAgentNodeModelInput {
     return additionalToolIds;
   }
 
-  /**
-   * @return Human-readable label for the node used throughout the UI.
-   */
-  @JsonProperty("label")
-  public String getLabel() {
-    return label;
-  }
-
   @JsonProperty("entry_behavior")
   public Optional<EntryBehavior> getEntryBehavior() {
     return entryBehavior;
@@ -126,13 +134,13 @@ public final class WorkflowOverrideAgentNodeModelInput {
     if (!(other instanceof WorkflowOverrideAgentNodeModelInput)) return false;
     WorkflowOverrideAgentNodeModelInput that = (WorkflowOverrideAgentNodeModelInput) other;
     return (
+      Objects.equals(label, that.label) &&
       Objects.equals(position, that.position) &&
       Objects.equals(edgeOrder, that.edgeOrder) &&
       Objects.equals(conversationConfig, that.conversationConfig) &&
       Objects.equals(additionalPrompt, that.additionalPrompt) &&
       Objects.equals(additionalKnowledgeBase, that.additionalKnowledgeBase) &&
       Objects.equals(additionalToolIds, that.additionalToolIds) &&
-      Objects.equals(label, that.label) &&
       Objects.equals(entryBehavior, that.entryBehavior) &&
       Objects.equals(allowInterruptionsOnEntry, that.allowInterruptionsOnEntry)
     );
@@ -141,13 +149,13 @@ public final class WorkflowOverrideAgentNodeModelInput {
   @java.lang.Override
   public int hashCode() {
     return Objects.hash(
+      this.label,
       this.position,
       this.edgeOrder,
       this.conversationConfig,
       this.additionalPrompt,
       this.additionalKnowledgeBase,
       this.additionalToolIds,
-      this.label,
       this.entryBehavior,
       this.allowInterruptionsOnEntry
     );
@@ -158,68 +166,14 @@ public final class WorkflowOverrideAgentNodeModelInput {
     return ModelConverter.modelToJson(this);
   }
 
-  public static LabelStage builder() {
+  public static Builder builder() {
     return new Builder();
   }
 
-  public interface LabelStage {
-    /**
-     * Human-readable label for the node used throughout the UI.
-     */
-    _FinalStage label(@NotNull String label);
-
-    Builder from(WorkflowOverrideAgentNodeModelInput other);
-  }
-
-  public interface _FinalStage {
-    WorkflowOverrideAgentNodeModelInput build();
-
-    _FinalStage additionalProperty(String key, Object value);
-
-    _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-    _FinalStage position(Optional<PositionInput> position);
-
-    _FinalStage position(PositionInput position);
-
-    _FinalStage edgeOrder(Optional<List<String>> edgeOrder);
-
-    _FinalStage edgeOrder(List<String> edgeOrder);
-
-    _FinalStage conversationConfig(
-      Optional<ConversationalConfigApiModelWorkflowOverrideInput> conversationConfig
-    );
-
-    _FinalStage conversationConfig(
-      ConversationalConfigApiModelWorkflowOverrideInput conversationConfig
-    );
-
-    _FinalStage additionalPrompt(Optional<String> additionalPrompt);
-
-    _FinalStage additionalPrompt(String additionalPrompt);
-
-    _FinalStage additionalKnowledgeBase(
-      Optional<List<KnowledgeBaseLocator>> additionalKnowledgeBase
-    );
-
-    _FinalStage additionalKnowledgeBase(List<KnowledgeBaseLocator> additionalKnowledgeBase);
-
-    _FinalStage additionalToolIds(Optional<List<String>> additionalToolIds);
-
-    _FinalStage additionalToolIds(List<String> additionalToolIds);
-
-    _FinalStage entryBehavior(Optional<EntryBehavior> entryBehavior);
-
-    _FinalStage entryBehavior(EntryBehavior entryBehavior);
-
-    _FinalStage allowInterruptionsOnEntry(Optional<Boolean> allowInterruptionsOnEntry);
-
-    _FinalStage allowInterruptionsOnEntry(Boolean allowInterruptionsOnEntry);
-  }
-
   @JsonIgnoreProperties(value = { "type" }, ignoreUnknown = true)
-  public static final class Builder implements LabelStage, _FinalStage {
+  public static final class Builder {
 
+    private Optional<String> label = Optional.empty();
     private Optional<PositionInput> position = Optional.empty();
     private Optional<List<String>> edgeOrder = Optional.empty();
     private Optional<ConversationalConfigApiModelWorkflowOverrideInput> conversationConfig =
@@ -227,7 +181,6 @@ public final class WorkflowOverrideAgentNodeModelInput {
     private Optional<String> additionalPrompt = Optional.empty();
     private Optional<List<KnowledgeBaseLocator>> additionalKnowledgeBase = Optional.empty();
     private Optional<List<String>> additionalToolIds = Optional.empty();
-    private String label;
     private Optional<EntryBehavior> entryBehavior = Optional.empty();
     private Optional<Boolean> allowInterruptionsOnEntry = Optional.empty();
 
@@ -237,147 +190,143 @@ public final class WorkflowOverrideAgentNodeModelInput {
     private Builder() {}
 
     public Builder from(WorkflowOverrideAgentNodeModelInput other) {
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
       conversationConfig(other.getConversationConfig());
       additionalPrompt(other.getAdditionalPrompt());
       additionalKnowledgeBase(other.getAdditionalKnowledgeBase());
       additionalToolIds(other.getAdditionalToolIds());
-      label(other.getLabel());
       entryBehavior(other.getEntryBehavior());
       allowInterruptionsOnEntry(other.getAllowInterruptionsOnEntry());
       return this;
     }
 
-    @java.lang.Override
-    @JsonSetter("label")
-    public _FinalStage label(@NotNull String label) {
-      this.label = Objects.requireNonNull(label, "label must not be null");
+    @JsonSetter(value = "label", nulls = Nulls.SKIP)
+    public Builder label(Optional<String> label) {
+      this.label = label;
       return this;
     }
 
-    @java.lang.Override
+    public Builder label(String label) {
+      this.label = Optional.ofNullable(label);
+      return this;
+    }
+
+    public Builder label(Nullable<String> label) {
+      if (label.isNull()) {
+        this.label = null;
+      } else if (label.isEmpty()) {
+        this.label = Optional.empty();
+      } else {
+        this.label = Optional.of(label.get());
+      }
+      return this;
+    }
+
     @JsonSetter(value = "position", nulls = Nulls.SKIP)
-    public _FinalStage position(Optional<PositionInput> position) {
+    public Builder position(Optional<PositionInput> position) {
       this.position = position;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage position(PositionInput position) {
+    public Builder position(PositionInput position) {
       this.position = Optional.ofNullable(position);
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter(value = "edge_order", nulls = Nulls.SKIP)
-    public _FinalStage edgeOrder(Optional<List<String>> edgeOrder) {
+    public Builder edgeOrder(Optional<List<String>> edgeOrder) {
       this.edgeOrder = edgeOrder;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage edgeOrder(List<String> edgeOrder) {
+    public Builder edgeOrder(List<String> edgeOrder) {
       this.edgeOrder = Optional.ofNullable(edgeOrder);
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter(value = "conversation_config", nulls = Nulls.SKIP)
-    public _FinalStage conversationConfig(
+    public Builder conversationConfig(
       Optional<ConversationalConfigApiModelWorkflowOverrideInput> conversationConfig
     ) {
       this.conversationConfig = conversationConfig;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage conversationConfig(
+    public Builder conversationConfig(
       ConversationalConfigApiModelWorkflowOverrideInput conversationConfig
     ) {
       this.conversationConfig = Optional.ofNullable(conversationConfig);
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter(value = "additional_prompt", nulls = Nulls.SKIP)
-    public _FinalStage additionalPrompt(Optional<String> additionalPrompt) {
+    public Builder additionalPrompt(Optional<String> additionalPrompt) {
       this.additionalPrompt = additionalPrompt;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage additionalPrompt(String additionalPrompt) {
+    public Builder additionalPrompt(String additionalPrompt) {
       this.additionalPrompt = Optional.ofNullable(additionalPrompt);
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter(value = "additional_knowledge_base", nulls = Nulls.SKIP)
-    public _FinalStage additionalKnowledgeBase(
+    public Builder additionalKnowledgeBase(
       Optional<List<KnowledgeBaseLocator>> additionalKnowledgeBase
     ) {
       this.additionalKnowledgeBase = additionalKnowledgeBase;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage additionalKnowledgeBase(List<KnowledgeBaseLocator> additionalKnowledgeBase) {
+    public Builder additionalKnowledgeBase(List<KnowledgeBaseLocator> additionalKnowledgeBase) {
       this.additionalKnowledgeBase = Optional.ofNullable(additionalKnowledgeBase);
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter(value = "additional_tool_ids", nulls = Nulls.SKIP)
-    public _FinalStage additionalToolIds(Optional<List<String>> additionalToolIds) {
+    public Builder additionalToolIds(Optional<List<String>> additionalToolIds) {
       this.additionalToolIds = additionalToolIds;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage additionalToolIds(List<String> additionalToolIds) {
+    public Builder additionalToolIds(List<String> additionalToolIds) {
       this.additionalToolIds = Optional.ofNullable(additionalToolIds);
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter(value = "entry_behavior", nulls = Nulls.SKIP)
-    public _FinalStage entryBehavior(Optional<EntryBehavior> entryBehavior) {
+    public Builder entryBehavior(Optional<EntryBehavior> entryBehavior) {
       this.entryBehavior = entryBehavior;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage entryBehavior(EntryBehavior entryBehavior) {
+    public Builder entryBehavior(EntryBehavior entryBehavior) {
       this.entryBehavior = Optional.ofNullable(entryBehavior);
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter(value = "allow_interruptions_on_entry", nulls = Nulls.SKIP)
-    public _FinalStage allowInterruptionsOnEntry(Optional<Boolean> allowInterruptionsOnEntry) {
+    public Builder allowInterruptionsOnEntry(Optional<Boolean> allowInterruptionsOnEntry) {
       this.allowInterruptionsOnEntry = allowInterruptionsOnEntry;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage allowInterruptionsOnEntry(Boolean allowInterruptionsOnEntry) {
+    public Builder allowInterruptionsOnEntry(Boolean allowInterruptionsOnEntry) {
       this.allowInterruptionsOnEntry = Optional.ofNullable(allowInterruptionsOnEntry);
       return this;
     }
 
-    @java.lang.Override
     public WorkflowOverrideAgentNodeModelInput build() {
       return new WorkflowOverrideAgentNodeModelInput(this);
     }
 
-    @java.lang.Override
     public Builder additionalProperty(String key, Object value) {
       this.additionalProperties.put(key, value);
       return this;
     }
 
-    @java.lang.Override
     public Builder additionalProperties(Map<String, Object> additionalProperties) {
       this.additionalProperties.putAll(additionalProperties);
       return this;

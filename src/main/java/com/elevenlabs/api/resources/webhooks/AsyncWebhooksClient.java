@@ -56,7 +56,7 @@ public class AsyncWebhooksClient {
    * @param config The SDK configuration
    */
   public AsyncWebhooksClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncWebhooksClient(OkHttpClient httpClient, ApiConfig config) {

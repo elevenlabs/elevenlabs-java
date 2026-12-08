@@ -47,7 +47,7 @@ public class AsyncRunsClient {
    * @param config The SDK configuration
    */
   public AsyncRunsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncRunsClient(OkHttpClient httpClient, ApiConfig config) {

@@ -42,7 +42,7 @@ public class RequestsClient {
    * @param config The SDK configuration
    */
   public RequestsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public RequestsClient(OkHttpClient httpClient, ApiConfig config) {

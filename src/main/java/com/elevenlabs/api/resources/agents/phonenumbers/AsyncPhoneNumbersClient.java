@@ -61,7 +61,7 @@ public class AsyncPhoneNumbersClient {
    * @param config The SDK configuration
    */
   public AsyncPhoneNumbersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncPhoneNumbersClient(OkHttpClient httpClient, ApiConfig config) {

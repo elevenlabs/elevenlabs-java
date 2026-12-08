@@ -18,6 +18,52 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .agentId("test-value")
+      .branchId("test-value")
+      .nodeId("test-value")
+      .delayMs(1)
+      .transferMessage("test-value")
+      .enableTransferredAgentFirstMessage(true)
+      .preserveClientTtsOverrides(true)
+      .preserveVoiceSettings(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowStandaloneAgentNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowStandaloneAgentNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_label() throws Exception {
+    WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .agentId("test-value")
+      .branchId("test-value")
+      .nodeId("test-value")
+      .delayMs(1)
+      .transferMessage("test-value")
+      .enableTransferredAgentFirstMessage(true)
+      .preserveClientTtsOverrides(true)
+      .preserveVoiceSettings(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowStandaloneAgentNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowStandaloneAgentNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label((String) null)
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
@@ -40,6 +86,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_omit_position() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
       .branchId("test-value")
@@ -61,6 +108,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_omit_edgeOrder() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .agentId("test-value")
       .branchId("test-value")
@@ -82,6 +130,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_omit_agentId() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .branchId("test-value")
@@ -103,6 +152,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_null_agentId() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .agentId((String) null)
@@ -125,6 +175,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_omit_branchId() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
@@ -146,6 +197,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_null_branchId() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
@@ -168,6 +220,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_omit_nodeId() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
@@ -189,6 +242,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_null_nodeId() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
@@ -211,6 +265,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_omit_delayMs() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
@@ -232,6 +287,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_omit_transferMessage() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
@@ -253,6 +309,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_null_transferMessage() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
@@ -275,6 +332,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_omit_enableTransferredAgentFirstMessage() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
@@ -296,6 +354,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_omit_preserveClientTtsOverrides() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
@@ -317,6 +376,7 @@ class WorkflowStandaloneAgentNodeModelInputTest {
   @Test
   void roundTrips_omit_preserveVoiceSettings() throws Exception {
     WorkflowStandaloneAgentNodeModelInput value = WorkflowStandaloneAgentNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")

@@ -46,7 +46,7 @@ public class AsyncAvatarClient {
    * @param config The SDK configuration
    */
   public AsyncAvatarClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncAvatarClient(OkHttpClient httpClient, ApiConfig config) {

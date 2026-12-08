@@ -45,7 +45,7 @@ public class ItemsClient {
    * @param config The SDK configuration
    */
   public ItemsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ItemsClient(OkHttpClient httpClient, ApiConfig config) {

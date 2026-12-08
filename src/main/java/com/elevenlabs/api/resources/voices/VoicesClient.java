@@ -81,7 +81,7 @@ public class VoicesClient {
    * @param config The SDK configuration
    */
   public VoicesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public VoicesClient(OkHttpClient httpClient, ApiConfig config) {

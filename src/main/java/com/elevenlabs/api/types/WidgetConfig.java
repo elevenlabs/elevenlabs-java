@@ -63,6 +63,7 @@ public final class WidgetConfig {
   private final Optional<Boolean> defaultExpanded;
   private final Optional<Boolean> alwaysExpanded;
   private final Optional<Boolean> dismissible;
+  private final Optional<WidgetStartCollapsed> startCollapsed;
   private final Optional<Boolean> showAgentStatus;
   private final Optional<Boolean> showConversationId;
   private final Optional<Boolean> stripAudioTags;
@@ -119,6 +120,7 @@ public final class WidgetConfig {
     this.defaultExpanded = builder.defaultExpanded;
     this.alwaysExpanded = builder.alwaysExpanded;
     this.dismissible = builder.dismissible;
+    this.startCollapsed = builder.startCollapsed;
     this.showAgentStatus = builder.showAgentStatus;
     this.showConversationId = builder.showConversationId;
     this.stripAudioTags = builder.stripAudioTags;
@@ -519,6 +521,11 @@ public final class WidgetConfig {
     return dismissible;
   }
 
+  @JsonProperty("start_collapsed")
+  public Optional<WidgetStartCollapsed> getStartCollapsed() {
+    return startCollapsed;
+  }
+
   /**
    * @return Whether to show agent working/done/error status during tool use
    */
@@ -691,6 +698,7 @@ public final class WidgetConfig {
       Objects.equals(defaultExpanded, that.defaultExpanded) &&
       Objects.equals(alwaysExpanded, that.alwaysExpanded) &&
       Objects.equals(dismissible, that.dismissible) &&
+      Objects.equals(startCollapsed, that.startCollapsed) &&
       Objects.equals(showAgentStatus, that.showAgentStatus) &&
       Objects.equals(showConversationId, that.showConversationId) &&
       Objects.equals(stripAudioTags, that.stripAudioTags) &&
@@ -750,6 +758,7 @@ public final class WidgetConfig {
       this.defaultExpanded,
       this.alwaysExpanded,
       this.dismissible,
+      this.startCollapsed,
       this.showAgentStatus,
       this.showConversationId,
       this.stripAudioTags,
@@ -818,6 +827,7 @@ public final class WidgetConfig {
     private Optional<Boolean> defaultExpanded = Optional.empty();
     private Optional<Boolean> alwaysExpanded = Optional.empty();
     private Optional<Boolean> dismissible = Optional.empty();
+    private Optional<WidgetStartCollapsed> startCollapsed = Optional.empty();
     private Optional<Boolean> showAgentStatus = Optional.empty();
     private Optional<Boolean> showConversationId = Optional.empty();
     private Optional<Boolean> stripAudioTags = Optional.empty();
@@ -878,6 +888,7 @@ public final class WidgetConfig {
       defaultExpanded(other.getDefaultExpanded());
       alwaysExpanded(other.getAlwaysExpanded());
       dismissible(other.getDismissible());
+      startCollapsed(other.getStartCollapsed());
       showAgentStatus(other.getShowAgentStatus());
       showConversationId(other.getShowConversationId());
       stripAudioTags(other.getStripAudioTags());
@@ -1478,6 +1489,17 @@ public final class WidgetConfig {
 
     public Builder dismissible(Boolean dismissible) {
       this.dismissible = Optional.ofNullable(dismissible);
+      return this;
+    }
+
+    @JsonSetter(value = "start_collapsed", nulls = Nulls.SKIP)
+    public Builder startCollapsed(Optional<WidgetStartCollapsed> startCollapsed) {
+      this.startCollapsed = startCollapsed;
+      return this;
+    }
+
+    public Builder startCollapsed(WidgetStartCollapsed startCollapsed) {
+      this.startCollapsed = Optional.ofNullable(startCollapsed);
       return this;
     }
 

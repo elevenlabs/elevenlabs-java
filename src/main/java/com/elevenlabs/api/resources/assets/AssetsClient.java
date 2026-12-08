@@ -53,7 +53,7 @@ public class AssetsClient {
    * @param config The SDK configuration
    */
   public AssetsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AssetsClient(OkHttpClient httpClient, ApiConfig config) {

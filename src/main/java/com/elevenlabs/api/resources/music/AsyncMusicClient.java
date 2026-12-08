@@ -70,7 +70,7 @@ public class AsyncMusicClient {
    * @param config The SDK configuration
    */
   public AsyncMusicClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncMusicClient(OkHttpClient httpClient, ApiConfig config) {

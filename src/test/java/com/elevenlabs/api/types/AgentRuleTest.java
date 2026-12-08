@@ -23,6 +23,7 @@ class AgentRuleTest {
       .priority(RulePriority.STRICT)
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     AgentRule roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, AgentRule.class);
@@ -36,6 +37,7 @@ class AgentRuleTest {
       .description("test-value")
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     AgentRule roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, AgentRule.class);
@@ -49,6 +51,7 @@ class AgentRuleTest {
       .description("test-value")
       .priority(RulePriority.STRICT)
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     AgentRule roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, AgentRule.class);
@@ -62,6 +65,36 @@ class AgentRuleTest {
       .description("test-value")
       .priority(RulePriority.STRICT)
       .id("test-value")
+      .updatedAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    AgentRule roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, AgentRule.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_updatedAtUnix() throws Exception {
+    AgentRule value = AgentRule.builder()
+      .title("test-value")
+      .description("test-value")
+      .priority(RulePriority.STRICT)
+      .id("test-value")
+      .createdAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    AgentRule roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, AgentRule.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_updatedAtUnix() throws Exception {
+    AgentRule value = AgentRule.builder()
+      .title("test-value")
+      .description("test-value")
+      .priority(RulePriority.STRICT)
+      .id("test-value")
+      .createdAtUnix(1)
+      .updatedAtUnix((Integer) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     AgentRule roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, AgentRule.class);

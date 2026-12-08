@@ -12,7 +12,9 @@ import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.workspace.groups.requests.SearchGroupsRequest;
+import com.elevenlabs.api.resources.workspace.groups.requests.UpdateWorkspaceGroupUsageLimitRequestModel;
 import com.elevenlabs.api.types.HttpValidationError;
+import com.elevenlabs.api.types.UpdateWorkspaceGroupUsageLimitResponseModel;
 import com.elevenlabs.api.types.WorkspaceGroupByNameResponseModel;
 import com.elevenlabs.api.types.WorkspaceGroupResponseModel;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -84,5 +86,42 @@ public class AsyncRawGroupsClient {
     ElevenlabsApiHttpResponse<List<WorkspaceGroupByNameResponseModel>>
   > search(SearchGroupsRequest requestParameters, RequestOptions requestOptions) {
     return delegate.search(requestParameters, requestOptions);
+  }
+
+  /**
+   * Sets the monthly credit usage limit of a billing group, or removes it with <code>unlimited</code>. Requires admin access.
+   *
+   * @param groupId String The ID of the target group.
+   * @param updateWorkspaceGroupUsageLimitRequestModel {@link UpdateWorkspaceGroupUsageLimitRequestModel} Request Body
+   * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<UpdateWorkspaceGroupUsageLimitResponseModel>>}
+   */
+  public CompletableFuture<
+    ElevenlabsApiHttpResponse<UpdateWorkspaceGroupUsageLimitResponseModel>
+  > updateUsageLimit(
+    String groupId,
+    UpdateWorkspaceGroupUsageLimitRequestModel updateWorkspaceGroupUsageLimitRequestModel
+  ) {
+    return this.updateUsageLimit(groupId, updateWorkspaceGroupUsageLimitRequestModel, null);
+  }
+
+  /**
+   * Sets the monthly credit usage limit of a billing group, or removes it with <code>unlimited</code>. Requires admin access.
+   *
+   * @param groupId String The ID of the target group.
+   * @param updateWorkspaceGroupUsageLimitRequestModel {@link UpdateWorkspaceGroupUsageLimitRequestModel} Request Body
+   * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<UpdateWorkspaceGroupUsageLimitResponseModel>>}
+   */
+  public CompletableFuture<
+    ElevenlabsApiHttpResponse<UpdateWorkspaceGroupUsageLimitResponseModel>
+  > updateUsageLimit(
+    String groupId,
+    UpdateWorkspaceGroupUsageLimitRequestModel updateWorkspaceGroupUsageLimitRequestModel,
+    RequestOptions requestOptions
+  ) {
+    return delegate.updateUsageLimit(
+      groupId,
+      updateWorkspaceGroupUsageLimitRequestModel,
+      requestOptions
+    );
   }
 }

@@ -45,7 +45,7 @@ public class AsyncMembersClient {
    * @param config The SDK configuration
    */
   public AsyncMembersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncMembersClient(OkHttpClient httpClient, ApiConfig config) {

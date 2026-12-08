@@ -45,7 +45,7 @@ public class AsyncRequestersClient {
    * @param config The SDK configuration
    */
   public AsyncRequestersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncRequestersClient(OkHttpClient httpClient, ApiConfig config) {

@@ -44,7 +44,7 @@ public class AsyncPronunciationRulesClient {
    * @param config The SDK configuration
    */
   public AsyncPronunciationRulesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncPronunciationRulesClient(OkHttpClient httpClient, ApiConfig config) {

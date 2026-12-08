@@ -39,7 +39,7 @@ public class AsyncEntitiesClient {
    * @param config The SDK configuration
    */
   public AsyncEntitiesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncEntitiesClient(OkHttpClient httpClient, ApiConfig config) {

@@ -18,6 +18,38 @@ class WorkflowEndNodeModelInputTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     WorkflowEndNodeModelInput value = WorkflowEndNodeModelInput.builder()
+      .label("test-value")
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .outcome(WorkflowEndNodeOutcome.SUCCESS)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowEndNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowEndNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_label() throws Exception {
+    WorkflowEndNodeModelInput value = WorkflowEndNodeModelInput.builder()
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .outcome(WorkflowEndNodeOutcome.SUCCESS)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowEndNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowEndNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowEndNodeModelInput value = WorkflowEndNodeModelInput.builder()
+      .label((String) null)
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .outcome(WorkflowEndNodeOutcome.SUCCESS)
@@ -33,6 +65,7 @@ class WorkflowEndNodeModelInputTest {
   @Test
   void roundTrips_omit_position() throws Exception {
     WorkflowEndNodeModelInput value = WorkflowEndNodeModelInput.builder()
+      .label("test-value")
       .edgeOrder(java.util.List.of("test-value"))
       .outcome(WorkflowEndNodeOutcome.SUCCESS)
       .build();
@@ -47,6 +80,7 @@ class WorkflowEndNodeModelInputTest {
   @Test
   void roundTrips_omit_edgeOrder() throws Exception {
     WorkflowEndNodeModelInput value = WorkflowEndNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .outcome(WorkflowEndNodeOutcome.SUCCESS)
       .build();
@@ -61,6 +95,7 @@ class WorkflowEndNodeModelInputTest {
   @Test
   void roundTrips_omit_outcome() throws Exception {
     WorkflowEndNodeModelInput value = WorkflowEndNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .build();

@@ -205,6 +205,7 @@ class MergeProposalsClientWireTest {
         .title("test-value")
         .description("test-value")
         .requestedReviewerUserIds(java.util.List.of("test-value"))
+        .issueId("test-value")
         .triageTicketId("test-value")
         .build()
     );
@@ -229,6 +230,7 @@ class MergeProposalsClientWireTest {
           .title("test-value")
           .description("test-value")
           .requestedReviewerUserIds(java.util.List.of("test-value"))
+          .issueId("test-value")
           .triageTicketId("test-value")
           .build()
       ),
@@ -264,6 +266,7 @@ class MergeProposalsClientWireTest {
           .title("test-value")
           .description("test-value")
           .requestedReviewerUserIds(java.util.List.of("test-value"))
+          .issueId("test-value")
           .triageTicketId("test-value")
           .build()
       )

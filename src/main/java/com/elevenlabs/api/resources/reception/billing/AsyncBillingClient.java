@@ -47,7 +47,7 @@ public class AsyncBillingClient {
    * @param config The SDK configuration
    */
   public AsyncBillingClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncBillingClient(OkHttpClient httpClient, ApiConfig config) {

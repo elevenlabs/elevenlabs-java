@@ -21,6 +21,7 @@ class RedactedTranscriptTest {
       .text("test-value")
       .redactedText("test-value")
       .messageType(RedactedTranscriptMessageType.REDACTED_TRANSCRIPT)
+      .channelIndex(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RedactedTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -35,6 +36,38 @@ class RedactedTranscriptTest {
     RedactedTranscript value = RedactedTranscript.builder()
       .text("test-value")
       .redactedText("test-value")
+      .channelIndex(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    RedactedTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      RedactedTranscript.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_channelIndex() throws Exception {
+    RedactedTranscript value = RedactedTranscript.builder()
+      .text("test-value")
+      .redactedText("test-value")
+      .messageType(RedactedTranscriptMessageType.REDACTED_TRANSCRIPT)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    RedactedTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      RedactedTranscript.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_channelIndex() throws Exception {
+    RedactedTranscript value = RedactedTranscript.builder()
+      .text("test-value")
+      .redactedText("test-value")
+      .messageType(RedactedTranscriptMessageType.REDACTED_TRANSCRIPT)
+      .channelIndex((Integer) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RedactedTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(

@@ -4,8 +4,11 @@
 package com.elevenlabs.api.types;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -30,6 +33,7 @@ public final class AgentRule {
   private final Optional<RulePriority> priority;
   private final Optional<String> id;
   private final Optional<Integer> createdAtUnix;
+  private final Optional<Integer> updatedAtUnix;
   private final Map<String, Object> additionalProperties;
 
   private AgentRule(Builder builder) {
@@ -38,6 +42,7 @@ public final class AgentRule {
     this.priority = builder.priority;
     this.id = builder.id;
     this.createdAtUnix = builder.createdAtUnix;
+    this.updatedAtUnix = builder.updatedAtUnix;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -75,6 +80,20 @@ public final class AgentRule {
     return createdAtUnix;
   }
 
+  /**
+   * @return When the rule was last edited, as a Unix timestamp in seconds; unset until its first edit.
+   */
+  @JsonIgnore
+  public Optional<Integer> getUpdatedAtUnix() {
+    return updatedAtUnix == null ? Optional.empty() : updatedAtUnix;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("updated_at_unix")
+  private Optional<Integer> _getUpdatedAtUnix() {
+    return updatedAtUnix;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -90,13 +109,21 @@ public final class AgentRule {
       Objects.equals(description, that.description) &&
       Objects.equals(priority, that.priority) &&
       Objects.equals(id, that.id) &&
-      Objects.equals(createdAtUnix, that.createdAtUnix)
+      Objects.equals(createdAtUnix, that.createdAtUnix) &&
+      Objects.equals(updatedAtUnix, that.updatedAtUnix)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.title, this.description, this.priority, this.id, this.createdAtUnix);
+    return Objects.hash(
+      this.title,
+      this.description,
+      this.priority,
+      this.id,
+      this.createdAtUnix,
+      this.updatedAtUnix
+    );
   }
 
   @java.lang.Override
@@ -136,6 +163,12 @@ public final class AgentRule {
     _FinalStage createdAtUnix(Optional<Integer> createdAtUnix);
 
     _FinalStage createdAtUnix(Integer createdAtUnix);
+
+    _FinalStage updatedAtUnix(Optional<Integer> updatedAtUnix);
+
+    _FinalStage updatedAtUnix(Integer updatedAtUnix);
+
+    _FinalStage updatedAtUnix(Nullable<Integer> updatedAtUnix);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
@@ -146,6 +179,7 @@ public final class AgentRule {
     private Optional<RulePriority> priority = Optional.empty();
     private Optional<String> id = Optional.empty();
     private Optional<Integer> createdAtUnix = Optional.empty();
+    private Optional<Integer> updatedAtUnix = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -158,6 +192,7 @@ public final class AgentRule {
       priority(other.getPriority());
       id(other.getId());
       createdAtUnix(other.getCreatedAtUnix());
+      updatedAtUnix(other.getUpdatedAtUnix());
       return this;
     }
 
@@ -211,6 +246,31 @@ public final class AgentRule {
     @java.lang.Override
     public _FinalStage createdAtUnix(Integer createdAtUnix) {
       this.createdAtUnix = Optional.ofNullable(createdAtUnix);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "updated_at_unix", nulls = Nulls.SKIP)
+    public _FinalStage updatedAtUnix(Optional<Integer> updatedAtUnix) {
+      this.updatedAtUnix = updatedAtUnix;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage updatedAtUnix(Integer updatedAtUnix) {
+      this.updatedAtUnix = Optional.ofNullable(updatedAtUnix);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage updatedAtUnix(Nullable<Integer> updatedAtUnix) {
+      if (updatedAtUnix.isNull()) {
+        this.updatedAtUnix = null;
+      } else if (updatedAtUnix.isEmpty()) {
+        this.updatedAtUnix = Optional.empty();
+      } else {
+        this.updatedAtUnix = Optional.of(updatedAtUnix.get());
+      }
       return this;
     }
 

@@ -53,7 +53,7 @@ public class AsyncDocumentClient {
    * @param config The SDK configuration
    */
   public AsyncDocumentClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncDocumentClient(OkHttpClient httpClient, ApiConfig config) {

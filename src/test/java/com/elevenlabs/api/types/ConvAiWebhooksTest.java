@@ -21,6 +21,7 @@ class ConvAiWebhooksTest {
       .postCallWebhookId("test-value")
       .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
       .transcriptFormat(WebhookTranscriptFormat.JSON)
+      .includeEnvelope(true)
       .excludeTranscript(true)
       .sendAudio(true)
       .build();
@@ -34,6 +35,7 @@ class ConvAiWebhooksTest {
     ConvAiWebhooks value = ConvAiWebhooks.builder()
       .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
       .transcriptFormat(WebhookTranscriptFormat.JSON)
+      .includeEnvelope(true)
       .excludeTranscript(true)
       .sendAudio(true)
       .build();
@@ -48,6 +50,7 @@ class ConvAiWebhooksTest {
       .postCallWebhookId((String) null)
       .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
       .transcriptFormat(WebhookTranscriptFormat.JSON)
+      .includeEnvelope(true)
       .excludeTranscript(true)
       .sendAudio(true)
       .build();
@@ -61,6 +64,7 @@ class ConvAiWebhooksTest {
     ConvAiWebhooks value = ConvAiWebhooks.builder()
       .postCallWebhookId("test-value")
       .transcriptFormat(WebhookTranscriptFormat.JSON)
+      .includeEnvelope(true)
       .excludeTranscript(true)
       .sendAudio(true)
       .build();
@@ -74,6 +78,21 @@ class ConvAiWebhooksTest {
     ConvAiWebhooks value = ConvAiWebhooks.builder()
       .postCallWebhookId("test-value")
       .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
+      .includeEnvelope(true)
+      .excludeTranscript(true)
+      .sendAudio(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConvAiWebhooks roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, ConvAiWebhooks.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_includeEnvelope() throws Exception {
+    ConvAiWebhooks value = ConvAiWebhooks.builder()
+      .postCallWebhookId("test-value")
+      .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
+      .transcriptFormat(WebhookTranscriptFormat.JSON)
       .excludeTranscript(true)
       .sendAudio(true)
       .build();
@@ -88,6 +107,7 @@ class ConvAiWebhooksTest {
       .postCallWebhookId("test-value")
       .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
       .transcriptFormat(WebhookTranscriptFormat.JSON)
+      .includeEnvelope(true)
       .sendAudio(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -101,6 +121,7 @@ class ConvAiWebhooksTest {
       .postCallWebhookId("test-value")
       .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
       .transcriptFormat(WebhookTranscriptFormat.JSON)
+      .includeEnvelope(true)
       .excludeTranscript(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -114,6 +135,7 @@ class ConvAiWebhooksTest {
       .postCallWebhookId("test-value")
       .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
       .transcriptFormat(WebhookTranscriptFormat.JSON)
+      .includeEnvelope(true)
       .excludeTranscript(true)
       .sendAudio((Boolean) null)
       .build();

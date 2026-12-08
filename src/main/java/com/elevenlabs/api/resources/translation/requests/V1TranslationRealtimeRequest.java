@@ -8,6 +8,7 @@ import com.elevenlabs.api.resources.translation.types.TranslationRealtimeApplyTe
 import com.elevenlabs.api.resources.translation.types.TranslationRealtimeEagerness;
 import com.elevenlabs.api.resources.translation.types.TranslationRealtimeInputFormat;
 import com.elevenlabs.api.resources.translation.types.TranslationRealtimeOutputFormat;
+import com.elevenlabs.api.resources.translation.types.TranslationRealtimeSttModelId;
 import com.elevenlabs.api.resources.translation.types.TranslationRealtimeTtsModelId;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
@@ -35,6 +36,7 @@ public final class V1TranslationRealtimeRequest {
   private final Optional<TranslationRealtimeInputFormat> inputFormat;
   private final Optional<TranslationRealtimeOutputFormat> outputFormat;
   private final Optional<TranslationRealtimeTtsModelId> ttsModelId;
+  private final Optional<TranslationRealtimeSttModelId> sttModelId;
   private final Optional<TranslationRealtimeApplyTextNormalization> applyTextNormalization;
   private final Optional<TranslationRealtimeEagerness> eagerness;
   private final Optional<String> clientSessionId;
@@ -49,6 +51,7 @@ public final class V1TranslationRealtimeRequest {
     this.inputFormat = builder.inputFormat;
     this.outputFormat = builder.outputFormat;
     this.ttsModelId = builder.ttsModelId;
+    this.sttModelId = builder.sttModelId;
     this.applyTextNormalization = builder.applyTextNormalization;
     this.eagerness = builder.eagerness;
     this.clientSessionId = builder.clientSessionId;
@@ -92,6 +95,11 @@ public final class V1TranslationRealtimeRequest {
   }
 
   @JsonIgnore
+  public Optional<TranslationRealtimeSttModelId> getSttModelId() {
+    return sttModelId;
+  }
+
+  @JsonIgnore
   public Optional<TranslationRealtimeApplyTextNormalization> getApplyTextNormalization() {
     return applyTextNormalization;
   }
@@ -129,6 +137,7 @@ public final class V1TranslationRealtimeRequest {
       Objects.equals(inputFormat, that.inputFormat) &&
       Objects.equals(outputFormat, that.outputFormat) &&
       Objects.equals(ttsModelId, that.ttsModelId) &&
+      Objects.equals(sttModelId, that.sttModelId) &&
       Objects.equals(applyTextNormalization, that.applyTextNormalization) &&
       Objects.equals(eagerness, that.eagerness) &&
       Objects.equals(clientSessionId, that.clientSessionId) &&
@@ -146,6 +155,7 @@ public final class V1TranslationRealtimeRequest {
       this.inputFormat,
       this.outputFormat,
       this.ttsModelId,
+      this.sttModelId,
       this.applyTextNormalization,
       this.eagerness,
       this.clientSessionId,
@@ -199,6 +209,10 @@ public final class V1TranslationRealtimeRequest {
 
     _FinalStage ttsModelId(TranslationRealtimeTtsModelId ttsModelId);
 
+    _FinalStage sttModelId(Optional<TranslationRealtimeSttModelId> sttModelId);
+
+    _FinalStage sttModelId(TranslationRealtimeSttModelId sttModelId);
+
     _FinalStage applyTextNormalization(
       Optional<TranslationRealtimeApplyTextNormalization> applyTextNormalization
     );
@@ -230,6 +244,7 @@ public final class V1TranslationRealtimeRequest {
     private Optional<TranslationRealtimeInputFormat> inputFormat = Optional.empty();
     private Optional<TranslationRealtimeOutputFormat> outputFormat = Optional.empty();
     private Optional<TranslationRealtimeTtsModelId> ttsModelId = Optional.empty();
+    private Optional<TranslationRealtimeSttModelId> sttModelId = Optional.empty();
     private Optional<TranslationRealtimeApplyTextNormalization> applyTextNormalization =
       Optional.empty();
     private Optional<TranslationRealtimeEagerness> eagerness = Optional.empty();
@@ -249,6 +264,7 @@ public final class V1TranslationRealtimeRequest {
       inputFormat(other.getInputFormat());
       outputFormat(other.getOutputFormat());
       ttsModelId(other.getTtsModelId());
+      sttModelId(other.getSttModelId());
       applyTextNormalization(other.getApplyTextNormalization());
       eagerness(other.getEagerness());
       clientSessionId(other.getClientSessionId());
@@ -335,6 +351,19 @@ public final class V1TranslationRealtimeRequest {
     @java.lang.Override
     public _FinalStage ttsModelId(TranslationRealtimeTtsModelId ttsModelId) {
       this.ttsModelId = Optional.ofNullable(ttsModelId);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "stt_model_id", nulls = Nulls.SKIP)
+    public _FinalStage sttModelId(Optional<TranslationRealtimeSttModelId> sttModelId) {
+      this.sttModelId = sttModelId;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage sttModelId(TranslationRealtimeSttModelId sttModelId) {
+      this.sttModelId = Optional.ofNullable(sttModelId);
       return this;
     }
 

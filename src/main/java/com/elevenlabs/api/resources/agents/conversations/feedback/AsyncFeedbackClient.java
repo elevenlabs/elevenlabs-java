@@ -41,7 +41,7 @@ public class AsyncFeedbackClient {
    * @param config The SDK configuration
    */
   public AsyncFeedbackClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncFeedbackClient(OkHttpClient httpClient, ApiConfig config) {

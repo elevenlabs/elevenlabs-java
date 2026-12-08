@@ -41,7 +41,7 @@ public class AsyncApiKeysClient {
    * @param config The SDK configuration
    */
   public AsyncApiKeysClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncApiKeysClient(OkHttpClient httpClient, ApiConfig config) {

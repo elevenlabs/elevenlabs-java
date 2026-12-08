@@ -50,7 +50,7 @@ public class AsyncTextToVoiceClient {
    * @param config The SDK configuration
    */
   public AsyncTextToVoiceClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTextToVoiceClient(OkHttpClient httpClient, ApiConfig config) {

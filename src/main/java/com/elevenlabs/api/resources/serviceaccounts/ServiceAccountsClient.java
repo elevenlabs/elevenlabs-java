@@ -47,7 +47,7 @@ public class ServiceAccountsClient {
    * @param config The SDK configuration
    */
   public ServiceAccountsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ServiceAccountsClient(OkHttpClient httpClient, ApiConfig config) {

@@ -10,30 +10,30 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.elevenlabs.api.core.ApiConfig;
 import com.elevenlabs.api.core.ObjectMappers;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
-import com.elevenlabs.api.resources.agents.triagetickets.requests.AddTicketCommentRequestModel;
-import com.elevenlabs.api.resources.agents.triagetickets.requests.AddTurnCommentRequestModel;
-import com.elevenlabs.api.resources.agents.triagetickets.requests.CreateAgentConversationTicketRequestModel;
-import com.elevenlabs.api.resources.agents.triagetickets.requests.CreateManualTicketRequestModel;
 import com.elevenlabs.api.resources.agents.triagetickets.requests.DeleteTriageTicketsRequest;
 import com.elevenlabs.api.resources.agents.triagetickets.requests.GetTriageTicketsRequest;
 import com.elevenlabs.api.resources.agents.triagetickets.requests.ListAssignableUsersTriageTicketsRequest;
 import com.elevenlabs.api.resources.agents.triagetickets.requests.ListForWorkspaceTriageTicketsRequest;
 import com.elevenlabs.api.resources.agents.triagetickets.requests.ListTriageTicketsRequest;
-import com.elevenlabs.api.resources.agents.triagetickets.requests.MergeAgentConversationTicketsRequestModel;
-import com.elevenlabs.api.resources.agents.triagetickets.requests.PatchAgentConversationTicketRequestModel;
-import com.elevenlabs.api.types.AgentConversationTicketPriority;
-import com.elevenlabs.api.types.AgentConversationTicketResponseModel;
-import com.elevenlabs.api.types.AgentConversationTicketSortBy;
-import com.elevenlabs.api.types.AgentConversationTicketSource;
-import com.elevenlabs.api.types.AgentConversationTicketStatus;
+import com.elevenlabs.api.types.AddIssueCommentRequestModel;
+import com.elevenlabs.api.types.AddTurnCommentRequestModel;
+import com.elevenlabs.api.types.AgentIssuePriority;
+import com.elevenlabs.api.types.AgentIssueResponseModel;
+import com.elevenlabs.api.types.AgentIssueSortBy;
+import com.elevenlabs.api.types.AgentIssueSource;
+import com.elevenlabs.api.types.AgentIssueStatus;
 import com.elevenlabs.api.types.AssignableUserResponseModel;
-import com.elevenlabs.api.types.GetAgentConversationTicketsPageResponseModel;
+import com.elevenlabs.api.types.CreateAgentIssueRequestModel;
+import com.elevenlabs.api.types.CreateManualIssueRequestModel;
+import com.elevenlabs.api.types.GetAgentIssuesPageResponseModel;
 import com.elevenlabs.api.types.HttpValidationError;
-import com.elevenlabs.api.types.TicketCommentResponseModel;
-import com.elevenlabs.api.types.TicketPriorityChangeResponseModel;
-import com.elevenlabs.api.types.TicketSearchMatchField;
-import com.elevenlabs.api.types.TicketSearchMatchResponseModel;
-import com.elevenlabs.api.types.TicketStatusChangeResponseModel;
+import com.elevenlabs.api.types.IssueCommentResponseModel;
+import com.elevenlabs.api.types.IssuePriorityChangeResponseModel;
+import com.elevenlabs.api.types.IssueSearchMatchField;
+import com.elevenlabs.api.types.IssueSearchMatchResponseModel;
+import com.elevenlabs.api.types.IssueStatusChangeResponseModel;
+import com.elevenlabs.api.types.MergeAgentIssuesRequestModel;
+import com.elevenlabs.api.types.PatchAgentIssueRequestModel;
 import com.elevenlabs.api.types.TurnCommentRequestModel;
 import com.elevenlabs.api.types.TurnCommentResponseModel;
 import com.elevenlabs.api.types.ValidationError;
@@ -84,19 +84,37 @@ class TriageTicketsClientWireTest {
         .setResponseCode(200)
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
-            GetAgentConversationTicketsPageResponseModel.builder()
+            GetAgentIssuesPageResponseModel.builder()
               .hasMore(true)
-              .agentConversationTickets(
+              .issues(
                 java.util.List.of(
-                  AgentConversationTicketResponseModel.builder()
+                  AgentIssueResponseModel.builder()
+                    .issueId("test-value")
                     .agentqaTicketId("test-value")
                     .workspaceId("test-value")
                     .ownerUserId("test-value")
                     .agentId("test-value")
                     .needsClustering(true)
-                    .status(AgentConversationTicketStatus.OPEN)
-                    .priority(AgentConversationTicketPriority.LOW)
-                    .source(AgentConversationTicketSource.QA)
+                    .status(AgentIssueStatus.OPEN)
+                    .priority(AgentIssuePriority.LOW)
+                    .source(AgentIssueSource.QA)
+                    .createdAtUnixSecs(1)
+                    .updatedAtUnixSecs(1)
+                    .build()
+                )
+              )
+              .agentConversationTickets(
+                java.util.List.of(
+                  AgentIssueResponseModel.builder()
+                    .issueId("test-value")
+                    .agentqaTicketId("test-value")
+                    .workspaceId("test-value")
+                    .ownerUserId("test-value")
+                    .agentId("test-value")
+                    .needsClustering(true)
+                    .status(AgentIssueStatus.OPEN)
+                    .priority(AgentIssuePriority.LOW)
+                    .source(AgentIssueSource.QA)
                     .createdAtUnixSecs(1)
                     .updatedAtUnixSecs(1)
                     .build()
@@ -109,18 +127,19 @@ class TriageTicketsClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    GetAgentConversationTicketsPageResponseModel result = client.list(
+    GetAgentIssuesPageResponseModel result = client.list(
       "test-value",
       ListTriageTicketsRequest.builder()
         .pageSize(1)
         .conversationId("test-value")
-        .status(AgentConversationTicketStatus.OPEN)
-        .sources(java.util.List.of(AgentConversationTicketSource.QA))
-        .priorities(java.util.List.of(AgentConversationTicketPriority.LOW))
-        .sortBy(AgentConversationTicketSortBy.CREATED_AT)
+        .status(AgentIssueStatus.OPEN)
+        .sources(java.util.List.of(AgentIssueSource.QA))
+        .priorities(java.util.List.of(AgentIssuePriority.LOW))
+        .sortBy(AgentIssueSortBy.CREATED_AT)
         .ownerUserId("test-value")
         .assigneeUserId("test-value")
         .label("test-value")
+        .mergedIntoIssueId("test-value")
         .mergedIntoTicketId("test-value")
         .search("test-value")
         .cursor("test-value")
@@ -128,19 +147,37 @@ class TriageTicketsClientWireTest {
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        GetAgentConversationTicketsPageResponseModel.builder()
+        GetAgentIssuesPageResponseModel.builder()
           .hasMore(true)
-          .agentConversationTickets(
+          .issues(
             java.util.List.of(
-              AgentConversationTicketResponseModel.builder()
+              AgentIssueResponseModel.builder()
+                .issueId("test-value")
                 .agentqaTicketId("test-value")
                 .workspaceId("test-value")
                 .ownerUserId("test-value")
                 .agentId("test-value")
                 .needsClustering(true)
-                .status(AgentConversationTicketStatus.OPEN)
-                .priority(AgentConversationTicketPriority.LOW)
-                .source(AgentConversationTicketSource.QA)
+                .status(AgentIssueStatus.OPEN)
+                .priority(AgentIssuePriority.LOW)
+                .source(AgentIssueSource.QA)
+                .createdAtUnixSecs(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
+          .agentConversationTickets(
+            java.util.List.of(
+              AgentIssueResponseModel.builder()
+                .issueId("test-value")
+                .agentqaTicketId("test-value")
+                .workspaceId("test-value")
+                .ownerUserId("test-value")
+                .agentId("test-value")
+                .needsClustering(true)
+                .status(AgentIssueStatus.OPEN)
+                .priority(AgentIssuePriority.LOW)
+                .source(AgentIssueSource.QA)
                 .createdAtUnixSecs(1)
                 .updatedAtUnixSecs(1)
                 .build()
@@ -163,6 +200,7 @@ class TriageTicketsClientWireTest {
     assertEquals(true, recordedRequest.getPath().contains("owner_user_id=test-value"));
     assertEquals(true, recordedRequest.getPath().contains("assignee_user_id=test-value"));
     assertEquals(true, recordedRequest.getPath().contains("label=test-value"));
+    assertEquals(true, recordedRequest.getPath().contains("merged_into_issue_id=test-value"));
     assertEquals(true, recordedRequest.getPath().contains("merged_into_ticket_id=test-value"));
     assertEquals(true, recordedRequest.getPath().contains("search=test-value"));
     assertEquals(true, recordedRequest.getPath().contains("cursor=test-value"));
@@ -193,13 +231,14 @@ class TriageTicketsClientWireTest {
         ListTriageTicketsRequest.builder()
           .pageSize(1)
           .conversationId("test-value")
-          .status(AgentConversationTicketStatus.OPEN)
-          .sources(java.util.List.of(AgentConversationTicketSource.QA))
-          .priorities(java.util.List.of(AgentConversationTicketPriority.LOW))
-          .sortBy(AgentConversationTicketSortBy.CREATED_AT)
+          .status(AgentIssueStatus.OPEN)
+          .sources(java.util.List.of(AgentIssueSource.QA))
+          .priorities(java.util.List.of(AgentIssuePriority.LOW))
+          .sortBy(AgentIssueSortBy.CREATED_AT)
           .ownerUserId("test-value")
           .assigneeUserId("test-value")
           .label("test-value")
+          .mergedIntoIssueId("test-value")
           .mergedIntoTicketId("test-value")
           .search("test-value")
           .cursor("test-value")
@@ -216,15 +255,16 @@ class TriageTicketsClientWireTest {
         .setResponseCode(200)
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
-            AgentConversationTicketResponseModel.builder()
+            AgentIssueResponseModel.builder()
+              .issueId("test-value")
               .agentqaTicketId("test-value")
               .workspaceId("test-value")
               .ownerUserId("test-value")
               .agentId("test-value")
               .needsClustering(true)
-              .status(AgentConversationTicketStatus.OPEN)
-              .priority(AgentConversationTicketPriority.LOW)
-              .source(AgentConversationTicketSource.QA)
+              .status(AgentIssueStatus.OPEN)
+              .priority(AgentIssuePriority.LOW)
+              .source(AgentIssueSource.QA)
               .createdAtUnixSecs(1)
               .updatedAtUnixSecs(1)
               .title("test-value")
@@ -234,9 +274,17 @@ class TriageTicketsClientWireTest {
               .firstSeenUnixSecs(1)
               .lastSeenUnixSecs(1)
               .qaComment("test-value")
+              .comments(
+                java.util.List.of(
+                  IssueCommentResponseModel.builder()
+                    .comment("test-value")
+                    .createdAtUnixSecs(1)
+                    .build()
+                )
+              )
               .ticketComments(
                 java.util.List.of(
-                  TicketCommentResponseModel.builder()
+                  IssueCommentResponseModel.builder()
                     .comment("test-value")
                     .createdAtUnixSecs(1)
                     .build()
@@ -253,8 +301,8 @@ class TriageTicketsClientWireTest {
               )
               .priorityChanges(
                 java.util.List.of(
-                  TicketPriorityChangeResponseModel.builder()
-                    .priority(AgentConversationTicketPriority.LOW)
+                  IssuePriorityChangeResponseModel.builder()
+                    .priority(AgentIssuePriority.LOW)
                     .changedByUserId("test-value")
                     .changedAtUnixSecs(1)
                     .build()
@@ -262,17 +310,18 @@ class TriageTicketsClientWireTest {
               )
               .statusChanges(
                 java.util.List.of(
-                  TicketStatusChangeResponseModel.builder()
-                    .status(AgentConversationTicketStatus.OPEN)
+                  IssueStatusChangeResponseModel.builder()
+                    .status(AgentIssueStatus.OPEN)
                     .changedAtUnixSecs(1)
                     .build()
                 )
               )
+              .mergedIntoIssueId("test-value")
               .mergedIntoTicketId("test-value")
               .assigneeUserId("test-value")
               .searchMatch(
-                TicketSearchMatchResponseModel.builder()
-                  .field(TicketSearchMatchField.TITLE)
+                IssueSearchMatchResponseModel.builder()
+                  .field(IssueSearchMatchField.TITLE)
                   .snippet("test-value")
                   .highlightStart(1)
                   .highlightEnd(1)
@@ -284,25 +333,26 @@ class TriageTicketsClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    AgentConversationTicketResponseModel result = client.createManual(
+    AgentIssueResponseModel result = client.createManual(
       "test-value",
-      CreateManualTicketRequestModel.builder()
+      CreateManualIssueRequestModel.builder()
         .qaComment("test-value")
         .title("test-value")
-        .priority(AgentConversationTicketPriority.LOW)
+        .priority(AgentIssuePriority.LOW)
         .build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        AgentConversationTicketResponseModel.builder()
+        AgentIssueResponseModel.builder()
+          .issueId("test-value")
           .agentqaTicketId("test-value")
           .workspaceId("test-value")
           .ownerUserId("test-value")
           .agentId("test-value")
           .needsClustering(true)
-          .status(AgentConversationTicketStatus.OPEN)
-          .priority(AgentConversationTicketPriority.LOW)
-          .source(AgentConversationTicketSource.QA)
+          .status(AgentIssueStatus.OPEN)
+          .priority(AgentIssuePriority.LOW)
+          .source(AgentIssueSource.QA)
           .createdAtUnixSecs(1)
           .updatedAtUnixSecs(1)
           .title("test-value")
@@ -312,12 +362,14 @@ class TriageTicketsClientWireTest {
           .firstSeenUnixSecs(1)
           .lastSeenUnixSecs(1)
           .qaComment("test-value")
+          .comments(
+            java.util.List.of(
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
+            )
+          )
           .ticketComments(
             java.util.List.of(
-              TicketCommentResponseModel.builder()
-                .comment("test-value")
-                .createdAtUnixSecs(1)
-                .build()
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
             )
           )
           .turnComments(
@@ -331,8 +383,8 @@ class TriageTicketsClientWireTest {
           )
           .priorityChanges(
             java.util.List.of(
-              TicketPriorityChangeResponseModel.builder()
-                .priority(AgentConversationTicketPriority.LOW)
+              IssuePriorityChangeResponseModel.builder()
+                .priority(AgentIssuePriority.LOW)
                 .changedByUserId("test-value")
                 .changedAtUnixSecs(1)
                 .build()
@@ -340,17 +392,18 @@ class TriageTicketsClientWireTest {
           )
           .statusChanges(
             java.util.List.of(
-              TicketStatusChangeResponseModel.builder()
-                .status(AgentConversationTicketStatus.OPEN)
+              IssueStatusChangeResponseModel.builder()
+                .status(AgentIssueStatus.OPEN)
                 .changedAtUnixSecs(1)
                 .build()
             )
           )
+          .mergedIntoIssueId("test-value")
           .mergedIntoTicketId("test-value")
           .assigneeUserId("test-value")
           .searchMatch(
-            TicketSearchMatchResponseModel.builder()
-              .field(TicketSearchMatchField.TITLE)
+            IssueSearchMatchResponseModel.builder()
+              .field(IssueSearchMatchField.TITLE)
               .snippet("test-value")
               .highlightStart(1)
               .highlightEnd(1)
@@ -369,10 +422,10 @@ class TriageTicketsClientWireTest {
     );
     assertJsonEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        CreateManualTicketRequestModel.builder()
+        CreateManualIssueRequestModel.builder()
           .qaComment("test-value")
           .title("test-value")
-          .priority(AgentConversationTicketPriority.LOW)
+          .priority(AgentIssuePriority.LOW)
           .build()
       ),
       recordedRequest.getBody().readUtf8()
@@ -401,10 +454,10 @@ class TriageTicketsClientWireTest {
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
       client.createManual(
         "test-value",
-        CreateManualTicketRequestModel.builder()
+        CreateManualIssueRequestModel.builder()
           .qaComment("test-value")
           .title("test-value")
-          .priority(AgentConversationTicketPriority.LOW)
+          .priority(AgentIssuePriority.LOW)
           .build()
       )
     );
@@ -418,19 +471,37 @@ class TriageTicketsClientWireTest {
         .setResponseCode(200)
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
-            GetAgentConversationTicketsPageResponseModel.builder()
+            GetAgentIssuesPageResponseModel.builder()
               .hasMore(true)
-              .agentConversationTickets(
+              .issues(
                 java.util.List.of(
-                  AgentConversationTicketResponseModel.builder()
+                  AgentIssueResponseModel.builder()
+                    .issueId("test-value")
                     .agentqaTicketId("test-value")
                     .workspaceId("test-value")
                     .ownerUserId("test-value")
                     .agentId("test-value")
                     .needsClustering(true)
-                    .status(AgentConversationTicketStatus.OPEN)
-                    .priority(AgentConversationTicketPriority.LOW)
-                    .source(AgentConversationTicketSource.QA)
+                    .status(AgentIssueStatus.OPEN)
+                    .priority(AgentIssuePriority.LOW)
+                    .source(AgentIssueSource.QA)
+                    .createdAtUnixSecs(1)
+                    .updatedAtUnixSecs(1)
+                    .build()
+                )
+              )
+              .agentConversationTickets(
+                java.util.List.of(
+                  AgentIssueResponseModel.builder()
+                    .issueId("test-value")
+                    .agentqaTicketId("test-value")
+                    .workspaceId("test-value")
+                    .ownerUserId("test-value")
+                    .agentId("test-value")
+                    .needsClustering(true)
+                    .status(AgentIssueStatus.OPEN)
+                    .priority(AgentIssuePriority.LOW)
+                    .source(AgentIssueSource.QA)
                     .createdAtUnixSecs(1)
                     .updatedAtUnixSecs(1)
                     .build()
@@ -443,17 +514,19 @@ class TriageTicketsClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    GetAgentConversationTicketsPageResponseModel result = client.listForWorkspace(
+    GetAgentIssuesPageResponseModel result = client.listForWorkspace(
       ListForWorkspaceTriageTicketsRequest.builder()
         .pageSize(1)
         .agentId("test-value")
-        .status(AgentConversationTicketStatus.OPEN)
-        .sources(java.util.List.of(AgentConversationTicketSource.QA))
-        .priorities(java.util.List.of(AgentConversationTicketPriority.LOW))
-        .sortBy(AgentConversationTicketSortBy.CREATED_AT)
+        .conversationId("test-value")
+        .status(AgentIssueStatus.OPEN)
+        .sources(java.util.List.of(AgentIssueSource.QA))
+        .priorities(java.util.List.of(AgentIssuePriority.LOW))
+        .sortBy(AgentIssueSortBy.CREATED_AT)
         .ownerUserId("test-value")
         .assigneeUserId("test-value")
         .label("test-value")
+        .mergedIntoIssueId("test-value")
         .mergedIntoTicketId("test-value")
         .search("test-value")
         .cursor("test-value")
@@ -461,19 +534,37 @@ class TriageTicketsClientWireTest {
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        GetAgentConversationTicketsPageResponseModel.builder()
+        GetAgentIssuesPageResponseModel.builder()
           .hasMore(true)
-          .agentConversationTickets(
+          .issues(
             java.util.List.of(
-              AgentConversationTicketResponseModel.builder()
+              AgentIssueResponseModel.builder()
+                .issueId("test-value")
                 .agentqaTicketId("test-value")
                 .workspaceId("test-value")
                 .ownerUserId("test-value")
                 .agentId("test-value")
                 .needsClustering(true)
-                .status(AgentConversationTicketStatus.OPEN)
-                .priority(AgentConversationTicketPriority.LOW)
-                .source(AgentConversationTicketSource.QA)
+                .status(AgentIssueStatus.OPEN)
+                .priority(AgentIssuePriority.LOW)
+                .source(AgentIssueSource.QA)
+                .createdAtUnixSecs(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
+          .agentConversationTickets(
+            java.util.List.of(
+              AgentIssueResponseModel.builder()
+                .issueId("test-value")
+                .agentqaTicketId("test-value")
+                .workspaceId("test-value")
+                .ownerUserId("test-value")
+                .agentId("test-value")
+                .needsClustering(true)
+                .status(AgentIssueStatus.OPEN)
+                .priority(AgentIssuePriority.LOW)
+                .source(AgentIssueSource.QA)
                 .createdAtUnixSecs(1)
                 .updatedAtUnixSecs(1)
                 .build()
@@ -489,9 +580,11 @@ class TriageTicketsClientWireTest {
     assertEquals("GET", recordedRequest.getMethod());
     assertEquals(true, recordedRequest.getPath().contains("page_size=1"));
     assertEquals(true, recordedRequest.getPath().contains("agent_id=test-value"));
+    assertEquals(true, recordedRequest.getPath().contains("conversation_id=test-value"));
     assertEquals(true, recordedRequest.getPath().contains("owner_user_id=test-value"));
     assertEquals(true, recordedRequest.getPath().contains("assignee_user_id=test-value"));
     assertEquals(true, recordedRequest.getPath().contains("label=test-value"));
+    assertEquals(true, recordedRequest.getPath().contains("merged_into_issue_id=test-value"));
     assertEquals(true, recordedRequest.getPath().contains("merged_into_ticket_id=test-value"));
     assertEquals(true, recordedRequest.getPath().contains("search=test-value"));
     assertEquals(true, recordedRequest.getPath().contains("cursor=test-value"));
@@ -521,13 +614,15 @@ class TriageTicketsClientWireTest {
         ListForWorkspaceTriageTicketsRequest.builder()
           .pageSize(1)
           .agentId("test-value")
-          .status(AgentConversationTicketStatus.OPEN)
-          .sources(java.util.List.of(AgentConversationTicketSource.QA))
-          .priorities(java.util.List.of(AgentConversationTicketPriority.LOW))
-          .sortBy(AgentConversationTicketSortBy.CREATED_AT)
+          .conversationId("test-value")
+          .status(AgentIssueStatus.OPEN)
+          .sources(java.util.List.of(AgentIssueSource.QA))
+          .priorities(java.util.List.of(AgentIssuePriority.LOW))
+          .sortBy(AgentIssueSortBy.CREATED_AT)
           .ownerUserId("test-value")
           .assigneeUserId("test-value")
           .label("test-value")
+          .mergedIntoIssueId("test-value")
           .mergedIntoTicketId("test-value")
           .search("test-value")
           .cursor("test-value")
@@ -544,15 +639,16 @@ class TriageTicketsClientWireTest {
         .setResponseCode(200)
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
-            AgentConversationTicketResponseModel.builder()
+            AgentIssueResponseModel.builder()
+              .issueId("test-value")
               .agentqaTicketId("test-value")
               .workspaceId("test-value")
               .ownerUserId("test-value")
               .agentId("test-value")
               .needsClustering(true)
-              .status(AgentConversationTicketStatus.OPEN)
-              .priority(AgentConversationTicketPriority.LOW)
-              .source(AgentConversationTicketSource.QA)
+              .status(AgentIssueStatus.OPEN)
+              .priority(AgentIssuePriority.LOW)
+              .source(AgentIssueSource.QA)
               .createdAtUnixSecs(1)
               .updatedAtUnixSecs(1)
               .title("test-value")
@@ -562,9 +658,17 @@ class TriageTicketsClientWireTest {
               .firstSeenUnixSecs(1)
               .lastSeenUnixSecs(1)
               .qaComment("test-value")
+              .comments(
+                java.util.List.of(
+                  IssueCommentResponseModel.builder()
+                    .comment("test-value")
+                    .createdAtUnixSecs(1)
+                    .build()
+                )
+              )
               .ticketComments(
                 java.util.List.of(
-                  TicketCommentResponseModel.builder()
+                  IssueCommentResponseModel.builder()
                     .comment("test-value")
                     .createdAtUnixSecs(1)
                     .build()
@@ -581,8 +685,8 @@ class TriageTicketsClientWireTest {
               )
               .priorityChanges(
                 java.util.List.of(
-                  TicketPriorityChangeResponseModel.builder()
-                    .priority(AgentConversationTicketPriority.LOW)
+                  IssuePriorityChangeResponseModel.builder()
+                    .priority(AgentIssuePriority.LOW)
                     .changedByUserId("test-value")
                     .changedAtUnixSecs(1)
                     .build()
@@ -590,17 +694,18 @@ class TriageTicketsClientWireTest {
               )
               .statusChanges(
                 java.util.List.of(
-                  TicketStatusChangeResponseModel.builder()
-                    .status(AgentConversationTicketStatus.OPEN)
+                  IssueStatusChangeResponseModel.builder()
+                    .status(AgentIssueStatus.OPEN)
                     .changedAtUnixSecs(1)
                     .build()
                 )
               )
+              .mergedIntoIssueId("test-value")
               .mergedIntoTicketId("test-value")
               .assigneeUserId("test-value")
               .searchMatch(
-                TicketSearchMatchResponseModel.builder()
-                  .field(TicketSearchMatchField.TITLE)
+                IssueSearchMatchResponseModel.builder()
+                  .field(IssueSearchMatchField.TITLE)
                   .snippet("test-value")
                   .highlightStart(1)
                   .highlightEnd(1)
@@ -612,8 +717,8 @@ class TriageTicketsClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    AgentConversationTicketResponseModel result = client.create(
-      CreateAgentConversationTicketRequestModel.builder()
+    AgentIssueResponseModel result = client.create(
+      CreateAgentIssueRequestModel.builder()
         .conversationId("test-value")
         .title("test-value")
         .qaComment("test-value")
@@ -622,20 +727,21 @@ class TriageTicketsClientWireTest {
             TurnCommentRequestModel.builder().turnIndex(0).comment("test-value").build()
           )
         )
-        .priority(AgentConversationTicketPriority.LOW)
+        .priority(AgentIssuePriority.LOW)
         .build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        AgentConversationTicketResponseModel.builder()
+        AgentIssueResponseModel.builder()
+          .issueId("test-value")
           .agentqaTicketId("test-value")
           .workspaceId("test-value")
           .ownerUserId("test-value")
           .agentId("test-value")
           .needsClustering(true)
-          .status(AgentConversationTicketStatus.OPEN)
-          .priority(AgentConversationTicketPriority.LOW)
-          .source(AgentConversationTicketSource.QA)
+          .status(AgentIssueStatus.OPEN)
+          .priority(AgentIssuePriority.LOW)
+          .source(AgentIssueSource.QA)
           .createdAtUnixSecs(1)
           .updatedAtUnixSecs(1)
           .title("test-value")
@@ -645,12 +751,14 @@ class TriageTicketsClientWireTest {
           .firstSeenUnixSecs(1)
           .lastSeenUnixSecs(1)
           .qaComment("test-value")
+          .comments(
+            java.util.List.of(
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
+            )
+          )
           .ticketComments(
             java.util.List.of(
-              TicketCommentResponseModel.builder()
-                .comment("test-value")
-                .createdAtUnixSecs(1)
-                .build()
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
             )
           )
           .turnComments(
@@ -664,8 +772,8 @@ class TriageTicketsClientWireTest {
           )
           .priorityChanges(
             java.util.List.of(
-              TicketPriorityChangeResponseModel.builder()
-                .priority(AgentConversationTicketPriority.LOW)
+              IssuePriorityChangeResponseModel.builder()
+                .priority(AgentIssuePriority.LOW)
                 .changedByUserId("test-value")
                 .changedAtUnixSecs(1)
                 .build()
@@ -673,17 +781,18 @@ class TriageTicketsClientWireTest {
           )
           .statusChanges(
             java.util.List.of(
-              TicketStatusChangeResponseModel.builder()
-                .status(AgentConversationTicketStatus.OPEN)
+              IssueStatusChangeResponseModel.builder()
+                .status(AgentIssueStatus.OPEN)
                 .changedAtUnixSecs(1)
                 .build()
             )
           )
+          .mergedIntoIssueId("test-value")
           .mergedIntoTicketId("test-value")
           .assigneeUserId("test-value")
           .searchMatch(
-            TicketSearchMatchResponseModel.builder()
-              .field(TicketSearchMatchField.TITLE)
+            IssueSearchMatchResponseModel.builder()
+              .field(IssueSearchMatchField.TITLE)
               .snippet("test-value")
               .highlightStart(1)
               .highlightEnd(1)
@@ -698,7 +807,7 @@ class TriageTicketsClientWireTest {
     assertEquals("POST", recordedRequest.getMethod());
     assertJsonEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        CreateAgentConversationTicketRequestModel.builder()
+        CreateAgentIssueRequestModel.builder()
           .conversationId("test-value")
           .title("test-value")
           .qaComment("test-value")
@@ -707,7 +816,7 @@ class TriageTicketsClientWireTest {
               TurnCommentRequestModel.builder().turnIndex(0).comment("test-value").build()
             )
           )
-          .priority(AgentConversationTicketPriority.LOW)
+          .priority(AgentIssuePriority.LOW)
           .build()
       ),
       recordedRequest.getBody().readUtf8()
@@ -735,7 +844,7 @@ class TriageTicketsClientWireTest {
 
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
       client.create(
-        CreateAgentConversationTicketRequestModel.builder()
+        CreateAgentIssueRequestModel.builder()
           .conversationId("test-value")
           .title("test-value")
           .qaComment("test-value")
@@ -744,7 +853,7 @@ class TriageTicketsClientWireTest {
               TurnCommentRequestModel.builder().turnIndex(0).comment("test-value").build()
             )
           )
-          .priority(AgentConversationTicketPriority.LOW)
+          .priority(AgentIssuePriority.LOW)
           .build()
       )
     );
@@ -836,15 +945,16 @@ class TriageTicketsClientWireTest {
         .setResponseCode(200)
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
-            AgentConversationTicketResponseModel.builder()
+            AgentIssueResponseModel.builder()
+              .issueId("test-value")
               .agentqaTicketId("test-value")
               .workspaceId("test-value")
               .ownerUserId("test-value")
               .agentId("test-value")
               .needsClustering(true)
-              .status(AgentConversationTicketStatus.OPEN)
-              .priority(AgentConversationTicketPriority.LOW)
-              .source(AgentConversationTicketSource.QA)
+              .status(AgentIssueStatus.OPEN)
+              .priority(AgentIssuePriority.LOW)
+              .source(AgentIssueSource.QA)
               .createdAtUnixSecs(1)
               .updatedAtUnixSecs(1)
               .title("test-value")
@@ -854,9 +964,17 @@ class TriageTicketsClientWireTest {
               .firstSeenUnixSecs(1)
               .lastSeenUnixSecs(1)
               .qaComment("test-value")
+              .comments(
+                java.util.List.of(
+                  IssueCommentResponseModel.builder()
+                    .comment("test-value")
+                    .createdAtUnixSecs(1)
+                    .build()
+                )
+              )
               .ticketComments(
                 java.util.List.of(
-                  TicketCommentResponseModel.builder()
+                  IssueCommentResponseModel.builder()
                     .comment("test-value")
                     .createdAtUnixSecs(1)
                     .build()
@@ -873,8 +991,8 @@ class TriageTicketsClientWireTest {
               )
               .priorityChanges(
                 java.util.List.of(
-                  TicketPriorityChangeResponseModel.builder()
-                    .priority(AgentConversationTicketPriority.LOW)
+                  IssuePriorityChangeResponseModel.builder()
+                    .priority(AgentIssuePriority.LOW)
                     .changedByUserId("test-value")
                     .changedAtUnixSecs(1)
                     .build()
@@ -882,17 +1000,18 @@ class TriageTicketsClientWireTest {
               )
               .statusChanges(
                 java.util.List.of(
-                  TicketStatusChangeResponseModel.builder()
-                    .status(AgentConversationTicketStatus.OPEN)
+                  IssueStatusChangeResponseModel.builder()
+                    .status(AgentIssueStatus.OPEN)
                     .changedAtUnixSecs(1)
                     .build()
                 )
               )
+              .mergedIntoIssueId("test-value")
               .mergedIntoTicketId("test-value")
               .assigneeUserId("test-value")
               .searchMatch(
-                TicketSearchMatchResponseModel.builder()
-                  .field(TicketSearchMatchField.TITLE)
+                IssueSearchMatchResponseModel.builder()
+                  .field(IssueSearchMatchField.TITLE)
                   .snippet("test-value")
                   .highlightStart(1)
                   .highlightEnd(1)
@@ -904,21 +1023,22 @@ class TriageTicketsClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    AgentConversationTicketResponseModel result = client.get(
+    AgentIssueResponseModel result = client.get(
       "test-value",
       GetTriageTicketsRequest.builder().build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        AgentConversationTicketResponseModel.builder()
+        AgentIssueResponseModel.builder()
+          .issueId("test-value")
           .agentqaTicketId("test-value")
           .workspaceId("test-value")
           .ownerUserId("test-value")
           .agentId("test-value")
           .needsClustering(true)
-          .status(AgentConversationTicketStatus.OPEN)
-          .priority(AgentConversationTicketPriority.LOW)
-          .source(AgentConversationTicketSource.QA)
+          .status(AgentIssueStatus.OPEN)
+          .priority(AgentIssuePriority.LOW)
+          .source(AgentIssueSource.QA)
           .createdAtUnixSecs(1)
           .updatedAtUnixSecs(1)
           .title("test-value")
@@ -928,12 +1048,14 @@ class TriageTicketsClientWireTest {
           .firstSeenUnixSecs(1)
           .lastSeenUnixSecs(1)
           .qaComment("test-value")
+          .comments(
+            java.util.List.of(
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
+            )
+          )
           .ticketComments(
             java.util.List.of(
-              TicketCommentResponseModel.builder()
-                .comment("test-value")
-                .createdAtUnixSecs(1)
-                .build()
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
             )
           )
           .turnComments(
@@ -947,8 +1069,8 @@ class TriageTicketsClientWireTest {
           )
           .priorityChanges(
             java.util.List.of(
-              TicketPriorityChangeResponseModel.builder()
-                .priority(AgentConversationTicketPriority.LOW)
+              IssuePriorityChangeResponseModel.builder()
+                .priority(AgentIssuePriority.LOW)
                 .changedByUserId("test-value")
                 .changedAtUnixSecs(1)
                 .build()
@@ -956,17 +1078,18 @@ class TriageTicketsClientWireTest {
           )
           .statusChanges(
             java.util.List.of(
-              TicketStatusChangeResponseModel.builder()
-                .status(AgentConversationTicketStatus.OPEN)
+              IssueStatusChangeResponseModel.builder()
+                .status(AgentIssueStatus.OPEN)
                 .changedAtUnixSecs(1)
                 .build()
             )
           )
+          .mergedIntoIssueId("test-value")
           .mergedIntoTicketId("test-value")
           .assigneeUserId("test-value")
           .searchMatch(
-            TicketSearchMatchResponseModel.builder()
-              .field(TicketSearchMatchField.TITLE)
+            IssueSearchMatchResponseModel.builder()
+              .field(IssueSearchMatchField.TITLE)
               .snippet("test-value")
               .highlightStart(1)
               .highlightEnd(1)
@@ -1014,15 +1137,16 @@ class TriageTicketsClientWireTest {
         .setResponseCode(200)
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
-            AgentConversationTicketResponseModel.builder()
+            AgentIssueResponseModel.builder()
+              .issueId("test-value")
               .agentqaTicketId("test-value")
               .workspaceId("test-value")
               .ownerUserId("test-value")
               .agentId("test-value")
               .needsClustering(true)
-              .status(AgentConversationTicketStatus.OPEN)
-              .priority(AgentConversationTicketPriority.LOW)
-              .source(AgentConversationTicketSource.QA)
+              .status(AgentIssueStatus.OPEN)
+              .priority(AgentIssuePriority.LOW)
+              .source(AgentIssueSource.QA)
               .createdAtUnixSecs(1)
               .updatedAtUnixSecs(1)
               .title("test-value")
@@ -1032,9 +1156,17 @@ class TriageTicketsClientWireTest {
               .firstSeenUnixSecs(1)
               .lastSeenUnixSecs(1)
               .qaComment("test-value")
+              .comments(
+                java.util.List.of(
+                  IssueCommentResponseModel.builder()
+                    .comment("test-value")
+                    .createdAtUnixSecs(1)
+                    .build()
+                )
+              )
               .ticketComments(
                 java.util.List.of(
-                  TicketCommentResponseModel.builder()
+                  IssueCommentResponseModel.builder()
                     .comment("test-value")
                     .createdAtUnixSecs(1)
                     .build()
@@ -1051,8 +1183,8 @@ class TriageTicketsClientWireTest {
               )
               .priorityChanges(
                 java.util.List.of(
-                  TicketPriorityChangeResponseModel.builder()
-                    .priority(AgentConversationTicketPriority.LOW)
+                  IssuePriorityChangeResponseModel.builder()
+                    .priority(AgentIssuePriority.LOW)
                     .changedByUserId("test-value")
                     .changedAtUnixSecs(1)
                     .build()
@@ -1060,17 +1192,18 @@ class TriageTicketsClientWireTest {
               )
               .statusChanges(
                 java.util.List.of(
-                  TicketStatusChangeResponseModel.builder()
-                    .status(AgentConversationTicketStatus.OPEN)
+                  IssueStatusChangeResponseModel.builder()
+                    .status(AgentIssueStatus.OPEN)
                     .changedAtUnixSecs(1)
                     .build()
                 )
               )
+              .mergedIntoIssueId("test-value")
               .mergedIntoTicketId("test-value")
               .assigneeUserId("test-value")
               .searchMatch(
-                TicketSearchMatchResponseModel.builder()
-                  .field(TicketSearchMatchField.TITLE)
+                IssueSearchMatchResponseModel.builder()
+                  .field(IssueSearchMatchField.TITLE)
                   .snippet("test-value")
                   .highlightStart(1)
                   .highlightEnd(1)
@@ -1082,27 +1215,28 @@ class TriageTicketsClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    AgentConversationTicketResponseModel result = client.update(
+    AgentIssueResponseModel result = client.update(
       "test-value",
-      PatchAgentConversationTicketRequestModel.builder()
+      PatchAgentIssueRequestModel.builder()
         .title("test-value")
         .qaComment("test-value")
-        .status(AgentConversationTicketStatus.OPEN)
+        .status(AgentIssueStatus.OPEN)
         .assigneeUserId("test-value")
-        .priority(AgentConversationTicketPriority.LOW)
+        .priority(AgentIssuePriority.LOW)
         .build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        AgentConversationTicketResponseModel.builder()
+        AgentIssueResponseModel.builder()
+          .issueId("test-value")
           .agentqaTicketId("test-value")
           .workspaceId("test-value")
           .ownerUserId("test-value")
           .agentId("test-value")
           .needsClustering(true)
-          .status(AgentConversationTicketStatus.OPEN)
-          .priority(AgentConversationTicketPriority.LOW)
-          .source(AgentConversationTicketSource.QA)
+          .status(AgentIssueStatus.OPEN)
+          .priority(AgentIssuePriority.LOW)
+          .source(AgentIssueSource.QA)
           .createdAtUnixSecs(1)
           .updatedAtUnixSecs(1)
           .title("test-value")
@@ -1112,12 +1246,14 @@ class TriageTicketsClientWireTest {
           .firstSeenUnixSecs(1)
           .lastSeenUnixSecs(1)
           .qaComment("test-value")
+          .comments(
+            java.util.List.of(
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
+            )
+          )
           .ticketComments(
             java.util.List.of(
-              TicketCommentResponseModel.builder()
-                .comment("test-value")
-                .createdAtUnixSecs(1)
-                .build()
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
             )
           )
           .turnComments(
@@ -1131,8 +1267,8 @@ class TriageTicketsClientWireTest {
           )
           .priorityChanges(
             java.util.List.of(
-              TicketPriorityChangeResponseModel.builder()
-                .priority(AgentConversationTicketPriority.LOW)
+              IssuePriorityChangeResponseModel.builder()
+                .priority(AgentIssuePriority.LOW)
                 .changedByUserId("test-value")
                 .changedAtUnixSecs(1)
                 .build()
@@ -1140,17 +1276,18 @@ class TriageTicketsClientWireTest {
           )
           .statusChanges(
             java.util.List.of(
-              TicketStatusChangeResponseModel.builder()
-                .status(AgentConversationTicketStatus.OPEN)
+              IssueStatusChangeResponseModel.builder()
+                .status(AgentIssueStatus.OPEN)
                 .changedAtUnixSecs(1)
                 .build()
             )
           )
+          .mergedIntoIssueId("test-value")
           .mergedIntoTicketId("test-value")
           .assigneeUserId("test-value")
           .searchMatch(
-            TicketSearchMatchResponseModel.builder()
-              .field(TicketSearchMatchField.TITLE)
+            IssueSearchMatchResponseModel.builder()
+              .field(IssueSearchMatchField.TITLE)
               .snippet("test-value")
               .highlightStart(1)
               .highlightEnd(1)
@@ -1166,12 +1303,12 @@ class TriageTicketsClientWireTest {
     assertEquals(true, recordedRequest.getPath().contains("/v1/convai/triage-tickets/test-value"));
     assertJsonEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        PatchAgentConversationTicketRequestModel.builder()
+        PatchAgentIssueRequestModel.builder()
           .title("test-value")
           .qaComment("test-value")
-          .status(AgentConversationTicketStatus.OPEN)
+          .status(AgentIssueStatus.OPEN)
           .assigneeUserId("test-value")
-          .priority(AgentConversationTicketPriority.LOW)
+          .priority(AgentIssuePriority.LOW)
           .build()
       ),
       recordedRequest.getBody().readUtf8()
@@ -1200,12 +1337,12 @@ class TriageTicketsClientWireTest {
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
       client.update(
         "test-value",
-        PatchAgentConversationTicketRequestModel.builder()
+        PatchAgentIssueRequestModel.builder()
           .title("test-value")
           .qaComment("test-value")
-          .status(AgentConversationTicketStatus.OPEN)
+          .status(AgentIssueStatus.OPEN)
           .assigneeUserId("test-value")
-          .priority(AgentConversationTicketPriority.LOW)
+          .priority(AgentIssuePriority.LOW)
           .build()
       )
     );
@@ -1255,15 +1392,16 @@ class TriageTicketsClientWireTest {
         .setResponseCode(200)
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
-            AgentConversationTicketResponseModel.builder()
+            AgentIssueResponseModel.builder()
+              .issueId("test-value")
               .agentqaTicketId("test-value")
               .workspaceId("test-value")
               .ownerUserId("test-value")
               .agentId("test-value")
               .needsClustering(true)
-              .status(AgentConversationTicketStatus.OPEN)
-              .priority(AgentConversationTicketPriority.LOW)
-              .source(AgentConversationTicketSource.QA)
+              .status(AgentIssueStatus.OPEN)
+              .priority(AgentIssuePriority.LOW)
+              .source(AgentIssueSource.QA)
               .createdAtUnixSecs(1)
               .updatedAtUnixSecs(1)
               .title("test-value")
@@ -1273,9 +1411,17 @@ class TriageTicketsClientWireTest {
               .firstSeenUnixSecs(1)
               .lastSeenUnixSecs(1)
               .qaComment("test-value")
+              .comments(
+                java.util.List.of(
+                  IssueCommentResponseModel.builder()
+                    .comment("test-value")
+                    .createdAtUnixSecs(1)
+                    .build()
+                )
+              )
               .ticketComments(
                 java.util.List.of(
-                  TicketCommentResponseModel.builder()
+                  IssueCommentResponseModel.builder()
                     .comment("test-value")
                     .createdAtUnixSecs(1)
                     .build()
@@ -1292,8 +1438,8 @@ class TriageTicketsClientWireTest {
               )
               .priorityChanges(
                 java.util.List.of(
-                  TicketPriorityChangeResponseModel.builder()
-                    .priority(AgentConversationTicketPriority.LOW)
+                  IssuePriorityChangeResponseModel.builder()
+                    .priority(AgentIssuePriority.LOW)
                     .changedByUserId("test-value")
                     .changedAtUnixSecs(1)
                     .build()
@@ -1301,17 +1447,18 @@ class TriageTicketsClientWireTest {
               )
               .statusChanges(
                 java.util.List.of(
-                  TicketStatusChangeResponseModel.builder()
-                    .status(AgentConversationTicketStatus.OPEN)
+                  IssueStatusChangeResponseModel.builder()
+                    .status(AgentIssueStatus.OPEN)
                     .changedAtUnixSecs(1)
                     .build()
                 )
               )
+              .mergedIntoIssueId("test-value")
               .mergedIntoTicketId("test-value")
               .assigneeUserId("test-value")
               .searchMatch(
-                TicketSearchMatchResponseModel.builder()
-                  .field(TicketSearchMatchField.TITLE)
+                IssueSearchMatchResponseModel.builder()
+                  .field(IssueSearchMatchField.TITLE)
                   .snippet("test-value")
                   .highlightStart(1)
                   .highlightEnd(1)
@@ -1323,21 +1470,22 @@ class TriageTicketsClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    AgentConversationTicketResponseModel result = client.addComment(
+    AgentIssueResponseModel result = client.addComment(
       "test-value",
-      AddTicketCommentRequestModel.builder().comment("test-value").build()
+      AddIssueCommentRequestModel.builder().comment("test-value").build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        AgentConversationTicketResponseModel.builder()
+        AgentIssueResponseModel.builder()
+          .issueId("test-value")
           .agentqaTicketId("test-value")
           .workspaceId("test-value")
           .ownerUserId("test-value")
           .agentId("test-value")
           .needsClustering(true)
-          .status(AgentConversationTicketStatus.OPEN)
-          .priority(AgentConversationTicketPriority.LOW)
-          .source(AgentConversationTicketSource.QA)
+          .status(AgentIssueStatus.OPEN)
+          .priority(AgentIssuePriority.LOW)
+          .source(AgentIssueSource.QA)
           .createdAtUnixSecs(1)
           .updatedAtUnixSecs(1)
           .title("test-value")
@@ -1347,12 +1495,14 @@ class TriageTicketsClientWireTest {
           .firstSeenUnixSecs(1)
           .lastSeenUnixSecs(1)
           .qaComment("test-value")
+          .comments(
+            java.util.List.of(
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
+            )
+          )
           .ticketComments(
             java.util.List.of(
-              TicketCommentResponseModel.builder()
-                .comment("test-value")
-                .createdAtUnixSecs(1)
-                .build()
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
             )
           )
           .turnComments(
@@ -1366,8 +1516,8 @@ class TriageTicketsClientWireTest {
           )
           .priorityChanges(
             java.util.List.of(
-              TicketPriorityChangeResponseModel.builder()
-                .priority(AgentConversationTicketPriority.LOW)
+              IssuePriorityChangeResponseModel.builder()
+                .priority(AgentIssuePriority.LOW)
                 .changedByUserId("test-value")
                 .changedAtUnixSecs(1)
                 .build()
@@ -1375,17 +1525,18 @@ class TriageTicketsClientWireTest {
           )
           .statusChanges(
             java.util.List.of(
-              TicketStatusChangeResponseModel.builder()
-                .status(AgentConversationTicketStatus.OPEN)
+              IssueStatusChangeResponseModel.builder()
+                .status(AgentIssueStatus.OPEN)
                 .changedAtUnixSecs(1)
                 .build()
             )
           )
+          .mergedIntoIssueId("test-value")
           .mergedIntoTicketId("test-value")
           .assigneeUserId("test-value")
           .searchMatch(
-            TicketSearchMatchResponseModel.builder()
-              .field(TicketSearchMatchField.TITLE)
+            IssueSearchMatchResponseModel.builder()
+              .field(IssueSearchMatchField.TITLE)
               .snippet("test-value")
               .highlightStart(1)
               .highlightEnd(1)
@@ -1404,7 +1555,7 @@ class TriageTicketsClientWireTest {
     );
     assertJsonEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        AddTicketCommentRequestModel.builder().comment("test-value").build()
+        AddIssueCommentRequestModel.builder().comment("test-value").build()
       ),
       recordedRequest.getBody().readUtf8()
     );
@@ -1432,7 +1583,7 @@ class TriageTicketsClientWireTest {
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
       client.addComment(
         "test-value",
-        AddTicketCommentRequestModel.builder().comment("test-value").build()
+        AddIssueCommentRequestModel.builder().comment("test-value").build()
       )
     );
     assertEquals(422, thrown.statusCode());
@@ -1445,15 +1596,16 @@ class TriageTicketsClientWireTest {
         .setResponseCode(200)
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
-            AgentConversationTicketResponseModel.builder()
+            AgentIssueResponseModel.builder()
+              .issueId("test-value")
               .agentqaTicketId("test-value")
               .workspaceId("test-value")
               .ownerUserId("test-value")
               .agentId("test-value")
               .needsClustering(true)
-              .status(AgentConversationTicketStatus.OPEN)
-              .priority(AgentConversationTicketPriority.LOW)
-              .source(AgentConversationTicketSource.QA)
+              .status(AgentIssueStatus.OPEN)
+              .priority(AgentIssuePriority.LOW)
+              .source(AgentIssueSource.QA)
               .createdAtUnixSecs(1)
               .updatedAtUnixSecs(1)
               .title("test-value")
@@ -1463,9 +1615,17 @@ class TriageTicketsClientWireTest {
               .firstSeenUnixSecs(1)
               .lastSeenUnixSecs(1)
               .qaComment("test-value")
+              .comments(
+                java.util.List.of(
+                  IssueCommentResponseModel.builder()
+                    .comment("test-value")
+                    .createdAtUnixSecs(1)
+                    .build()
+                )
+              )
               .ticketComments(
                 java.util.List.of(
-                  TicketCommentResponseModel.builder()
+                  IssueCommentResponseModel.builder()
                     .comment("test-value")
                     .createdAtUnixSecs(1)
                     .build()
@@ -1482,8 +1642,8 @@ class TriageTicketsClientWireTest {
               )
               .priorityChanges(
                 java.util.List.of(
-                  TicketPriorityChangeResponseModel.builder()
-                    .priority(AgentConversationTicketPriority.LOW)
+                  IssuePriorityChangeResponseModel.builder()
+                    .priority(AgentIssuePriority.LOW)
                     .changedByUserId("test-value")
                     .changedAtUnixSecs(1)
                     .build()
@@ -1491,17 +1651,18 @@ class TriageTicketsClientWireTest {
               )
               .statusChanges(
                 java.util.List.of(
-                  TicketStatusChangeResponseModel.builder()
-                    .status(AgentConversationTicketStatus.OPEN)
+                  IssueStatusChangeResponseModel.builder()
+                    .status(AgentIssueStatus.OPEN)
                     .changedAtUnixSecs(1)
                     .build()
                 )
               )
+              .mergedIntoIssueId("test-value")
               .mergedIntoTicketId("test-value")
               .assigneeUserId("test-value")
               .searchMatch(
-                TicketSearchMatchResponseModel.builder()
-                  .field(TicketSearchMatchField.TITLE)
+                IssueSearchMatchResponseModel.builder()
+                  .field(IssueSearchMatchField.TITLE)
                   .snippet("test-value")
                   .highlightStart(1)
                   .highlightEnd(1)
@@ -1513,23 +1674,25 @@ class TriageTicketsClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    AgentConversationTicketResponseModel result = client.merge(
+    AgentIssueResponseModel result = client.merge(
       "test-value",
-      MergeAgentConversationTicketsRequestModel.builder()
+      MergeAgentIssuesRequestModel.builder()
+        .sourceIssueIds(java.util.List.of("test-value"))
         .sourceTicketIds(java.util.List.of("test-value"))
         .build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        AgentConversationTicketResponseModel.builder()
+        AgentIssueResponseModel.builder()
+          .issueId("test-value")
           .agentqaTicketId("test-value")
           .workspaceId("test-value")
           .ownerUserId("test-value")
           .agentId("test-value")
           .needsClustering(true)
-          .status(AgentConversationTicketStatus.OPEN)
-          .priority(AgentConversationTicketPriority.LOW)
-          .source(AgentConversationTicketSource.QA)
+          .status(AgentIssueStatus.OPEN)
+          .priority(AgentIssuePriority.LOW)
+          .source(AgentIssueSource.QA)
           .createdAtUnixSecs(1)
           .updatedAtUnixSecs(1)
           .title("test-value")
@@ -1539,12 +1702,14 @@ class TriageTicketsClientWireTest {
           .firstSeenUnixSecs(1)
           .lastSeenUnixSecs(1)
           .qaComment("test-value")
+          .comments(
+            java.util.List.of(
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
+            )
+          )
           .ticketComments(
             java.util.List.of(
-              TicketCommentResponseModel.builder()
-                .comment("test-value")
-                .createdAtUnixSecs(1)
-                .build()
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
             )
           )
           .turnComments(
@@ -1558,8 +1723,8 @@ class TriageTicketsClientWireTest {
           )
           .priorityChanges(
             java.util.List.of(
-              TicketPriorityChangeResponseModel.builder()
-                .priority(AgentConversationTicketPriority.LOW)
+              IssuePriorityChangeResponseModel.builder()
+                .priority(AgentIssuePriority.LOW)
                 .changedByUserId("test-value")
                 .changedAtUnixSecs(1)
                 .build()
@@ -1567,17 +1732,18 @@ class TriageTicketsClientWireTest {
           )
           .statusChanges(
             java.util.List.of(
-              TicketStatusChangeResponseModel.builder()
-                .status(AgentConversationTicketStatus.OPEN)
+              IssueStatusChangeResponseModel.builder()
+                .status(AgentIssueStatus.OPEN)
                 .changedAtUnixSecs(1)
                 .build()
             )
           )
+          .mergedIntoIssueId("test-value")
           .mergedIntoTicketId("test-value")
           .assigneeUserId("test-value")
           .searchMatch(
-            TicketSearchMatchResponseModel.builder()
-              .field(TicketSearchMatchField.TITLE)
+            IssueSearchMatchResponseModel.builder()
+              .field(IssueSearchMatchField.TITLE)
               .snippet("test-value")
               .highlightStart(1)
               .highlightEnd(1)
@@ -1596,7 +1762,8 @@ class TriageTicketsClientWireTest {
     );
     assertJsonEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        MergeAgentConversationTicketsRequestModel.builder()
+        MergeAgentIssuesRequestModel.builder()
+          .sourceIssueIds(java.util.List.of("test-value"))
           .sourceTicketIds(java.util.List.of("test-value"))
           .build()
       ),
@@ -1626,7 +1793,8 @@ class TriageTicketsClientWireTest {
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
       client.merge(
         "test-value",
-        MergeAgentConversationTicketsRequestModel.builder()
+        MergeAgentIssuesRequestModel.builder()
+          .sourceIssueIds(java.util.List.of("test-value"))
           .sourceTicketIds(java.util.List.of("test-value"))
           .build()
       )
@@ -1641,15 +1809,16 @@ class TriageTicketsClientWireTest {
         .setResponseCode(200)
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
-            AgentConversationTicketResponseModel.builder()
+            AgentIssueResponseModel.builder()
+              .issueId("test-value")
               .agentqaTicketId("test-value")
               .workspaceId("test-value")
               .ownerUserId("test-value")
               .agentId("test-value")
               .needsClustering(true)
-              .status(AgentConversationTicketStatus.OPEN)
-              .priority(AgentConversationTicketPriority.LOW)
-              .source(AgentConversationTicketSource.QA)
+              .status(AgentIssueStatus.OPEN)
+              .priority(AgentIssuePriority.LOW)
+              .source(AgentIssueSource.QA)
               .createdAtUnixSecs(1)
               .updatedAtUnixSecs(1)
               .title("test-value")
@@ -1659,9 +1828,17 @@ class TriageTicketsClientWireTest {
               .firstSeenUnixSecs(1)
               .lastSeenUnixSecs(1)
               .qaComment("test-value")
+              .comments(
+                java.util.List.of(
+                  IssueCommentResponseModel.builder()
+                    .comment("test-value")
+                    .createdAtUnixSecs(1)
+                    .build()
+                )
+              )
               .ticketComments(
                 java.util.List.of(
-                  TicketCommentResponseModel.builder()
+                  IssueCommentResponseModel.builder()
                     .comment("test-value")
                     .createdAtUnixSecs(1)
                     .build()
@@ -1678,8 +1855,8 @@ class TriageTicketsClientWireTest {
               )
               .priorityChanges(
                 java.util.List.of(
-                  TicketPriorityChangeResponseModel.builder()
-                    .priority(AgentConversationTicketPriority.LOW)
+                  IssuePriorityChangeResponseModel.builder()
+                    .priority(AgentIssuePriority.LOW)
                     .changedByUserId("test-value")
                     .changedAtUnixSecs(1)
                     .build()
@@ -1687,17 +1864,18 @@ class TriageTicketsClientWireTest {
               )
               .statusChanges(
                 java.util.List.of(
-                  TicketStatusChangeResponseModel.builder()
-                    .status(AgentConversationTicketStatus.OPEN)
+                  IssueStatusChangeResponseModel.builder()
+                    .status(AgentIssueStatus.OPEN)
                     .changedAtUnixSecs(1)
                     .build()
                 )
               )
+              .mergedIntoIssueId("test-value")
               .mergedIntoTicketId("test-value")
               .assigneeUserId("test-value")
               .searchMatch(
-                TicketSearchMatchResponseModel.builder()
-                  .field(TicketSearchMatchField.TITLE)
+                IssueSearchMatchResponseModel.builder()
+                  .field(IssueSearchMatchField.TITLE)
                   .snippet("test-value")
                   .highlightStart(1)
                   .highlightEnd(1)
@@ -1709,21 +1887,22 @@ class TriageTicketsClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    AgentConversationTicketResponseModel result = client.addTurnComment(
+    AgentIssueResponseModel result = client.addTurnComment(
       "test-value",
       AddTurnCommentRequestModel.builder().turnIndex(0).comment("test-value").build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        AgentConversationTicketResponseModel.builder()
+        AgentIssueResponseModel.builder()
+          .issueId("test-value")
           .agentqaTicketId("test-value")
           .workspaceId("test-value")
           .ownerUserId("test-value")
           .agentId("test-value")
           .needsClustering(true)
-          .status(AgentConversationTicketStatus.OPEN)
-          .priority(AgentConversationTicketPriority.LOW)
-          .source(AgentConversationTicketSource.QA)
+          .status(AgentIssueStatus.OPEN)
+          .priority(AgentIssuePriority.LOW)
+          .source(AgentIssueSource.QA)
           .createdAtUnixSecs(1)
           .updatedAtUnixSecs(1)
           .title("test-value")
@@ -1733,12 +1912,14 @@ class TriageTicketsClientWireTest {
           .firstSeenUnixSecs(1)
           .lastSeenUnixSecs(1)
           .qaComment("test-value")
+          .comments(
+            java.util.List.of(
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
+            )
+          )
           .ticketComments(
             java.util.List.of(
-              TicketCommentResponseModel.builder()
-                .comment("test-value")
-                .createdAtUnixSecs(1)
-                .build()
+              IssueCommentResponseModel.builder().comment("test-value").createdAtUnixSecs(1).build()
             )
           )
           .turnComments(
@@ -1752,8 +1933,8 @@ class TriageTicketsClientWireTest {
           )
           .priorityChanges(
             java.util.List.of(
-              TicketPriorityChangeResponseModel.builder()
-                .priority(AgentConversationTicketPriority.LOW)
+              IssuePriorityChangeResponseModel.builder()
+                .priority(AgentIssuePriority.LOW)
                 .changedByUserId("test-value")
                 .changedAtUnixSecs(1)
                 .build()
@@ -1761,17 +1942,18 @@ class TriageTicketsClientWireTest {
           )
           .statusChanges(
             java.util.List.of(
-              TicketStatusChangeResponseModel.builder()
-                .status(AgentConversationTicketStatus.OPEN)
+              IssueStatusChangeResponseModel.builder()
+                .status(AgentIssueStatus.OPEN)
                 .changedAtUnixSecs(1)
                 .build()
             )
           )
+          .mergedIntoIssueId("test-value")
           .mergedIntoTicketId("test-value")
           .assigneeUserId("test-value")
           .searchMatch(
-            TicketSearchMatchResponseModel.builder()
-              .field(TicketSearchMatchField.TITLE)
+            IssueSearchMatchResponseModel.builder()
+              .field(IssueSearchMatchField.TITLE)
               .snippet("test-value")
               .highlightStart(1)
               .highlightEnd(1)

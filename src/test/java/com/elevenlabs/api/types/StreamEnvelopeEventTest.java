@@ -165,4 +165,91 @@ class StreamEnvelopeEventTest {
     );
     assertEquals(value, roundTripped);
   }
+
+  @Test
+  void roundTrips_branch_contextUsage() throws Exception {
+    StreamEnvelopeEvent value = StreamEnvelopeEvent.contextUsage(
+      ContextUsageClientEvent.builder()
+        .contextUsageEvent(
+          ContextUsageClientEventData.builder()
+            .eventId(1)
+            .model("test-value")
+            .contextTokens(1)
+            .contextLimitTokens(1)
+            .build()
+        )
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    StreamEnvelopeEvent roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      StreamEnvelopeEvent.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_mcpToolCall() throws Exception {
+    StreamEnvelopeEvent value = StreamEnvelopeEvent.mcpToolCall(
+      McpToolCallClientEvent.builder()
+        .mcpToolCall(
+          McpToolCallClientEventMcpToolCall.loading(
+            McpToolCallClientEventLoadingData.builder()
+              .serviceId("test-value")
+              .toolCallId("test-value")
+              .toolName("test-value")
+              .build()
+          )
+        )
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    StreamEnvelopeEvent roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      StreamEnvelopeEvent.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_agentToolResponseFullPayload() throws Exception {
+    StreamEnvelopeEvent value = StreamEnvelopeEvent.agentToolResponseFullPayload(
+      AgentToolResponseFullPayloadStreamedEvent.builder()
+        .agentToolResponseFullPayload(
+          AgentToolResponseFullPayloadClientEventData.builder()
+            .toolName("test-value")
+            .toolCallId("test-value")
+            .toolType("test-value")
+            .isError(true)
+            .eventId(1)
+            .isCalled(true)
+            .fullToolResult("test-value")
+            .build()
+        )
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    StreamEnvelopeEvent roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      StreamEnvelopeEvent.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_agentResponseMetadata() throws Exception {
+    StreamEnvelopeEvent value = StreamEnvelopeEvent.agentResponseMetadata(
+      AgentResponseMetadataStreamedEvent.builder()
+        .agentResponseMetadataEvent(
+          AgentResponseMetadataClientEventData.builder().eventId(1).build()
+        )
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    StreamEnvelopeEvent roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      StreamEnvelopeEvent.class
+    );
+    assertEquals(value, roundTripped);
+  }
 }

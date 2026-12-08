@@ -64,7 +64,7 @@ public class PronunciationDictionariesClient {
    * @param config The SDK configuration
    */
   public PronunciationDictionariesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public PronunciationDictionariesClient(OkHttpClient httpClient, ApiConfig config) {
