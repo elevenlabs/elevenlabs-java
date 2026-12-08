@@ -23,18 +23,27 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class WorkflowUpdateStateNodeModelOutput {
 
+  private final String label;
   private final PositionOutput position;
   private final List<String> edgeOrder;
-  private final String label;
   private final List<WorkflowStateUpdateOutput> updates;
   private final Map<String, Object> additionalProperties;
 
   private WorkflowUpdateStateNodeModelOutput(Builder builder) {
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
-    this.label = builder.label;
     this.updates = builder.updates;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonInclude(JsonInclude.Include.ALWAYS)
+  @JsonProperty("label")
+  public String getLabel() {
+    return label;
   }
 
   @JsonProperty("position")
@@ -48,14 +57,6 @@ public final class WorkflowUpdateStateNodeModelOutput {
   @JsonProperty("edge_order")
   public List<String> getEdgeOrder() {
     return edgeOrder;
-  }
-
-  /**
-   * @return Human-readable label for the node used throughout the UI.
-   */
-  @JsonProperty("label")
-  public String getLabel() {
-    return label;
   }
 
   /**
@@ -82,16 +83,16 @@ public final class WorkflowUpdateStateNodeModelOutput {
     if (!(other instanceof WorkflowUpdateStateNodeModelOutput)) return false;
     WorkflowUpdateStateNodeModelOutput that = (WorkflowUpdateStateNodeModelOutput) other;
     return (
+      Objects.equals(label, that.label) &&
       Objects.equals(position, that.position) &&
       Objects.equals(edgeOrder, that.edgeOrder) &&
-      Objects.equals(label, that.label) &&
       Objects.equals(updates, that.updates)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.position, this.edgeOrder, this.label, this.updates);
+    return Objects.hash(this.label, this.position, this.edgeOrder, this.updates);
   }
 
   @java.lang.Override
@@ -104,16 +105,9 @@ public final class WorkflowUpdateStateNodeModelOutput {
   }
 
   public interface PositionStage {
-    LabelStage position(@NotNull PositionOutput position);
+    _FinalStage position(@NotNull PositionOutput position);
 
     Builder from(WorkflowUpdateStateNodeModelOutput other);
-  }
-
-  public interface LabelStage {
-    /**
-     * Human-readable label for the node used throughout the UI.
-     */
-    _FinalStage label(@NotNull String label);
   }
 
   public interface _FinalStage {
@@ -122,6 +116,8 @@ public final class WorkflowUpdateStateNodeModelOutput {
     _FinalStage additionalProperty(String key, Object value);
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+    _FinalStage label(String label);
 
     _FinalStage edgeOrder(List<String> edgeOrder);
 
@@ -137,11 +133,11 @@ public final class WorkflowUpdateStateNodeModelOutput {
   }
 
   @JsonIgnoreProperties(value = { "type" }, ignoreUnknown = true)
-  public static final class Builder implements PositionStage, LabelStage, _FinalStage {
+  public static final class Builder implements PositionStage, _FinalStage {
 
+    private String label;
     private PositionOutput position;
     private List<String> edgeOrder = new ArrayList<>();
-    private String label;
     private List<WorkflowStateUpdateOutput> updates = new ArrayList<>();
 
     @JsonAnySetter
@@ -150,24 +146,24 @@ public final class WorkflowUpdateStateNodeModelOutput {
     private Builder() {}
 
     public Builder from(WorkflowUpdateStateNodeModelOutput other) {
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
-      label(other.getLabel());
       updates(other.getUpdates());
       return this;
     }
 
     @java.lang.Override
     @JsonSetter("position")
-    public LabelStage position(@NotNull PositionOutput position) {
+    public _FinalStage position(@NotNull PositionOutput position) {
       this.position = Objects.requireNonNull(position, "position must not be null");
       return this;
     }
 
     @java.lang.Override
     @JsonSetter("label")
-    public _FinalStage label(@NotNull String label) {
-      this.label = Objects.requireNonNull(label, "label must not be null");
+    public _FinalStage label(String label) {
+      this.label = label;
       return this;
     }
 

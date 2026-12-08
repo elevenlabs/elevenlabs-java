@@ -23,6 +23,7 @@ class ReceptionProcedureResponseTest {
       .body("test-value")
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .sourceKey("test-value")
       .missingTools(java.util.List.of("test-value"))
       .build();
@@ -41,6 +42,7 @@ class ReceptionProcedureResponseTest {
       .trigger("test-value")
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .sourceKey("test-value")
       .missingTools(java.util.List.of("test-value"))
       .build();
@@ -59,6 +61,7 @@ class ReceptionProcedureResponseTest {
       .trigger("test-value")
       .body("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .sourceKey("test-value")
       .missingTools(java.util.List.of("test-value"))
       .build();
@@ -77,6 +80,46 @@ class ReceptionProcedureResponseTest {
       .trigger("test-value")
       .body("test-value")
       .id("test-value")
+      .updatedAtUnix(1)
+      .sourceKey("test-value")
+      .missingTools(java.util.List.of("test-value"))
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceptionProcedureResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceptionProcedureResponse.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_updatedAtUnix() throws Exception {
+    ReceptionProcedureResponse value = ReceptionProcedureResponse.builder()
+      .name("test-value")
+      .trigger("test-value")
+      .body("test-value")
+      .id("test-value")
+      .createdAtUnix(1)
+      .sourceKey("test-value")
+      .missingTools(java.util.List.of("test-value"))
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceptionProcedureResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceptionProcedureResponse.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_updatedAtUnix() throws Exception {
+    ReceptionProcedureResponse value = ReceptionProcedureResponse.builder()
+      .name("test-value")
+      .trigger("test-value")
+      .body("test-value")
+      .id("test-value")
+      .createdAtUnix(1)
+      .updatedAtUnix((Integer) null)
       .sourceKey("test-value")
       .missingTools(java.util.List.of("test-value"))
       .build();
@@ -96,6 +139,7 @@ class ReceptionProcedureResponseTest {
       .body("test-value")
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .missingTools(java.util.List.of("test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -114,6 +158,7 @@ class ReceptionProcedureResponseTest {
       .body("test-value")
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .sourceKey((String) null)
       .missingTools(java.util.List.of("test-value"))
       .build();
@@ -133,6 +178,7 @@ class ReceptionProcedureResponseTest {
       .body("test-value")
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .sourceKey("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

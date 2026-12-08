@@ -41,7 +41,7 @@ public class AudioEffectsClient {
    * @param config The SDK configuration
    */
   public AudioEffectsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AudioEffectsClient(OkHttpClient httpClient, ApiConfig config) {

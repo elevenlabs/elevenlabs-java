@@ -42,7 +42,7 @@ public class VersionsClient {
    * @param config The SDK configuration
    */
   public VersionsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public VersionsClient(OkHttpClient httpClient, ApiConfig config) {

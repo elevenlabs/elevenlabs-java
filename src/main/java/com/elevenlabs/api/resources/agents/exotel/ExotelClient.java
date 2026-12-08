@@ -42,7 +42,7 @@ public class ExotelClient {
    * @param config The SDK configuration
    */
   public ExotelClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ExotelClient(OkHttpClient httpClient, ApiConfig config) {

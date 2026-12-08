@@ -20,6 +20,23 @@ class WorkflowEndNodeModelOutputTest {
     WorkflowEndNodeModelOutput value = WorkflowEndNodeModelOutput.builder()
       .position(PositionOutput.builder().x(1d).y(1d).build())
       .outcome(WorkflowEndNodeOutcome.SUCCESS)
+      .label("test-value")
+      .edgeOrder(java.util.List.of("test-value"))
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowEndNodeModelOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowEndNodeModelOutput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowEndNodeModelOutput value = WorkflowEndNodeModelOutput.builder()
+      .position(PositionOutput.builder().x(1d).y(1d).build())
+      .outcome(WorkflowEndNodeOutcome.SUCCESS)
+      .label((String) null)
       .edgeOrder(java.util.List.of("test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

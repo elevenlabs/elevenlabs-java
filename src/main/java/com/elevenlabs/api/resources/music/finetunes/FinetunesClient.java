@@ -55,7 +55,7 @@ public class FinetunesClient {
    * @param config The SDK configuration
    */
   public FinetunesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public FinetunesClient(OkHttpClient httpClient, ApiConfig config) {

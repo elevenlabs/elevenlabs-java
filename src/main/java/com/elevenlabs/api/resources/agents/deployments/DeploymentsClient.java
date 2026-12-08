@@ -45,7 +45,7 @@ public class DeploymentsClient {
    * @param config The SDK configuration
    */
   public DeploymentsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public DeploymentsClient(OkHttpClient httpClient, ApiConfig config) {

@@ -31,7 +31,7 @@ public class TextToSpeechMultiContextClient {
    * @param config The SDK configuration
    */
   public TextToSpeechMultiContextClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TextToSpeechMultiContextClient(OkHttpClient httpClient, ApiConfig config) {

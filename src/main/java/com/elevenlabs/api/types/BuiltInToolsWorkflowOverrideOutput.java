@@ -25,6 +25,7 @@ import java.util.Optional;
 public final class BuiltInToolsWorkflowOverrideOutput {
 
   private final Optional<SystemToolConfigOutput> transferToAgent;
+  private final Optional<SystemToolConfigOutput> updateState;
   private final Optional<SystemToolConfigOutput> endCall;
   private final Optional<SystemToolConfigOutput> languageDetection;
   private final Optional<SystemToolConfigOutput> transferToNumber;
@@ -35,6 +36,7 @@ public final class BuiltInToolsWorkflowOverrideOutput {
 
   private BuiltInToolsWorkflowOverrideOutput(Builder builder) {
     this.transferToAgent = builder.transferToAgent;
+    this.updateState = builder.updateState;
     this.endCall = builder.endCall;
     this.languageDetection = builder.languageDetection;
     this.transferToNumber = builder.transferToNumber;
@@ -56,6 +58,14 @@ public final class BuiltInToolsWorkflowOverrideOutput {
   @JsonProperty("transfer_to_agent")
   private Optional<SystemToolConfigOutput> _getTransferToAgent() {
     return transferToAgent;
+  }
+
+  /**
+   * @return The update state tool
+   */
+  @JsonProperty("update_state")
+  public Optional<SystemToolConfigOutput> getUpdateState() {
+    return updateState;
   }
 
   /**
@@ -118,6 +128,7 @@ public final class BuiltInToolsWorkflowOverrideOutput {
     BuiltInToolsWorkflowOverrideOutput that = (BuiltInToolsWorkflowOverrideOutput) other;
     return (
       Objects.equals(transferToAgent, that.transferToAgent) &&
+      Objects.equals(updateState, that.updateState) &&
       Objects.equals(endCall, that.endCall) &&
       Objects.equals(languageDetection, that.languageDetection) &&
       Objects.equals(transferToNumber, that.transferToNumber) &&
@@ -131,6 +142,7 @@ public final class BuiltInToolsWorkflowOverrideOutput {
   public int hashCode() {
     return Objects.hash(
       this.transferToAgent,
+      this.updateState,
       this.endCall,
       this.languageDetection,
       this.transferToNumber,
@@ -153,6 +165,7 @@ public final class BuiltInToolsWorkflowOverrideOutput {
   public static final class Builder {
 
     private Optional<SystemToolConfigOutput> transferToAgent = Optional.empty();
+    private Optional<SystemToolConfigOutput> updateState = Optional.empty();
     private Optional<SystemToolConfigOutput> endCall = Optional.empty();
     private Optional<SystemToolConfigOutput> languageDetection = Optional.empty();
     private Optional<SystemToolConfigOutput> transferToNumber = Optional.empty();
@@ -167,6 +180,7 @@ public final class BuiltInToolsWorkflowOverrideOutput {
 
     public Builder from(BuiltInToolsWorkflowOverrideOutput other) {
       transferToAgent(other.getTransferToAgent());
+      updateState(other.getUpdateState());
       endCall(other.getEndCall());
       languageDetection(other.getLanguageDetection());
       transferToNumber(other.getTransferToNumber());
@@ -195,6 +209,17 @@ public final class BuiltInToolsWorkflowOverrideOutput {
       } else {
         this.transferToAgent = Optional.of(transferToAgent.get());
       }
+      return this;
+    }
+
+    @JsonSetter(value = "update_state", nulls = Nulls.SKIP)
+    public Builder updateState(Optional<SystemToolConfigOutput> updateState) {
+      this.updateState = updateState;
+      return this;
+    }
+
+    public Builder updateState(SystemToolConfigOutput updateState) {
+      this.updateState = Optional.ofNullable(updateState);
       return this;
     }
 

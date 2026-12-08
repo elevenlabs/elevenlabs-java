@@ -45,7 +45,7 @@ public class WhatsappClient {
    * @param config The SDK configuration
    */
   public WhatsappClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public WhatsappClient(OkHttpClient httpClient, ApiConfig config) {

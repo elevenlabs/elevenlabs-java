@@ -40,4 +40,30 @@ class WorkflowUpdateStateNodeModelOutputTest {
     );
     assertEquals(value, roundTripped);
   }
+
+  @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowUpdateStateNodeModelOutput value = WorkflowUpdateStateNodeModelOutput.builder()
+      .position(PositionOutput.builder().x(1d).y(1d).build())
+      .label((String) null)
+      .edgeOrder(java.util.List.of("test-value"))
+      .updates(
+        java.util.List.of(
+          WorkflowStateUpdateOutput.builder()
+            .variableName("test-value")
+            .expression(
+              AstNodeOutput.stringLiteral(AstStringNodeOutput.builder().value("test-value").build())
+            )
+            .required(true)
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowUpdateStateNodeModelOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowUpdateStateNodeModelOutput.class
+    );
+    assertEquals(value, roundTripped);
+  }
 }

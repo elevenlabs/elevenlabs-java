@@ -52,7 +52,7 @@ public class PvcClient {
    * @param config The SDK configuration
    */
   public PvcClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public PvcClient(OkHttpClient httpClient, ApiConfig config) {

@@ -19,6 +19,34 @@ class ScribeSessionTimeLimitExceededErrorTest {
   void roundTrips_fully_populated() throws Exception {
     ScribeSessionTimeLimitExceededError value = ScribeSessionTimeLimitExceededError.builder()
       .error("test-value")
+      .channelIndex(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ScribeSessionTimeLimitExceededError roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ScribeSessionTimeLimitExceededError.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_channelIndex() throws Exception {
+    ScribeSessionTimeLimitExceededError value = ScribeSessionTimeLimitExceededError.builder()
+      .error("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ScribeSessionTimeLimitExceededError roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ScribeSessionTimeLimitExceededError.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_channelIndex() throws Exception {
+    ScribeSessionTimeLimitExceededError value = ScribeSessionTimeLimitExceededError.builder()
+      .error("test-value")
+      .channelIndex((Integer) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ScribeSessionTimeLimitExceededError roundTripped = ObjectMappers.JSON_MAPPER.readValue(

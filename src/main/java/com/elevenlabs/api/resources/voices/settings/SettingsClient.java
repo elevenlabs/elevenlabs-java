@@ -45,7 +45,7 @@ public class SettingsClient {
    * @param config The SDK configuration
    */
   public SettingsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public SettingsClient(OkHttpClient httpClient, ApiConfig config) {

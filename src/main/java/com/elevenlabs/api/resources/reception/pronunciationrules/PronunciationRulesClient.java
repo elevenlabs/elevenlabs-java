@@ -44,7 +44,7 @@ public class PronunciationRulesClient {
    * @param config The SDK configuration
    */
   public PronunciationRulesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public PronunciationRulesClient(OkHttpClient httpClient, ApiConfig config) {

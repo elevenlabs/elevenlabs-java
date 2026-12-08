@@ -145,6 +145,10 @@ public final class WorkspaceGroupPermission {
   );
   public static final WorkspaceGroupPermission CONVERSATION_PRIVACY_MANAGE =
     new WorkspaceGroupPermission(Value.CONVERSATION_PRIVACY_MANAGE, "conversation_privacy_manage");
+  public static final WorkspaceGroupPermission USAGE_LIMITS_MANAGE = new WorkspaceGroupPermission(
+    Value.USAGE_LIMITS_MANAGE,
+    "usage_limits_manage"
+  );
   public static final WorkspaceGroupPermission ALL_RESOURCES_ACCESS = new WorkspaceGroupPermission(
     Value.ALL_RESOURCES_ACCESS,
     "all_resources_access"
@@ -270,6 +274,8 @@ public final class WorkspaceGroupPermission {
         return visitor.visitAuditLogRead();
       case CONVERSATION_PRIVACY_MANAGE:
         return visitor.visitConversationPrivacyManage();
+      case USAGE_LIMITS_MANAGE:
+        return visitor.visitUsageLimitsManage();
       case ALL_RESOURCES_ACCESS:
         return visitor.visitAllResourcesAccess();
       case COPY_RESOURCES_CROSS_WORKSPACE:
@@ -364,6 +370,8 @@ public final class WorkspaceGroupPermission {
         return AUDIT_LOG_READ;
       case "conversation_privacy_manage":
         return CONVERSATION_PRIVACY_MANAGE;
+      case "usage_limits_manage":
+        return USAGE_LIMITS_MANAGE;
       case "all_resources_access":
         return ALL_RESOURCES_ACCESS;
       case "copy_resources_cross_workspace":
@@ -414,6 +422,7 @@ public final class WorkspaceGroupPermission {
     TERMS_OF_SERVICE_ACCEPT,
     AUDIT_LOG_READ,
     CONVERSATION_PRIVACY_MANAGE,
+    USAGE_LIMITS_MANAGE,
     ALL_RESOURCES_ACCESS,
     COPY_RESOURCES_CROSS_WORKSPACE,
     VOICE_DESIGN,
@@ -459,6 +468,7 @@ public final class WorkspaceGroupPermission {
     T visitTermsOfServiceAccept();
     T visitAuditLogRead();
     T visitConversationPrivacyManage();
+    T visitUsageLimitsManage();
     T visitAllResourcesAccess();
     T visitCopyResourcesCrossWorkspace();
     T visitVoiceDesign();

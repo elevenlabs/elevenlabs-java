@@ -20,6 +20,7 @@ class CommittedTranscriptTest {
     CommittedTranscript value = CommittedTranscript.builder()
       .text("test-value")
       .messageType(CommittedTranscriptMessageType.COMMITTED_TRANSCRIPT)
+      .channelIndex(1)
       .segmentIndex(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -34,6 +35,38 @@ class CommittedTranscriptTest {
   void roundTrips_omit_messageType() throws Exception {
     CommittedTranscript value = CommittedTranscript.builder()
       .text("test-value")
+      .channelIndex(1)
+      .segmentIndex(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    CommittedTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      CommittedTranscript.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_channelIndex() throws Exception {
+    CommittedTranscript value = CommittedTranscript.builder()
+      .text("test-value")
+      .messageType(CommittedTranscriptMessageType.COMMITTED_TRANSCRIPT)
+      .segmentIndex(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    CommittedTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      CommittedTranscript.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_channelIndex() throws Exception {
+    CommittedTranscript value = CommittedTranscript.builder()
+      .text("test-value")
+      .messageType(CommittedTranscriptMessageType.COMMITTED_TRANSCRIPT)
+      .channelIndex((Integer) null)
       .segmentIndex(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -49,6 +82,7 @@ class CommittedTranscriptTest {
     CommittedTranscript value = CommittedTranscript.builder()
       .text("test-value")
       .messageType(CommittedTranscriptMessageType.COMMITTED_TRANSCRIPT)
+      .channelIndex(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     CommittedTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -63,6 +97,7 @@ class CommittedTranscriptTest {
     CommittedTranscript value = CommittedTranscript.builder()
       .text("test-value")
       .messageType(CommittedTranscriptMessageType.COMMITTED_TRANSCRIPT)
+      .channelIndex(1)
       .segmentIndex((Integer) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

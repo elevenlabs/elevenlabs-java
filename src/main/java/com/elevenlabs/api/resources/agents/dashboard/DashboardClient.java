@@ -33,7 +33,7 @@ public class DashboardClient {
    * @param config The SDK configuration
    */
   public DashboardClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public DashboardClient(OkHttpClient httpClient, ApiConfig config) {

@@ -14,9 +14,9 @@ import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.dubbing.project.language.transcript.requests.BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost;
 import com.elevenlabs.api.resources.dubbing.project.language.transcript.requests.DubbingBulkTargetSegmentUpdateRequest;
 import com.elevenlabs.api.resources.dubbing.project.language.transcript.requests.GetTranscriptRequest;
-import com.elevenlabs.api.resources.dubbing.project.language.transcript.requests.RegenerateTranscriptRequest;
 import com.elevenlabs.api.types.DubbingBulkTargetSegmentUpdateResponse;
 import com.elevenlabs.api.types.DubbingRegenerateResponse;
 import com.elevenlabs.api.types.DubbingTargetSegmentUpdateRequest;
@@ -51,7 +51,7 @@ public class TranscriptClient {
    * @param config The SDK configuration
    */
   public TranscriptClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TranscriptClient(OkHttpClient httpClient, ApiConfig config) {
@@ -414,7 +414,12 @@ public class TranscriptClient {
    * @return response of {@code DubbingRegenerateResponse}
    */
   public DubbingRegenerateResponse regenerate(String projectId, String languageId) {
-    return this.regenerate(projectId, languageId, RegenerateTranscriptRequest.builder().build());
+    return this.regenerate(
+        projectId,
+        languageId,
+        BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+          .build()
+      );
   }
 
   /**
@@ -432,7 +437,8 @@ public class TranscriptClient {
     return this.regenerate(
         projectId,
         languageId,
-        RegenerateTranscriptRequest.builder().build(),
+        BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+          .build(),
         requestOptions
       );
   }
@@ -442,15 +448,20 @@ public class TranscriptClient {
    *
    * @param projectId String Identifier of the dubbing project.
    * @param languageId String Identifier of the language target.
-   * @param requestParameters {@link RegenerateTranscriptRequest} Request Parameters Object
+   * @param bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost {@link BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost} Request Body
    * @return response of {@code DubbingRegenerateResponse}
    */
   public DubbingRegenerateResponse regenerate(
     String projectId,
     String languageId,
-    RegenerateTranscriptRequest requestParameters
+    BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
   ) {
-    return this.regenerate(projectId, languageId, requestParameters, null);
+    return this.regenerate(
+        projectId,
+        languageId,
+        bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost,
+        null
+      );
   }
 
   /**
@@ -458,27 +469,32 @@ public class TranscriptClient {
    *
    * @param projectId String Identifier of the dubbing project.
    * @param languageId String Identifier of the language target.
-   * @param requestParameters {@link RegenerateTranscriptRequest} Request Parameters Object
+   * @param bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost {@link BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost} Request Body
    * @return response of {@code DubbingRegenerateResponse}
    */
   public DubbingRegenerateResponse regenerate(
     String projectId,
     String languageId,
-    RegenerateTranscriptRequest requestParameters,
+    BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost,
     RequestOptions requestOptions
   ) {
     return withRawResponse()
-      .regenerate(projectId, languageId, requestParameters, requestOptions)
+      .regenerate(
+        projectId,
+        languageId,
+        bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost,
+        requestOptions
+      )
       .getData();
   }
 
   private Request buildRegenerateRequest(
     String projectId,
     String languageId,
-    RegenerateTranscriptRequest requestParameters,
+    BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost,
     RequestConfig resolvedConfig
   ) {
-    return new RequestBuilder(
+    RequestBuilder builder = new RequestBuilder(
       HttpMethod.POST,
       resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
       "v1/dubbing/project/{project_id}/language/{language_id}/transcript/regenerate"
@@ -486,8 +502,16 @@ public class TranscriptClient {
       .setHeader("Accept", "application/json")
       .setPathParameter("project_id", projectId)
       .setPathParameter("language_id", languageId)
-      .applyRequestConfig(resolvedConfig)
-      .build();
+      .applyRequestConfig(resolvedConfig);
+    if (
+      bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost !=
+      null
+    ) {
+      builder.setJsonContent(
+        bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
+      );
+    }
+    return builder.build();
   }
 
   /**
@@ -768,7 +792,12 @@ public class TranscriptClient {
       String projectId,
       String languageId
     ) {
-      return this.regenerate(projectId, languageId, RegenerateTranscriptRequest.builder().build());
+      return this.regenerate(
+          projectId,
+          languageId,
+          BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+            .build()
+        );
     }
 
     /**
@@ -786,7 +815,8 @@ public class TranscriptClient {
       return this.regenerate(
           projectId,
           languageId,
-          RegenerateTranscriptRequest.builder().build(),
+          BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+            .build(),
           requestOptions
         );
     }
@@ -796,15 +826,20 @@ public class TranscriptClient {
      *
      * @param projectId String Identifier of the dubbing project.
      * @param languageId String Identifier of the language target.
-     * @param requestParameters {@link RegenerateTranscriptRequest} Request Parameters Object
+     * @param bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost {@link BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost} Request Body
      * @return response of {@code ElevenlabsApiHttpResponse<DubbingRegenerateResponse>}
      */
     public ElevenlabsApiHttpResponse<DubbingRegenerateResponse> regenerate(
       String projectId,
       String languageId,
-      RegenerateTranscriptRequest requestParameters
+      BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
     ) {
-      return this.regenerate(projectId, languageId, requestParameters, null);
+      return this.regenerate(
+          projectId,
+          languageId,
+          bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost,
+          null
+        );
     }
 
     /**
@@ -812,13 +847,13 @@ public class TranscriptClient {
      *
      * @param projectId String Identifier of the dubbing project.
      * @param languageId String Identifier of the language target.
-     * @param requestParameters {@link RegenerateTranscriptRequest} Request Parameters Object
+     * @param bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost {@link BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost} Request Body
      * @return response of {@code ElevenlabsApiHttpResponse<DubbingRegenerateResponse>}
      */
     public ElevenlabsApiHttpResponse<DubbingRegenerateResponse> regenerate(
       String projectId,
       String languageId,
-      RegenerateTranscriptRequest requestParameters,
+      BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost,
       RequestOptions requestOptions
     ) {
       RequestConfig resolvedConfig = getResolvedConfig(
@@ -831,7 +866,7 @@ public class TranscriptClient {
       Request request = buildRegenerateRequest(
         projectId,
         languageId,
-        requestParameters,
+        bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost,
         resolvedConfig
       );
       Response response = execute(request, resolvedConfig);

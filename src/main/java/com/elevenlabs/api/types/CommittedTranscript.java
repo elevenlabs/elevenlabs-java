@@ -26,12 +26,14 @@ import org.jetbrains.annotations.NotNull;
 public final class CommittedTranscript {
 
   private final Optional<CommittedTranscriptMessageType> messageType;
+  private final Optional<Integer> channelIndex;
   private final String text;
   private final Optional<Integer> segmentIndex;
   private final Map<String, Object> additionalProperties;
 
   private CommittedTranscript(Builder builder) {
     this.messageType = builder.messageType;
+    this.channelIndex = builder.channelIndex;
     this.text = builder.text;
     this.segmentIndex = builder.segmentIndex;
     this.additionalProperties = builder.additionalProperties;
@@ -40,6 +42,20 @@ public final class CommittedTranscript {
   @JsonProperty("message_type")
   public Optional<CommittedTranscriptMessageType> getMessageType() {
     return messageType;
+  }
+
+  /**
+   * @return Zero-based audio channel index, present on multichannel sessions.
+   */
+  @JsonIgnore
+  public Optional<Integer> getChannelIndex() {
+    return channelIndex == null ? Optional.empty() : channelIndex;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("channel_index")
+  private Optional<Integer> _getChannelIndex() {
+    return channelIndex;
   }
 
   @JsonProperty("text")
@@ -73,6 +89,7 @@ public final class CommittedTranscript {
     CommittedTranscript that = (CommittedTranscript) other;
     return (
       Objects.equals(messageType, that.messageType) &&
+      Objects.equals(channelIndex, that.channelIndex) &&
       Objects.equals(text, that.text) &&
       Objects.equals(segmentIndex, that.segmentIndex)
     );
@@ -80,7 +97,7 @@ public final class CommittedTranscript {
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.messageType, this.text, this.segmentIndex);
+    return Objects.hash(this.messageType, this.channelIndex, this.text, this.segmentIndex);
   }
 
   @java.lang.Override
@@ -109,6 +126,12 @@ public final class CommittedTranscript {
 
     _FinalStage messageType(CommittedTranscriptMessageType messageType);
 
+    _FinalStage channelIndex(Optional<Integer> channelIndex);
+
+    _FinalStage channelIndex(Integer channelIndex);
+
+    _FinalStage channelIndex(Nullable<Integer> channelIndex);
+
     _FinalStage segmentIndex(Optional<Integer> segmentIndex);
 
     _FinalStage segmentIndex(Integer segmentIndex);
@@ -120,6 +143,7 @@ public final class CommittedTranscript {
   public static final class Builder implements TextStage, _FinalStage {
 
     private Optional<CommittedTranscriptMessageType> messageType = Optional.empty();
+    private Optional<Integer> channelIndex = Optional.empty();
     private String text;
     private Optional<Integer> segmentIndex = Optional.empty();
 
@@ -130,6 +154,7 @@ public final class CommittedTranscript {
 
     public Builder from(CommittedTranscript other) {
       messageType(other.getMessageType());
+      channelIndex(other.getChannelIndex());
       text(other.getText());
       segmentIndex(other.getSegmentIndex());
       return this;
@@ -152,6 +177,31 @@ public final class CommittedTranscript {
     @java.lang.Override
     public _FinalStage messageType(CommittedTranscriptMessageType messageType) {
       this.messageType = Optional.ofNullable(messageType);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "channel_index", nulls = Nulls.SKIP)
+    public _FinalStage channelIndex(Optional<Integer> channelIndex) {
+      this.channelIndex = channelIndex;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Integer channelIndex) {
+      this.channelIndex = Optional.ofNullable(channelIndex);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Nullable<Integer> channelIndex) {
+      if (channelIndex.isNull()) {
+        this.channelIndex = null;
+      } else if (channelIndex.isEmpty()) {
+        this.channelIndex = Optional.empty();
+      } else {
+        this.channelIndex = Optional.of(channelIndex.get());
+      }
       return this;
     }
 

@@ -49,7 +49,7 @@ public class VideoClient {
    * @param config The SDK configuration
    */
   public VideoClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public VideoClient(OkHttpClient httpClient, ApiConfig config) {

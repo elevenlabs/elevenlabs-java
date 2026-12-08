@@ -31,16 +31,27 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class WorkflowStartProcedureNodeModelOutput {
 
+  private final String label;
   private final PositionOutput position;
   private final List<String> edgeOrder;
   private final String procedureId;
   private final Map<String, Object> additionalProperties;
 
   private WorkflowStartProcedureNodeModelOutput(Builder builder) {
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
     this.procedureId = builder.procedureId;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonInclude(JsonInclude.Include.ALWAYS)
+  @JsonProperty("label")
+  public String getLabel() {
+    return label;
   }
 
   @JsonProperty("position")
@@ -80,6 +91,7 @@ public final class WorkflowStartProcedureNodeModelOutput {
     if (!(other instanceof WorkflowStartProcedureNodeModelOutput)) return false;
     WorkflowStartProcedureNodeModelOutput that = (WorkflowStartProcedureNodeModelOutput) other;
     return (
+      Objects.equals(label, that.label) &&
       Objects.equals(position, that.position) &&
       Objects.equals(edgeOrder, that.edgeOrder) &&
       Objects.equals(procedureId, that.procedureId)
@@ -88,7 +100,7 @@ public final class WorkflowStartProcedureNodeModelOutput {
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.position, this.edgeOrder, this.procedureId);
+    return Objects.hash(this.label, this.position, this.edgeOrder, this.procedureId);
   }
 
   @java.lang.Override
@@ -120,6 +132,8 @@ public final class WorkflowStartProcedureNodeModelOutput {
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+    _FinalStage label(String label);
+
     _FinalStage edgeOrder(List<String> edgeOrder);
 
     _FinalStage addEdgeOrder(String edgeOrder);
@@ -130,6 +144,7 @@ public final class WorkflowStartProcedureNodeModelOutput {
   @JsonIgnoreProperties(value = { "type" }, ignoreUnknown = true)
   public static final class Builder implements PositionStage, ProcedureIdStage, _FinalStage {
 
+    private String label;
     private PositionOutput position;
     private List<String> edgeOrder = new ArrayList<>();
     private String procedureId;
@@ -140,6 +155,7 @@ public final class WorkflowStartProcedureNodeModelOutput {
     private Builder() {}
 
     public Builder from(WorkflowStartProcedureNodeModelOutput other) {
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
       procedureId(other.getProcedureId());
@@ -157,6 +173,13 @@ public final class WorkflowStartProcedureNodeModelOutput {
     @JsonSetter("procedure_id")
     public _FinalStage procedureId(@NotNull String procedureId) {
       this.procedureId = Objects.requireNonNull(procedureId, "procedureId must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("label")
+    public _FinalStage label(String label) {
+      this.label = label;
       return this;
     }
 

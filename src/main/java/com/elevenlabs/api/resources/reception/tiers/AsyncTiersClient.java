@@ -42,7 +42,7 @@ public class AsyncTiersClient {
    * @param config The SDK configuration
    */
   public AsyncTiersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTiersClient(OkHttpClient httpClient, ApiConfig config) {

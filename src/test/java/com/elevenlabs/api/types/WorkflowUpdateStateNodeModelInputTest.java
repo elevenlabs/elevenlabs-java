@@ -43,6 +43,33 @@ class WorkflowUpdateStateNodeModelInputTest {
   }
 
   @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowUpdateStateNodeModelInput value = WorkflowUpdateStateNodeModelInput.builder()
+      .label((String) null)
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .updates(
+        java.util.List.of(
+          WorkflowStateUpdateInput.builder()
+            .variableName("test-value")
+            .expression(
+              AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+            )
+            .type(WorkflowStateUpdateInputType.DYNAMIC_VARIABLE)
+            .required(true)
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowUpdateStateNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowUpdateStateNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
   void roundTrips_omit_position() throws Exception {
     WorkflowUpdateStateNodeModelInput value = WorkflowUpdateStateNodeModelInput.builder()
       .label("test-value")

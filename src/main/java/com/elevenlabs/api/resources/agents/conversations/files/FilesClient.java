@@ -51,7 +51,7 @@ public class FilesClient {
    * @param config The SDK configuration
    */
   public FilesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public FilesClient(OkHttpClient httpClient, ApiConfig config) {

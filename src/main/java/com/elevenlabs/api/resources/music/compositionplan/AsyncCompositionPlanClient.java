@@ -43,7 +43,7 @@ public class AsyncCompositionPlanClient {
    * @param config The SDK configuration
    */
   public AsyncCompositionPlanClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncCompositionPlanClient(OkHttpClient httpClient, ApiConfig config) {

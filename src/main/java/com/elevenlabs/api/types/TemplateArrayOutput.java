@@ -23,8 +23,9 @@ import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * An <code>array</code> output, delivered as <code>content</code> once completed: one output per
- * element, each an output in its own right with its own <code>status</code>. A list can
+ * An <code>array</code> output, delivered as <code>content</code> once the list exists: one output
+ * per element, each an output in its own right with its own <code>status</code>, and
+ * the array's <code>status</code> the roll-up of theirs. A list can
  * be arbitrarily long, so <code>content</code> is its first page; when <code>has_more</code> is
  * true, <code>next_cursor</code> leads to the rest.
  */
@@ -100,7 +101,7 @@ public final class TemplateArrayOutput {
   }
 
   /**
-   * @return The first elements of the list, in order, each following the shape of the schema's <code>items</code>. Present only when <code>status</code> is <code>completed</code>. When <code>has_more</code> is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.
+   * @return The first elements of the list, in order, each following the shape of the schema's <code>items</code>. Present once the list exists, possibly before <code>status</code> is <code>completed</code>; its length and element ids never change after. When <code>has_more</code> is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.
    */
   @JsonIgnore
   public Optional<List<TemplateOutput>> getContent() {
@@ -114,7 +115,7 @@ public final class TemplateArrayOutput {
   }
 
   /**
-   * @return Pass as <code>cursor</code> to a later endpoint to fetch the elements after <code>content</code>. <code>null</code> when <code>content</code> holds the whole list, or before the output completes. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.
+   * @return Pass as <code>cursor</code> to a later endpoint to fetch the elements after <code>content</code>. <code>null</code> when <code>content</code> holds the whole list, or before the list exists. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.
    */
   @JsonIgnore
   public Optional<String> getNextCursor() {

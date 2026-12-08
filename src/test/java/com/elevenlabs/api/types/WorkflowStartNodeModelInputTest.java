@@ -18,6 +18,36 @@ class WorkflowStartNodeModelInputTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     WorkflowStartNodeModelInput value = WorkflowStartNodeModelInput.builder()
+      .label("test-value")
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowStartNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowStartNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_label() throws Exception {
+    WorkflowStartNodeModelInput value = WorkflowStartNodeModelInput.builder()
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowStartNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowStartNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowStartNodeModelInput value = WorkflowStartNodeModelInput.builder()
+      .label((String) null)
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .build();
@@ -32,6 +62,7 @@ class WorkflowStartNodeModelInputTest {
   @Test
   void roundTrips_omit_position() throws Exception {
     WorkflowStartNodeModelInput value = WorkflowStartNodeModelInput.builder()
+      .label("test-value")
       .edgeOrder(java.util.List.of("test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -45,6 +76,7 @@ class WorkflowStartNodeModelInputTest {
   @Test
   void roundTrips_omit_edgeOrder() throws Exception {
     WorkflowStartNodeModelInput value = WorkflowStartNodeModelInput.builder()
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

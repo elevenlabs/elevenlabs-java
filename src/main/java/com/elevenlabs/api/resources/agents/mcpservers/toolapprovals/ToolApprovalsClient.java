@@ -44,7 +44,7 @@ public class ToolApprovalsClient {
    * @param config The SDK configuration
    */
   public ToolApprovalsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ToolApprovalsClient(OkHttpClient httpClient, ApiConfig config) {

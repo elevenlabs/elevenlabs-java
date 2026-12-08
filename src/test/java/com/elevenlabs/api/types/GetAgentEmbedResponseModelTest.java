@@ -62,6 +62,7 @@ class GetAgentEmbedResponseModelTest {
           .defaultExpanded(true)
           .alwaysExpanded(true)
           .dismissible(true)
+          .startCollapsed(WidgetStartCollapsed.NEVER)
           .showAgentStatus(true)
           .showConversationId(true)
           .stripAudioTags(true)

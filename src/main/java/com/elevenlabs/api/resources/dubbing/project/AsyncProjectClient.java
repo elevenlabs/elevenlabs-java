@@ -60,7 +60,7 @@ public class AsyncProjectClient {
    * @param config The SDK configuration
    */
   public AsyncProjectClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncProjectClient(OkHttpClient httpClient, ApiConfig config) {

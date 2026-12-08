@@ -54,7 +54,7 @@ public class AsyncTicketsClient {
    * @param config The SDK configuration
    */
   public AsyncTicketsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTicketsClient(OkHttpClient httpClient, ApiConfig config) {

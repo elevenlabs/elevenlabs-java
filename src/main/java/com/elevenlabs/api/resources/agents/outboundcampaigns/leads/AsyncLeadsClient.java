@@ -51,7 +51,7 @@ public class AsyncLeadsClient {
    * @param config The SDK configuration
    */
   public AsyncLeadsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncLeadsClient(OkHttpClient httpClient, ApiConfig config) {

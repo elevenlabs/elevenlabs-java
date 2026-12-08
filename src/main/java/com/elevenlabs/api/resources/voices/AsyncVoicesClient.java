@@ -81,7 +81,7 @@ public class AsyncVoicesClient {
    * @param config The SDK configuration
    */
   public AsyncVoicesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncVoicesClient(OkHttpClient httpClient, ApiConfig config) {

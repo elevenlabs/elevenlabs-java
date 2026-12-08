@@ -42,7 +42,7 @@ public class TiersClient {
    * @param config The SDK configuration
    */
   public TiersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TiersClient(OkHttpClient httpClient, ApiConfig config) {

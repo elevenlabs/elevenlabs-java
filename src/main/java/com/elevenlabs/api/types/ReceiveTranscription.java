@@ -59,32 +59,36 @@ public final class ReceiveTranscription {
     } else if (this.type == 10) {
       return visitor.visit((ScribeWarning) this.value);
     } else if (this.type == 11) {
-      return visitor.visit((ScribeError) this.value);
+      return visitor.visit((KeytermsUpdated) this.value);
     } else if (this.type == 12) {
-      return visitor.visit((ScribeAuthError) this.value);
+      return visitor.visit((KeytermsUpdateRejected) this.value);
     } else if (this.type == 13) {
-      return visitor.visit((ScribeQuotaExceededError) this.value);
+      return visitor.visit((ScribeError) this.value);
     } else if (this.type == 14) {
-      return visitor.visit((ScribeThrottledError) this.value);
+      return visitor.visit((ScribeAuthError) this.value);
     } else if (this.type == 15) {
-      return visitor.visit((ScribeUnacceptedTermsError) this.value);
+      return visitor.visit((ScribeQuotaExceededError) this.value);
     } else if (this.type == 16) {
-      return visitor.visit((ScribeRateLimitedError) this.value);
+      return visitor.visit((ScribeThrottledError) this.value);
     } else if (this.type == 17) {
-      return visitor.visit((ScribeQueueOverflowError) this.value);
+      return visitor.visit((ScribeUnacceptedTermsError) this.value);
     } else if (this.type == 18) {
-      return visitor.visit((ScribeResourceExhaustedError) this.value);
+      return visitor.visit((ScribeRateLimitedError) this.value);
     } else if (this.type == 19) {
-      return visitor.visit((ScribeSessionTimeLimitExceededError) this.value);
+      return visitor.visit((ScribeQueueOverflowError) this.value);
     } else if (this.type == 20) {
-      return visitor.visit((ScribeInputError) this.value);
+      return visitor.visit((ScribeResourceExhaustedError) this.value);
     } else if (this.type == 21) {
-      return visitor.visit((ScribeInvalidRequestError) this.value);
+      return visitor.visit((ScribeSessionTimeLimitExceededError) this.value);
     } else if (this.type == 22) {
-      return visitor.visit((ScribeChunkSizeExceededError) this.value);
+      return visitor.visit((ScribeInputError) this.value);
     } else if (this.type == 23) {
-      return visitor.visit((ScribeInsufficientAudioActivityError) this.value);
+      return visitor.visit((ScribeInvalidRequestError) this.value);
     } else if (this.type == 24) {
+      return visitor.visit((ScribeChunkSizeExceededError) this.value);
+    } else if (this.type == 25) {
+      return visitor.visit((ScribeInsufficientAudioActivityError) this.value);
+    } else if (this.type == 26) {
       return visitor.visit((ScribeTranscriberError) this.value);
     }
     throw new IllegalStateException("Failed to visit value. This should never happen.");
@@ -157,60 +161,68 @@ public final class ReceiveTranscription {
     return new ReceiveTranscription(value, 10);
   }
 
-  public static ReceiveTranscription of(ScribeError value) {
+  public static ReceiveTranscription of(KeytermsUpdated value) {
     return new ReceiveTranscription(value, 11);
   }
 
-  public static ReceiveTranscription of(ScribeAuthError value) {
+  public static ReceiveTranscription of(KeytermsUpdateRejected value) {
     return new ReceiveTranscription(value, 12);
   }
 
-  public static ReceiveTranscription of(ScribeQuotaExceededError value) {
+  public static ReceiveTranscription of(ScribeError value) {
     return new ReceiveTranscription(value, 13);
   }
 
-  public static ReceiveTranscription of(ScribeThrottledError value) {
+  public static ReceiveTranscription of(ScribeAuthError value) {
     return new ReceiveTranscription(value, 14);
   }
 
-  public static ReceiveTranscription of(ScribeUnacceptedTermsError value) {
+  public static ReceiveTranscription of(ScribeQuotaExceededError value) {
     return new ReceiveTranscription(value, 15);
   }
 
-  public static ReceiveTranscription of(ScribeRateLimitedError value) {
+  public static ReceiveTranscription of(ScribeThrottledError value) {
     return new ReceiveTranscription(value, 16);
   }
 
-  public static ReceiveTranscription of(ScribeQueueOverflowError value) {
+  public static ReceiveTranscription of(ScribeUnacceptedTermsError value) {
     return new ReceiveTranscription(value, 17);
   }
 
-  public static ReceiveTranscription of(ScribeResourceExhaustedError value) {
+  public static ReceiveTranscription of(ScribeRateLimitedError value) {
     return new ReceiveTranscription(value, 18);
   }
 
-  public static ReceiveTranscription of(ScribeSessionTimeLimitExceededError value) {
+  public static ReceiveTranscription of(ScribeQueueOverflowError value) {
     return new ReceiveTranscription(value, 19);
   }
 
-  public static ReceiveTranscription of(ScribeInputError value) {
+  public static ReceiveTranscription of(ScribeResourceExhaustedError value) {
     return new ReceiveTranscription(value, 20);
   }
 
-  public static ReceiveTranscription of(ScribeInvalidRequestError value) {
+  public static ReceiveTranscription of(ScribeSessionTimeLimitExceededError value) {
     return new ReceiveTranscription(value, 21);
   }
 
-  public static ReceiveTranscription of(ScribeChunkSizeExceededError value) {
+  public static ReceiveTranscription of(ScribeInputError value) {
     return new ReceiveTranscription(value, 22);
   }
 
-  public static ReceiveTranscription of(ScribeInsufficientAudioActivityError value) {
+  public static ReceiveTranscription of(ScribeInvalidRequestError value) {
     return new ReceiveTranscription(value, 23);
   }
 
-  public static ReceiveTranscription of(ScribeTranscriberError value) {
+  public static ReceiveTranscription of(ScribeChunkSizeExceededError value) {
     return new ReceiveTranscription(value, 24);
+  }
+
+  public static ReceiveTranscription of(ScribeInsufficientAudioActivityError value) {
+    return new ReceiveTranscription(value, 25);
+  }
+
+  public static ReceiveTranscription of(ScribeTranscriberError value) {
+    return new ReceiveTranscription(value, 26);
   }
 
   public boolean isSessionStarted() {
@@ -315,8 +327,28 @@ public final class ReceiveTranscription {
     return isScribeWarning() ? Optional.ofNullable((ScribeWarning) this.value) : Optional.empty();
   }
 
-  public boolean isScribeError() {
+  public boolean isKeytermsUpdated() {
     return this.type == 11;
+  }
+
+  public Optional<KeytermsUpdated> getKeytermsUpdated() {
+    return isKeytermsUpdated()
+      ? Optional.ofNullable((KeytermsUpdated) this.value)
+      : Optional.empty();
+  }
+
+  public boolean isKeytermsUpdateRejected() {
+    return this.type == 12;
+  }
+
+  public Optional<KeytermsUpdateRejected> getKeytermsUpdateRejected() {
+    return isKeytermsUpdateRejected()
+      ? Optional.ofNullable((KeytermsUpdateRejected) this.value)
+      : Optional.empty();
+  }
+
+  public boolean isScribeError() {
+    return this.type == 13;
   }
 
   public Optional<ScribeError> getScribeError() {
@@ -324,7 +356,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeAuthError() {
-    return this.type == 12;
+    return this.type == 14;
   }
 
   public Optional<ScribeAuthError> getScribeAuthError() {
@@ -334,7 +366,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeQuotaExceededError() {
-    return this.type == 13;
+    return this.type == 15;
   }
 
   public Optional<ScribeQuotaExceededError> getScribeQuotaExceededError() {
@@ -344,7 +376,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeThrottledError() {
-    return this.type == 14;
+    return this.type == 16;
   }
 
   public Optional<ScribeThrottledError> getScribeThrottledError() {
@@ -354,7 +386,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeUnacceptedTermsError() {
-    return this.type == 15;
+    return this.type == 17;
   }
 
   public Optional<ScribeUnacceptedTermsError> getScribeUnacceptedTermsError() {
@@ -364,7 +396,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeRateLimitedError() {
-    return this.type == 16;
+    return this.type == 18;
   }
 
   public Optional<ScribeRateLimitedError> getScribeRateLimitedError() {
@@ -374,7 +406,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeQueueOverflowError() {
-    return this.type == 17;
+    return this.type == 19;
   }
 
   public Optional<ScribeQueueOverflowError> getScribeQueueOverflowError() {
@@ -384,7 +416,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeResourceExhaustedError() {
-    return this.type == 18;
+    return this.type == 20;
   }
 
   public Optional<ScribeResourceExhaustedError> getScribeResourceExhaustedError() {
@@ -394,7 +426,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeSessionTimeLimitExceededError() {
-    return this.type == 19;
+    return this.type == 21;
   }
 
   public Optional<ScribeSessionTimeLimitExceededError> getScribeSessionTimeLimitExceededError() {
@@ -404,7 +436,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeInputError() {
-    return this.type == 20;
+    return this.type == 22;
   }
 
   public Optional<ScribeInputError> getScribeInputError() {
@@ -414,7 +446,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeInvalidRequestError() {
-    return this.type == 21;
+    return this.type == 23;
   }
 
   public Optional<ScribeInvalidRequestError> getScribeInvalidRequestError() {
@@ -424,7 +456,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeChunkSizeExceededError() {
-    return this.type == 22;
+    return this.type == 24;
   }
 
   public Optional<ScribeChunkSizeExceededError> getScribeChunkSizeExceededError() {
@@ -434,7 +466,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeInsufficientAudioActivityError() {
-    return this.type == 23;
+    return this.type == 25;
   }
 
   public Optional<ScribeInsufficientAudioActivityError> getScribeInsufficientAudioActivityError() {
@@ -444,7 +476,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeTranscriberError() {
-    return this.type == 24;
+    return this.type == 26;
   }
 
   public Optional<ScribeTranscriberError> getScribeTranscriberError() {
@@ -475,6 +507,10 @@ public final class ReceiveTranscription {
     T visit(EditedTranscript value);
 
     T visit(ScribeWarning value);
+
+    T visit(KeytermsUpdated value);
+
+    T visit(KeytermsUpdateRejected value);
 
     T visit(ScribeError value);
 
@@ -798,6 +834,31 @@ public final class ReceiveTranscription {
         lastFailure = e;
       }
     }
+    if (
+      value instanceof Map<?, ?> &&
+      ((Map<?, ?>) value).containsKey("keyterm_count") &&
+      (!((Map<?, ?>) value).containsKey("message_type") ||
+        "keyterms_updated".equals(((Map<?, ?>) value).get("message_type")))
+    ) {
+      try {
+        return of(ModelConverter.convertValue(value, KeytermsUpdated.class));
+      } catch (RuntimeException e) {
+        lastFailure = e;
+      }
+    }
+    if (
+      value instanceof Map<?, ?> &&
+      ((Map<?, ?>) value).containsKey("reason") &&
+      ((Map<?, ?>) value).containsKey("detail") &&
+      (!((Map<?, ?>) value).containsKey("message_type") ||
+        "keyterms_update_rejected".equals(((Map<?, ?>) value).get("message_type")))
+    ) {
+      try {
+        return of(ModelConverter.convertValue(value, KeytermsUpdateRejected.class));
+      } catch (RuntimeException e) {
+        lastFailure = e;
+      }
+    }
 
     // Retried without their key guards, for a payload that omits a required property or
     // carries none of any member's keys.
@@ -912,6 +973,28 @@ public final class ReceiveTranscription {
     ) {
       try {
         return of(ModelConverter.convertValue(value, ScribeWarning.class));
+      } catch (RuntimeException e) {
+        lastFailure = e;
+      }
+    }
+    if (
+      value instanceof Map<?, ?> &&
+      (!((Map<?, ?>) value).containsKey("message_type") ||
+        "keyterms_updated".equals(((Map<?, ?>) value).get("message_type")))
+    ) {
+      try {
+        return of(ModelConverter.convertValue(value, KeytermsUpdated.class));
+      } catch (RuntimeException e) {
+        lastFailure = e;
+      }
+    }
+    if (
+      value instanceof Map<?, ?> &&
+      (!((Map<?, ?>) value).containsKey("message_type") ||
+        "keyterms_update_rejected".equals(((Map<?, ?>) value).get("message_type")))
+    ) {
+      try {
+        return of(ModelConverter.convertValue(value, KeytermsUpdateRejected.class));
       } catch (RuntimeException e) {
         lastFailure = e;
       }

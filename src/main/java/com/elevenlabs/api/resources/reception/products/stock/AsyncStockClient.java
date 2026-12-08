@@ -44,7 +44,7 @@ public class AsyncStockClient {
    * @param config The SDK configuration
    */
   public AsyncStockClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncStockClient(OkHttpClient httpClient, ApiConfig config) {

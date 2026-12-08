@@ -10,7 +10,9 @@ import com.elevenlabs.api.core.Environment;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.resources.reception.assets.AsyncAssetsClient;
 import com.elevenlabs.api.resources.reception.billing.AsyncBillingClient;
+import com.elevenlabs.api.resources.reception.bulkoperations.AsyncBulkOperationsClient;
 import com.elevenlabs.api.resources.reception.businessprofile.AsyncBusinessProfileClient;
+import com.elevenlabs.api.resources.reception.emailbranding.AsyncEmailBrandingClient;
 import com.elevenlabs.api.resources.reception.holidays.AsyncHolidaysClient;
 import com.elevenlabs.api.resources.reception.knowledgesources.AsyncKnowledgeSourcesClient;
 import com.elevenlabs.api.resources.reception.locations.AsyncLocationsClient;
@@ -23,6 +25,7 @@ import com.elevenlabs.api.resources.reception.staff.AsyncStaffClient;
 import com.elevenlabs.api.resources.reception.subscriptions.AsyncSubscriptionsClient;
 import com.elevenlabs.api.resources.reception.team.AsyncTeamClient;
 import com.elevenlabs.api.resources.reception.tiers.AsyncTiersClient;
+import com.elevenlabs.api.resources.reception.welcomeemail.AsyncWelcomeEmailClient;
 import com.elevenlabs.api.resources.reception.workspaces.AsyncWorkspacesClient;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -54,7 +57,10 @@ public class AsyncReceptionClient {
   private final AsyncWorkspacesClient workspacesClient;
   private final AsyncSubscriptionsClient subscriptionsClient;
   private final AsyncTiersClient tiersClient;
+  private final AsyncEmailBrandingClient emailBrandingClient;
+  private final AsyncWelcomeEmailClient welcomeEmailClient;
   private final AsyncBillingClient billingClient;
+  private final AsyncBulkOperationsClient bulkOperationsClient;
 
   /**
    * Constructs a new instance of AsyncReceptionClient.
@@ -63,7 +69,7 @@ public class AsyncReceptionClient {
    * @param config The SDK configuration
    */
   public AsyncReceptionClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncReceptionClient(OkHttpClient httpClient, ApiConfig config) {
@@ -101,7 +107,10 @@ public class AsyncReceptionClient {
     this.workspacesClient = new AsyncWorkspacesClient(httpClient, config, clientOptions);
     this.subscriptionsClient = new AsyncSubscriptionsClient(httpClient, config, clientOptions);
     this.tiersClient = new AsyncTiersClient(httpClient, config, clientOptions);
+    this.emailBrandingClient = new AsyncEmailBrandingClient(httpClient, config, clientOptions);
+    this.welcomeEmailClient = new AsyncWelcomeEmailClient(httpClient, config, clientOptions);
     this.billingClient = new AsyncBillingClient(httpClient, config, clientOptions);
+    this.bulkOperationsClient = new AsyncBulkOperationsClient(httpClient, config, clientOptions);
   }
 
   /** Returns the nested AsyncReceptionistsClient. */
@@ -179,8 +188,23 @@ public class AsyncReceptionClient {
     return this.tiersClient;
   }
 
+  /** Returns the nested AsyncEmailBrandingClient. */
+  public AsyncEmailBrandingClient emailBranding() {
+    return this.emailBrandingClient;
+  }
+
+  /** Returns the nested AsyncWelcomeEmailClient. */
+  public AsyncWelcomeEmailClient welcomeEmail() {
+    return this.welcomeEmailClient;
+  }
+
   /** Returns the nested AsyncBillingClient. */
   public AsyncBillingClient billing() {
     return this.billingClient;
+  }
+
+  /** Returns the nested AsyncBulkOperationsClient. */
+  public AsyncBulkOperationsClient bulkOperations() {
+    return this.bulkOperationsClient;
   }
 }

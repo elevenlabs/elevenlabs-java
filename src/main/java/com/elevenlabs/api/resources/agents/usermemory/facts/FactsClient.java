@@ -40,7 +40,7 @@ public class FactsClient {
    * @param config The SDK configuration
    */
   public FactsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public FactsClient(OkHttpClient httpClient, ApiConfig config) {

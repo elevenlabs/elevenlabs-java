@@ -48,7 +48,7 @@ public class AsyncIvcClient {
    * @param config The SDK configuration
    */
   public AsyncIvcClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncIvcClient(OkHttpClient httpClient, ApiConfig config) {

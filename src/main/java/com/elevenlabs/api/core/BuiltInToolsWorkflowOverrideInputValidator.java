@@ -45,6 +45,11 @@ public class BuiltInToolsWorkflowOverrideInputValidator
           .validate(builtInToolsWorkflowOverrideInput.getTransferToAgent().orElse(null))
       )
       .add(
+        new SystemToolConfigInputValidator("updateState")
+          .optional()
+          .validate(builtInToolsWorkflowOverrideInput.getUpdateState().orElse(null))
+      )
+      .add(
         new SystemToolConfigInputValidator("endCall")
           .optional()
           .validate(builtInToolsWorkflowOverrideInput.getEndCall().orElse(null))

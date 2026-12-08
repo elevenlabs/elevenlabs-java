@@ -3,7 +3,7 @@
  */
 package com.elevenlabs.api.types;
 
-import com.elevenlabs.api.core.OneOf11;
+import com.elevenlabs.api.core.OneOf13;
 import com.elevenlabs.api.core.OneOfJsonDeserializer;
 import com.elevenlabs.api.core.OneOfJsonSerializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -13,12 +13,14 @@ import java.util.Optional;
 @JsonSerialize(using = OneOfJsonSerializer.class)
 @JsonDeserialize(using = OneOfJsonDeserializer.class)
 public class ImageGenerationRequest
-  extends OneOf11<
+  extends OneOf13<
     GptImage1Request,
     GptImage15Request,
     GptImage2Request,
     GptImage25SunburstRequest,
     GptImage25FlareRequest,
+    GptImage26SunburstRequest,
+    GptImage26FlareRequest,
     Gemini25FlashImageRequest,
     Gemini3ProImageRequest,
     Gemini31FlashImageRequest,
@@ -34,17 +36,17 @@ public class ImageGenerationRequest
     }
     switch (value.asText()) {
       case "bytedance-seedream-5-lite":
-        return 9;
+        return 11;
       case "bytedance-seedream-5-pro":
-        return 10;
+        return 12;
       case "gemini-2.5-flash-image":
-        return 5;
-      case "gemini-3-pro-image":
-        return 6;
-      case "gemini-3.1-flash-image":
         return 7;
-      case "gemini-3.1-flash-lite-image":
+      case "gemini-3-pro-image":
         return 8;
+      case "gemini-3.1-flash-image":
+        return 9;
+      case "gemini-3.1-flash-lite-image":
+        return 10;
       case "gpt-image-1":
         return 0;
       case "gpt-image-1.5":
@@ -55,6 +57,10 @@ public class ImageGenerationRequest
         return 4;
       case "gpt-image-2.5-sunburst":
         return 3;
+      case "gpt-image-2.6-flare":
+        return 6;
+      case "gpt-image-2.6-sunburst":
+        return 5;
       default:
         return -1;
     }
@@ -69,7 +75,7 @@ public class ImageGenerationRequest
 
   private ImageGenerationRequest(int index, Object value) {
     super(index, value);
-    this.unknown = index < 0 || index >= 11;
+    this.unknown = index < 0 || index >= 13;
     this.unknownValue = unknown ? value : null;
   }
 
@@ -88,6 +94,8 @@ public class ImageGenerationRequest
       gptImage2 -> visitor.visitGptImage2(gptImage2),
       gptImage2_5Sunburst -> visitor.visitGptImage2_5Sunburst(gptImage2_5Sunburst),
       gptImage2_5Flare -> visitor.visitGptImage2_5Flare(gptImage2_5Flare),
+      gptImage2_6Sunburst -> visitor.visitGptImage2_6Sunburst(gptImage2_6Sunburst),
+      gptImage2_6Flare -> visitor.visitGptImage2_6Flare(gptImage2_6Flare),
       gemini2_5FlashImage -> visitor.visitGemini2_5FlashImage(gemini2_5FlashImage),
       gemini3ProImage -> visitor.visitGemini3ProImage(gemini3ProImage),
       gemini3_1FlashImage -> visitor.visitGemini3_1FlashImage(gemini3_1FlashImage),
@@ -157,78 +165,102 @@ public class ImageGenerationRequest
     return Optional.ofNullable(getValue4());
   }
 
-  public static ImageGenerationRequest gemini2_5FlashImage(Gemini25FlashImageRequest value) {
+  public static ImageGenerationRequest gptImage2_6Sunburst(GptImage26SunburstRequest value) {
     return new ImageGenerationRequest(5, value);
   }
 
-  public boolean isGemini2_5FlashImage() {
+  public boolean isGptImage2_6Sunburst() {
     return getValue5() != null;
   }
 
-  public Optional<Gemini25FlashImageRequest> getGemini2_5FlashImage() {
+  public Optional<GptImage26SunburstRequest> getGptImage2_6Sunburst() {
     return Optional.ofNullable(getValue5());
   }
 
-  public static ImageGenerationRequest gemini3ProImage(Gemini3ProImageRequest value) {
+  public static ImageGenerationRequest gptImage2_6Flare(GptImage26FlareRequest value) {
     return new ImageGenerationRequest(6, value);
   }
 
-  public boolean isGemini3ProImage() {
+  public boolean isGptImage2_6Flare() {
     return getValue6() != null;
   }
 
-  public Optional<Gemini3ProImageRequest> getGemini3ProImage() {
+  public Optional<GptImage26FlareRequest> getGptImage2_6Flare() {
     return Optional.ofNullable(getValue6());
   }
 
-  public static ImageGenerationRequest gemini3_1FlashImage(Gemini31FlashImageRequest value) {
+  public static ImageGenerationRequest gemini2_5FlashImage(Gemini25FlashImageRequest value) {
     return new ImageGenerationRequest(7, value);
   }
 
-  public boolean isGemini3_1FlashImage() {
+  public boolean isGemini2_5FlashImage() {
     return getValue7() != null;
   }
 
-  public Optional<Gemini31FlashImageRequest> getGemini3_1FlashImage() {
+  public Optional<Gemini25FlashImageRequest> getGemini2_5FlashImage() {
     return Optional.ofNullable(getValue7());
+  }
+
+  public static ImageGenerationRequest gemini3ProImage(Gemini3ProImageRequest value) {
+    return new ImageGenerationRequest(8, value);
+  }
+
+  public boolean isGemini3ProImage() {
+    return getValue8() != null;
+  }
+
+  public Optional<Gemini3ProImageRequest> getGemini3ProImage() {
+    return Optional.ofNullable(getValue8());
+  }
+
+  public static ImageGenerationRequest gemini3_1FlashImage(Gemini31FlashImageRequest value) {
+    return new ImageGenerationRequest(9, value);
+  }
+
+  public boolean isGemini3_1FlashImage() {
+    return getValue9() != null;
+  }
+
+  public Optional<Gemini31FlashImageRequest> getGemini3_1FlashImage() {
+    return Optional.ofNullable(getValue9());
   }
 
   public static ImageGenerationRequest gemini3_1FlashLiteImage(
     Gemini31FlashLiteImageRequest value
   ) {
-    return new ImageGenerationRequest(8, value);
-  }
-
-  public boolean isGemini3_1FlashLiteImage() {
-    return getValue8() != null;
-  }
-
-  public Optional<Gemini31FlashLiteImageRequest> getGemini3_1FlashLiteImage() {
-    return Optional.ofNullable(getValue8());
-  }
-
-  public static ImageGenerationRequest bytedanceSeedream5Lite(BytedanceSeedream5LiteRequest value) {
-    return new ImageGenerationRequest(9, value);
-  }
-
-  public boolean isBytedanceSeedream5Lite() {
-    return getValue9() != null;
-  }
-
-  public Optional<BytedanceSeedream5LiteRequest> getBytedanceSeedream5Lite() {
-    return Optional.ofNullable(getValue9());
-  }
-
-  public static ImageGenerationRequest bytedanceSeedream5Pro(BytedanceSeedream5ProRequest value) {
     return new ImageGenerationRequest(10, value);
   }
 
-  public boolean isBytedanceSeedream5Pro() {
+  public boolean isGemini3_1FlashLiteImage() {
     return getValue10() != null;
   }
 
-  public Optional<BytedanceSeedream5ProRequest> getBytedanceSeedream5Pro() {
+  public Optional<Gemini31FlashLiteImageRequest> getGemini3_1FlashLiteImage() {
     return Optional.ofNullable(getValue10());
+  }
+
+  public static ImageGenerationRequest bytedanceSeedream5Lite(BytedanceSeedream5LiteRequest value) {
+    return new ImageGenerationRequest(11, value);
+  }
+
+  public boolean isBytedanceSeedream5Lite() {
+    return getValue11() != null;
+  }
+
+  public Optional<BytedanceSeedream5LiteRequest> getBytedanceSeedream5Lite() {
+    return Optional.ofNullable(getValue11());
+  }
+
+  public static ImageGenerationRequest bytedanceSeedream5Pro(BytedanceSeedream5ProRequest value) {
+    return new ImageGenerationRequest(12, value);
+  }
+
+  public boolean isBytedanceSeedream5Pro() {
+    return getValue12() != null;
+  }
+
+  public Optional<BytedanceSeedream5ProRequest> getBytedanceSeedream5Pro() {
+    return Optional.ofNullable(getValue12());
   }
 
   public boolean _isUnknown() {
@@ -249,6 +281,10 @@ public class ImageGenerationRequest
     T visitGptImage2_5Sunburst(GptImage25SunburstRequest gptImage2_5Sunburst);
 
     T visitGptImage2_5Flare(GptImage25FlareRequest gptImage2_5Flare);
+
+    T visitGptImage2_6Sunburst(GptImage26SunburstRequest gptImage2_6Sunburst);
+
+    T visitGptImage2_6Flare(GptImage26FlareRequest gptImage2_6Flare);
 
     T visitGemini2_5FlashImage(Gemini25FlashImageRequest gemini2_5FlashImage);
 

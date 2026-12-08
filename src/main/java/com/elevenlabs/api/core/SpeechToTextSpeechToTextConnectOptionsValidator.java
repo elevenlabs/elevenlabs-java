@@ -39,6 +39,12 @@ public class SpeechToTextSpeechToTextConnectOptionsValidator
   protected Violation[] validateModel(SpeechToTextConnectOptions speechToTextConnectOptions) {
     return new ViolationAggregator()
       .add(
+        new NumericValidator<Integer>("numChannels")
+          .min(1)
+          .optional()
+          .validate(speechToTextConnectOptions.getNumChannels().orElse(null))
+      )
+      .add(
         new NumericValidator<Integer>("keepaliveIntervalMs")
           .min(500)
           .max(10000)

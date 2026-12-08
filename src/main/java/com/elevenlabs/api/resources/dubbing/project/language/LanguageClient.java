@@ -52,7 +52,7 @@ public class LanguageClient {
    * @param config The SDK configuration
    */
   public LanguageClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public LanguageClient(OkHttpClient httpClient, ApiConfig config) {

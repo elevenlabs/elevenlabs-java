@@ -33,7 +33,7 @@ public class AsyncDashboardClient {
    * @param config The SDK configuration
    */
   public AsyncDashboardClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncDashboardClient(OkHttpClient httpClient, ApiConfig config) {

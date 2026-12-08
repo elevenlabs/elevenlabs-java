@@ -33,6 +33,7 @@ public final class BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCa
     ConversationInitiationClientDataRequestInput
   > conversationInitiationClientData;
   private final Optional<TelephonyCallConfigInput> telephonyCallConfig;
+  private final Optional<Boolean> async;
   private final Map<String, Object> additionalProperties;
 
   private BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost(Builder builder) {
@@ -41,6 +42,7 @@ public final class BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCa
     this.toNumber = builder.toNumber;
     this.conversationInitiationClientData = builder.conversationInitiationClientData;
     this.telephonyCallConfig = builder.telephonyCallConfig;
+    this.async = builder.async;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -71,6 +73,14 @@ public final class BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCa
     return telephonyCallConfig;
   }
 
+  /**
+   * @return Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the <code>conversation_id</code> and <code>sip_call_id</code>; busy, no-answer and errors are reported on the conversation and through the <code>call_initiation_failure</code> webhook.
+   */
+  @JsonProperty("async")
+  public Optional<Boolean> getAsync() {
+    return async;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -89,7 +99,8 @@ public final class BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCa
       Objects.equals(agentPhoneNumberId, that.agentPhoneNumberId) &&
       Objects.equals(toNumber, that.toNumber) &&
       Objects.equals(conversationInitiationClientData, that.conversationInitiationClientData) &&
-      Objects.equals(telephonyCallConfig, that.telephonyCallConfig)
+      Objects.equals(telephonyCallConfig, that.telephonyCallConfig) &&
+      Objects.equals(async, that.async)
     );
   }
 
@@ -100,7 +111,8 @@ public final class BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCa
       this.agentPhoneNumberId,
       this.toNumber,
       this.conversationInitiationClientData,
-      this.telephonyCallConfig
+      this.telephonyCallConfig,
+      this.async
     );
   }
 
@@ -145,6 +157,10 @@ public final class BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCa
     _FinalStage telephonyCallConfig(Optional<TelephonyCallConfigInput> telephonyCallConfig);
 
     _FinalStage telephonyCallConfig(TelephonyCallConfigInput telephonyCallConfig);
+
+    _FinalStage async(Optional<Boolean> async);
+
+    _FinalStage async(Boolean async);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
@@ -158,6 +174,7 @@ public final class BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCa
       ConversationInitiationClientDataRequestInput
     > conversationInitiationClientData = Optional.empty();
     private Optional<TelephonyCallConfigInput> telephonyCallConfig = Optional.empty();
+    private Optional<Boolean> async = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -170,6 +187,7 @@ public final class BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCa
       toNumber(other.getToNumber());
       conversationInitiationClientData(other.getConversationInitiationClientData());
       telephonyCallConfig(other.getTelephonyCallConfig());
+      async(other.getAsync());
       return this;
     }
 
@@ -224,6 +242,19 @@ public final class BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCa
     @java.lang.Override
     public _FinalStage telephonyCallConfig(TelephonyCallConfigInput telephonyCallConfig) {
       this.telephonyCallConfig = Optional.ofNullable(telephonyCallConfig);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "async", nulls = Nulls.SKIP)
+    public _FinalStage async(Optional<Boolean> async) {
+      this.async = async;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage async(Boolean async) {
+      this.async = Optional.ofNullable(async);
       return this;
     }
 

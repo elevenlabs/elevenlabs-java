@@ -52,7 +52,7 @@ public class AsyncLocationsClient {
    * @param config The SDK configuration
    */
   public AsyncLocationsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncLocationsClient(OkHttpClient httpClient, ApiConfig config) {

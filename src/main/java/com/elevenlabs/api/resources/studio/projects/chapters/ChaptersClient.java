@@ -60,7 +60,7 @@ public class ChaptersClient {
    * @param config The SDK configuration
    */
   public ChaptersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ChaptersClient(OkHttpClient httpClient, ApiConfig config) {

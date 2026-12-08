@@ -21,6 +21,7 @@ class DiarizedTranscriptTest {
       .segmentIndex(1)
       .text("test-value")
       .messageType(DiarizedTranscriptMessageType.DIARIZED_TRANSCRIPT)
+      .channelIndex(1)
       .words(
         java.util.List.of(
           DiarizedTranscriptWordsItem.builder()
@@ -53,6 +54,74 @@ class DiarizedTranscriptTest {
     DiarizedTranscript value = DiarizedTranscript.builder()
       .segmentIndex(1)
       .text("test-value")
+      .channelIndex(1)
+      .words(
+        java.util.List.of(
+          DiarizedTranscriptWordsItem.builder()
+            .text("test-value")
+            .type(DiarizedTranscriptWordsItemType.WORD)
+            .logprob(1d)
+            .start(1d)
+            .end(1d)
+            .speakerId("test-value")
+            .characters(
+              java.util.List.of(
+                DiarizedTranscriptWordsItemCharactersItem.builder().text("test-value").build()
+              )
+            )
+            .channelIndex(1)
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    DiarizedTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      DiarizedTranscript.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_channelIndex() throws Exception {
+    DiarizedTranscript value = DiarizedTranscript.builder()
+      .segmentIndex(1)
+      .text("test-value")
+      .messageType(DiarizedTranscriptMessageType.DIARIZED_TRANSCRIPT)
+      .words(
+        java.util.List.of(
+          DiarizedTranscriptWordsItem.builder()
+            .text("test-value")
+            .type(DiarizedTranscriptWordsItemType.WORD)
+            .logprob(1d)
+            .start(1d)
+            .end(1d)
+            .speakerId("test-value")
+            .characters(
+              java.util.List.of(
+                DiarizedTranscriptWordsItemCharactersItem.builder().text("test-value").build()
+              )
+            )
+            .channelIndex(1)
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    DiarizedTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      DiarizedTranscript.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_channelIndex() throws Exception {
+    DiarizedTranscript value = DiarizedTranscript.builder()
+      .segmentIndex(1)
+      .text("test-value")
+      .messageType(DiarizedTranscriptMessageType.DIARIZED_TRANSCRIPT)
+      .channelIndex((Integer) null)
       .words(
         java.util.List.of(
           DiarizedTranscriptWordsItem.builder()

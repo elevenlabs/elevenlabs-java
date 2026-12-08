@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import com.elevenlabs.api.core.ApiConfig;
 import com.elevenlabs.api.core.ObjectMappers;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.user.requests.GetUserRequest;
 import com.elevenlabs.api.types.Currency;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.Price;
@@ -87,10 +88,12 @@ class UserClientWireTest {
               .canUseDelayedPaymentMethods(true)
               .isOnboardingCompleted(true)
               .isOnboardingChecklistCompleted(true)
+              .email("test-value")
               .createdAt(1)
               .seatType(SeatType.WORKSPACE_ADMIN)
               .showComplianceTerms(true)
               .firstName("test-value")
+              .picture("test-value")
               .isApiKeyHashed(true)
               .xiApiKeyPreview("test-value")
               .referralLinkCode("test-value")
@@ -101,7 +104,7 @@ class UserClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    User result = client.get();
+    User result = client.get(GetUserRequest.builder().includePicture(true).build());
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
         User.builder()
@@ -132,10 +135,12 @@ class UserClientWireTest {
           .canUseDelayedPaymentMethods(true)
           .isOnboardingCompleted(true)
           .isOnboardingChecklistCompleted(true)
+          .email("test-value")
           .createdAt(1)
           .seatType(SeatType.WORKSPACE_ADMIN)
           .showComplianceTerms(true)
           .firstName("test-value")
+          .picture("test-value")
           .isApiKeyHashed(true)
           .xiApiKeyPreview("test-value")
           .referralLinkCode("test-value")
@@ -147,6 +152,7 @@ class UserClientWireTest {
 
     RecordedRequest recordedRequest = server.takeRequest();
     assertEquals("GET", recordedRequest.getMethod());
+    assertEquals(true, recordedRequest.getPath().contains("include_picture=true"));
   }
 
   @Test
@@ -169,7 +175,7 @@ class UserClientWireTest {
     );
 
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
-      client.get()
+      client.get(GetUserRequest.builder().includePicture(true).build())
     );
     assertEquals(422, thrown.statusCode());
   }

@@ -10,6 +10,7 @@ import com.elevenlabs.api.resources.translation.types.TranslationRealtimeApplyTe
 import com.elevenlabs.api.resources.translation.types.TranslationRealtimeEagerness;
 import com.elevenlabs.api.resources.translation.types.TranslationRealtimeInputFormat;
 import com.elevenlabs.api.resources.translation.types.TranslationRealtimeOutputFormat;
+import com.elevenlabs.api.resources.translation.types.TranslationRealtimeSttModelId;
 import com.elevenlabs.api.resources.translation.types.TranslationRealtimeTtsModelId;
 import org.junit.jupiter.api.Test;
 
@@ -30,6 +31,7 @@ class TranslationConnectOptionsTest {
       .inputFormat(TranslationRealtimeInputFormat.PCM_8000)
       .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
+      .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
@@ -52,6 +54,7 @@ class TranslationConnectOptionsTest {
       .inputFormat(TranslationRealtimeInputFormat.PCM_8000)
       .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
+      .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
@@ -74,6 +77,7 @@ class TranslationConnectOptionsTest {
       .inputFormat(TranslationRealtimeInputFormat.PCM_8000)
       .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
+      .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
@@ -96,6 +100,7 @@ class TranslationConnectOptionsTest {
       .sourceLanguage("test-value")
       .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
+      .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
@@ -118,6 +123,7 @@ class TranslationConnectOptionsTest {
       .sourceLanguage("test-value")
       .inputFormat(TranslationRealtimeInputFormat.PCM_8000)
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
+      .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
@@ -140,6 +146,30 @@ class TranslationConnectOptionsTest {
       .sourceLanguage("test-value")
       .inputFormat(TranslationRealtimeInputFormat.PCM_8000)
       .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
+      .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
+      .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
+      .eagerness(TranslationRealtimeEagerness.LOW)
+      .clientSessionId("test-value")
+      .enableLogging(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TranslationConnectOptions roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TranslationConnectOptions.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_sttModelId() throws Exception {
+    TranslationConnectOptions value = TranslationConnectOptions.builder()
+      .targetLanguage("test-value")
+      .voiceId("test-value")
+      .authorization("test-value")
+      .sourceLanguage("test-value")
+      .inputFormat(TranslationRealtimeInputFormat.PCM_8000)
+      .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
+      .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
@@ -163,6 +193,7 @@ class TranslationConnectOptionsTest {
       .inputFormat(TranslationRealtimeInputFormat.PCM_8000)
       .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
+      .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
       .enableLogging(true)
@@ -185,6 +216,7 @@ class TranslationConnectOptionsTest {
       .inputFormat(TranslationRealtimeInputFormat.PCM_8000)
       .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
+      .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
       .clientSessionId("test-value")
       .enableLogging(true)
@@ -207,6 +239,7 @@ class TranslationConnectOptionsTest {
       .inputFormat(TranslationRealtimeInputFormat.PCM_8000)
       .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
+      .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
       .eagerness(TranslationRealtimeEagerness.LOW)
       .enableLogging(true)
@@ -229,6 +262,7 @@ class TranslationConnectOptionsTest {
       .inputFormat(TranslationRealtimeInputFormat.PCM_8000)
       .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
+      .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")

@@ -25,6 +25,7 @@ import com.elevenlabs.api.resources.agents.deployments.DeploymentsClient;
 import com.elevenlabs.api.resources.agents.drafts.DraftsClient;
 import com.elevenlabs.api.resources.agents.exotel.ExotelClient;
 import com.elevenlabs.api.resources.agents.holdaudio.HoldAudioClient;
+import com.elevenlabs.api.resources.agents.issues.IssuesClient;
 import com.elevenlabs.api.resources.agents.knowledgebase.KnowledgeBaseClient;
 import com.elevenlabs.api.resources.agents.link.LinkClient;
 import com.elevenlabs.api.resources.agents.llm.LlmClient;
@@ -99,6 +100,7 @@ public class AgentsClient {
   private final LlmUsageClient llmUsageClient;
   private final TestsClient testsClient;
   private final UsersClient usersClient;
+  private final IssuesClient issuesClient;
   private final TriageTicketsClient triageTicketsClient;
   private final PhoneNumbersClient phoneNumbersClient;
   private final LlmClient llmClient;
@@ -139,7 +141,7 @@ public class AgentsClient {
    * @param config The SDK configuration
    */
   public AgentsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AgentsClient(OkHttpClient httpClient, ApiConfig config) {
@@ -165,6 +167,7 @@ public class AgentsClient {
     this.llmUsageClient = new LlmUsageClient(httpClient, config, clientOptions);
     this.testsClient = new TestsClient(httpClient, config, clientOptions);
     this.usersClient = new UsersClient(httpClient, config, clientOptions);
+    this.issuesClient = new IssuesClient(httpClient, config, clientOptions);
     this.triageTicketsClient = new TriageTicketsClient(httpClient, config, clientOptions);
     this.phoneNumbersClient = new PhoneNumbersClient(httpClient, config, clientOptions);
     this.llmClient = new LlmClient(httpClient, config, clientOptions);
@@ -302,6 +305,11 @@ public class AgentsClient {
   /** Returns the nested UsersClient. */
   public UsersClient users() {
     return this.usersClient;
+  }
+
+  /** Returns the nested IssuesClient. */
+  public IssuesClient issues() {
+    return this.issuesClient;
   }
 
   /** Returns the nested TriageTicketsClient. */

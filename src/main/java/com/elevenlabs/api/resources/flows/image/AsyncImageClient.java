@@ -49,7 +49,7 @@ public class AsyncImageClient {
    * @param config The SDK configuration
    */
   public AsyncImageClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncImageClient(OkHttpClient httpClient, ApiConfig config) {

@@ -19,6 +19,7 @@ class AgentWorkflowRequestModelNodesValueTest {
   void roundTrips_branch_start() throws Exception {
     AgentWorkflowRequestModelNodesValue value = AgentWorkflowRequestModelNodesValue.start(
       WorkflowStartNodeModelInput.builder()
+        .label("test-value")
         .position(PositionInput.builder().build())
         .edgeOrder(java.util.List.of("test-value"))
         .build()
@@ -35,6 +36,7 @@ class AgentWorkflowRequestModelNodesValueTest {
   void roundTrips_branch_end() throws Exception {
     AgentWorkflowRequestModelNodesValue value = AgentWorkflowRequestModelNodesValue.end(
       WorkflowEndNodeModelInput.builder()
+        .label("test-value")
         .position(PositionInput.builder().build())
         .edgeOrder(java.util.List.of("test-value"))
         .outcome(WorkflowEndNodeOutcome.SUCCESS)
@@ -72,6 +74,7 @@ class AgentWorkflowRequestModelNodesValueTest {
             PostDialDigitsStatic.builder().value("test-value").build()
           )
         )
+        .label("test-value")
         .position(PositionInput.builder().build())
         .edgeOrder(java.util.List.of("test-value"))
         .providerConfigs(
@@ -138,6 +141,7 @@ class AgentWorkflowRequestModelNodesValueTest {
   void roundTrips_branch_standaloneAgent() throws Exception {
     AgentWorkflowRequestModelNodesValue value = AgentWorkflowRequestModelNodesValue.standaloneAgent(
       WorkflowStandaloneAgentNodeModelInput.builder()
+        .label("test-value")
         .position(PositionInput.builder().build())
         .edgeOrder(java.util.List.of("test-value"))
         .agentId("test-value")
@@ -162,6 +166,7 @@ class AgentWorkflowRequestModelNodesValueTest {
   void roundTrips_branch_tool() throws Exception {
     AgentWorkflowRequestModelNodesValue value = AgentWorkflowRequestModelNodesValue.tool(
       WorkflowToolNodeModelInput.builder()
+        .label("test-value")
         .position(PositionInput.builder().build())
         .edgeOrder(java.util.List.of("test-value"))
         .tools(java.util.List.of(WorkflowToolLocator.builder().toolId("test-value").build()))
@@ -180,6 +185,7 @@ class AgentWorkflowRequestModelNodesValueTest {
     AgentWorkflowRequestModelNodesValue value = AgentWorkflowRequestModelNodesValue.startProcedure(
       WorkflowStartProcedureNodeModelInput.builder()
         .procedureId("test-value")
+        .label("test-value")
         .position(PositionInput.builder().build())
         .edgeOrder(java.util.List.of("test-value"))
         .build()
@@ -196,12 +202,12 @@ class AgentWorkflowRequestModelNodesValueTest {
   void roundTrips_branch_say() throws Exception {
     AgentWorkflowRequestModelNodesValue value = AgentWorkflowRequestModelNodesValue.say(
       WorkflowSayNodeModelInput.builder()
-        .label("test-value")
         .message(
           WorkflowSayNodeModelInputMessage.literal(
             SayNodeLiteralMessageInput.builder().text("test-value").build()
           )
         )
+        .label("test-value")
         .position(PositionInput.builder().build())
         .edgeOrder(java.util.List.of("test-value"))
         .conversationConfig(ConversationalConfigApiModelWorkflowOverrideInput.builder().build())

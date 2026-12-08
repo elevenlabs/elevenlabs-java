@@ -52,7 +52,7 @@ public class AsyncLanguageClient {
    * @param config The SDK configuration
    */
   public AsyncLanguageClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncLanguageClient(OkHttpClient httpClient, ApiConfig config) {

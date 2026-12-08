@@ -48,7 +48,7 @@ public class AsyncCaptchaClient {
    * @param config The SDK configuration
    */
   public AsyncCaptchaClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncCaptchaClient(OkHttpClient httpClient, ApiConfig config) {

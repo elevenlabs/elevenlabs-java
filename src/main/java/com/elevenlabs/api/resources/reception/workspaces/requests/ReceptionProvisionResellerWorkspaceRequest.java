@@ -31,6 +31,8 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
 
   private final String businessName;
   private final Optional<ReceptionVertical> vertical;
+  private final Optional<String> businessCountry;
+  private final Optional<String> language;
   private final Optional<Boolean> chargeCustomer;
   private final Optional<ProvisionResellerWorkspaceSubscription> subscription;
   private final Optional<String> phoneNumber;
@@ -43,6 +45,8 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
   private ReceptionProvisionResellerWorkspaceRequest(Builder builder) {
     this.businessName = builder.businessName;
     this.vertical = builder.vertical;
+    this.businessCountry = builder.businessCountry;
+    this.language = builder.language;
     this.chargeCustomer = builder.chargeCustomer;
     this.subscription = builder.subscription;
     this.phoneNumber = builder.phoneNumber;
@@ -70,6 +74,34 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
   @JsonProperty("vertical")
   private Optional<ReceptionVertical> _getVertical() {
     return vertical;
+  }
+
+  /**
+   * @return The country the business starts in, as a two-letter ISO 3166-1 code (<code>GB</code> for the United Kingdom, not <code>UK</code>). For a country Reception has a language for, the receptionist starts in its most common one unless <code>language</code> is given, and the business's own prices use the country's currency. A <code>phone_number</code> has to be from this country. The owner can change it in sign-up.
+   */
+  @JsonIgnore
+  public Optional<String> getBusinessCountry() {
+    return businessCountry == null ? Optional.empty() : businessCountry;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("business_country")
+  private Optional<String> _getBusinessCountry() {
+    return businessCountry;
+  }
+
+  /**
+   * @return The language the receptionist starts in, as one of Reception's language codes, such as <code>fr</code>, or <code>pt-br</code> for Brazilian Portuguese; not a locale like <code>fr-CA</code> or a name like <code>French</code>. Needs <code>business_country</code>. A language set by your default template takes precedence.
+   */
+  @JsonIgnore
+  public Optional<String> getLanguage() {
+    return language == null ? Optional.empty() : language;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("language")
+  private Optional<String> _getLanguage() {
+    return language;
   }
 
   /**
@@ -160,6 +192,8 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
     return (
       Objects.equals(businessName, that.businessName) &&
       Objects.equals(vertical, that.vertical) &&
+      Objects.equals(businessCountry, that.businessCountry) &&
+      Objects.equals(language, that.language) &&
       Objects.equals(chargeCustomer, that.chargeCustomer) &&
       Objects.equals(subscription, that.subscription) &&
       Objects.equals(phoneNumber, that.phoneNumber) &&
@@ -175,6 +209,8 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
     return Objects.hash(
       this.businessName,
       this.vertical,
+      this.businessCountry,
+      this.language,
       this.chargeCustomer,
       this.subscription,
       this.phoneNumber,
@@ -212,6 +248,18 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
     _FinalStage vertical(ReceptionVertical vertical);
 
     _FinalStage vertical(Nullable<ReceptionVertical> vertical);
+
+    _FinalStage businessCountry(Optional<String> businessCountry);
+
+    _FinalStage businessCountry(String businessCountry);
+
+    _FinalStage businessCountry(Nullable<String> businessCountry);
+
+    _FinalStage language(Optional<String> language);
+
+    _FinalStage language(String language);
+
+    _FinalStage language(Nullable<String> language);
 
     _FinalStage chargeCustomer(Optional<Boolean> chargeCustomer);
 
@@ -253,6 +301,8 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
 
     private String businessName;
     private Optional<ReceptionVertical> vertical = Optional.empty();
+    private Optional<String> businessCountry = Optional.empty();
+    private Optional<String> language = Optional.empty();
     private Optional<Boolean> chargeCustomer = Optional.empty();
     private Optional<ProvisionResellerWorkspaceSubscription> subscription = Optional.empty();
     private Optional<String> phoneNumber = Optional.empty();
@@ -269,6 +319,8 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
     public Builder from(ReceptionProvisionResellerWorkspaceRequest other) {
       businessName(other.getBusinessName());
       vertical(other.getVertical());
+      businessCountry(other.getBusinessCountry());
+      language(other.getLanguage());
       chargeCustomer(other.getChargeCustomer());
       subscription(other.getSubscription());
       phoneNumber(other.getPhoneNumber());
@@ -307,6 +359,56 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
         this.vertical = Optional.empty();
       } else {
         this.vertical = Optional.of(vertical.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "business_country", nulls = Nulls.SKIP)
+    public _FinalStage businessCountry(Optional<String> businessCountry) {
+      this.businessCountry = businessCountry;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage businessCountry(String businessCountry) {
+      this.businessCountry = Optional.ofNullable(businessCountry);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage businessCountry(Nullable<String> businessCountry) {
+      if (businessCountry.isNull()) {
+        this.businessCountry = null;
+      } else if (businessCountry.isEmpty()) {
+        this.businessCountry = Optional.empty();
+      } else {
+        this.businessCountry = Optional.of(businessCountry.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "language", nulls = Nulls.SKIP)
+    public _FinalStage language(Optional<String> language) {
+      this.language = language;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage language(String language) {
+      this.language = Optional.ofNullable(language);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage language(Nullable<String> language) {
+      if (language.isNull()) {
+        this.language = null;
+      } else if (language.isEmpty()) {
+        this.language = Optional.empty();
+      } else {
+        this.language = Optional.of(language.get());
       }
       return this;
     }

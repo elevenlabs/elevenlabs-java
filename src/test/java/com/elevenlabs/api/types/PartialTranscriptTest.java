@@ -20,6 +20,7 @@ class PartialTranscriptTest {
     PartialTranscript value = PartialTranscript.builder()
       .text("test-value")
       .messageType(PartialTranscriptMessageType.PARTIAL_TRANSCRIPT)
+      .channelIndex(1)
       .turnProbability(1d)
       .languageCode("test-value")
       .words(
@@ -53,6 +54,76 @@ class PartialTranscriptTest {
   void roundTrips_omit_messageType() throws Exception {
     PartialTranscript value = PartialTranscript.builder()
       .text("test-value")
+      .channelIndex(1)
+      .turnProbability(1d)
+      .languageCode("test-value")
+      .words(
+        java.util.List.of(
+          PartialTranscriptWordsItem.builder()
+            .text("test-value")
+            .type(PartialTranscriptWordsItemType.WORD)
+            .logprob(1d)
+            .start(1d)
+            .end(1d)
+            .speakerId("test-value")
+            .characters(
+              java.util.List.of(
+                PartialTranscriptWordsItemCharactersItem.builder().text("test-value").build()
+              )
+            )
+            .channelIndex(1)
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    PartialTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      PartialTranscript.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_channelIndex() throws Exception {
+    PartialTranscript value = PartialTranscript.builder()
+      .text("test-value")
+      .messageType(PartialTranscriptMessageType.PARTIAL_TRANSCRIPT)
+      .turnProbability(1d)
+      .languageCode("test-value")
+      .words(
+        java.util.List.of(
+          PartialTranscriptWordsItem.builder()
+            .text("test-value")
+            .type(PartialTranscriptWordsItemType.WORD)
+            .logprob(1d)
+            .start(1d)
+            .end(1d)
+            .speakerId("test-value")
+            .characters(
+              java.util.List.of(
+                PartialTranscriptWordsItemCharactersItem.builder().text("test-value").build()
+              )
+            )
+            .channelIndex(1)
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    PartialTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      PartialTranscript.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_channelIndex() throws Exception {
+    PartialTranscript value = PartialTranscript.builder()
+      .text("test-value")
+      .messageType(PartialTranscriptMessageType.PARTIAL_TRANSCRIPT)
+      .channelIndex((Integer) null)
       .turnProbability(1d)
       .languageCode("test-value")
       .words(
@@ -87,6 +158,7 @@ class PartialTranscriptTest {
     PartialTranscript value = PartialTranscript.builder()
       .text("test-value")
       .messageType(PartialTranscriptMessageType.PARTIAL_TRANSCRIPT)
+      .channelIndex(1)
       .languageCode("test-value")
       .words(
         java.util.List.of(
@@ -120,6 +192,7 @@ class PartialTranscriptTest {
     PartialTranscript value = PartialTranscript.builder()
       .text("test-value")
       .messageType(PartialTranscriptMessageType.PARTIAL_TRANSCRIPT)
+      .channelIndex(1)
       .turnProbability((Double) null)
       .languageCode("test-value")
       .words(
@@ -154,6 +227,7 @@ class PartialTranscriptTest {
     PartialTranscript value = PartialTranscript.builder()
       .text("test-value")
       .messageType(PartialTranscriptMessageType.PARTIAL_TRANSCRIPT)
+      .channelIndex(1)
       .turnProbability(1d)
       .words(
         java.util.List.of(
@@ -187,6 +261,7 @@ class PartialTranscriptTest {
     PartialTranscript value = PartialTranscript.builder()
       .text("test-value")
       .messageType(PartialTranscriptMessageType.PARTIAL_TRANSCRIPT)
+      .channelIndex(1)
       .turnProbability(1d)
       .languageCode((String) null)
       .words(
@@ -221,6 +296,7 @@ class PartialTranscriptTest {
     PartialTranscript value = PartialTranscript.builder()
       .text("test-value")
       .messageType(PartialTranscriptMessageType.PARTIAL_TRANSCRIPT)
+      .channelIndex(1)
       .turnProbability(1d)
       .languageCode("test-value")
       .build();
@@ -237,6 +313,7 @@ class PartialTranscriptTest {
     PartialTranscript value = PartialTranscript.builder()
       .text("test-value")
       .messageType(PartialTranscriptMessageType.PARTIAL_TRANSCRIPT)
+      .channelIndex(1)
       .turnProbability(1d)
       .languageCode("test-value")
       .words((java.util.List<PartialTranscriptWordsItem>) null)

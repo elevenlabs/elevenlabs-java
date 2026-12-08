@@ -34,6 +34,7 @@ public final class ReceptionTransferRule {
   private final Optional<String> postDialDigits;
   private final Optional<String> id;
   private final Optional<Integer> createdAtUnix;
+  private final Optional<Integer> updatedAtUnix;
   private final Map<String, Object> additionalProperties;
 
   private ReceptionTransferRule(Builder builder) {
@@ -43,6 +44,7 @@ public final class ReceptionTransferRule {
     this.postDialDigits = builder.postDialDigits;
     this.id = builder.id;
     this.createdAtUnix = builder.createdAtUnix;
+    this.updatedAtUnix = builder.updatedAtUnix;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -91,6 +93,20 @@ public final class ReceptionTransferRule {
     return createdAtUnix;
   }
 
+  /**
+   * @return When the transfer rule was last edited, as a Unix timestamp in seconds; unset until its first edit.
+   */
+  @JsonIgnore
+  public Optional<Integer> getUpdatedAtUnix() {
+    return updatedAtUnix == null ? Optional.empty() : updatedAtUnix;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("updated_at_unix")
+  private Optional<Integer> _getUpdatedAtUnix() {
+    return updatedAtUnix;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -107,7 +123,8 @@ public final class ReceptionTransferRule {
       Objects.equals(condition, that.condition) &&
       Objects.equals(postDialDigits, that.postDialDigits) &&
       Objects.equals(id, that.id) &&
-      Objects.equals(createdAtUnix, that.createdAtUnix)
+      Objects.equals(createdAtUnix, that.createdAtUnix) &&
+      Objects.equals(updatedAtUnix, that.updatedAtUnix)
     );
   }
 
@@ -119,7 +136,8 @@ public final class ReceptionTransferRule {
       this.condition,
       this.postDialDigits,
       this.id,
-      this.createdAtUnix
+      this.createdAtUnix,
+      this.updatedAtUnix
     );
   }
 
@@ -166,6 +184,12 @@ public final class ReceptionTransferRule {
     _FinalStage createdAtUnix(Optional<Integer> createdAtUnix);
 
     _FinalStage createdAtUnix(Integer createdAtUnix);
+
+    _FinalStage updatedAtUnix(Optional<Integer> updatedAtUnix);
+
+    _FinalStage updatedAtUnix(Integer updatedAtUnix);
+
+    _FinalStage updatedAtUnix(Nullable<Integer> updatedAtUnix);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
@@ -178,6 +202,7 @@ public final class ReceptionTransferRule {
     private Optional<String> postDialDigits = Optional.empty();
     private Optional<String> id = Optional.empty();
     private Optional<Integer> createdAtUnix = Optional.empty();
+    private Optional<Integer> updatedAtUnix = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -191,6 +216,7 @@ public final class ReceptionTransferRule {
       postDialDigits(other.getPostDialDigits());
       id(other.getId());
       createdAtUnix(other.getCreatedAtUnix());
+      updatedAtUnix(other.getUpdatedAtUnix());
       return this;
     }
 
@@ -263,6 +289,31 @@ public final class ReceptionTransferRule {
     @java.lang.Override
     public _FinalStage createdAtUnix(Integer createdAtUnix) {
       this.createdAtUnix = Optional.ofNullable(createdAtUnix);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "updated_at_unix", nulls = Nulls.SKIP)
+    public _FinalStage updatedAtUnix(Optional<Integer> updatedAtUnix) {
+      this.updatedAtUnix = updatedAtUnix;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage updatedAtUnix(Integer updatedAtUnix) {
+      this.updatedAtUnix = Optional.ofNullable(updatedAtUnix);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage updatedAtUnix(Nullable<Integer> updatedAtUnix) {
+      if (updatedAtUnix.isNull()) {
+        this.updatedAtUnix = null;
+      } else if (updatedAtUnix.isEmpty()) {
+        this.updatedAtUnix = Optional.empty();
+      } else {
+        this.updatedAtUnix = Optional.of(updatedAtUnix.get());
+      }
       return this;
     }
 

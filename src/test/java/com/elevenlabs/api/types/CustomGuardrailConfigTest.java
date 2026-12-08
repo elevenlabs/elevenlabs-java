@@ -28,6 +28,7 @@ class CustomGuardrailConfigTest {
       .triggerAction(
         CustomGuardrailConfigTriggerAction.endCall(EndCallTriggerAction.builder().build())
       )
+      .includeRationale(true)
       .evaluateFullResponseOnly(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -50,6 +51,7 @@ class CustomGuardrailConfigTest {
       .triggerAction(
         CustomGuardrailConfigTriggerAction.endCall(EndCallTriggerAction.builder().build())
       )
+      .includeRationale(true)
       .evaluateFullResponseOnly(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -72,6 +74,7 @@ class CustomGuardrailConfigTest {
       .triggerAction(
         CustomGuardrailConfigTriggerAction.endCall(EndCallTriggerAction.builder().build())
       )
+      .includeRationale(true)
       .evaluateFullResponseOnly(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -94,6 +97,7 @@ class CustomGuardrailConfigTest {
       .triggerAction(
         CustomGuardrailConfigTriggerAction.endCall(EndCallTriggerAction.builder().build())
       )
+      .includeRationale(true)
       .evaluateFullResponseOnly(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -116,6 +120,7 @@ class CustomGuardrailConfigTest {
       .triggerAction(
         CustomGuardrailConfigTriggerAction.endCall(EndCallTriggerAction.builder().build())
       )
+      .includeRationale(true)
       .evaluateFullResponseOnly(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -138,6 +143,7 @@ class CustomGuardrailConfigTest {
       .triggerAction(
         CustomGuardrailConfigTriggerAction.endCall(EndCallTriggerAction.builder().build())
       )
+      .includeRationale(true)
       .evaluateFullResponseOnly(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -158,6 +164,30 @@ class CustomGuardrailConfigTest {
       .model(CustomGuardrailConfigModel.GEMINI_2_5_FLASH_LITE)
       .serviceTier(LlmServiceTier.STANDARD)
       .historyMessageCount(0)
+      .includeRationale(true)
+      .evaluateFullResponseOnly(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    CustomGuardrailConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      CustomGuardrailConfig.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_includeRationale() throws Exception {
+    CustomGuardrailConfig value = CustomGuardrailConfig.builder()
+      .name("test-value")
+      .prompt("test-value")
+      .isEnabled(true)
+      .executionMode(GuardrailExecutionMode.STREAMING)
+      .model(CustomGuardrailConfigModel.GEMINI_2_5_FLASH_LITE)
+      .serviceTier(LlmServiceTier.STANDARD)
+      .historyMessageCount(0)
+      .triggerAction(
+        CustomGuardrailConfigTriggerAction.endCall(EndCallTriggerAction.builder().build())
+      )
       .evaluateFullResponseOnly(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -181,6 +211,7 @@ class CustomGuardrailConfigTest {
       .triggerAction(
         CustomGuardrailConfigTriggerAction.endCall(EndCallTriggerAction.builder().build())
       )
+      .includeRationale(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     CustomGuardrailConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(

@@ -42,7 +42,7 @@ public class ChunkClient {
    * @param config The SDK configuration
    */
   public ChunkClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ChunkClient(OkHttpClient httpClient, ApiConfig config) {

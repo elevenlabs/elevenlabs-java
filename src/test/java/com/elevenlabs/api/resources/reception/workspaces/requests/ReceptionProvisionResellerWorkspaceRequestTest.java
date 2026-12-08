@@ -26,6 +26,8 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
       ReceptionProvisionResellerWorkspaceRequest.builder()
         .businessName("test-value")
         .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry("test-value")
+        .language("test-value")
         .chargeCustomer(true)
         .subscription(
           ProvisionResellerWorkspaceSubscription.builder()
@@ -59,6 +61,8 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
     ReceptionProvisionResellerWorkspaceRequest value =
       ReceptionProvisionResellerWorkspaceRequest.builder()
         .businessName("test-value")
+        .businessCountry("test-value")
+        .language("test-value")
         .chargeCustomer(true)
         .subscription(
           ProvisionResellerWorkspaceSubscription.builder()
@@ -93,6 +97,150 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
       ReceptionProvisionResellerWorkspaceRequest.builder()
         .businessName("test-value")
         .vertical((ReceptionVertical) null)
+        .businessCountry("test-value")
+        .language("test-value")
+        .chargeCustomer(true)
+        .subscription(
+          ProvisionResellerWorkspaceSubscription.builder()
+            .tierId("test-value")
+            .billingPeriod(ProvisionResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+            .build()
+        )
+        .phoneNumber("test-value")
+        .members(
+          java.util.List.of(
+            TeamInviteRequest.builder()
+              .email("test-value")
+              .role(TeamInviteRequestRole.WORKSPACE_ADMIN)
+              .build()
+          )
+        )
+        .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
+        .idempotencyKey("test-value")
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceptionProvisionResellerWorkspaceRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceptionProvisionResellerWorkspaceRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_businessCountry() throws Exception {
+    ReceptionProvisionResellerWorkspaceRequest value =
+      ReceptionProvisionResellerWorkspaceRequest.builder()
+        .businessName("test-value")
+        .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .language("test-value")
+        .chargeCustomer(true)
+        .subscription(
+          ProvisionResellerWorkspaceSubscription.builder()
+            .tierId("test-value")
+            .billingPeriod(ProvisionResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+            .build()
+        )
+        .phoneNumber("test-value")
+        .members(
+          java.util.List.of(
+            TeamInviteRequest.builder()
+              .email("test-value")
+              .role(TeamInviteRequestRole.WORKSPACE_ADMIN)
+              .build()
+          )
+        )
+        .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
+        .idempotencyKey("test-value")
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceptionProvisionResellerWorkspaceRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceptionProvisionResellerWorkspaceRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_businessCountry() throws Exception {
+    ReceptionProvisionResellerWorkspaceRequest value =
+      ReceptionProvisionResellerWorkspaceRequest.builder()
+        .businessName("test-value")
+        .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry((String) null)
+        .language("test-value")
+        .chargeCustomer(true)
+        .subscription(
+          ProvisionResellerWorkspaceSubscription.builder()
+            .tierId("test-value")
+            .billingPeriod(ProvisionResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+            .build()
+        )
+        .phoneNumber("test-value")
+        .members(
+          java.util.List.of(
+            TeamInviteRequest.builder()
+              .email("test-value")
+              .role(TeamInviteRequestRole.WORKSPACE_ADMIN)
+              .build()
+          )
+        )
+        .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
+        .idempotencyKey("test-value")
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceptionProvisionResellerWorkspaceRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceptionProvisionResellerWorkspaceRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_language() throws Exception {
+    ReceptionProvisionResellerWorkspaceRequest value =
+      ReceptionProvisionResellerWorkspaceRequest.builder()
+        .businessName("test-value")
+        .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry("test-value")
+        .chargeCustomer(true)
+        .subscription(
+          ProvisionResellerWorkspaceSubscription.builder()
+            .tierId("test-value")
+            .billingPeriod(ProvisionResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+            .build()
+        )
+        .phoneNumber("test-value")
+        .members(
+          java.util.List.of(
+            TeamInviteRequest.builder()
+              .email("test-value")
+              .role(TeamInviteRequestRole.WORKSPACE_ADMIN)
+              .build()
+          )
+        )
+        .completeOnboarding(true)
+        .metadata(java.util.Map.of("key", "test-value"))
+        .idempotencyKey("test-value")
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceptionProvisionResellerWorkspaceRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceptionProvisionResellerWorkspaceRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_language() throws Exception {
+    ReceptionProvisionResellerWorkspaceRequest value =
+      ReceptionProvisionResellerWorkspaceRequest.builder()
+        .businessName("test-value")
+        .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry("test-value")
+        .language((String) null)
         .chargeCustomer(true)
         .subscription(
           ProvisionResellerWorkspaceSubscription.builder()
@@ -127,6 +275,8 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
       ReceptionProvisionResellerWorkspaceRequest.builder()
         .businessName("test-value")
         .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry("test-value")
+        .language("test-value")
         .subscription(
           ProvisionResellerWorkspaceSubscription.builder()
             .tierId("test-value")
@@ -160,6 +310,8 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
       ReceptionProvisionResellerWorkspaceRequest.builder()
         .businessName("test-value")
         .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry("test-value")
+        .language("test-value")
         .chargeCustomer(true)
         .phoneNumber("test-value")
         .members(
@@ -188,6 +340,8 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
       ReceptionProvisionResellerWorkspaceRequest.builder()
         .businessName("test-value")
         .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry("test-value")
+        .language("test-value")
         .chargeCustomer(true)
         .subscription((ProvisionResellerWorkspaceSubscription) null)
         .phoneNumber("test-value")
@@ -217,6 +371,8 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
       ReceptionProvisionResellerWorkspaceRequest.builder()
         .businessName("test-value")
         .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry("test-value")
+        .language("test-value")
         .chargeCustomer(true)
         .subscription(
           ProvisionResellerWorkspaceSubscription.builder()
@@ -250,6 +406,8 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
       ReceptionProvisionResellerWorkspaceRequest.builder()
         .businessName("test-value")
         .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry("test-value")
+        .language("test-value")
         .chargeCustomer(true)
         .subscription(
           ProvisionResellerWorkspaceSubscription.builder()
@@ -284,6 +442,8 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
       ReceptionProvisionResellerWorkspaceRequest.builder()
         .businessName("test-value")
         .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry("test-value")
+        .language("test-value")
         .chargeCustomer(true)
         .subscription(
           ProvisionResellerWorkspaceSubscription.builder()
@@ -310,6 +470,8 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
       ReceptionProvisionResellerWorkspaceRequest.builder()
         .businessName("test-value")
         .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry("test-value")
+        .language("test-value")
         .chargeCustomer(true)
         .subscription(
           ProvisionResellerWorkspaceSubscription.builder()
@@ -343,6 +505,8 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
       ReceptionProvisionResellerWorkspaceRequest.builder()
         .businessName("test-value")
         .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry("test-value")
+        .language("test-value")
         .chargeCustomer(true)
         .subscription(
           ProvisionResellerWorkspaceSubscription.builder()
@@ -376,6 +540,8 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
       ReceptionProvisionResellerWorkspaceRequest.builder()
         .businessName("test-value")
         .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry("test-value")
+        .language("test-value")
         .chargeCustomer(true)
         .subscription(
           ProvisionResellerWorkspaceSubscription.builder()
@@ -409,6 +575,8 @@ class ReceptionProvisionResellerWorkspaceRequestTest {
       ReceptionProvisionResellerWorkspaceRequest.builder()
         .businessName("test-value")
         .vertical(ReceptionVertical.SALON_BARBERSHOP)
+        .businessCountry("test-value")
+        .language("test-value")
         .chargeCustomer(true)
         .subscription(
           ProvisionResellerWorkspaceSubscription.builder()

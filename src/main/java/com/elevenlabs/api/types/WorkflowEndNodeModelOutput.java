@@ -23,16 +23,27 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class WorkflowEndNodeModelOutput {
 
+  private final String label;
   private final PositionOutput position;
   private final List<String> edgeOrder;
   private final WorkflowEndNodeOutcome outcome;
   private final Map<String, Object> additionalProperties;
 
   private WorkflowEndNodeModelOutput(Builder builder) {
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
     this.outcome = builder.outcome;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonInclude(JsonInclude.Include.ALWAYS)
+  @JsonProperty("label")
+  public String getLabel() {
+    return label;
   }
 
   @JsonProperty("position")
@@ -72,6 +83,7 @@ public final class WorkflowEndNodeModelOutput {
     if (!(other instanceof WorkflowEndNodeModelOutput)) return false;
     WorkflowEndNodeModelOutput that = (WorkflowEndNodeModelOutput) other;
     return (
+      Objects.equals(label, that.label) &&
       Objects.equals(position, that.position) &&
       Objects.equals(edgeOrder, that.edgeOrder) &&
       Objects.equals(outcome, that.outcome)
@@ -80,7 +92,7 @@ public final class WorkflowEndNodeModelOutput {
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.position, this.edgeOrder, this.outcome);
+    return Objects.hash(this.label, this.position, this.edgeOrder, this.outcome);
   }
 
   @java.lang.Override
@@ -112,6 +124,8 @@ public final class WorkflowEndNodeModelOutput {
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+    _FinalStage label(String label);
+
     _FinalStage edgeOrder(List<String> edgeOrder);
 
     _FinalStage addEdgeOrder(String edgeOrder);
@@ -122,6 +136,7 @@ public final class WorkflowEndNodeModelOutput {
   @JsonIgnoreProperties(value = { "type" }, ignoreUnknown = true)
   public static final class Builder implements PositionStage, OutcomeStage, _FinalStage {
 
+    private String label;
     private PositionOutput position;
     private List<String> edgeOrder = new ArrayList<>();
     private WorkflowEndNodeOutcome outcome;
@@ -132,6 +147,7 @@ public final class WorkflowEndNodeModelOutput {
     private Builder() {}
 
     public Builder from(WorkflowEndNodeModelOutput other) {
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
       outcome(other.getOutcome());
@@ -149,6 +165,13 @@ public final class WorkflowEndNodeModelOutput {
     @JsonSetter("outcome")
     public _FinalStage outcome(@NotNull WorkflowEndNodeOutcome outcome) {
       this.outcome = Objects.requireNonNull(outcome, "outcome must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("label")
+    public _FinalStage label(String label) {
+      this.label = label;
       return this;
     }
 

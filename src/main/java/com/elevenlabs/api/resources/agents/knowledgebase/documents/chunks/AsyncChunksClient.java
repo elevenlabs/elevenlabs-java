@@ -42,7 +42,7 @@ public class AsyncChunksClient {
    * @param config The SDK configuration
    */
   public AsyncChunksClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncChunksClient(OkHttpClient httpClient, ApiConfig config) {

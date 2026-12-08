@@ -47,7 +47,7 @@ public class AsyncTagsClient {
    * @param config The SDK configuration
    */
   public AsyncTagsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTagsClient(OkHttpClient httpClient, ApiConfig config) {

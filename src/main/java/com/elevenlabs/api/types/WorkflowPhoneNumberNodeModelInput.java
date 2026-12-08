@@ -34,6 +34,7 @@ public final class WorkflowPhoneNumberNodeModelInput {
   private final Optional<Boolean> sipReferPlayDialtone;
   private final Optional<UuiTransferConfig> uui;
   private final Optional<WorkflowPhoneNumberNodeModelInputPostDialDigits> postDialDigits;
+  private final Optional<String> label;
   private final Optional<PositionInput> position;
   private final Optional<List<String>> edgeOrder;
   private final Optional<
@@ -48,6 +49,7 @@ public final class WorkflowPhoneNumberNodeModelInput {
     this.sipReferPlayDialtone = builder.sipReferPlayDialtone;
     this.uui = builder.uui;
     this.postDialDigits = builder.postDialDigits;
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
     this.providerConfigs = builder.providerConfigs;
@@ -104,6 +106,20 @@ public final class WorkflowPhoneNumberNodeModelInput {
     return postDialDigits;
   }
 
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonIgnore
+  public Optional<String> getLabel() {
+    return label == null ? Optional.empty() : label;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("label")
+  private Optional<String> _getLabel() {
+    return label;
+  }
+
   @JsonProperty("position")
   public Optional<PositionInput> getPosition() {
     return position;
@@ -147,6 +163,7 @@ public final class WorkflowPhoneNumberNodeModelInput {
       Objects.equals(sipReferPlayDialtone, that.sipReferPlayDialtone) &&
       Objects.equals(uui, that.uui) &&
       Objects.equals(postDialDigits, that.postDialDigits) &&
+      Objects.equals(label, that.label) &&
       Objects.equals(position, that.position) &&
       Objects.equals(edgeOrder, that.edgeOrder) &&
       Objects.equals(providerConfigs, that.providerConfigs)
@@ -162,6 +179,7 @@ public final class WorkflowPhoneNumberNodeModelInput {
       this.sipReferPlayDialtone,
       this.uui,
       this.postDialDigits,
+      this.label,
       this.position,
       this.edgeOrder,
       this.providerConfigs
@@ -222,6 +240,12 @@ public final class WorkflowPhoneNumberNodeModelInput {
       Nullable<WorkflowPhoneNumberNodeModelInputPostDialDigits> postDialDigits
     );
 
+    _FinalStage label(Optional<String> label);
+
+    _FinalStage label(String label);
+
+    _FinalStage label(Nullable<String> label);
+
     _FinalStage position(Optional<PositionInput> position);
 
     _FinalStage position(PositionInput position);
@@ -250,6 +274,7 @@ public final class WorkflowPhoneNumberNodeModelInput {
     private Optional<UuiTransferConfig> uui = Optional.empty();
     private Optional<WorkflowPhoneNumberNodeModelInputPostDialDigits> postDialDigits =
       Optional.empty();
+    private Optional<String> label = Optional.empty();
     private Optional<PositionInput> position = Optional.empty();
     private Optional<List<String>> edgeOrder = Optional.empty();
     private Optional<List<WorkflowPhoneNumberNodeModelInputProviderConfigsItem>> providerConfigs =
@@ -267,6 +292,7 @@ public final class WorkflowPhoneNumberNodeModelInput {
       sipReferPlayDialtone(other.getSipReferPlayDialtone());
       uui(other.getUui());
       postDialDigits(other.getPostDialDigits());
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
       providerConfigs(other.getProviderConfigs());
@@ -368,6 +394,31 @@ public final class WorkflowPhoneNumberNodeModelInput {
         this.postDialDigits = Optional.empty();
       } else {
         this.postDialDigits = Optional.of(postDialDigits.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "label", nulls = Nulls.SKIP)
+    public _FinalStage label(Optional<String> label) {
+      this.label = label;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage label(String label) {
+      this.label = Optional.ofNullable(label);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage label(Nullable<String> label) {
+      if (label.isNull()) {
+        this.label = null;
+      } else if (label.isEmpty()) {
+        this.label = Optional.empty();
+      } else {
+        this.label = Optional.of(label.get());
       }
       return this;
     }

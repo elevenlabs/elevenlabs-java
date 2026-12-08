@@ -49,7 +49,7 @@ public class AsyncMediaClient {
    * @param config The SDK configuration
    */
   public AsyncMediaClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncMediaClient(OkHttpClient httpClient, ApiConfig config) {

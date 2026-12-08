@@ -33,6 +33,7 @@ public final class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPo
   private final String title;
   private final Optional<String> description;
   private final Optional<List<String>> requestedReviewerUserIds;
+  private final Optional<String> issueId;
   private final Optional<String> triageTicketId;
   private final Map<String, Object> additionalProperties;
 
@@ -42,6 +43,7 @@ public final class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPo
     this.title = builder.title;
     this.description = builder.description;
     this.requestedReviewerUserIds = builder.requestedReviewerUserIds;
+    this.issueId = builder.issueId;
     this.triageTicketId = builder.triageTicketId;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -96,6 +98,20 @@ public final class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPo
    * @return Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
    */
   @JsonIgnore
+  public Optional<String> getIssueId() {
+    return issueId == null ? Optional.empty() : issueId;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("issue_id")
+  private Optional<String> _getIssueId() {
+    return issueId;
+  }
+
+  /**
+   * @return Deprecated: use <code>issue_id</code>.
+   */
+  @JsonIgnore
   public Optional<String> getTriageTicketId() {
     return triageTicketId == null ? Optional.empty() : triageTicketId;
   }
@@ -125,6 +141,7 @@ public final class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPo
       Objects.equals(title, that.title) &&
       Objects.equals(description, that.description) &&
       Objects.equals(requestedReviewerUserIds, that.requestedReviewerUserIds) &&
+      Objects.equals(issueId, that.issueId) &&
       Objects.equals(triageTicketId, that.triageTicketId)
     );
   }
@@ -137,6 +154,7 @@ public final class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPo
       this.title,
       this.description,
       this.requestedReviewerUserIds,
+      this.issueId,
       this.triageTicketId
     );
   }
@@ -190,6 +208,12 @@ public final class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPo
 
     _FinalStage requestedReviewerUserIds(Nullable<List<String>> requestedReviewerUserIds);
 
+    _FinalStage issueId(Optional<String> issueId);
+
+    _FinalStage issueId(String issueId);
+
+    _FinalStage issueId(Nullable<String> issueId);
+
     _FinalStage triageTicketId(Optional<String> triageTicketId);
 
     _FinalStage triageTicketId(String triageTicketId);
@@ -206,6 +230,7 @@ public final class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPo
     private String title;
     private Optional<String> description = Optional.empty();
     private Optional<List<String>> requestedReviewerUserIds = Optional.empty();
+    private Optional<String> issueId = Optional.empty();
     private Optional<String> triageTicketId = Optional.empty();
 
     @JsonAnySetter
@@ -219,6 +244,7 @@ public final class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPo
       title(other.getTitle());
       description(other.getDescription());
       requestedReviewerUserIds(other.getRequestedReviewerUserIds());
+      issueId(other.getIssueId());
       triageTicketId(other.getTriageTicketId());
       return this;
     }
@@ -284,6 +310,31 @@ public final class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPo
         this.requestedReviewerUserIds = Optional.empty();
       } else {
         this.requestedReviewerUserIds = Optional.of(requestedReviewerUserIds.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "issue_id", nulls = Nulls.SKIP)
+    public _FinalStage issueId(Optional<String> issueId) {
+      this.issueId = issueId;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage issueId(String issueId) {
+      this.issueId = Optional.ofNullable(issueId);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage issueId(Nullable<String> issueId) {
+      if (issueId.isNull()) {
+        this.issueId = null;
+      } else if (issueId.isEmpty()) {
+        this.issueId = Optional.empty();
+      } else {
+        this.issueId = Optional.of(issueId.get());
       }
       return this;
     }

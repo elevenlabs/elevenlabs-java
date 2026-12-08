@@ -16,6 +16,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -32,6 +33,7 @@ public final class ClientToolResultItem {
   private final String result;
   private final boolean isError;
   private final Optional<ClientToolResultItemErrorType> errorType;
+  private final Optional<List<FileContentPart>> files;
   private final Map<String, Object> additionalProperties;
 
   private ClientToolResultItem(Builder builder) {
@@ -39,6 +41,7 @@ public final class ClientToolResultItem {
     this.result = builder.result;
     this.isError = builder.isError;
     this.errorType = builder.errorType;
+    this.files = builder.files;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -74,6 +77,14 @@ public final class ClientToolResultItem {
     return errorType;
   }
 
+  /**
+   * @return Files that the tool returned, such as images, up to 5. The agent sees them with the tool result. They do not count toward the input size limit.
+   */
+  @JsonProperty("files")
+  public Optional<List<FileContentPart>> getFiles() {
+    return files;
+  }
+
   @JsonProperty("type")
   public String getType() {
     return "client_tool_result";
@@ -93,13 +104,14 @@ public final class ClientToolResultItem {
       Objects.equals(toolCallId, that.toolCallId) &&
       Objects.equals(result, that.result) &&
       Objects.equals(isError, that.isError) &&
-      Objects.equals(errorType, that.errorType)
+      Objects.equals(errorType, that.errorType) &&
+      Objects.equals(files, that.files)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.toolCallId, this.result, this.isError, this.errorType);
+    return Objects.hash(this.toolCallId, this.result, this.isError, this.errorType, this.files);
   }
 
   @java.lang.Override
@@ -140,6 +152,10 @@ public final class ClientToolResultItem {
     _FinalStage errorType(ClientToolResultItemErrorType errorType);
 
     _FinalStage errorType(Nullable<ClientToolResultItemErrorType> errorType);
+
+    _FinalStage files(Optional<List<FileContentPart>> files);
+
+    _FinalStage files(List<FileContentPart> files);
   }
 
   @JsonIgnoreProperties(value = { "type" }, ignoreUnknown = true)
@@ -150,6 +166,7 @@ public final class ClientToolResultItem {
     private String result;
     private boolean isError;
     private Optional<ClientToolResultItemErrorType> errorType = Optional.empty();
+    private Optional<List<FileContentPart>> files = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -161,6 +178,7 @@ public final class ClientToolResultItem {
       result(other.getResult());
       isError(other.getIsError());
       errorType(other.getErrorType());
+      files(other.getFiles());
       return this;
     }
 
@@ -207,6 +225,19 @@ public final class ClientToolResultItem {
       } else {
         this.errorType = Optional.of(errorType.get());
       }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "files", nulls = Nulls.SKIP)
+    public _FinalStage files(Optional<List<FileContentPart>> files) {
+      this.files = files;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage files(List<FileContentPart> files) {
+      this.files = Optional.ofNullable(files);
       return this;
     }
 

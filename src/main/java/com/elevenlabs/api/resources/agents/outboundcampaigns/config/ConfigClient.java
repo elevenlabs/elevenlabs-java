@@ -43,7 +43,7 @@ public class ConfigClient {
    * @param config The SDK configuration
    */
   public ConfigClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ConfigClient(OkHttpClient httpClient, ApiConfig config) {

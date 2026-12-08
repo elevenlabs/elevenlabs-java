@@ -46,7 +46,7 @@ public class RulesClient {
    * @param config The SDK configuration
    */
   public RulesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public RulesClient(OkHttpClient httpClient, ApiConfig config) {

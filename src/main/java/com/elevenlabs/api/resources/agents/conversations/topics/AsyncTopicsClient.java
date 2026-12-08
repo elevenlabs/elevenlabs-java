@@ -42,7 +42,7 @@ public class AsyncTopicsClient {
    * @param config The SDK configuration
    */
   public AsyncTopicsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTopicsClient(OkHttpClient httpClient, ApiConfig config) {

@@ -50,7 +50,7 @@ public class TextToVoiceClient {
    * @param config The SDK configuration
    */
   public TextToVoiceClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TextToVoiceClient(OkHttpClient httpClient, ApiConfig config) {

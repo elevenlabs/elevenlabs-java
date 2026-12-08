@@ -305,6 +305,42 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelInputResultTest {
   }
 
   @Test
+  void roundTrips_branch_updateStateSuccess() throws Exception {
+    ConversationHistoryTranscriptSystemToolResultCommonModelInputResult value =
+      ConversationHistoryTranscriptSystemToolResultCommonModelInputResult.updateStateSuccess(
+        UpdateStateToolSuccessModelInput.builder()
+          .status(UpdateStateToolSuccessModelInputStatus.SUCCESS)
+          .updates(java.util.Map.of())
+          .build()
+      );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConversationHistoryTranscriptSystemToolResultCommonModelInputResult roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        ConversationHistoryTranscriptSystemToolResultCommonModelInputResult.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_updateStateError() throws Exception {
+    ConversationHistoryTranscriptSystemToolResultCommonModelInputResult value =
+      ConversationHistoryTranscriptSystemToolResultCommonModelInputResult.updateStateError(
+        UpdateStateToolErrorModelInput.builder()
+          .error("test-value")
+          .status(UpdateStateToolErrorModelInputStatus.ERROR)
+          .build()
+      );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConversationHistoryTranscriptSystemToolResultCommonModelInputResult roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        ConversationHistoryTranscriptSystemToolResultCommonModelInputResult.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
   void roundTrips_branch_knowledgeBaseRagSuccess() throws Exception {
     ConversationHistoryTranscriptSystemToolResultCommonModelInputResult value =
       ConversationHistoryTranscriptSystemToolResultCommonModelInputResult.knowledgeBaseRagSuccess(

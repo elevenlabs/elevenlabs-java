@@ -92,7 +92,7 @@ public class AsyncDocumentsClient {
    * @param config The SDK configuration
    */
   public AsyncDocumentsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncDocumentsClient(OkHttpClient httpClient, ApiConfig config) {

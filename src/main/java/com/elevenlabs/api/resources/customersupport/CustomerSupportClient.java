@@ -39,7 +39,7 @@ public class CustomerSupportClient {
    * @param config The SDK configuration
    */
   public CustomerSupportClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public CustomerSupportClient(OkHttpClient httpClient, ApiConfig config) {

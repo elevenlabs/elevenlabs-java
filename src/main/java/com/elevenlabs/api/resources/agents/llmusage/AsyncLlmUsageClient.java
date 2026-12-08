@@ -44,7 +44,7 @@ public class AsyncLlmUsageClient {
    * @param config The SDK configuration
    */
   public AsyncLlmUsageClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncLlmUsageClient(OkHttpClient httpClient, ApiConfig config) {

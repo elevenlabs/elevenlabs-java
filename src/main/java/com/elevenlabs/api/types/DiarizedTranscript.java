@@ -4,8 +4,11 @@
 package com.elevenlabs.api.types;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -29,6 +32,7 @@ import org.jetbrains.annotations.NotNull;
 public final class DiarizedTranscript {
 
   private final Optional<DiarizedTranscriptMessageType> messageType;
+  private final Optional<Integer> channelIndex;
   private final int segmentIndex;
   private final String text;
   private final List<DiarizedTranscriptWordsItem> words;
@@ -36,6 +40,7 @@ public final class DiarizedTranscript {
 
   private DiarizedTranscript(Builder builder) {
     this.messageType = builder.messageType;
+    this.channelIndex = builder.channelIndex;
     this.segmentIndex = builder.segmentIndex;
     this.text = builder.text;
     this.words = builder.words;
@@ -45,6 +50,20 @@ public final class DiarizedTranscript {
   @JsonProperty("message_type")
   public Optional<DiarizedTranscriptMessageType> getMessageType() {
     return messageType;
+  }
+
+  /**
+   * @return Zero-based audio channel index, present on multichannel sessions.
+   */
+  @JsonIgnore
+  public Optional<Integer> getChannelIndex() {
+    return channelIndex == null ? Optional.empty() : channelIndex;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("channel_index")
+  private Optional<Integer> _getChannelIndex() {
+    return channelIndex;
   }
 
   /**
@@ -83,6 +102,7 @@ public final class DiarizedTranscript {
     DiarizedTranscript that = (DiarizedTranscript) other;
     return (
       Objects.equals(messageType, that.messageType) &&
+      Objects.equals(channelIndex, that.channelIndex) &&
       Objects.equals(segmentIndex, that.segmentIndex) &&
       Objects.equals(text, that.text) &&
       Objects.equals(words, that.words)
@@ -91,7 +111,13 @@ public final class DiarizedTranscript {
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.messageType, this.segmentIndex, this.text, this.words);
+    return Objects.hash(
+      this.messageType,
+      this.channelIndex,
+      this.segmentIndex,
+      this.text,
+      this.words
+    );
   }
 
   @java.lang.Override
@@ -130,6 +156,12 @@ public final class DiarizedTranscript {
 
     _FinalStage messageType(DiarizedTranscriptMessageType messageType);
 
+    _FinalStage channelIndex(Optional<Integer> channelIndex);
+
+    _FinalStage channelIndex(Integer channelIndex);
+
+    _FinalStage channelIndex(Nullable<Integer> channelIndex);
+
     _FinalStage words(List<DiarizedTranscriptWordsItem> words);
 
     _FinalStage addWords(DiarizedTranscriptWordsItem words);
@@ -141,6 +173,7 @@ public final class DiarizedTranscript {
   public static final class Builder implements SegmentIndexStage, TextStage, _FinalStage {
 
     private Optional<DiarizedTranscriptMessageType> messageType = Optional.empty();
+    private Optional<Integer> channelIndex = Optional.empty();
     private int segmentIndex;
     private String text;
     private List<DiarizedTranscriptWordsItem> words = new ArrayList<>();
@@ -152,6 +185,7 @@ public final class DiarizedTranscript {
 
     public Builder from(DiarizedTranscript other) {
       messageType(other.getMessageType());
+      channelIndex(other.getChannelIndex());
       segmentIndex(other.getSegmentIndex());
       text(other.getText());
       words(other.getWords());
@@ -182,6 +216,31 @@ public final class DiarizedTranscript {
     @java.lang.Override
     public _FinalStage messageType(DiarizedTranscriptMessageType messageType) {
       this.messageType = Optional.ofNullable(messageType);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "channel_index", nulls = Nulls.SKIP)
+    public _FinalStage channelIndex(Optional<Integer> channelIndex) {
+      this.channelIndex = channelIndex;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Integer channelIndex) {
+      this.channelIndex = Optional.ofNullable(channelIndex);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Nullable<Integer> channelIndex) {
+      if (channelIndex.isNull()) {
+        this.channelIndex = null;
+      } else if (channelIndex.isEmpty()) {
+        this.channelIndex = Optional.empty();
+      } else {
+        this.channelIndex = Optional.of(channelIndex.get());
+      }
       return this;
     }
 

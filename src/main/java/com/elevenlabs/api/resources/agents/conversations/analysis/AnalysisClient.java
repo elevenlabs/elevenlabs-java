@@ -44,7 +44,7 @@ public class AnalysisClient {
    * @param config The SDK configuration
    */
   public AnalysisClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AnalysisClient(OkHttpClient httpClient, ApiConfig config) {

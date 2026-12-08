@@ -42,6 +42,11 @@ public class BuiltInToolsOutputValidator extends AbstractModelValidator<BuiltInT
           .validate(builtInToolsOutput.getTransferToAgent().orElse(null))
       )
       .add(
+        new SystemToolConfigOutputValidator("updateState")
+          .optional()
+          .validate(builtInToolsOutput.getUpdateState().orElse(null))
+      )
+      .add(
         new SystemToolConfigOutputValidator("endCall")
           .optional()
           .validate(builtInToolsOutput.getEndCall().orElse(null))

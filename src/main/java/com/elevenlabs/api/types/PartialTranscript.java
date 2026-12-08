@@ -27,6 +27,7 @@ import org.jetbrains.annotations.NotNull;
 public final class PartialTranscript {
 
   private final Optional<PartialTranscriptMessageType> messageType;
+  private final Optional<Integer> channelIndex;
   private final String text;
   private final Optional<Double> turnProbability;
   private final Optional<String> languageCode;
@@ -35,6 +36,7 @@ public final class PartialTranscript {
 
   private PartialTranscript(Builder builder) {
     this.messageType = builder.messageType;
+    this.channelIndex = builder.channelIndex;
     this.text = builder.text;
     this.turnProbability = builder.turnProbability;
     this.languageCode = builder.languageCode;
@@ -45,6 +47,20 @@ public final class PartialTranscript {
   @JsonProperty("message_type")
   public Optional<PartialTranscriptMessageType> getMessageType() {
     return messageType;
+  }
+
+  /**
+   * @return Zero-based audio channel index, present on multichannel sessions.
+   */
+  @JsonIgnore
+  public Optional<Integer> getChannelIndex() {
+    return channelIndex == null ? Optional.empty() : channelIndex;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("channel_index")
+  private Optional<Integer> _getChannelIndex() {
+    return channelIndex;
   }
 
   @JsonProperty("text")
@@ -106,6 +122,7 @@ public final class PartialTranscript {
     PartialTranscript that = (PartialTranscript) other;
     return (
       Objects.equals(messageType, that.messageType) &&
+      Objects.equals(channelIndex, that.channelIndex) &&
       Objects.equals(text, that.text) &&
       Objects.equals(turnProbability, that.turnProbability) &&
       Objects.equals(languageCode, that.languageCode) &&
@@ -117,6 +134,7 @@ public final class PartialTranscript {
   public int hashCode() {
     return Objects.hash(
       this.messageType,
+      this.channelIndex,
       this.text,
       this.turnProbability,
       this.languageCode,
@@ -150,6 +168,12 @@ public final class PartialTranscript {
 
     _FinalStage messageType(PartialTranscriptMessageType messageType);
 
+    _FinalStage channelIndex(Optional<Integer> channelIndex);
+
+    _FinalStage channelIndex(Integer channelIndex);
+
+    _FinalStage channelIndex(Nullable<Integer> channelIndex);
+
     _FinalStage turnProbability(Optional<Double> turnProbability);
 
     _FinalStage turnProbability(Double turnProbability);
@@ -173,6 +197,7 @@ public final class PartialTranscript {
   public static final class Builder implements TextStage, _FinalStage {
 
     private Optional<PartialTranscriptMessageType> messageType = Optional.empty();
+    private Optional<Integer> channelIndex = Optional.empty();
     private String text;
     private Optional<Double> turnProbability = Optional.empty();
     private Optional<String> languageCode = Optional.empty();
@@ -185,6 +210,7 @@ public final class PartialTranscript {
 
     public Builder from(PartialTranscript other) {
       messageType(other.getMessageType());
+      channelIndex(other.getChannelIndex());
       text(other.getText());
       turnProbability(other.getTurnProbability());
       languageCode(other.getLanguageCode());
@@ -209,6 +235,31 @@ public final class PartialTranscript {
     @java.lang.Override
     public _FinalStage messageType(PartialTranscriptMessageType messageType) {
       this.messageType = Optional.ofNullable(messageType);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "channel_index", nulls = Nulls.SKIP)
+    public _FinalStage channelIndex(Optional<Integer> channelIndex) {
+      this.channelIndex = channelIndex;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Integer channelIndex) {
+      this.channelIndex = Optional.ofNullable(channelIndex);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Nullable<Integer> channelIndex) {
+      if (channelIndex.isNull()) {
+        this.channelIndex = null;
+      } else if (channelIndex.isEmpty()) {
+        this.channelIndex = Optional.empty();
+      } else {
+        this.channelIndex = Optional.of(channelIndex.get());
+      }
       return this;
     }
 

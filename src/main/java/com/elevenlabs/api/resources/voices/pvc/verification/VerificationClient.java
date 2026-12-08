@@ -47,7 +47,7 @@ public class VerificationClient {
    * @param config The SDK configuration
    */
   public VerificationClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public VerificationClient(OkHttpClient httpClient, ApiConfig config) {

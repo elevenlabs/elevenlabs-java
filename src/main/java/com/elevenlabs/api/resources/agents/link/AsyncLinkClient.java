@@ -42,7 +42,7 @@ public class AsyncLinkClient {
    * @param config The SDK configuration
    */
   public AsyncLinkClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncLinkClient(OkHttpClient httpClient, ApiConfig config) {

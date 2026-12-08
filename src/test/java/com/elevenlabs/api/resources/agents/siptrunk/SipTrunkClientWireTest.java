@@ -82,6 +82,7 @@ class SipTrunkClientWireTest {
           ConversationInitiationClientDataRequestInput.builder().build()
         )
         .telephonyCallConfig(TelephonyCallConfigInput.builder().build())
+        .async(true)
         .build()
     );
     assertEquals(
@@ -108,6 +109,7 @@ class SipTrunkClientWireTest {
             ConversationInitiationClientDataRequestInput.builder().build()
           )
           .telephonyCallConfig(TelephonyCallConfigInput.builder().build())
+          .async(true)
           .build()
       ),
       recordedRequest.getBody().readUtf8()
@@ -143,6 +145,7 @@ class SipTrunkClientWireTest {
             ConversationInitiationClientDataRequestInput.builder().build()
           )
           .telephonyCallConfig(TelephonyCallConfigInput.builder().build())
+          .async(true)
           .build()
       )
     );

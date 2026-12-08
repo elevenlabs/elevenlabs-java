@@ -59,7 +59,7 @@ public class BranchesClient {
    * @param config The SDK configuration
    */
   public BranchesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public BranchesClient(OkHttpClient httpClient, ApiConfig config) {

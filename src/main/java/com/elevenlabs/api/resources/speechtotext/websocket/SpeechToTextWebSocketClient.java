@@ -9,11 +9,10 @@ import com.elevenlabs.api.core.ObjectMappers;
 import com.elevenlabs.api.core.ReconnectingWebSocketListener;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.core.WebSocketReadyState;
-import com.elevenlabs.api.types.InputAudioChunk;
 import com.elevenlabs.api.types.ReceiveTranscription;
+import com.elevenlabs.api.types.SendAudioChunk;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import okhttp3.HttpUrl;
@@ -104,6 +103,9 @@ public class SpeechToTextWebSocketClient implements AutoCloseable {
     }
     if (options.getAudioFormat() != null && options.getAudioFormat().isPresent()) {
       urlBuilder.addQueryParameter("audio_format", String.valueOf(options.getAudioFormat().get()));
+    }
+    if (options.getNumChannels() != null && options.getNumChannels().isPresent()) {
+      urlBuilder.addQueryParameter("num_channels", String.valueOf(options.getNumChannels().get()));
     }
     if (options.getLanguageCode() != null && options.getLanguageCode().isPresent()) {
       urlBuilder.addQueryParameter(
@@ -237,6 +239,18 @@ public class SpeechToTextWebSocketClient implements AutoCloseable {
     Request.Builder requestBuilder = new Request.Builder().url(urlBuilder.build());
     java.util.Map<String, String> handshakeHeaders = clientOptions.headers((RequestOptions) null);
     handshakeHeaders.forEach(requestBuilder::addHeader);
+    if (!containsHeader(handshakeHeaders, "X-Fern-Language")) {
+      requestBuilder.header("X-Fern-Language", "JAVA");
+    }
+    if (!containsHeader(handshakeHeaders, "X-Fern-SDK-Name")) {
+      requestBuilder.header("X-Fern-SDK-Name", "io.elevenlabs:elevenlabs-java");
+    }
+    if (!containsHeader(handshakeHeaders, "X-Fern-SDK-Version")) {
+      requestBuilder.header("X-Fern-SDK-Version", "1.2.1");
+    }
+    if (!containsHeader(handshakeHeaders, "User-Agent")) {
+      requestBuilder.header("User-Agent", "io.elevenlabs:elevenlabs-java/1.2.1");
+    }
     connectHeaders.forEach((name, value) -> {
       if (value == null) {
         requestBuilder.removeHeader(name);
@@ -336,19 +350,8 @@ public class SpeechToTextWebSocketClient implements AutoCloseable {
     return readyState;
   }
 
-  public CompletableFuture<Void> sendPublish(InputAudioChunk message) {
-    ObjectNode frame = objectMapper.valueToTree(message);
-    if (!frame.has("message_type")) {
-      frame.put("message_type", "input_audio_chunk");
-    }
-    return sendMessage(frame);
-  }
-
-  /**
-   * Sends a message with only {@code commit} set to true.
-   */
-  public CompletableFuture<Void> commit() {
-    return sendPublish(InputAudioChunk.builder().audioBase64("").commit(true).build());
+  public CompletableFuture<Void> sendPublish(SendAudioChunk message) {
+    return sendMessage(message);
   }
 
   public void onSubscribe(Consumer<ReceiveTranscription> handler) {

@@ -19,6 +19,34 @@ class ScribeResourceExhaustedErrorTest {
   void roundTrips_fully_populated() throws Exception {
     ScribeResourceExhaustedError value = ScribeResourceExhaustedError.builder()
       .error("test-value")
+      .channelIndex(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ScribeResourceExhaustedError roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ScribeResourceExhaustedError.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_channelIndex() throws Exception {
+    ScribeResourceExhaustedError value = ScribeResourceExhaustedError.builder()
+      .error("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ScribeResourceExhaustedError roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ScribeResourceExhaustedError.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_channelIndex() throws Exception {
+    ScribeResourceExhaustedError value = ScribeResourceExhaustedError.builder()
+      .error("test-value")
+      .channelIndex((Integer) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ScribeResourceExhaustedError roundTripped = ObjectMappers.JSON_MAPPER.readValue(

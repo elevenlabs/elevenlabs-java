@@ -47,7 +47,7 @@ public class AsyncTransferRulesClient {
    * @param config The SDK configuration
    */
   public AsyncTransferRulesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTransferRulesClient(OkHttpClient httpClient, ApiConfig config) {

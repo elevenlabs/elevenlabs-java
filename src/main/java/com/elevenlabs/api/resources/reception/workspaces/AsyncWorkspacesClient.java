@@ -18,6 +18,7 @@ import com.elevenlabs.api.resources.reception.workspaces.requests.CompleteOnboar
 import com.elevenlabs.api.resources.reception.workspaces.requests.ListWorkspacesRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.ReceptionProvisionResellerWorkspaceRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.UpdateResellerWorkspaceRequest;
+import com.elevenlabs.api.resources.reception.workspaces.team.AsyncTeamClient;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.ProvisionResellerWorkspaceResponse;
 import com.elevenlabs.api.types.ResellerWorkspaceOnboardingResponse;
@@ -39,6 +40,8 @@ public class AsyncWorkspacesClient {
   private final BaseService baseService;
   private final ApiConfig config;
 
+  private final AsyncTeamClient teamClient;
+
   private RequestConfig listConfig;
   private RequestConfig createConfig;
   private RequestConfig updateConfig;
@@ -51,7 +54,7 @@ public class AsyncWorkspacesClient {
    * @param config The SDK configuration
    */
   public AsyncWorkspacesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncWorkspacesClient(OkHttpClient httpClient, ApiConfig config) {
@@ -66,6 +69,7 @@ public class AsyncWorkspacesClient {
     this.clientOptions = clientOptions;
     this.config = config;
     this.baseService = new BaseService(httpClient, config);
+    this.teamClient = new AsyncTeamClient(httpClient, config, clientOptions);
   }
 
   /**
@@ -107,6 +111,11 @@ public class AsyncWorkspacesClient {
 
   private CompletableFuture<Response> executeAsync(Request request, RequestConfig resolvedConfig) {
     return this.baseService.executeAsync(request, resolvedConfig);
+  }
+
+  /** Returns the nested AsyncTeamClient. */
+  public AsyncTeamClient team() {
+    return this.teamClient;
   }
 
   /**

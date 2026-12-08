@@ -93,7 +93,7 @@ public class ConversationsClient {
    * @param config The SDK configuration
    */
   public ConversationsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ConversationsClient(OkHttpClient httpClient, ApiConfig config) {

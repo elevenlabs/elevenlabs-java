@@ -46,7 +46,7 @@ public class AsyncContentProvenanceClient {
    * @param config The SDK configuration
    */
   public AsyncContentProvenanceClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncContentProvenanceClient(OkHttpClient httpClient, ApiConfig config) {

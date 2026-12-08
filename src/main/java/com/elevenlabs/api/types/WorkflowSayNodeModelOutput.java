@@ -23,30 +23,39 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class WorkflowSayNodeModelOutput {
 
+  private final String label;
   private final PositionOutput position;
   private final List<String> edgeOrder;
   private final ConversationalConfigApiModelWorkflowOverrideOutput conversationConfig;
   private final String additionalPrompt;
   private final List<KnowledgeBaseLocator> additionalKnowledgeBase;
   private final List<String> additionalToolIds;
-  private final String label;
   private final WorkflowSayNodeModelOutputMessage message;
   private final boolean waitForSpeechCompletion;
   private final boolean waitForUserResponse;
   private final Map<String, Object> additionalProperties;
 
   private WorkflowSayNodeModelOutput(Builder builder) {
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
     this.conversationConfig = builder.conversationConfig;
     this.additionalPrompt = builder.additionalPrompt;
     this.additionalKnowledgeBase = builder.additionalKnowledgeBase;
     this.additionalToolIds = builder.additionalToolIds;
-    this.label = builder.label;
     this.message = builder.message;
     this.waitForSpeechCompletion = builder.waitForSpeechCompletion;
     this.waitForUserResponse = builder.waitForUserResponse;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonInclude(JsonInclude.Include.ALWAYS)
+  @JsonProperty("label")
+  public String getLabel() {
+    return label;
   }
 
   @JsonProperty("position")
@@ -92,14 +101,6 @@ public final class WorkflowSayNodeModelOutput {
   }
 
   /**
-   * @return Human-readable label for the node used throughout the UI.
-   */
-  @JsonProperty("label")
-  public String getLabel() {
-    return label;
-  }
-
-  /**
    * @return Message spoken by this node. Use <code>literal</code> for exact text or <code>prompt</code> to have the LLM generate the message from a description.
    */
   @JsonProperty("message")
@@ -139,13 +140,13 @@ public final class WorkflowSayNodeModelOutput {
     if (!(other instanceof WorkflowSayNodeModelOutput)) return false;
     WorkflowSayNodeModelOutput that = (WorkflowSayNodeModelOutput) other;
     return (
+      Objects.equals(label, that.label) &&
       Objects.equals(position, that.position) &&
       Objects.equals(edgeOrder, that.edgeOrder) &&
       Objects.equals(conversationConfig, that.conversationConfig) &&
       Objects.equals(additionalPrompt, that.additionalPrompt) &&
       Objects.equals(additionalKnowledgeBase, that.additionalKnowledgeBase) &&
       Objects.equals(additionalToolIds, that.additionalToolIds) &&
-      Objects.equals(label, that.label) &&
       Objects.equals(message, that.message) &&
       Objects.equals(waitForSpeechCompletion, that.waitForSpeechCompletion) &&
       Objects.equals(waitForUserResponse, that.waitForUserResponse)
@@ -155,13 +156,13 @@ public final class WorkflowSayNodeModelOutput {
   @java.lang.Override
   public int hashCode() {
     return Objects.hash(
+      this.label,
       this.position,
       this.edgeOrder,
       this.conversationConfig,
       this.additionalPrompt,
       this.additionalKnowledgeBase,
       this.additionalToolIds,
-      this.label,
       this.message,
       this.waitForSpeechCompletion,
       this.waitForUserResponse
@@ -193,14 +194,7 @@ public final class WorkflowSayNodeModelOutput {
     /**
      * Accepted for consistency with subagent nodes but not used. Describe the message in <code>message.prompt</code>, or replace the system prompt with <code>conversation_config.agent.prompt.prompt</code>.
      */
-    LabelStage additionalPrompt(@NotNull String additionalPrompt);
-  }
-
-  public interface LabelStage {
-    /**
-     * Human-readable label for the node used throughout the UI.
-     */
-    MessageStage label(@NotNull String label);
+    MessageStage additionalPrompt(@NotNull String additionalPrompt);
   }
 
   public interface MessageStage {
@@ -231,6 +225,8 @@ public final class WorkflowSayNodeModelOutput {
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+    _FinalStage label(String label);
+
     _FinalStage edgeOrder(List<String> edgeOrder);
 
     _FinalStage addEdgeOrder(String edgeOrder);
@@ -256,19 +252,18 @@ public final class WorkflowSayNodeModelOutput {
       PositionStage,
       ConversationConfigStage,
       AdditionalPromptStage,
-      LabelStage,
       MessageStage,
       WaitForSpeechCompletionStage,
       WaitForUserResponseStage,
       _FinalStage {
 
+    private String label;
     private PositionOutput position;
     private List<String> edgeOrder = new ArrayList<>();
     private ConversationalConfigApiModelWorkflowOverrideOutput conversationConfig;
     private String additionalPrompt;
     private List<KnowledgeBaseLocator> additionalKnowledgeBase = new ArrayList<>();
     private List<String> additionalToolIds = new ArrayList<>();
-    private String label;
     private WorkflowSayNodeModelOutputMessage message;
     private boolean waitForSpeechCompletion;
     private boolean waitForUserResponse;
@@ -279,13 +274,13 @@ public final class WorkflowSayNodeModelOutput {
     private Builder() {}
 
     public Builder from(WorkflowSayNodeModelOutput other) {
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
       conversationConfig(other.getConversationConfig());
       additionalPrompt(other.getAdditionalPrompt());
       additionalKnowledgeBase(other.getAdditionalKnowledgeBase());
       additionalToolIds(other.getAdditionalToolIds());
-      label(other.getLabel());
       message(other.getMessage());
       waitForSpeechCompletion(other.getWaitForSpeechCompletion());
       waitForUserResponse(other.getWaitForUserResponse());
@@ -313,18 +308,11 @@ public final class WorkflowSayNodeModelOutput {
 
     @java.lang.Override
     @JsonSetter("additional_prompt")
-    public LabelStage additionalPrompt(@NotNull String additionalPrompt) {
+    public MessageStage additionalPrompt(@NotNull String additionalPrompt) {
       this.additionalPrompt = Objects.requireNonNull(
         additionalPrompt,
         "additionalPrompt must not be null"
       );
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("label")
-    public MessageStage label(@NotNull String label) {
-      this.label = Objects.requireNonNull(label, "label must not be null");
       return this;
     }
 
@@ -348,6 +336,13 @@ public final class WorkflowSayNodeModelOutput {
     @JsonSetter("wait_for_user_response")
     public _FinalStage waitForUserResponse(boolean waitForUserResponse) {
       this.waitForUserResponse = waitForUserResponse;
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("label")
+    public _FinalStage label(String label) {
+      this.label = label;
       return this;
     }
 

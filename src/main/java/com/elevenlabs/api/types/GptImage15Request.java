@@ -20,7 +20,9 @@ import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Request body for the OpenAI GPT Image 1.5 model.
+ * Request body for the OpenAI GPT Image 1.5 model. This model was retired on
+ * December 1, 2026, and requests that name it fail with a <code>410</code>
+ * <code>model_retired</code> error. Use <code>gpt-image-2.5-sunburst</code> instead.
  */
 @JsonDeserialize(builder = GptImage15Request.Builder.class)
 @JsonInclude(JsonInclude.Include.NON_ABSENT)

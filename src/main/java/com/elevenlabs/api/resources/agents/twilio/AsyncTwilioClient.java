@@ -44,7 +44,7 @@ public class AsyncTwilioClient {
    * @param config The SDK configuration
    */
   public AsyncTwilioClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTwilioClient(OkHttpClient httpClient, ApiConfig config) {

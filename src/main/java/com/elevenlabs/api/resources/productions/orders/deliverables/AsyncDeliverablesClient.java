@@ -42,7 +42,7 @@ public class AsyncDeliverablesClient {
    * @param config The SDK configuration
    */
   public AsyncDeliverablesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncDeliverablesClient(OkHttpClient httpClient, ApiConfig config) {

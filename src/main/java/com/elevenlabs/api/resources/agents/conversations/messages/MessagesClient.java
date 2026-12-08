@@ -44,7 +44,7 @@ public class MessagesClient {
    * @param config The SDK configuration
    */
   public MessagesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public MessagesClient(OkHttpClient httpClient, ApiConfig config) {

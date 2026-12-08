@@ -4,8 +4,11 @@
 package com.elevenlabs.api.types;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -28,12 +31,14 @@ import org.jetbrains.annotations.NotNull;
 public final class SpeakersMerged {
 
   private final Optional<SpeakersMergedMessageType> messageType;
+  private final Optional<Integer> channelIndex;
   private final String fromSpeakerId;
   private final String toSpeakerId;
   private final Map<String, Object> additionalProperties;
 
   private SpeakersMerged(Builder builder) {
     this.messageType = builder.messageType;
+    this.channelIndex = builder.channelIndex;
     this.fromSpeakerId = builder.fromSpeakerId;
     this.toSpeakerId = builder.toSpeakerId;
     this.additionalProperties = builder.additionalProperties;
@@ -42,6 +47,20 @@ public final class SpeakersMerged {
   @JsonProperty("message_type")
   public Optional<SpeakersMergedMessageType> getMessageType() {
     return messageType;
+  }
+
+  /**
+   * @return Zero-based audio channel index, present on multichannel sessions.
+   */
+  @JsonIgnore
+  public Optional<Integer> getChannelIndex() {
+    return channelIndex == null ? Optional.empty() : channelIndex;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("channel_index")
+  private Optional<Integer> _getChannelIndex() {
+    return channelIndex;
   }
 
   @JsonProperty("from_speaker_id")
@@ -66,6 +85,7 @@ public final class SpeakersMerged {
     SpeakersMerged that = (SpeakersMerged) other;
     return (
       Objects.equals(messageType, that.messageType) &&
+      Objects.equals(channelIndex, that.channelIndex) &&
       Objects.equals(fromSpeakerId, that.fromSpeakerId) &&
       Objects.equals(toSpeakerId, that.toSpeakerId)
     );
@@ -73,7 +93,7 @@ public final class SpeakersMerged {
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.messageType, this.fromSpeakerId, this.toSpeakerId);
+    return Objects.hash(this.messageType, this.channelIndex, this.fromSpeakerId, this.toSpeakerId);
   }
 
   @java.lang.Override
@@ -105,12 +125,19 @@ public final class SpeakersMerged {
     _FinalStage messageType(Optional<SpeakersMergedMessageType> messageType);
 
     _FinalStage messageType(SpeakersMergedMessageType messageType);
+
+    _FinalStage channelIndex(Optional<Integer> channelIndex);
+
+    _FinalStage channelIndex(Integer channelIndex);
+
+    _FinalStage channelIndex(Nullable<Integer> channelIndex);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
   public static final class Builder implements FromSpeakerIdStage, ToSpeakerIdStage, _FinalStage {
 
     private Optional<SpeakersMergedMessageType> messageType = Optional.empty();
+    private Optional<Integer> channelIndex = Optional.empty();
     private String fromSpeakerId;
     private String toSpeakerId;
 
@@ -121,6 +148,7 @@ public final class SpeakersMerged {
 
     public Builder from(SpeakersMerged other) {
       messageType(other.getMessageType());
+      channelIndex(other.getChannelIndex());
       fromSpeakerId(other.getFromSpeakerId());
       toSpeakerId(other.getToSpeakerId());
       return this;
@@ -150,6 +178,31 @@ public final class SpeakersMerged {
     @java.lang.Override
     public _FinalStage messageType(SpeakersMergedMessageType messageType) {
       this.messageType = Optional.ofNullable(messageType);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "channel_index", nulls = Nulls.SKIP)
+    public _FinalStage channelIndex(Optional<Integer> channelIndex) {
+      this.channelIndex = channelIndex;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Integer channelIndex) {
+      this.channelIndex = Optional.ofNullable(channelIndex);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Nullable<Integer> channelIndex) {
+      if (channelIndex.isNull()) {
+        this.channelIndex = null;
+      } else if (channelIndex.isEmpty()) {
+        this.channelIndex = Optional.empty();
+      } else {
+        this.channelIndex = Optional.of(channelIndex.get());
+      }
       return this;
     }
 

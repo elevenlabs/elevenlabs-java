@@ -44,6 +44,7 @@ class WorkflowPhoneNumberNodeModelInputTest {
           PostDialDigitsStatic.builder().value("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .providerConfigs(
@@ -96,6 +97,7 @@ class WorkflowPhoneNumberNodeModelInputTest {
           PostDialDigitsStatic.builder().value("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .providerConfigs(
@@ -154,6 +156,7 @@ class WorkflowPhoneNumberNodeModelInputTest {
           PostDialDigitsStatic.builder().value("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .providerConfigs(
@@ -212,6 +215,7 @@ class WorkflowPhoneNumberNodeModelInputTest {
           PostDialDigitsStatic.builder().value("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .providerConfigs(
@@ -264,6 +268,7 @@ class WorkflowPhoneNumberNodeModelInputTest {
           PostDialDigitsStatic.builder().value("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .providerConfigs(
@@ -318,6 +323,7 @@ class WorkflowPhoneNumberNodeModelInputTest {
           .protocolDiscriminatorMode(UuiTransferConfigProtocolDiscriminatorMode.PREFIX)
           .build()
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .providerConfigs(
@@ -373,6 +379,126 @@ class WorkflowPhoneNumberNodeModelInputTest {
           .build()
       )
       .postDialDigits((WorkflowPhoneNumberNodeModelInputPostDialDigits) null)
+      .label("test-value")
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .providerConfigs(
+        java.util.List.of(
+          WorkflowPhoneNumberNodeModelInputProviderConfigsItem.twilio(
+            TwilioTransferInput.builder()
+              .config(
+                TwilioTransferInputConfig.twilioWarmConferenceTransfer(
+                  TwilioWarmConferenceTransferConfigInput.builder()
+                    .transferDestination(
+                      TwilioWarmConferenceTransferConfigInputTransferDestination.phone(
+                        PhoneDestinationInput.builder().destination("test-value").build()
+                      )
+                    )
+                    .build()
+                )
+              )
+              .build()
+          )
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowPhoneNumberNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowPhoneNumberNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_label() throws Exception {
+    WorkflowPhoneNumberNodeModelInput value = WorkflowPhoneNumberNodeModelInput.builder()
+      .transferDestination(
+        WorkflowPhoneNumberNodeModelInputTransferDestination.phone(
+          PhoneNumberTransferDestination.builder().phoneNumber("test-value").build()
+        )
+      )
+      .customSipHeaders(
+        java.util.List.of(
+          WorkflowPhoneNumberNodeModelInputCustomSipHeadersItem.static_(
+            CustomSipHeader.builder().key("test-value").value("test-value").build()
+          )
+        )
+      )
+      .transferType(TransferTypeEnum.BLIND)
+      .sipReferPlayDialtone(true)
+      .uui(
+        UuiTransferConfig.builder()
+          .data("test-value")
+          .protocolDiscriminator("test-value")
+          .protocolDiscriminatorMode(UuiTransferConfigProtocolDiscriminatorMode.PREFIX)
+          .build()
+      )
+      .postDialDigits(
+        WorkflowPhoneNumberNodeModelInputPostDialDigits.static_(
+          PostDialDigitsStatic.builder().value("test-value").build()
+        )
+      )
+      .position(PositionInput.builder().x(1d).y(1d).build())
+      .edgeOrder(java.util.List.of("test-value"))
+      .providerConfigs(
+        java.util.List.of(
+          WorkflowPhoneNumberNodeModelInputProviderConfigsItem.twilio(
+            TwilioTransferInput.builder()
+              .config(
+                TwilioTransferInputConfig.twilioWarmConferenceTransfer(
+                  TwilioWarmConferenceTransferConfigInput.builder()
+                    .transferDestination(
+                      TwilioWarmConferenceTransferConfigInputTransferDestination.phone(
+                        PhoneDestinationInput.builder().destination("test-value").build()
+                      )
+                    )
+                    .build()
+                )
+              )
+              .build()
+          )
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowPhoneNumberNodeModelInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowPhoneNumberNodeModelInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowPhoneNumberNodeModelInput value = WorkflowPhoneNumberNodeModelInput.builder()
+      .transferDestination(
+        WorkflowPhoneNumberNodeModelInputTransferDestination.phone(
+          PhoneNumberTransferDestination.builder().phoneNumber("test-value").build()
+        )
+      )
+      .customSipHeaders(
+        java.util.List.of(
+          WorkflowPhoneNumberNodeModelInputCustomSipHeadersItem.static_(
+            CustomSipHeader.builder().key("test-value").value("test-value").build()
+          )
+        )
+      )
+      .transferType(TransferTypeEnum.BLIND)
+      .sipReferPlayDialtone(true)
+      .uui(
+        UuiTransferConfig.builder()
+          .data("test-value")
+          .protocolDiscriminator("test-value")
+          .protocolDiscriminatorMode(UuiTransferConfigProtocolDiscriminatorMode.PREFIX)
+          .build()
+      )
+      .postDialDigits(
+        WorkflowPhoneNumberNodeModelInputPostDialDigits.static_(
+          PostDialDigitsStatic.builder().value("test-value").build()
+        )
+      )
+      .label((String) null)
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .providerConfigs(
@@ -432,6 +558,7 @@ class WorkflowPhoneNumberNodeModelInputTest {
           PostDialDigitsStatic.builder().value("test-value").build()
         )
       )
+      .label("test-value")
       .edgeOrder(java.util.List.of("test-value"))
       .providerConfigs(
         java.util.List.of(
@@ -490,6 +617,7 @@ class WorkflowPhoneNumberNodeModelInputTest {
           PostDialDigitsStatic.builder().value("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .providerConfigs(
         java.util.List.of(
@@ -548,6 +676,7 @@ class WorkflowPhoneNumberNodeModelInputTest {
           PostDialDigitsStatic.builder().value("test-value").build()
         )
       )
+      .label("test-value")
       .position(PositionInput.builder().x(1d).y(1d).build())
       .edgeOrder(java.util.List.of("test-value"))
       .build();

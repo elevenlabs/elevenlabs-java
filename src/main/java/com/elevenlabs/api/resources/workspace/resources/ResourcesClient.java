@@ -46,7 +46,7 @@ public class ResourcesClient {
    * @param config The SDK configuration
    */
   public ResourcesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ResourcesClient(OkHttpClient httpClient, ApiConfig config) {

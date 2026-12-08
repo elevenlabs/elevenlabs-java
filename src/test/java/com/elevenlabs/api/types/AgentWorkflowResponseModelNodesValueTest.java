@@ -20,6 +20,7 @@ class AgentWorkflowResponseModelNodesValueTest {
     AgentWorkflowResponseModelNodesValue value = AgentWorkflowResponseModelNodesValue.start(
       WorkflowStartNodeModelOutput.builder()
         .position(PositionOutput.builder().x(1d).y(1d).build())
+        .label("test-value")
         .edgeOrder(java.util.List.of("test-value"))
         .build()
     );
@@ -37,6 +38,7 @@ class AgentWorkflowResponseModelNodesValueTest {
       WorkflowEndNodeModelOutput.builder()
         .position(PositionOutput.builder().x(1d).y(1d).build())
         .outcome(WorkflowEndNodeOutcome.SUCCESS)
+        .label("test-value")
         .edgeOrder(java.util.List.of("test-value"))
         .build()
     );
@@ -73,6 +75,7 @@ class AgentWorkflowResponseModelNodesValueTest {
             PostDialDigitsStatic.builder().value("test-value").build()
           )
         )
+        .label("test-value")
         .edgeOrder(java.util.List.of("test-value"))
         .providerConfigs(
           java.util.List.of(
@@ -110,9 +113,9 @@ class AgentWorkflowResponseModelNodesValueTest {
         .position(PositionOutput.builder().x(1d).y(1d).build())
         .conversationConfig(ConversationalConfigApiModelWorkflowOverrideOutput.builder().build())
         .additionalPrompt("test-value")
-        .label("test-value")
         .entryBehavior(EntryBehavior.GENERATE_IMMEDIATELY)
         .allowInterruptionsOnEntry(true)
+        .label("test-value")
         .edgeOrder(java.util.List.of("test-value"))
         .additionalKnowledgeBase(
           java.util.List.of(
@@ -144,6 +147,7 @@ class AgentWorkflowResponseModelNodesValueTest {
           .enableTransferredAgentFirstMessage(true)
           .preserveClientTtsOverrides(true)
           .preserveVoiceSettings(true)
+          .label("test-value")
           .edgeOrder(java.util.List.of("test-value"))
           .agentId("test-value")
           .branchId("test-value")
@@ -164,6 +168,7 @@ class AgentWorkflowResponseModelNodesValueTest {
     AgentWorkflowResponseModelNodesValue value = AgentWorkflowResponseModelNodesValue.tool(
       WorkflowToolNodeModelOutput.builder()
         .position(PositionOutput.builder().x(1d).y(1d).build())
+        .label("test-value")
         .edgeOrder(java.util.List.of("test-value"))
         .tools(java.util.List.of(WorkflowToolLocator.builder().toolId("test-value").build()))
         .build()
@@ -183,6 +188,7 @@ class AgentWorkflowResponseModelNodesValueTest {
         WorkflowStartProcedureNodeModelOutput.builder()
           .position(PositionOutput.builder().x(1d).y(1d).build())
           .procedureId("test-value")
+          .label("test-value")
           .edgeOrder(java.util.List.of("test-value"))
           .build()
       );
@@ -201,7 +207,6 @@ class AgentWorkflowResponseModelNodesValueTest {
         .position(PositionOutput.builder().x(1d).y(1d).build())
         .conversationConfig(ConversationalConfigApiModelWorkflowOverrideOutput.builder().build())
         .additionalPrompt("test-value")
-        .label("test-value")
         .message(
           WorkflowSayNodeModelOutputMessage.literal(
             SayNodeLiteralMessageOutput.builder().text("test-value").build()
@@ -209,6 +214,7 @@ class AgentWorkflowResponseModelNodesValueTest {
         )
         .waitForSpeechCompletion(true)
         .waitForUserResponse(true)
+        .label("test-value")
         .edgeOrder(java.util.List.of("test-value"))
         .additionalKnowledgeBase(
           java.util.List.of(

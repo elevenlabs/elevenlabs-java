@@ -42,7 +42,7 @@ public class AsyncExecutionsClient {
    * @param config The SDK configuration
    */
   public AsyncExecutionsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncExecutionsClient(OkHttpClient httpClient, ApiConfig config) {

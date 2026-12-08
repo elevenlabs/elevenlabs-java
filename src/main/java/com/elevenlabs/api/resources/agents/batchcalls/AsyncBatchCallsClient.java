@@ -58,7 +58,7 @@ public class AsyncBatchCallsClient {
    * @param config The SDK configuration
    */
   public AsyncBatchCallsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncBatchCallsClient(OkHttpClient httpClient, ApiConfig config) {

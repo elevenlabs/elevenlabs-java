@@ -43,6 +43,7 @@ class ReceiveTranscriptionTest {
       PartialTranscript.builder()
         .text("test-value")
         .messageType(PartialTranscriptMessageType.PARTIAL_TRANSCRIPT)
+        .channelIndex(1)
         .turnProbability(1d)
         .languageCode("test-value")
         .words(
@@ -70,6 +71,7 @@ class ReceiveTranscriptionTest {
       CommittedTranscript.builder()
         .text("test-value")
         .messageType(CommittedTranscriptMessageType.COMMITTED_TRANSCRIPT)
+        .channelIndex(1)
         .segmentIndex(1)
         .build()
     );
@@ -88,6 +90,7 @@ class ReceiveTranscriptionTest {
         .segmentIndex(1)
         .text("test-value")
         .messageType(DiarizedTranscriptMessageType.DIARIZED_TRANSCRIPT)
+        .channelIndex(1)
         .words(
           java.util.List.of(
             DiarizedTranscriptWordsItem.builder()
@@ -114,6 +117,7 @@ class ReceiveTranscriptionTest {
         .fromSpeakerId("test-value")
         .toSpeakerId("test-value")
         .messageType(SpeakersMergedMessageType.SPEAKERS_MERGED)
+        .channelIndex(1)
         .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -129,6 +133,7 @@ class ReceiveTranscriptionTest {
     ReceiveTranscription value = ReceiveTranscription.of(
       SpeakerNames.builder()
         .messageType(SpeakerNamesMessageType.SPEAKER_NAMES)
+        .channelIndex(1)
         .speakerNames(java.util.Map.of("key", "test-value"))
         .build()
     );
@@ -148,6 +153,7 @@ class ReceiveTranscriptionTest {
         .messageType(
           CommittedTranscriptWithTimestampsMessageType.COMMITTED_TRANSCRIPT_WITH_TIMESTAMPS
         )
+        .channelIndex(1)
         .languageCode("test-value")
         .words(
           java.util.List.of(
@@ -174,6 +180,7 @@ class ReceiveTranscriptionTest {
       CommittedTranscriptEntities.builder()
         .text("test-value")
         .messageType(CommittedTranscriptEntitiesMessageType.COMMITTED_TRANSCRIPT_ENTITIES)
+        .channelIndex(1)
         .entities(
           java.util.List.of(
             CommittedTranscriptEntitiesEntitiesItem.builder()
@@ -201,6 +208,7 @@ class ReceiveTranscriptionTest {
         .text("test-value")
         .redactedText("test-value")
         .messageType(RedactedTranscriptMessageType.REDACTED_TRANSCRIPT)
+        .channelIndex(1)
         .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -218,6 +226,7 @@ class ReceiveTranscriptionTest {
         .text("test-value")
         .editedText("test-value")
         .messageType("test-value")
+        .channelIndex(1)
         .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -237,6 +246,7 @@ class ReceiveTranscriptionTest {
       ScribeWarning.builder()
         .warning("test-value")
         .messageType(ScribeWarningMessageType.WARNING)
+        .channelIndex(1)
         .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -250,7 +260,11 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of11() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeError.builder().error("test-value").build()
+      KeytermsUpdated.builder()
+        .keytermCount(1)
+        .messageType(KeytermsUpdatedMessageType.KEYTERMS_UPDATED)
+        .channelIndex(1)
+        .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -263,7 +277,12 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of12() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeAuthError.builder().error("test-value").build()
+      KeytermsUpdateRejected.builder()
+        .reason(KeytermsUpdateRejectedReason.TOO_MANY_TERMS)
+        .detail("test-value")
+        .messageType(KeytermsUpdateRejectedMessageType.KEYTERMS_UPDATE_REJECTED)
+        .channelIndex(1)
+        .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -276,7 +295,7 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of13() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeQuotaExceededError.builder().error("test-value").build()
+      ScribeError.builder().error("test-value").channelIndex(1).build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -289,7 +308,7 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of14() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeThrottledError.builder().error("test-value").build()
+      ScribeAuthError.builder().error("test-value").channelIndex(1).build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -302,7 +321,7 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of15() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeUnacceptedTermsError.builder().error("test-value").build()
+      ScribeQuotaExceededError.builder().error("test-value").channelIndex(1).build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -315,7 +334,7 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of16() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeRateLimitedError.builder().error("test-value").build()
+      ScribeThrottledError.builder().error("test-value").channelIndex(1).build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -328,7 +347,7 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of17() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeQueueOverflowError.builder().error("test-value").build()
+      ScribeUnacceptedTermsError.builder().error("test-value").channelIndex(1).build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -341,7 +360,7 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of18() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeResourceExhaustedError.builder().error("test-value").build()
+      ScribeRateLimitedError.builder().error("test-value").channelIndex(1).build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -354,7 +373,7 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of19() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeSessionTimeLimitExceededError.builder().error("test-value").build()
+      ScribeQueueOverflowError.builder().error("test-value").channelIndex(1).build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -367,7 +386,7 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of20() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeInputError.builder().error("test-value").build()
+      ScribeResourceExhaustedError.builder().error("test-value").channelIndex(1).build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -380,7 +399,7 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of21() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeInvalidRequestError.builder().error("test-value").build()
+      ScribeSessionTimeLimitExceededError.builder().error("test-value").channelIndex(1).build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -393,7 +412,7 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of22() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeChunkSizeExceededError.builder().error("test-value").build()
+      ScribeInputError.builder().error("test-value").channelIndex(1).build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -406,7 +425,7 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of23() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeInsufficientAudioActivityError.builder().error("test-value").build()
+      ScribeInvalidRequestError.builder().error("test-value").channelIndex(1).build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -419,7 +438,33 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of24() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
-      ScribeTranscriberError.builder().error("test-value").build()
+      ScribeChunkSizeExceededError.builder().error("test-value").channelIndex(1).build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceiveTranscription.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_of25() throws Exception {
+    ReceiveTranscription value = ReceiveTranscription.of(
+      ScribeInsufficientAudioActivityError.builder().error("test-value").channelIndex(1).build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceiveTranscription.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_of26() throws Exception {
+    ReceiveTranscription value = ReceiveTranscription.of(
+      ScribeTranscriberError.builder().error("test-value").channelIndex(1).build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(

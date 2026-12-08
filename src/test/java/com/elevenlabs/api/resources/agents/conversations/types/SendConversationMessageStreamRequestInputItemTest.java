@@ -6,10 +6,14 @@ package com.elevenlabs.api.resources.agents.conversations.types;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.elevenlabs.api.core.ObjectMappers;
+import com.elevenlabs.api.types.Base64FileSource;
 import com.elevenlabs.api.types.ClientToolResultItem;
 import com.elevenlabs.api.types.ClientToolResultItemErrorType;
 import com.elevenlabs.api.types.ContextualUpdateInputItem;
 import com.elevenlabs.api.types.ContextualUpdatePlacement;
+import com.elevenlabs.api.types.FileContentPart;
+import com.elevenlabs.api.types.FileContentPartSource;
+import com.elevenlabs.api.types.FileInputMimeType;
 import com.elevenlabs.api.types.TextContentPart;
 import com.elevenlabs.api.types.UserMessageInputItem;
 import com.elevenlabs.api.types.UserMessageInputItemContentItem;
@@ -54,6 +58,21 @@ class SendConversationMessageStreamRequestInputItemTest {
           .result("test-value")
           .isError(true)
           .errorType(ClientToolResultItemErrorType.USER_REJECTED)
+          .files(
+            java.util.List.of(
+              FileContentPart.builder()
+                .source(
+                  FileContentPartSource.base64(
+                    Base64FileSource.builder()
+                      .filename("test-value")
+                      .mediaType(FileInputMimeType.IMAGE_PNG)
+                      .data("test-value")
+                      .build()
+                  )
+                )
+                .build()
+            )
+          )
           .build()
       );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

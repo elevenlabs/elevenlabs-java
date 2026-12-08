@@ -44,7 +44,7 @@ public class UsageClient {
    * @param config The SDK configuration
    */
   public UsageClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public UsageClient(OkHttpClient httpClient, ApiConfig config) {

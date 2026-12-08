@@ -56,7 +56,7 @@ public class WebhooksClient {
    * @param config The SDK configuration
    */
   public WebhooksClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public WebhooksClient(OkHttpClient httpClient, ApiConfig config) {

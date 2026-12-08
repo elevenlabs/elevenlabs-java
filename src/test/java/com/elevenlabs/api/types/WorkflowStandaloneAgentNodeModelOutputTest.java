@@ -23,6 +23,30 @@ class WorkflowStandaloneAgentNodeModelOutputTest {
       .enableTransferredAgentFirstMessage(true)
       .preserveClientTtsOverrides(true)
       .preserveVoiceSettings(true)
+      .label("test-value")
+      .edgeOrder(java.util.List.of("test-value"))
+      .agentId("test-value")
+      .branchId("test-value")
+      .nodeId("test-value")
+      .transferMessage("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowStandaloneAgentNodeModelOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowStandaloneAgentNodeModelOutput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowStandaloneAgentNodeModelOutput value = WorkflowStandaloneAgentNodeModelOutput.builder()
+      .position(PositionOutput.builder().x(1d).y(1d).build())
+      .delayMs(1)
+      .enableTransferredAgentFirstMessage(true)
+      .preserveClientTtsOverrides(true)
+      .preserveVoiceSettings(true)
+      .label((String) null)
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
       .branchId("test-value")
@@ -45,6 +69,7 @@ class WorkflowStandaloneAgentNodeModelOutputTest {
       .enableTransferredAgentFirstMessage(true)
       .preserveClientTtsOverrides(true)
       .preserveVoiceSettings(true)
+      .label("test-value")
       .edgeOrder(java.util.List.of("test-value"))
       .agentId((String) null)
       .branchId("test-value")
@@ -67,6 +92,7 @@ class WorkflowStandaloneAgentNodeModelOutputTest {
       .enableTransferredAgentFirstMessage(true)
       .preserveClientTtsOverrides(true)
       .preserveVoiceSettings(true)
+      .label("test-value")
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
       .branchId((String) null)
@@ -89,6 +115,7 @@ class WorkflowStandaloneAgentNodeModelOutputTest {
       .enableTransferredAgentFirstMessage(true)
       .preserveClientTtsOverrides(true)
       .preserveVoiceSettings(true)
+      .label("test-value")
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
       .branchId("test-value")
@@ -111,6 +138,7 @@ class WorkflowStandaloneAgentNodeModelOutputTest {
       .enableTransferredAgentFirstMessage(true)
       .preserveClientTtsOverrides(true)
       .preserveVoiceSettings(true)
+      .label("test-value")
       .edgeOrder(java.util.List.of("test-value"))
       .agentId("test-value")
       .branchId("test-value")

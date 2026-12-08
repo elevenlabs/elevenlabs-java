@@ -19,6 +19,37 @@ class WorkflowToolNodeModelOutputTest {
   void roundTrips_fully_populated() throws Exception {
     WorkflowToolNodeModelOutput value = WorkflowToolNodeModelOutput.builder()
       .position(PositionOutput.builder().x(1d).y(1d).build())
+      .label("test-value")
+      .edgeOrder(java.util.List.of("test-value"))
+      .tools(
+        java.util.List.of(
+          WorkflowToolLocator.builder()
+            .toolId("test-value")
+            .schemaOverrides(
+              java.util.Map.of(
+                "key",
+                WorkflowToolLocatorSchemaOverridesValue.constant(
+                  ConstantSchemaOverride.builder().build()
+                )
+              )
+            )
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowToolNodeModelOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowToolNodeModelOutput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowToolNodeModelOutput value = WorkflowToolNodeModelOutput.builder()
+      .position(PositionOutput.builder().x(1d).y(1d).build())
+      .label((String) null)
       .edgeOrder(java.util.List.of("test-value"))
       .tools(
         java.util.List.of(

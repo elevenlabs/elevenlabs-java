@@ -49,7 +49,7 @@ public class AsyncFoldersClient {
    * @param config The SDK configuration
    */
   public AsyncFoldersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncFoldersClient(OkHttpClient httpClient, ApiConfig config) {

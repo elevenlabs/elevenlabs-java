@@ -113,6 +113,13 @@ public final class ClientOptions {
     return httpClient;
   }
 
+  public OkHttpClient httpClientWithDefaultHeaders() {
+    return httpClient
+      .newBuilder()
+      .addInterceptor(new DefaultHeadersInterceptor(toSdkConfig()))
+      .build();
+  }
+
   public OkHttpClient httpClientWithTimeout(RequestOptions requestOptions) {
     if (requestOptions == null || !requestOptions.getTimeout().isPresent()) {
       return httpClient;
@@ -275,13 +282,29 @@ public final class ClientOptions {
 
     public Builder addHeader(String key, String value) {
       if (value != null) {
+        removeHeader(key);
         headers.put(key, value);
       }
       return this;
     }
 
     public Builder addHeader(String key, Supplier<String> value) {
+      removeHeader(key);
       headerSuppliers.put(key, value);
+      return this;
+    }
+
+    private void removeHeader(String key) {
+      headers.keySet().removeIf(existing -> existing.equalsIgnoreCase(key));
+      headerSuppliers.keySet().removeIf(existing -> existing.equalsIgnoreCase(key));
+    }
+
+    /** The identification headers the SDK sends on every request, seeded so the WebSocket handshake carries them too. */
+    public Builder identityHeaders() {
+      headers.put("X-Fern-Language", "JAVA");
+      headers.put("X-Fern-SDK-Name", "io.elevenlabs:elevenlabs-java");
+      headers.put("X-Fern-SDK-Version", "1.2.1");
+      headers.put("User-Agent", "io.elevenlabs:elevenlabs-java/1.2.1");
       return this;
     }
 

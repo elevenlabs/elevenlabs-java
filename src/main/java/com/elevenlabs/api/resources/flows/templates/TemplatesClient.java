@@ -48,7 +48,7 @@ public class TemplatesClient {
    * @param config The SDK configuration
    */
   public TemplatesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TemplatesClient(OkHttpClient httpClient, ApiConfig config) {

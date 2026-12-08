@@ -58,7 +58,7 @@ public class AsyncWorkspaceClient {
    * @param config The SDK configuration
    */
   public AsyncWorkspaceClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncWorkspaceClient(OkHttpClient httpClient, ApiConfig config) {

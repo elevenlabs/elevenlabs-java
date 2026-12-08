@@ -31,7 +31,7 @@ public class AsyncTranslationClient {
    * @param config The SDK configuration
    */
   public AsyncTranslationClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTranslationClient(OkHttpClient httpClient, ApiConfig config) {

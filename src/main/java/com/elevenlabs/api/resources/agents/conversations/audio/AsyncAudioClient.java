@@ -42,7 +42,7 @@ public class AsyncAudioClient {
    * @param config The SDK configuration
    */
   public AsyncAudioClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncAudioClient(OkHttpClient httpClient, ApiConfig config) {

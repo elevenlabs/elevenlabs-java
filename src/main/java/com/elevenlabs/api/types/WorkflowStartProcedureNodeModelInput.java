@@ -4,8 +4,11 @@
 package com.elevenlabs.api.types;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -31,16 +34,32 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class WorkflowStartProcedureNodeModelInput {
 
+  private final Optional<String> label;
   private final Optional<PositionInput> position;
   private final Optional<List<String>> edgeOrder;
   private final String procedureId;
   private final Map<String, Object> additionalProperties;
 
   private WorkflowStartProcedureNodeModelInput(Builder builder) {
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
     this.procedureId = builder.procedureId;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonIgnore
+  public Optional<String> getLabel() {
+    return label == null ? Optional.empty() : label;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("label")
+  private Optional<String> _getLabel() {
+    return label;
   }
 
   @JsonProperty("position")
@@ -80,6 +99,7 @@ public final class WorkflowStartProcedureNodeModelInput {
     if (!(other instanceof WorkflowStartProcedureNodeModelInput)) return false;
     WorkflowStartProcedureNodeModelInput that = (WorkflowStartProcedureNodeModelInput) other;
     return (
+      Objects.equals(label, that.label) &&
       Objects.equals(position, that.position) &&
       Objects.equals(edgeOrder, that.edgeOrder) &&
       Objects.equals(procedureId, that.procedureId)
@@ -88,7 +108,7 @@ public final class WorkflowStartProcedureNodeModelInput {
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.position, this.edgeOrder, this.procedureId);
+    return Objects.hash(this.label, this.position, this.edgeOrder, this.procedureId);
   }
 
   @java.lang.Override
@@ -116,6 +136,12 @@ public final class WorkflowStartProcedureNodeModelInput {
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+    _FinalStage label(Optional<String> label);
+
+    _FinalStage label(String label);
+
+    _FinalStage label(Nullable<String> label);
+
     _FinalStage position(Optional<PositionInput> position);
 
     _FinalStage position(PositionInput position);
@@ -128,6 +154,7 @@ public final class WorkflowStartProcedureNodeModelInput {
   @JsonIgnoreProperties(value = { "type" }, ignoreUnknown = true)
   public static final class Builder implements ProcedureIdStage, _FinalStage {
 
+    private Optional<String> label = Optional.empty();
     private Optional<PositionInput> position = Optional.empty();
     private Optional<List<String>> edgeOrder = Optional.empty();
     private String procedureId;
@@ -138,6 +165,7 @@ public final class WorkflowStartProcedureNodeModelInput {
     private Builder() {}
 
     public Builder from(WorkflowStartProcedureNodeModelInput other) {
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
       procedureId(other.getProcedureId());
@@ -148,6 +176,31 @@ public final class WorkflowStartProcedureNodeModelInput {
     @JsonSetter("procedure_id")
     public _FinalStage procedureId(@NotNull String procedureId) {
       this.procedureId = Objects.requireNonNull(procedureId, "procedureId must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "label", nulls = Nulls.SKIP)
+    public _FinalStage label(Optional<String> label) {
+      this.label = label;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage label(String label) {
+      this.label = Optional.ofNullable(label);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage label(Nullable<String> label) {
+      if (label.isNull()) {
+        this.label = null;
+      } else if (label.isEmpty()) {
+        this.label = Optional.empty();
+      } else {
+        this.label = Optional.of(label.get());
+      }
       return this;
     }
 

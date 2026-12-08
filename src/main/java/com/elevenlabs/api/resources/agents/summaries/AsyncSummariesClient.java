@@ -43,7 +43,7 @@ public class AsyncSummariesClient {
    * @param config The SDK configuration
    */
   public AsyncSummariesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncSummariesClient(OkHttpClient httpClient, ApiConfig config) {

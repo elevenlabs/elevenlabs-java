@@ -54,7 +54,7 @@ public class AsyncKnowledgeSourcesClient {
    * @param config The SDK configuration
    */
   public AsyncKnowledgeSourcesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncKnowledgeSourcesClient(OkHttpClient httpClient, ApiConfig config) {

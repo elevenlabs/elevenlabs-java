@@ -51,7 +51,7 @@ public class InvocationsClient {
    * @param config The SDK configuration
    */
   public InvocationsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public InvocationsClient(OkHttpClient httpClient, ApiConfig config) {

@@ -42,7 +42,7 @@ public class ToolsClient {
    * @param config The SDK configuration
    */
   public ToolsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ToolsClient(OkHttpClient httpClient, ApiConfig config) {

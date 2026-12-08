@@ -51,7 +51,7 @@ public class AsyncFilesClient {
    * @param config The SDK configuration
    */
   public AsyncFilesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncFilesClient(OkHttpClient httpClient, ApiConfig config) {

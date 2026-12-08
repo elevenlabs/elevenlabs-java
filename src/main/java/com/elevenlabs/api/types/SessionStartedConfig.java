@@ -27,6 +27,7 @@ import org.jetbrains.annotations.NotNull;
 public final class SessionStartedConfig {
 
   private final int sampleRate;
+  private final Optional<Integer> numChannels;
   private final SessionStartedConfigAudioFormat audioFormat;
   private final String languageCode;
   private final Optional<List<String>> secondaryLanguages;
@@ -52,6 +53,7 @@ public final class SessionStartedConfig {
 
   private SessionStartedConfig(Builder builder) {
     this.sampleRate = builder.sampleRate;
+    this.numChannels = builder.numChannels;
     this.audioFormat = builder.audioFormat;
     this.languageCode = builder.languageCode;
     this.secondaryLanguages = builder.secondaryLanguages;
@@ -79,6 +81,11 @@ public final class SessionStartedConfig {
   @JsonProperty("sample_rate")
   public int getSampleRate() {
     return sampleRate;
+  }
+
+  @JsonProperty("num_channels")
+  public Optional<Integer> getNumChannels() {
+    return numChannels;
   }
 
   @JsonProperty("audio_format")
@@ -217,6 +224,7 @@ public final class SessionStartedConfig {
     SessionStartedConfig that = (SessionStartedConfig) other;
     return (
       Objects.equals(sampleRate, that.sampleRate) &&
+      Objects.equals(numChannels, that.numChannels) &&
       Objects.equals(audioFormat, that.audioFormat) &&
       Objects.equals(languageCode, that.languageCode) &&
       Objects.equals(secondaryLanguages, that.secondaryLanguages) &&
@@ -245,6 +253,7 @@ public final class SessionStartedConfig {
   public int hashCode() {
     return Objects.hash(
       this.sampleRate,
+      this.numChannels,
       this.audioFormat,
       this.languageCode,
       this.secondaryLanguages,
@@ -294,6 +303,10 @@ public final class SessionStartedConfig {
     _FinalStage additionalProperty(String key, Object value);
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+    _FinalStage numChannels(Optional<Integer> numChannels);
+
+    _FinalStage numChannels(Integer numChannels);
 
     _FinalStage languageCode(String languageCode);
 
@@ -388,6 +401,7 @@ public final class SessionStartedConfig {
   public static final class Builder implements SampleRateStage, AudioFormatStage, _FinalStage {
 
     private int sampleRate;
+    private Optional<Integer> numChannels = Optional.empty();
     private SessionStartedConfigAudioFormat audioFormat;
     private String languageCode;
     private Optional<List<String>> secondaryLanguages = Optional.empty();
@@ -418,6 +432,7 @@ public final class SessionStartedConfig {
 
     public Builder from(SessionStartedConfig other) {
       sampleRate(other.getSampleRate());
+      numChannels(other.getNumChannels());
       audioFormat(other.getAudioFormat());
       languageCode(other.getLanguageCode());
       secondaryLanguages(other.getSecondaryLanguages());
@@ -453,6 +468,19 @@ public final class SessionStartedConfig {
     @JsonSetter("audio_format")
     public _FinalStage audioFormat(@NotNull SessionStartedConfigAudioFormat audioFormat) {
       this.audioFormat = Objects.requireNonNull(audioFormat, "audioFormat must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "num_channels", nulls = Nulls.SKIP)
+    public _FinalStage numChannels(Optional<Integer> numChannels) {
+      this.numChannels = numChannels;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage numChannels(Integer numChannels) {
+      this.numChannels = Optional.ofNullable(numChannels);
       return this;
     }
 

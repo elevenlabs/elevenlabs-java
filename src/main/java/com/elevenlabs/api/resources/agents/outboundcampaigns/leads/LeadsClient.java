@@ -51,7 +51,7 @@ public class LeadsClient {
    * @param config The SDK configuration
    */
   public LeadsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public LeadsClient(OkHttpClient httpClient, ApiConfig config) {

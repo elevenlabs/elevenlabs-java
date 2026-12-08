@@ -63,7 +63,7 @@ public class AsyncOrdersClient {
    * @param config The SDK configuration
    */
   public AsyncOrdersClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncOrdersClient(OkHttpClient httpClient, ApiConfig config) {

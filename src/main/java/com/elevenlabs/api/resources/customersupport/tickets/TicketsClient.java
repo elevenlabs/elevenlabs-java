@@ -54,7 +54,7 @@ public class TicketsClient {
    * @param config The SDK configuration
    */
   public TicketsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TicketsClient(OkHttpClient httpClient, ApiConfig config) {

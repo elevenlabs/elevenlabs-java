@@ -4,8 +4,11 @@
 package com.elevenlabs.api.types;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -22,14 +25,30 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class WorkflowStartNodeModelInput {
 
+  private final Optional<String> label;
   private final Optional<PositionInput> position;
   private final Optional<List<String>> edgeOrder;
   private final Map<String, Object> additionalProperties;
 
   private WorkflowStartNodeModelInput(Builder builder) {
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonIgnore
+  public Optional<String> getLabel() {
+    return label == null ? Optional.empty() : label;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("label")
+  private Optional<String> _getLabel() {
+    return label;
   }
 
   @JsonProperty("position")
@@ -60,12 +79,16 @@ public final class WorkflowStartNodeModelInput {
     if (this == other) return true;
     if (!(other instanceof WorkflowStartNodeModelInput)) return false;
     WorkflowStartNodeModelInput that = (WorkflowStartNodeModelInput) other;
-    return Objects.equals(position, that.position) && Objects.equals(edgeOrder, that.edgeOrder);
+    return (
+      Objects.equals(label, that.label) &&
+      Objects.equals(position, that.position) &&
+      Objects.equals(edgeOrder, that.edgeOrder)
+    );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.position, this.edgeOrder);
+    return Objects.hash(this.label, this.position, this.edgeOrder);
   }
 
   @java.lang.Override
@@ -80,6 +103,7 @@ public final class WorkflowStartNodeModelInput {
   @JsonIgnoreProperties(value = { "type" }, ignoreUnknown = true)
   public static final class Builder {
 
+    private Optional<String> label = Optional.empty();
     private Optional<PositionInput> position = Optional.empty();
     private Optional<List<String>> edgeOrder = Optional.empty();
 
@@ -89,8 +113,31 @@ public final class WorkflowStartNodeModelInput {
     private Builder() {}
 
     public Builder from(WorkflowStartNodeModelInput other) {
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
+      return this;
+    }
+
+    @JsonSetter(value = "label", nulls = Nulls.SKIP)
+    public Builder label(Optional<String> label) {
+      this.label = label;
+      return this;
+    }
+
+    public Builder label(String label) {
+      this.label = Optional.ofNullable(label);
+      return this;
+    }
+
+    public Builder label(Nullable<String> label) {
+      if (label.isNull()) {
+        this.label = null;
+      } else if (label.isEmpty()) {
+        this.label = Optional.empty();
+      } else {
+        this.label = Optional.of(label.get());
+      }
       return this;
     }
 

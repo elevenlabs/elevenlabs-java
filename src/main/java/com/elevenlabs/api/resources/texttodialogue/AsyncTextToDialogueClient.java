@@ -53,7 +53,7 @@ public class AsyncTextToDialogueClient {
    * @param config The SDK configuration
    */
   public AsyncTextToDialogueClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTextToDialogueClient(OkHttpClient httpClient, ApiConfig config) {

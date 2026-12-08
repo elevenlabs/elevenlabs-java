@@ -45,7 +45,7 @@ public class AsyncStudioClient {
    * @param config The SDK configuration
    */
   public AsyncStudioClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncStudioClient(OkHttpClient httpClient, ApiConfig config) {

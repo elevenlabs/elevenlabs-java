@@ -10,7 +10,9 @@ import com.elevenlabs.api.core.Environment;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.resources.reception.assets.AssetsClient;
 import com.elevenlabs.api.resources.reception.billing.BillingClient;
+import com.elevenlabs.api.resources.reception.bulkoperations.BulkOperationsClient;
 import com.elevenlabs.api.resources.reception.businessprofile.BusinessProfileClient;
+import com.elevenlabs.api.resources.reception.emailbranding.EmailBrandingClient;
 import com.elevenlabs.api.resources.reception.holidays.HolidaysClient;
 import com.elevenlabs.api.resources.reception.knowledgesources.KnowledgeSourcesClient;
 import com.elevenlabs.api.resources.reception.locations.LocationsClient;
@@ -23,6 +25,7 @@ import com.elevenlabs.api.resources.reception.staff.StaffClient;
 import com.elevenlabs.api.resources.reception.subscriptions.SubscriptionsClient;
 import com.elevenlabs.api.resources.reception.team.TeamClient;
 import com.elevenlabs.api.resources.reception.tiers.TiersClient;
+import com.elevenlabs.api.resources.reception.welcomeemail.WelcomeEmailClient;
 import com.elevenlabs.api.resources.reception.workspaces.WorkspacesClient;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -54,7 +57,10 @@ public class ReceptionClient {
   private final WorkspacesClient workspacesClient;
   private final SubscriptionsClient subscriptionsClient;
   private final TiersClient tiersClient;
+  private final EmailBrandingClient emailBrandingClient;
+  private final WelcomeEmailClient welcomeEmailClient;
   private final BillingClient billingClient;
+  private final BulkOperationsClient bulkOperationsClient;
 
   /**
    * Constructs a new instance of ReceptionClient.
@@ -63,7 +69,7 @@ public class ReceptionClient {
    * @param config The SDK configuration
    */
   public ReceptionClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ReceptionClient(OkHttpClient httpClient, ApiConfig config) {
@@ -89,7 +95,10 @@ public class ReceptionClient {
     this.workspacesClient = new WorkspacesClient(httpClient, config, clientOptions);
     this.subscriptionsClient = new SubscriptionsClient(httpClient, config, clientOptions);
     this.tiersClient = new TiersClient(httpClient, config, clientOptions);
+    this.emailBrandingClient = new EmailBrandingClient(httpClient, config, clientOptions);
+    this.welcomeEmailClient = new WelcomeEmailClient(httpClient, config, clientOptions);
     this.billingClient = new BillingClient(httpClient, config, clientOptions);
+    this.bulkOperationsClient = new BulkOperationsClient(httpClient, config, clientOptions);
   }
 
   /** Returns the nested ReceptionistsClient. */
@@ -167,8 +176,23 @@ public class ReceptionClient {
     return this.tiersClient;
   }
 
+  /** Returns the nested EmailBrandingClient. */
+  public EmailBrandingClient emailBranding() {
+    return this.emailBrandingClient;
+  }
+
+  /** Returns the nested WelcomeEmailClient. */
+  public WelcomeEmailClient welcomeEmail() {
+    return this.welcomeEmailClient;
+  }
+
   /** Returns the nested BillingClient. */
   public BillingClient billing() {
     return this.billingClient;
+  }
+
+  /** Returns the nested BulkOperationsClient. */
+  public BulkOperationsClient bulkOperations() {
+    return this.bulkOperationsClient;
   }
 }

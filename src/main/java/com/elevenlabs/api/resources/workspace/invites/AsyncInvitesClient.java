@@ -47,7 +47,7 @@ public class AsyncInvitesClient {
    * @param config The SDK configuration
    */
   public AsyncInvitesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncInvitesClient(OkHttpClient httpClient, ApiConfig config) {

@@ -82,13 +82,13 @@ public class ElevenlabsApiClient implements AutoCloseable {
   private final ServiceAccountsClient serviceAccountsClient;
   private final WorkspaceClient workspaceClient;
   private final WebhooksClient webhooksClient;
-  private final MusicClient musicClient;
   private final TokensClient tokensClient;
   private final ForcedAlignmentClient forcedAlignmentClient;
   private final CustomerSupportClient customerSupportClient;
   private final SpeechEngineClient speechEngineClient;
   private final EnvironmentVariablesClient environmentVariablesClient;
   private final EnvironmentsClient environmentsClient;
+  private final MusicClient musicClient;
   private final ProductionsClient productionsClient;
   private final AssetsClient assetsClient;
   private final TextToDialogueMultiContextClient textToDialogueMultiContextClient;
@@ -174,7 +174,6 @@ public class ElevenlabsApiClient implements AutoCloseable {
     this.serviceAccountsClient = new ServiceAccountsClient(httpClient, config, clientOptions);
     this.workspaceClient = new WorkspaceClient(httpClient, config, clientOptions);
     this.webhooksClient = new WebhooksClient(httpClient, config, clientOptions);
-    this.musicClient = new MusicClient(httpClient, config, clientOptions);
     this.tokensClient = new TokensClient(httpClient, config, clientOptions);
     this.forcedAlignmentClient = new ForcedAlignmentClient(httpClient, config, clientOptions);
     this.customerSupportClient = new CustomerSupportClient(httpClient, config, clientOptions);
@@ -185,6 +184,7 @@ public class ElevenlabsApiClient implements AutoCloseable {
       clientOptions
     );
     this.environmentsClient = new EnvironmentsClient(httpClient, config, clientOptions);
+    this.musicClient = new MusicClient(httpClient, config, clientOptions);
     this.productionsClient = new ProductionsClient(httpClient, config, clientOptions);
     this.assetsClient = new AssetsClient(httpClient, config, clientOptions);
     this.textToDialogueMultiContextClient = new TextToDialogueMultiContextClient(
@@ -366,11 +366,6 @@ public class ElevenlabsApiClient implements AutoCloseable {
     return this.webhooksClient;
   }
 
-  /** Returns the top-level MusicClient. */
-  public MusicClient music() {
-    return this.musicClient;
-  }
-
   /** Returns the top-level TokensClient. */
   public TokensClient tokens() {
     return this.tokensClient;
@@ -399,6 +394,11 @@ public class ElevenlabsApiClient implements AutoCloseable {
   /** Returns the top-level EnvironmentsClient. */
   public EnvironmentsClient environments() {
     return this.environmentsClient;
+  }
+
+  /** Returns the top-level MusicClient. */
+  public MusicClient music() {
+    return this.musicClient;
   }
 
   /** Returns the top-level ProductionsClient. */

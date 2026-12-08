@@ -3,7 +3,7 @@
  */
 package com.elevenlabs.api.types;
 
-import com.elevenlabs.api.core.OneOf21;
+import com.elevenlabs.api.core.OneOf23;
 import com.elevenlabs.api.core.OneOfJsonDeserializer;
 import com.elevenlabs.api.core.OneOfJsonSerializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -13,7 +13,7 @@ import java.util.Optional;
 @JsonSerialize(using = OneOfJsonSerializer.class)
 @JsonDeserialize(using = OneOfJsonDeserializer.class)
 public class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult
-  extends OneOf21<
+  extends OneOf23<
     EndCallToolResultModel,
     LanguageDetectionToolResultModel,
     TransferToAgentToolResultSuccessModelOutput,
@@ -28,6 +28,8 @@ public class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResul
     PlayDtmfResultErrorModel,
     VoiceMailDetectionResultSuccessModel,
     TestToolResultModel,
+    UpdateStateToolSuccessModelOutput,
+    UpdateStateToolErrorModelOutput,
     KnowledgeBaseRagToolResultModel,
     KnowledgeBaseToolResultModel,
     StartProcedureToolResultSuccessModel,
@@ -44,17 +46,17 @@ public class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResul
     }
     switch (value.asText()) {
       case "dummy":
-        return 20;
+        return 22;
       case "end_call_success":
         return 0;
       case "end_procedure_error":
-        return 19;
+        return 21;
       case "end_procedure_success":
-        return 18;
+        return 20;
       case "knowledge_base_rag_success":
-        return 14;
+        return 16;
       case "knowledge_base_success":
-        return 15;
+        return 17;
       case "language_detection_success":
         return 1;
       case "play_dtmf_error":
@@ -64,9 +66,9 @@ public class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResul
       case "skip_turn_success":
         return 9;
       case "start_procedure_error":
-        return 17;
+        return 19;
       case "start_procedure_success":
-        return 16;
+        return 18;
       case "testing_tool_result":
         return 13;
       case "transfer_to_agent_error":
@@ -83,6 +85,10 @@ public class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResul
         return 5;
       case "transfer_to_number_twilio_success":
         return 4;
+      case "update_state_error":
+        return 15;
+      case "update_state_success":
+        return 14;
       case "voicemail_detection_success":
         return 12;
       default:
@@ -102,7 +108,7 @@ public class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResul
     Object value
   ) {
     super(index, value);
-    this.unknown = index < 0 || index >= 21;
+    this.unknown = index < 0 || index >= 23;
     this.unknownValue = unknown ? value : null;
   }
 
@@ -135,6 +141,8 @@ public class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResul
       voicemailDetectionSuccess ->
         visitor.visitVoicemailDetectionSuccess(voicemailDetectionSuccess),
       testingToolResult -> visitor.visitTestingToolResult(testingToolResult),
+      updateStateSuccess -> visitor.visitUpdateStateSuccess(updateStateSuccess),
+      updateStateError -> visitor.visitUpdateStateError(updateStateError),
       knowledgeBaseRagSuccess -> visitor.visitKnowledgeBaseRagSuccess(knowledgeBaseRagSuccess),
       knowledgeBaseSuccess -> visitor.visitKnowledgeBaseSuccess(knowledgeBaseSuccess),
       startProcedureSuccess -> visitor.visitStartProcedureSuccess(startProcedureSuccess),
@@ -343,102 +351,130 @@ public class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResul
     return Optional.ofNullable(getValue13());
   }
 
-  public static ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult knowledgeBaseRagSuccess(
-    KnowledgeBaseRagToolResultModel value
+  public static ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult updateStateSuccess(
+    UpdateStateToolSuccessModelOutput value
   ) {
     return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(14, value);
   }
 
-  public boolean isKnowledgeBaseRagSuccess() {
+  public boolean isUpdateStateSuccess() {
     return getValue14() != null;
   }
 
-  public Optional<KnowledgeBaseRagToolResultModel> getKnowledgeBaseRagSuccess() {
+  public Optional<UpdateStateToolSuccessModelOutput> getUpdateStateSuccess() {
     return Optional.ofNullable(getValue14());
+  }
+
+  public static ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult updateStateError(
+    UpdateStateToolErrorModelOutput value
+  ) {
+    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(15, value);
+  }
+
+  public boolean isUpdateStateError() {
+    return getValue15() != null;
+  }
+
+  public Optional<UpdateStateToolErrorModelOutput> getUpdateStateError() {
+    return Optional.ofNullable(getValue15());
+  }
+
+  public static ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult knowledgeBaseRagSuccess(
+    KnowledgeBaseRagToolResultModel value
+  ) {
+    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(16, value);
+  }
+
+  public boolean isKnowledgeBaseRagSuccess() {
+    return getValue16() != null;
+  }
+
+  public Optional<KnowledgeBaseRagToolResultModel> getKnowledgeBaseRagSuccess() {
+    return Optional.ofNullable(getValue16());
   }
 
   public static ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult knowledgeBaseSuccess(
     KnowledgeBaseToolResultModel value
   ) {
-    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(15, value);
+    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(17, value);
   }
 
   public boolean isKnowledgeBaseSuccess() {
-    return getValue15() != null;
+    return getValue17() != null;
   }
 
   public Optional<KnowledgeBaseToolResultModel> getKnowledgeBaseSuccess() {
-    return Optional.ofNullable(getValue15());
+    return Optional.ofNullable(getValue17());
   }
 
   public static ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult startProcedureSuccess(
     StartProcedureToolResultSuccessModel value
   ) {
-    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(16, value);
+    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(18, value);
   }
 
   public boolean isStartProcedureSuccess() {
-    return getValue16() != null;
+    return getValue18() != null;
   }
 
   public Optional<StartProcedureToolResultSuccessModel> getStartProcedureSuccess() {
-    return Optional.ofNullable(getValue16());
+    return Optional.ofNullable(getValue18());
   }
 
   public static ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult startProcedureError(
     StartProcedureToolResultErrorModel value
   ) {
-    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(17, value);
+    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(19, value);
   }
 
   public boolean isStartProcedureError() {
-    return getValue17() != null;
+    return getValue19() != null;
   }
 
   public Optional<StartProcedureToolResultErrorModel> getStartProcedureError() {
-    return Optional.ofNullable(getValue17());
+    return Optional.ofNullable(getValue19());
   }
 
   public static ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult endProcedureSuccess(
     EndProcedureToolResultSuccessModel value
   ) {
-    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(18, value);
+    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(20, value);
   }
 
   public boolean isEndProcedureSuccess() {
-    return getValue18() != null;
+    return getValue20() != null;
   }
 
   public Optional<EndProcedureToolResultSuccessModel> getEndProcedureSuccess() {
-    return Optional.ofNullable(getValue18());
+    return Optional.ofNullable(getValue20());
   }
 
   public static ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult endProcedureError(
     EndProcedureToolResultErrorModel value
   ) {
-    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(19, value);
+    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(21, value);
   }
 
   public boolean isEndProcedureError() {
-    return getValue19() != null;
+    return getValue21() != null;
   }
 
   public Optional<EndProcedureToolResultErrorModel> getEndProcedureError() {
-    return Optional.ofNullable(getValue19());
+    return Optional.ofNullable(getValue21());
   }
 
   public static ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult dummy(
     DummyToolResultModel value
   ) {
-    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(20, value);
+    return new ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(22, value);
   }
 
   public boolean isDummy() {
-    return getValue20() != null;
+    return getValue22() != null;
   }
 
   public Optional<DummyToolResultModel> getDummy() {
-    return Optional.ofNullable(getValue20());
+    return Optional.ofNullable(getValue22());
   }
 
   public boolean _isUnknown() {
@@ -489,6 +525,10 @@ public class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResul
     );
 
     T visitTestingToolResult(TestToolResultModel testingToolResult);
+
+    T visitUpdateStateSuccess(UpdateStateToolSuccessModelOutput updateStateSuccess);
+
+    T visitUpdateStateError(UpdateStateToolErrorModelOutput updateStateError);
 
     T visitKnowledgeBaseRagSuccess(KnowledgeBaseRagToolResultModel knowledgeBaseRagSuccess);
 

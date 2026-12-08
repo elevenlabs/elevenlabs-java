@@ -6,7 +6,7 @@ package com.elevenlabs.api.core;
 import com.elevenlabs.api.core.StringValidator;
 import com.elevenlabs.api.core.Violation;
 import com.elevenlabs.api.core.ViolationAggregator;
-import com.elevenlabs.api.resources.reception.team.invites.requests.CreateTeamInviteRequest;
+import com.elevenlabs.api.types.CreateTeamInviteRequest;
 
 /**
  * Validator implementation for CreateTeamInviteRequest model.
@@ -32,18 +32,18 @@ public class CreateTeamInviteRequestValidator
   /**
    * Validates the CreateTeamInviteRequest model's fields and constraints.
    *
-   * @param requestParameters The model instance to validate
+   * @param createTeamInviteRequest The model instance to validate
    * @return Array of violations found during validation
    */
   @java.lang.Override
-  protected Violation[] validateModel(CreateTeamInviteRequest requestParameters) {
+  protected Violation[] validateModel(CreateTeamInviteRequest createTeamInviteRequest) {
     return new ViolationAggregator()
       .add(
         new StringValidator("email")
           .minLength(1)
           .maxLength(254)
           .required()
-          .validate(requestParameters.getEmail())
+          .validate(createTeamInviteRequest.getEmail())
       )
       .aggregate();
   }

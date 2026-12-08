@@ -4,8 +4,11 @@
 package com.elevenlabs.api.types;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -23,12 +26,14 @@ import org.jetbrains.annotations.NotNull;
 public final class EditedTranscript {
 
   private final Optional<String> messageType;
+  private final Optional<Integer> channelIndex;
   private final String text;
   private final String editedText;
   private final Map<String, Object> additionalProperties;
 
   private EditedTranscript(Builder builder) {
     this.messageType = builder.messageType;
+    this.channelIndex = builder.channelIndex;
     this.text = builder.text;
     this.editedText = builder.editedText;
     this.additionalProperties = builder.additionalProperties;
@@ -37,6 +42,20 @@ public final class EditedTranscript {
   @JsonProperty("message_type")
   public Optional<String> getMessageType() {
     return messageType;
+  }
+
+  /**
+   * @return Zero-based audio channel index, present on multichannel sessions.
+   */
+  @JsonIgnore
+  public Optional<Integer> getChannelIndex() {
+    return channelIndex == null ? Optional.empty() : channelIndex;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("channel_index")
+  private Optional<Integer> _getChannelIndex() {
+    return channelIndex;
   }
 
   /**
@@ -67,6 +86,7 @@ public final class EditedTranscript {
     EditedTranscript that = (EditedTranscript) other;
     return (
       Objects.equals(messageType, that.messageType) &&
+      Objects.equals(channelIndex, that.channelIndex) &&
       Objects.equals(text, that.text) &&
       Objects.equals(editedText, that.editedText)
     );
@@ -74,7 +94,7 @@ public final class EditedTranscript {
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.messageType, this.text, this.editedText);
+    return Objects.hash(this.messageType, this.channelIndex, this.text, this.editedText);
   }
 
   @java.lang.Override
@@ -112,12 +132,19 @@ public final class EditedTranscript {
     _FinalStage messageType(Optional<String> messageType);
 
     _FinalStage messageType(String messageType);
+
+    _FinalStage channelIndex(Optional<Integer> channelIndex);
+
+    _FinalStage channelIndex(Integer channelIndex);
+
+    _FinalStage channelIndex(Nullable<Integer> channelIndex);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
   public static final class Builder implements TextStage, EditedTextStage, _FinalStage {
 
     private Optional<String> messageType = Optional.empty();
+    private Optional<Integer> channelIndex = Optional.empty();
     private String text;
     private String editedText;
 
@@ -128,6 +155,7 @@ public final class EditedTranscript {
 
     public Builder from(EditedTranscript other) {
       messageType(other.getMessageType());
+      channelIndex(other.getChannelIndex());
       text(other.getText());
       editedText(other.getEditedText());
       return this;
@@ -157,6 +185,31 @@ public final class EditedTranscript {
     @java.lang.Override
     public _FinalStage messageType(String messageType) {
       this.messageType = Optional.ofNullable(messageType);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "channel_index", nulls = Nulls.SKIP)
+    public _FinalStage channelIndex(Optional<Integer> channelIndex) {
+      this.channelIndex = channelIndex;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Integer channelIndex) {
+      this.channelIndex = Optional.ofNullable(channelIndex);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Nullable<Integer> channelIndex) {
+      if (channelIndex.isNull()) {
+        this.channelIndex = null;
+      } else if (channelIndex.isEmpty()) {
+        this.channelIndex = Optional.empty();
+      } else {
+        this.channelIndex = Optional.of(channelIndex.get());
+      }
       return this;
     }
 

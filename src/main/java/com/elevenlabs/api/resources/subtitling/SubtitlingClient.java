@@ -31,7 +31,7 @@ public class SubtitlingClient {
    * @param config The SDK configuration
    */
   public SubtitlingClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public SubtitlingClient(OkHttpClient httpClient, ApiConfig config) {

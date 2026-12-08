@@ -31,7 +31,7 @@ public class AsyncTextToSpeechMultiContextClient {
    * @param config The SDK configuration
    */
   public AsyncTextToSpeechMultiContextClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncTextToSpeechMultiContextClient(OkHttpClient httpClient, ApiConfig config) {

@@ -34,6 +34,8 @@ public final class User {
   private final boolean isOnboardingChecklistCompleted;
   private final Optional<Boolean> showComplianceTerms;
   private final Optional<String> firstName;
+  private final String email;
+  private final Optional<String> picture;
   private final Optional<Boolean> isApiKeyHashed;
   private final Optional<String> xiApiKeyPreview;
   private final Optional<String> referralLinkCode;
@@ -52,6 +54,8 @@ public final class User {
     this.isOnboardingChecklistCompleted = builder.isOnboardingChecklistCompleted;
     this.showComplianceTerms = builder.showComplianceTerms;
     this.firstName = builder.firstName;
+    this.email = builder.email;
+    this.picture = builder.picture;
     this.isApiKeyHashed = builder.isApiKeyHashed;
     this.xiApiKeyPreview = builder.xiApiKeyPreview;
     this.referralLinkCode = builder.referralLinkCode;
@@ -134,6 +138,28 @@ public final class User {
   @JsonProperty("first_name")
   private Optional<String> _getFirstName() {
     return firstName;
+  }
+
+  /**
+   * @return Email address of the user.
+   */
+  @JsonProperty("email")
+  public String getEmail() {
+    return email;
+  }
+
+  /**
+   * @return URL of the photo from the user's sign-in provider, such as Google. Null unless requested with <code>include_picture</code>, and when there is none or it can't be read.
+   */
+  @JsonIgnore
+  public Optional<String> getPicture() {
+    return picture == null ? Optional.empty() : picture;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("picture")
+  private Optional<String> _getPicture() {
+    return picture;
   }
 
   /**
@@ -224,6 +250,8 @@ public final class User {
       Objects.equals(isOnboardingChecklistCompleted, that.isOnboardingChecklistCompleted) &&
       Objects.equals(showComplianceTerms, that.showComplianceTerms) &&
       Objects.equals(firstName, that.firstName) &&
+      Objects.equals(email, that.email) &&
+      Objects.equals(picture, that.picture) &&
       Objects.equals(isApiKeyHashed, that.isApiKeyHashed) &&
       Objects.equals(xiApiKeyPreview, that.xiApiKeyPreview) &&
       Objects.equals(referralLinkCode, that.referralLinkCode) &&
@@ -245,6 +273,8 @@ public final class User {
       this.isOnboardingChecklistCompleted,
       this.showComplianceTerms,
       this.firstName,
+      this.email,
+      this.picture,
       this.isApiKeyHashed,
       this.xiApiKeyPreview,
       this.referralLinkCode,
@@ -308,7 +338,14 @@ public final class User {
     /**
      * Whether the user's onboarding checklist is completed.
      */
-    CreatedAtStage isOnboardingChecklistCompleted(boolean isOnboardingChecklistCompleted);
+    EmailStage isOnboardingChecklistCompleted(boolean isOnboardingChecklistCompleted);
+  }
+
+  public interface EmailStage {
+    /**
+     * Email address of the user.
+     */
+    CreatedAtStage email(@NotNull String email);
   }
 
   public interface CreatedAtStage {
@@ -341,6 +378,12 @@ public final class User {
     _FinalStage firstName(String firstName);
 
     _FinalStage firstName(Nullable<String> firstName);
+
+    _FinalStage picture(Optional<String> picture);
+
+    _FinalStage picture(String picture);
+
+    _FinalStage picture(Nullable<String> picture);
 
     _FinalStage isApiKeyHashed(Optional<Boolean> isApiKeyHashed);
 
@@ -375,6 +418,7 @@ public final class User {
       CanUseDelayedPaymentMethodsStage,
       IsOnboardingCompletedStage,
       IsOnboardingChecklistCompletedStage,
+      EmailStage,
       CreatedAtStage,
       SeatTypeStage,
       _FinalStage {
@@ -388,6 +432,8 @@ public final class User {
     private boolean isOnboardingChecklistCompleted;
     private Optional<Boolean> showComplianceTerms = Optional.empty();
     private Optional<String> firstName = Optional.empty();
+    private String email;
+    private Optional<String> picture = Optional.empty();
     private Optional<Boolean> isApiKeyHashed = Optional.empty();
     private Optional<String> xiApiKeyPreview = Optional.empty();
     private Optional<String> referralLinkCode = Optional.empty();
@@ -410,6 +456,8 @@ public final class User {
       isOnboardingChecklistCompleted(other.getIsOnboardingChecklistCompleted());
       showComplianceTerms(other.getShowComplianceTerms());
       firstName(other.getFirstName());
+      email(other.getEmail());
+      picture(other.getPicture());
       isApiKeyHashed(other.getIsApiKeyHashed());
       xiApiKeyPreview(other.getXiApiKeyPreview());
       referralLinkCode(other.getReferralLinkCode());
@@ -467,8 +515,15 @@ public final class User {
 
     @java.lang.Override
     @JsonSetter("is_onboarding_checklist_completed")
-    public CreatedAtStage isOnboardingChecklistCompleted(boolean isOnboardingChecklistCompleted) {
+    public EmailStage isOnboardingChecklistCompleted(boolean isOnboardingChecklistCompleted) {
       this.isOnboardingChecklistCompleted = isOnboardingChecklistCompleted;
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("email")
+    public CreatedAtStage email(@NotNull String email) {
+      this.email = Objects.requireNonNull(email, "email must not be null");
       return this;
     }
 
@@ -520,6 +575,31 @@ public final class User {
         this.firstName = Optional.empty();
       } else {
         this.firstName = Optional.of(firstName.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "picture", nulls = Nulls.SKIP)
+    public _FinalStage picture(Optional<String> picture) {
+      this.picture = picture;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage picture(String picture) {
+      this.picture = Optional.ofNullable(picture);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage picture(Nullable<String> picture) {
+      if (picture.isNull()) {
+        this.picture = null;
+      } else if (picture.isEmpty()) {
+        this.picture = Optional.empty();
+      } else {
+        this.picture = Optional.of(picture.get());
       }
       return this;
     }

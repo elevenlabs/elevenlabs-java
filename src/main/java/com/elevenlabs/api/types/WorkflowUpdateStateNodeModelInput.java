@@ -18,24 +18,32 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import org.jetbrains.annotations.NotNull;
 
 @JsonDeserialize(builder = WorkflowUpdateStateNodeModelInput.Builder.class)
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class WorkflowUpdateStateNodeModelInput {
 
+  private final String label;
   private final Optional<PositionInput> position;
   private final Optional<List<String>> edgeOrder;
-  private final String label;
   private final List<WorkflowStateUpdateInput> updates;
   private final Map<String, Object> additionalProperties;
 
   private WorkflowUpdateStateNodeModelInput(Builder builder) {
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
-    this.label = builder.label;
     this.updates = builder.updates;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonInclude(JsonInclude.Include.ALWAYS)
+  @JsonProperty("label")
+  public String getLabel() {
+    return label;
   }
 
   @JsonProperty("position")
@@ -49,14 +57,6 @@ public final class WorkflowUpdateStateNodeModelInput {
   @JsonProperty("edge_order")
   public Optional<List<String>> getEdgeOrder() {
     return edgeOrder;
-  }
-
-  /**
-   * @return Human-readable label for the node used throughout the UI.
-   */
-  @JsonProperty("label")
-  public String getLabel() {
-    return label;
   }
 
   /**
@@ -83,16 +83,16 @@ public final class WorkflowUpdateStateNodeModelInput {
     if (!(other instanceof WorkflowUpdateStateNodeModelInput)) return false;
     WorkflowUpdateStateNodeModelInput that = (WorkflowUpdateStateNodeModelInput) other;
     return (
+      Objects.equals(label, that.label) &&
       Objects.equals(position, that.position) &&
       Objects.equals(edgeOrder, that.edgeOrder) &&
-      Objects.equals(label, that.label) &&
       Objects.equals(updates, that.updates)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.position, this.edgeOrder, this.label, this.updates);
+    return Objects.hash(this.label, this.position, this.edgeOrder, this.updates);
   }
 
   @java.lang.Override
@@ -100,47 +100,16 @@ public final class WorkflowUpdateStateNodeModelInput {
     return ModelConverter.modelToJson(this);
   }
 
-  public static LabelStage builder() {
+  public static Builder builder() {
     return new Builder();
   }
 
-  public interface LabelStage {
-    /**
-     * Human-readable label for the node used throughout the UI.
-     */
-    _FinalStage label(@NotNull String label);
-
-    Builder from(WorkflowUpdateStateNodeModelInput other);
-  }
-
-  public interface _FinalStage {
-    WorkflowUpdateStateNodeModelInput build();
-
-    _FinalStage additionalProperty(String key, Object value);
-
-    _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-    _FinalStage position(Optional<PositionInput> position);
-
-    _FinalStage position(PositionInput position);
-
-    _FinalStage edgeOrder(Optional<List<String>> edgeOrder);
-
-    _FinalStage edgeOrder(List<String> edgeOrder);
-
-    _FinalStage updates(List<WorkflowStateUpdateInput> updates);
-
-    _FinalStage addUpdates(WorkflowStateUpdateInput updates);
-
-    _FinalStage addAllUpdates(List<WorkflowStateUpdateInput> updates);
-  }
-
   @JsonIgnoreProperties(value = { "type" }, ignoreUnknown = true)
-  public static final class Builder implements LabelStage, _FinalStage {
+  public static final class Builder {
 
+    private String label;
     private Optional<PositionInput> position = Optional.empty();
     private Optional<List<String>> edgeOrder = Optional.empty();
-    private String label;
     private List<WorkflowStateUpdateInput> updates = new ArrayList<>();
 
     @JsonAnySetter
@@ -149,49 +118,43 @@ public final class WorkflowUpdateStateNodeModelInput {
     private Builder() {}
 
     public Builder from(WorkflowUpdateStateNodeModelInput other) {
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
-      label(other.getLabel());
       updates(other.getUpdates());
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter("label")
-    public _FinalStage label(@NotNull String label) {
-      this.label = Objects.requireNonNull(label, "label must not be null");
+    public Builder label(String label) {
+      this.label = label;
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter(value = "position", nulls = Nulls.SKIP)
-    public _FinalStage position(Optional<PositionInput> position) {
+    public Builder position(Optional<PositionInput> position) {
       this.position = position;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage position(PositionInput position) {
+    public Builder position(PositionInput position) {
       this.position = Optional.ofNullable(position);
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter(value = "edge_order", nulls = Nulls.SKIP)
-    public _FinalStage edgeOrder(Optional<List<String>> edgeOrder) {
+    public Builder edgeOrder(Optional<List<String>> edgeOrder) {
       this.edgeOrder = edgeOrder;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage edgeOrder(List<String> edgeOrder) {
+    public Builder edgeOrder(List<String> edgeOrder) {
       this.edgeOrder = Optional.ofNullable(edgeOrder);
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter(value = "updates", nulls = Nulls.SKIP)
-    public _FinalStage updates(List<WorkflowStateUpdateInput> updates) {
+    public Builder updates(List<WorkflowStateUpdateInput> updates) {
       this.updates.clear();
       if (updates != null) {
         this.updates.addAll(updates);
@@ -199,32 +162,27 @@ public final class WorkflowUpdateStateNodeModelInput {
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage addUpdates(WorkflowStateUpdateInput updates) {
+    public Builder addUpdates(WorkflowStateUpdateInput updates) {
       this.updates.add(updates);
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage addAllUpdates(List<WorkflowStateUpdateInput> updates) {
+    public Builder addAllUpdates(List<WorkflowStateUpdateInput> updates) {
       if (updates != null) {
         this.updates.addAll(updates);
       }
       return this;
     }
 
-    @java.lang.Override
     public WorkflowUpdateStateNodeModelInput build() {
       return new WorkflowUpdateStateNodeModelInput(this);
     }
 
-    @java.lang.Override
     public Builder additionalProperty(String key, Object value) {
       this.additionalProperties.put(key, value);
       return this;
     }
 
-    @java.lang.Override
     public Builder additionalProperties(Map<String, Object> additionalProperties) {
       this.additionalProperties.putAll(additionalProperties);
       return this;

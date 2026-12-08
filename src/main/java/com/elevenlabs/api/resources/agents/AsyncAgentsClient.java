@@ -25,6 +25,7 @@ import com.elevenlabs.api.resources.agents.deployments.AsyncDeploymentsClient;
 import com.elevenlabs.api.resources.agents.drafts.AsyncDraftsClient;
 import com.elevenlabs.api.resources.agents.exotel.AsyncExotelClient;
 import com.elevenlabs.api.resources.agents.holdaudio.AsyncHoldAudioClient;
+import com.elevenlabs.api.resources.agents.issues.AsyncIssuesClient;
 import com.elevenlabs.api.resources.agents.knowledgebase.AsyncKnowledgeBaseClient;
 import com.elevenlabs.api.resources.agents.link.AsyncLinkClient;
 import com.elevenlabs.api.resources.agents.llm.AsyncLlmClient;
@@ -99,6 +100,7 @@ public class AsyncAgentsClient {
   private final AsyncLlmUsageClient llmUsageClient;
   private final AsyncTestsClient testsClient;
   private final AsyncUsersClient usersClient;
+  private final AsyncIssuesClient issuesClient;
   private final AsyncTriageTicketsClient triageTicketsClient;
   private final AsyncPhoneNumbersClient phoneNumbersClient;
   private final AsyncLlmClient llmClient;
@@ -139,7 +141,7 @@ public class AsyncAgentsClient {
    * @param config The SDK configuration
    */
   public AsyncAgentsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncAgentsClient(OkHttpClient httpClient, ApiConfig config) {
@@ -165,6 +167,7 @@ public class AsyncAgentsClient {
     this.llmUsageClient = new AsyncLlmUsageClient(httpClient, config, clientOptions);
     this.testsClient = new AsyncTestsClient(httpClient, config, clientOptions);
     this.usersClient = new AsyncUsersClient(httpClient, config, clientOptions);
+    this.issuesClient = new AsyncIssuesClient(httpClient, config, clientOptions);
     this.triageTicketsClient = new AsyncTriageTicketsClient(httpClient, config, clientOptions);
     this.phoneNumbersClient = new AsyncPhoneNumbersClient(httpClient, config, clientOptions);
     this.llmClient = new AsyncLlmClient(httpClient, config, clientOptions);
@@ -310,6 +313,11 @@ public class AsyncAgentsClient {
   /** Returns the nested AsyncUsersClient. */
   public AsyncUsersClient users() {
     return this.usersClient;
+  }
+
+  /** Returns the nested AsyncIssuesClient. */
+  public AsyncIssuesClient issues() {
+    return this.issuesClient;
   }
 
   /** Returns the nested AsyncTriageTicketsClient. */

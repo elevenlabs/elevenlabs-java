@@ -112,6 +112,7 @@ public class AsyncElevenlabsApiClientBuilder {
   protected ClientOptions buildClientOptions() {
     ClientOptions.Builder builder = ClientOptions.builder().environment(environment);
     if (url != null) builder.url(url);
+    builder.identityHeaders();
     setCustomHeaders(builder);
     timeout.ifPresent(builder::timeout);
     maxRetries.ifPresent(builder::maxRetries);

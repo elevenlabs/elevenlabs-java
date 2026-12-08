@@ -126,6 +126,30 @@ class SystemToolConfigInputParamsTest {
   }
 
   @Test
+  void roundTrips_branch_updateState() throws Exception {
+    SystemToolConfigInputParams value = SystemToolConfigInputParams.updateState(
+      UpdateStateToolConfigInput.builder()
+        .updates(
+          java.util.List.of(
+            StateUpdateInput.builder()
+              .variableName("test-value")
+              .expression(
+                AstNodeInput.stringLiteral(AstStringNodeInput.builder().value("test-value").build())
+              )
+              .build()
+          )
+        )
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SystemToolConfigInputParams roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SystemToolConfigInputParams.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
   void roundTrips_branch_knowledgeBaseRag() throws Exception {
     SystemToolConfigInputParams value = SystemToolConfigInputParams.knowledgeBaseRag(
       KnowledgeBaseRagToolConfig.builder().build()

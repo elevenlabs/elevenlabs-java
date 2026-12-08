@@ -4,8 +4,11 @@
 package com.elevenlabs.api.types;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -25,12 +28,14 @@ public final class OpenAiFunctionTool {
   private final String name;
   private final Optional<String> description;
   private final Optional<Map<String, Object>> parameters;
+  private final Optional<Integer> responseTimeoutSecs;
   private final Map<String, Object> additionalProperties;
 
   private OpenAiFunctionTool(Builder builder) {
     this.name = builder.name;
     this.description = builder.description;
     this.parameters = builder.parameters;
+    this.responseTimeoutSecs = builder.responseTimeoutSecs;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -47,6 +52,20 @@ public final class OpenAiFunctionTool {
   @JsonProperty("parameters")
   public Optional<Map<String, Object>> getParameters() {
     return parameters;
+  }
+
+  /**
+   * @return ElevenLabs extension: seconds to wait for this function's output before the call times out. Between 1 and 120, or -1 to wait indefinitely. Defaults to 20.
+   */
+  @JsonIgnore
+  public Optional<Integer> getResponseTimeoutSecs() {
+    return responseTimeoutSecs == null ? Optional.empty() : responseTimeoutSecs;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("response_timeout_secs")
+  private Optional<Integer> _getResponseTimeoutSecs() {
+    return responseTimeoutSecs;
   }
 
   @JsonProperty("type")
@@ -67,13 +86,14 @@ public final class OpenAiFunctionTool {
     return (
       Objects.equals(name, that.name) &&
       Objects.equals(description, that.description) &&
-      Objects.equals(parameters, that.parameters)
+      Objects.equals(parameters, that.parameters) &&
+      Objects.equals(responseTimeoutSecs, that.responseTimeoutSecs)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.name, this.description, this.parameters);
+    return Objects.hash(this.name, this.description, this.parameters, this.responseTimeoutSecs);
   }
 
   @java.lang.Override
@@ -105,6 +125,12 @@ public final class OpenAiFunctionTool {
     _FinalStage parameters(Optional<Map<String, Object>> parameters);
 
     _FinalStage parameters(Map<String, Object> parameters);
+
+    _FinalStage responseTimeoutSecs(Optional<Integer> responseTimeoutSecs);
+
+    _FinalStage responseTimeoutSecs(Integer responseTimeoutSecs);
+
+    _FinalStage responseTimeoutSecs(Nullable<Integer> responseTimeoutSecs);
   }
 
   @JsonIgnoreProperties(value = { "type" }, ignoreUnknown = true)
@@ -113,6 +139,7 @@ public final class OpenAiFunctionTool {
     private String name;
     private Optional<String> description = Optional.empty();
     private Optional<Map<String, Object>> parameters = Optional.empty();
+    private Optional<Integer> responseTimeoutSecs = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -123,6 +150,7 @@ public final class OpenAiFunctionTool {
       name(other.getName());
       description(other.getDescription());
       parameters(other.getParameters());
+      responseTimeoutSecs(other.getResponseTimeoutSecs());
       return this;
     }
 
@@ -156,6 +184,31 @@ public final class OpenAiFunctionTool {
     @java.lang.Override
     public _FinalStage parameters(Map<String, Object> parameters) {
       this.parameters = Optional.ofNullable(parameters);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "response_timeout_secs", nulls = Nulls.SKIP)
+    public _FinalStage responseTimeoutSecs(Optional<Integer> responseTimeoutSecs) {
+      this.responseTimeoutSecs = responseTimeoutSecs;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage responseTimeoutSecs(Integer responseTimeoutSecs) {
+      this.responseTimeoutSecs = Optional.ofNullable(responseTimeoutSecs);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage responseTimeoutSecs(Nullable<Integer> responseTimeoutSecs) {
+      if (responseTimeoutSecs.isNull()) {
+        this.responseTimeoutSecs = null;
+      } else if (responseTimeoutSecs.isEmpty()) {
+        this.responseTimeoutSecs = Optional.empty();
+      } else {
+        this.responseTimeoutSecs = Optional.of(responseTimeoutSecs.get());
+      }
       return this;
     }
 

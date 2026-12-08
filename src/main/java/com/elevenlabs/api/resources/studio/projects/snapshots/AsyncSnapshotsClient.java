@@ -51,7 +51,7 @@ public class AsyncSnapshotsClient {
    * @param config The SDK configuration
    */
   public AsyncSnapshotsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncSnapshotsClient(OkHttpClient httpClient, ApiConfig config) {

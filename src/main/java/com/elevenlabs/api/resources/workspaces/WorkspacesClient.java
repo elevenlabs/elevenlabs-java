@@ -33,7 +33,7 @@ public class WorkspacesClient {
    * @param config The SDK configuration
    */
   public WorkspacesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public WorkspacesClient(OkHttpClient httpClient, ApiConfig config) {

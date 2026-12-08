@@ -27,6 +27,7 @@ import org.jetbrains.annotations.NotNull;
 public final class CommittedTranscriptWithTimestamps {
 
   private final Optional<CommittedTranscriptWithTimestampsMessageType> messageType;
+  private final Optional<Integer> channelIndex;
   private final String text;
   private final Optional<String> languageCode;
   private final Optional<List<CommittedTranscriptWithTimestampsWordsItem>> words;
@@ -34,6 +35,7 @@ public final class CommittedTranscriptWithTimestamps {
 
   private CommittedTranscriptWithTimestamps(Builder builder) {
     this.messageType = builder.messageType;
+    this.channelIndex = builder.channelIndex;
     this.text = builder.text;
     this.languageCode = builder.languageCode;
     this.words = builder.words;
@@ -43,6 +45,20 @@ public final class CommittedTranscriptWithTimestamps {
   @JsonProperty("message_type")
   public Optional<CommittedTranscriptWithTimestampsMessageType> getMessageType() {
     return messageType;
+  }
+
+  /**
+   * @return Zero-based audio channel index, present on multichannel sessions.
+   */
+  @JsonIgnore
+  public Optional<Integer> getChannelIndex() {
+    return channelIndex == null ? Optional.empty() : channelIndex;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("channel_index")
+  private Optional<Integer> _getChannelIndex() {
+    return channelIndex;
   }
 
   @JsonProperty("text")
@@ -84,6 +100,7 @@ public final class CommittedTranscriptWithTimestamps {
     CommittedTranscriptWithTimestamps that = (CommittedTranscriptWithTimestamps) other;
     return (
       Objects.equals(messageType, that.messageType) &&
+      Objects.equals(channelIndex, that.channelIndex) &&
       Objects.equals(text, that.text) &&
       Objects.equals(languageCode, that.languageCode) &&
       Objects.equals(words, that.words)
@@ -92,7 +109,13 @@ public final class CommittedTranscriptWithTimestamps {
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.messageType, this.text, this.languageCode, this.words);
+    return Objects.hash(
+      this.messageType,
+      this.channelIndex,
+      this.text,
+      this.languageCode,
+      this.words
+    );
   }
 
   @java.lang.Override
@@ -121,6 +144,12 @@ public final class CommittedTranscriptWithTimestamps {
 
     _FinalStage messageType(CommittedTranscriptWithTimestampsMessageType messageType);
 
+    _FinalStage channelIndex(Optional<Integer> channelIndex);
+
+    _FinalStage channelIndex(Integer channelIndex);
+
+    _FinalStage channelIndex(Nullable<Integer> channelIndex);
+
     _FinalStage languageCode(Optional<String> languageCode);
 
     _FinalStage languageCode(String languageCode);
@@ -138,6 +167,7 @@ public final class CommittedTranscriptWithTimestamps {
   public static final class Builder implements TextStage, _FinalStage {
 
     private Optional<CommittedTranscriptWithTimestampsMessageType> messageType = Optional.empty();
+    private Optional<Integer> channelIndex = Optional.empty();
     private String text;
     private Optional<String> languageCode = Optional.empty();
     private Optional<List<CommittedTranscriptWithTimestampsWordsItem>> words = Optional.empty();
@@ -149,6 +179,7 @@ public final class CommittedTranscriptWithTimestamps {
 
     public Builder from(CommittedTranscriptWithTimestamps other) {
       messageType(other.getMessageType());
+      channelIndex(other.getChannelIndex());
       text(other.getText());
       languageCode(other.getLanguageCode());
       words(other.getWords());
@@ -174,6 +205,31 @@ public final class CommittedTranscriptWithTimestamps {
     @java.lang.Override
     public _FinalStage messageType(CommittedTranscriptWithTimestampsMessageType messageType) {
       this.messageType = Optional.ofNullable(messageType);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "channel_index", nulls = Nulls.SKIP)
+    public _FinalStage channelIndex(Optional<Integer> channelIndex) {
+      this.channelIndex = channelIndex;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Integer channelIndex) {
+      this.channelIndex = Optional.ofNullable(channelIndex);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Nullable<Integer> channelIndex) {
+      if (channelIndex.isNull()) {
+        this.channelIndex = null;
+      } else if (channelIndex.isEmpty()) {
+        this.channelIndex = Optional.empty();
+      } else {
+        this.channelIndex = Optional.of(channelIndex.get());
+      }
       return this;
     }
 

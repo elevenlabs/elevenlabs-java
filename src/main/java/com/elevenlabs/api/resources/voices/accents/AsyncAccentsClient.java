@@ -42,7 +42,7 @@ public class AsyncAccentsClient {
    * @param config The SDK configuration
    */
   public AsyncAccentsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncAccentsClient(OkHttpClient httpClient, ApiConfig config) {

@@ -7,7 +7,7 @@ import com.elevenlabs.api.core.NumericValidator;
 import com.elevenlabs.api.core.StringValidator;
 import com.elevenlabs.api.core.Violation;
 import com.elevenlabs.api.core.ViolationAggregator;
-import com.elevenlabs.api.resources.agents.triagetickets.requests.AddTurnCommentRequestModel;
+import com.elevenlabs.api.types.AddTurnCommentRequestModel;
 
 /**
  * Validator implementation for AddTurnCommentRequestModel model.

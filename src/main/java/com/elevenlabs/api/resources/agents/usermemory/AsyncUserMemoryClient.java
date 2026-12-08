@@ -50,7 +50,7 @@ public class AsyncUserMemoryClient {
    * @param config The SDK configuration
    */
   public AsyncUserMemoryClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncUserMemoryClient(OkHttpClient httpClient, ApiConfig config) {

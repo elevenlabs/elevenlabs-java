@@ -24,6 +24,7 @@ class ReceptionTransferRuleTest {
       .postDialDigits("test-value")
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceptionTransferRule roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -41,6 +42,7 @@ class ReceptionTransferRuleTest {
       .condition("test-value")
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceptionTransferRule roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -59,6 +61,7 @@ class ReceptionTransferRuleTest {
       .postDialDigits((String) null)
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceptionTransferRule roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -76,6 +79,7 @@ class ReceptionTransferRuleTest {
       .condition("test-value")
       .postDialDigits("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceptionTransferRule roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -93,6 +97,44 @@ class ReceptionTransferRuleTest {
       .condition("test-value")
       .postDialDigits("test-value")
       .id("test-value")
+      .updatedAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceptionTransferRule roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceptionTransferRule.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_updatedAtUnix() throws Exception {
+    ReceptionTransferRule value = ReceptionTransferRule.builder()
+      .label("test-value")
+      .phoneNumber("test-value")
+      .condition("test-value")
+      .postDialDigits("test-value")
+      .id("test-value")
+      .createdAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceptionTransferRule roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceptionTransferRule.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_updatedAtUnix() throws Exception {
+    ReceptionTransferRule value = ReceptionTransferRule.builder()
+      .label("test-value")
+      .phoneNumber("test-value")
+      .condition("test-value")
+      .postDialDigits("test-value")
+      .id("test-value")
+      .createdAtUnix(1)
+      .updatedAtUnix((Integer) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceptionTransferRule roundTripped = ObjectMappers.JSON_MAPPER.readValue(

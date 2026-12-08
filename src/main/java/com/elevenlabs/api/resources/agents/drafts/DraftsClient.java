@@ -43,7 +43,7 @@ public class DraftsClient {
    * @param config The SDK configuration
    */
   public DraftsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public DraftsClient(OkHttpClient httpClient, ApiConfig config) {

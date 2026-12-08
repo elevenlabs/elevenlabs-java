@@ -44,7 +44,7 @@ public class AsyncToolApprovalsClient {
    * @param config The SDK configuration
    */
   public AsyncToolApprovalsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncToolApprovalsClient(OkHttpClient httpClient, ApiConfig config) {

@@ -42,7 +42,7 @@ public class LiveCountClient {
    * @param config The SDK configuration
    */
   public LiveCountClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public LiveCountClient(OkHttpClient httpClient, ApiConfig config) {

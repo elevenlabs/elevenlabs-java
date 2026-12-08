@@ -4,8 +4,11 @@
 package com.elevenlabs.api.types;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -22,16 +25,32 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class WorkflowToolNodeModelInput {
 
+  private final Optional<String> label;
   private final Optional<PositionInput> position;
   private final Optional<List<String>> edgeOrder;
   private final Optional<List<WorkflowToolLocator>> tools;
   private final Map<String, Object> additionalProperties;
 
   private WorkflowToolNodeModelInput(Builder builder) {
+    this.label = builder.label;
     this.position = builder.position;
     this.edgeOrder = builder.edgeOrder;
     this.tools = builder.tools;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Human-readable label for the node used throughout the UI.
+   */
+  @JsonIgnore
+  public Optional<String> getLabel() {
+    return label == null ? Optional.empty() : label;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("label")
+  private Optional<String> _getLabel() {
+    return label;
   }
 
   @JsonProperty("position")
@@ -71,6 +90,7 @@ public final class WorkflowToolNodeModelInput {
     if (!(other instanceof WorkflowToolNodeModelInput)) return false;
     WorkflowToolNodeModelInput that = (WorkflowToolNodeModelInput) other;
     return (
+      Objects.equals(label, that.label) &&
       Objects.equals(position, that.position) &&
       Objects.equals(edgeOrder, that.edgeOrder) &&
       Objects.equals(tools, that.tools)
@@ -79,7 +99,7 @@ public final class WorkflowToolNodeModelInput {
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.position, this.edgeOrder, this.tools);
+    return Objects.hash(this.label, this.position, this.edgeOrder, this.tools);
   }
 
   @java.lang.Override
@@ -94,6 +114,7 @@ public final class WorkflowToolNodeModelInput {
   @JsonIgnoreProperties(value = { "type" }, ignoreUnknown = true)
   public static final class Builder {
 
+    private Optional<String> label = Optional.empty();
     private Optional<PositionInput> position = Optional.empty();
     private Optional<List<String>> edgeOrder = Optional.empty();
     private Optional<List<WorkflowToolLocator>> tools = Optional.empty();
@@ -104,9 +125,32 @@ public final class WorkflowToolNodeModelInput {
     private Builder() {}
 
     public Builder from(WorkflowToolNodeModelInput other) {
+      label(other.getLabel());
       position(other.getPosition());
       edgeOrder(other.getEdgeOrder());
       tools(other.getTools());
+      return this;
+    }
+
+    @JsonSetter(value = "label", nulls = Nulls.SKIP)
+    public Builder label(Optional<String> label) {
+      this.label = label;
+      return this;
+    }
+
+    public Builder label(String label) {
+      this.label = Optional.ofNullable(label);
+      return this;
+    }
+
+    public Builder label(Nullable<String> label) {
+      if (label.isNull()) {
+        this.label = null;
+      } else if (label.isEmpty()) {
+        this.label = Optional.empty();
+      } else {
+        this.label = Optional.of(label.get());
+      }
       return this;
     }
 

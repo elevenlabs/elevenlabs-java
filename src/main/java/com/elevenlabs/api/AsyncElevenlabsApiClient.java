@@ -82,13 +82,13 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
   private final AsyncServiceAccountsClient serviceAccountsClient;
   private final AsyncWorkspaceClient workspaceClient;
   private final AsyncWebhooksClient webhooksClient;
-  private final AsyncMusicClient musicClient;
   private final AsyncTokensClient tokensClient;
   private final AsyncForcedAlignmentClient forcedAlignmentClient;
   private final AsyncCustomerSupportClient customerSupportClient;
   private final AsyncSpeechEngineClient speechEngineClient;
   private final AsyncEnvironmentVariablesClient environmentVariablesClient;
   private final AsyncEnvironmentsClient environmentsClient;
+  private final AsyncMusicClient musicClient;
   private final AsyncProductionsClient productionsClient;
   private final AsyncAssetsClient assetsClient;
   private final AsyncTextToDialogueMultiContextClient textToDialogueMultiContextClient;
@@ -182,7 +182,6 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
     this.serviceAccountsClient = new AsyncServiceAccountsClient(httpClient, config, clientOptions);
     this.workspaceClient = new AsyncWorkspaceClient(httpClient, config, clientOptions);
     this.webhooksClient = new AsyncWebhooksClient(httpClient, config, clientOptions);
-    this.musicClient = new AsyncMusicClient(httpClient, config, clientOptions);
     this.tokensClient = new AsyncTokensClient(httpClient, config, clientOptions);
     this.forcedAlignmentClient = new AsyncForcedAlignmentClient(httpClient, config, clientOptions);
     this.customerSupportClient = new AsyncCustomerSupportClient(httpClient, config, clientOptions);
@@ -193,6 +192,7 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
       clientOptions
     );
     this.environmentsClient = new AsyncEnvironmentsClient(httpClient, config, clientOptions);
+    this.musicClient = new AsyncMusicClient(httpClient, config, clientOptions);
     this.productionsClient = new AsyncProductionsClient(httpClient, config, clientOptions);
     this.assetsClient = new AsyncAssetsClient(httpClient, config, clientOptions);
     this.textToDialogueMultiContextClient = new AsyncTextToDialogueMultiContextClient(
@@ -374,11 +374,6 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
     return this.webhooksClient;
   }
 
-  /** Returns the top-level AsyncMusicClient. */
-  public AsyncMusicClient music() {
-    return this.musicClient;
-  }
-
   /** Returns the top-level AsyncTokensClient. */
   public AsyncTokensClient tokens() {
     return this.tokensClient;
@@ -407,6 +402,11 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
   /** Returns the top-level AsyncEnvironmentsClient. */
   public AsyncEnvironmentsClient environments() {
     return this.environmentsClient;
+  }
+
+  /** Returns the top-level AsyncMusicClient. */
+  public AsyncMusicClient music() {
+    return this.musicClient;
   }
 
   /** Returns the top-level AsyncProductionsClient. */

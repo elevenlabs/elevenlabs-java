@@ -48,7 +48,7 @@ public class AsyncSpeechToSpeechClient {
    * @param config The SDK configuration
    */
   public AsyncSpeechToSpeechClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncSpeechToSpeechClient(OkHttpClient httpClient, ApiConfig config) {

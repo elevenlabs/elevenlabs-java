@@ -19,6 +19,7 @@ class SpeakerNamesTest {
   void roundTrips_fully_populated() throws Exception {
     SpeakerNames value = SpeakerNames.builder()
       .messageType(SpeakerNamesMessageType.SPEAKER_NAMES)
+      .channelIndex(1)
       .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -29,6 +30,30 @@ class SpeakerNamesTest {
   @Test
   void roundTrips_omit_messageType() throws Exception {
     SpeakerNames value = SpeakerNames.builder()
+      .channelIndex(1)
+      .speakerNames(java.util.Map.of("key", "test-value"))
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SpeakerNames roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SpeakerNames.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_channelIndex() throws Exception {
+    SpeakerNames value = SpeakerNames.builder()
+      .messageType(SpeakerNamesMessageType.SPEAKER_NAMES)
+      .speakerNames(java.util.Map.of("key", "test-value"))
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SpeakerNames roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SpeakerNames.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_channelIndex() throws Exception {
+    SpeakerNames value = SpeakerNames.builder()
+      .messageType(SpeakerNamesMessageType.SPEAKER_NAMES)
+      .channelIndex((Integer) null)
       .speakerNames(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

@@ -22,6 +22,7 @@ class OpenAiSessionConfigInputToolsItemTest {
         .name("test-value")
         .description("test-value")
         .parameters(java.util.Map.of())
+        .responseTimeoutSecs(1)
         .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

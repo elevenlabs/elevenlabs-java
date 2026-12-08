@@ -42,7 +42,7 @@ public class AsyncModelsClient {
    * @param config The SDK configuration
    */
   public AsyncModelsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncModelsClient(OkHttpClient httpClient, ApiConfig config) {

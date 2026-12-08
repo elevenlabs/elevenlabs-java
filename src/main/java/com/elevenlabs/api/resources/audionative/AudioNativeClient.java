@@ -55,7 +55,7 @@ public class AudioNativeClient {
    * @param config The SDK configuration
    */
   public AudioNativeClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AudioNativeClient(OkHttpClient httpClient, ApiConfig config) {

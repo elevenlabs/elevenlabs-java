@@ -166,6 +166,18 @@ public class TextToSpeechWebSocketClient implements AutoCloseable {
     Request.Builder requestBuilder = new Request.Builder().url(urlBuilder.build());
     java.util.Map<String, String> handshakeHeaders = clientOptions.headers((RequestOptions) null);
     handshakeHeaders.forEach(requestBuilder::addHeader);
+    if (!containsHeader(handshakeHeaders, "X-Fern-Language")) {
+      requestBuilder.header("X-Fern-Language", "JAVA");
+    }
+    if (!containsHeader(handshakeHeaders, "X-Fern-SDK-Name")) {
+      requestBuilder.header("X-Fern-SDK-Name", "io.elevenlabs:elevenlabs-java");
+    }
+    if (!containsHeader(handshakeHeaders, "X-Fern-SDK-Version")) {
+      requestBuilder.header("X-Fern-SDK-Version", "1.2.1");
+    }
+    if (!containsHeader(handshakeHeaders, "User-Agent")) {
+      requestBuilder.header("User-Agent", "io.elevenlabs:elevenlabs-java/1.2.1");
+    }
     connectHeaders.forEach((name, value) -> {
       if (value == null) {
         requestBuilder.removeHeader(name);

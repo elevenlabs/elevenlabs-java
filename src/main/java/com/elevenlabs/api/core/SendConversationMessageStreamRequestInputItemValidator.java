@@ -39,7 +39,7 @@ public class SendConversationMessageStreamRequestInputItemValidator
   ) {
     return sendConversationMessageStreamRequestInputItem.match(
       u -> new UserMessageInputItemValidator().optional().validate(u),
-      c -> new Violation[0],
+      c -> new ClientToolResultItemValidator().optional().validate(c),
       c -> new ContextualUpdateInputItemValidator().optional().validate(c)
     );
   }

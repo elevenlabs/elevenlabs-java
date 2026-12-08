@@ -39,6 +39,12 @@ public class V1SpeechToTextRealtimeRequestValidator
   protected Violation[] validateModel(V1SpeechToTextRealtimeRequest requestParameters) {
     return new ViolationAggregator()
       .add(
+        new NumericValidator<Integer>("numChannels")
+          .min(1)
+          .optional()
+          .validate(requestParameters.getNumChannels().orElse(null))
+      )
+      .add(
         new NumericValidator<Integer>("keepaliveIntervalMs")
           .min(500)
           .max(10000)

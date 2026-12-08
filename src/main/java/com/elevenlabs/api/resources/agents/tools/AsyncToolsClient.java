@@ -56,7 +56,7 @@ public class AsyncToolsClient {
    * @param config The SDK configuration
    */
   public AsyncToolsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncToolsClient(OkHttpClient httpClient, ApiConfig config) {

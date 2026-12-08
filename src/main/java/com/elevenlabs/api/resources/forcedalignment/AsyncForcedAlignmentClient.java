@@ -46,7 +46,7 @@ public class AsyncForcedAlignmentClient {
    * @param config The SDK configuration
    */
   public AsyncForcedAlignmentClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncForcedAlignmentClient(OkHttpClient httpClient, ApiConfig config) {

@@ -11,9 +11,9 @@ import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.dubbing.project.language.transcript.requests.BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost;
 import com.elevenlabs.api.resources.dubbing.project.language.transcript.requests.DubbingBulkTargetSegmentUpdateRequest;
 import com.elevenlabs.api.resources.dubbing.project.language.transcript.requests.GetTranscriptRequest;
-import com.elevenlabs.api.resources.dubbing.project.language.transcript.requests.RegenerateTranscriptRequest;
 import com.elevenlabs.api.types.DubbingBulkTargetSegmentUpdateResponse;
 import com.elevenlabs.api.types.DubbingRegenerateResponse;
 import com.elevenlabs.api.types.DubbingTargetSegmentUpdateRequest;
@@ -246,7 +246,12 @@ public class RawTranscriptClient {
     String projectId,
     String languageId
   ) {
-    return this.regenerate(projectId, languageId, RegenerateTranscriptRequest.builder().build());
+    return this.regenerate(
+        projectId,
+        languageId,
+        BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+          .build()
+      );
   }
 
   /**
@@ -264,7 +269,8 @@ public class RawTranscriptClient {
     return this.regenerate(
         projectId,
         languageId,
-        RegenerateTranscriptRequest.builder().build(),
+        BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+          .build(),
         requestOptions
       );
   }
@@ -274,15 +280,20 @@ public class RawTranscriptClient {
    *
    * @param projectId String Identifier of the dubbing project.
    * @param languageId String Identifier of the language target.
-   * @param requestParameters {@link RegenerateTranscriptRequest} Request Parameters Object
+   * @param bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost {@link BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost} Request Body
    * @return response of {@code ElevenlabsApiHttpResponse<DubbingRegenerateResponse>}
    */
   public ElevenlabsApiHttpResponse<DubbingRegenerateResponse> regenerate(
     String projectId,
     String languageId,
-    RegenerateTranscriptRequest requestParameters
+    BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
   ) {
-    return this.regenerate(projectId, languageId, requestParameters, null);
+    return this.regenerate(
+        projectId,
+        languageId,
+        bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost,
+        null
+      );
   }
 
   /**
@@ -290,15 +301,20 @@ public class RawTranscriptClient {
    *
    * @param projectId String Identifier of the dubbing project.
    * @param languageId String Identifier of the language target.
-   * @param requestParameters {@link RegenerateTranscriptRequest} Request Parameters Object
+   * @param bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost {@link BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost} Request Body
    * @return response of {@code ElevenlabsApiHttpResponse<DubbingRegenerateResponse>}
    */
   public ElevenlabsApiHttpResponse<DubbingRegenerateResponse> regenerate(
     String projectId,
     String languageId,
-    RegenerateTranscriptRequest requestParameters,
+    BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost,
     RequestOptions requestOptions
   ) {
-    return delegate.regenerate(projectId, languageId, requestParameters, requestOptions);
+    return delegate.regenerate(
+      projectId,
+      languageId,
+      bodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost,
+      requestOptions
+    );
   }
 }

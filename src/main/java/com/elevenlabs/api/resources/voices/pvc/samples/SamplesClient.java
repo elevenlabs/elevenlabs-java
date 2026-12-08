@@ -58,7 +58,7 @@ public class SamplesClient {
    * @param config The SDK configuration
    */
   public SamplesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public SamplesClient(OkHttpClient httpClient, ApiConfig config) {

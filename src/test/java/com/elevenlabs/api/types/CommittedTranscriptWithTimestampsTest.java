@@ -22,6 +22,7 @@ class CommittedTranscriptWithTimestampsTest {
       .messageType(
         CommittedTranscriptWithTimestampsMessageType.COMMITTED_TRANSCRIPT_WITH_TIMESTAMPS
       )
+      .channelIndex(1)
       .languageCode("test-value")
       .words(
         java.util.List.of(
@@ -56,6 +57,82 @@ class CommittedTranscriptWithTimestampsTest {
   void roundTrips_omit_messageType() throws Exception {
     CommittedTranscriptWithTimestamps value = CommittedTranscriptWithTimestamps.builder()
       .text("test-value")
+      .channelIndex(1)
+      .languageCode("test-value")
+      .words(
+        java.util.List.of(
+          CommittedTranscriptWithTimestampsWordsItem.builder()
+            .text("test-value")
+            .type(CommittedTranscriptWithTimestampsWordsItemType.WORD)
+            .logprob(1d)
+            .start(1d)
+            .end(1d)
+            .speakerId("test-value")
+            .characters(
+              java.util.List.of(
+                CommittedTranscriptWithTimestampsWordsItemCharactersItem.builder()
+                  .text("test-value")
+                  .build()
+              )
+            )
+            .channelIndex(1)
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    CommittedTranscriptWithTimestamps roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      CommittedTranscriptWithTimestamps.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_channelIndex() throws Exception {
+    CommittedTranscriptWithTimestamps value = CommittedTranscriptWithTimestamps.builder()
+      .text("test-value")
+      .messageType(
+        CommittedTranscriptWithTimestampsMessageType.COMMITTED_TRANSCRIPT_WITH_TIMESTAMPS
+      )
+      .languageCode("test-value")
+      .words(
+        java.util.List.of(
+          CommittedTranscriptWithTimestampsWordsItem.builder()
+            .text("test-value")
+            .type(CommittedTranscriptWithTimestampsWordsItemType.WORD)
+            .logprob(1d)
+            .start(1d)
+            .end(1d)
+            .speakerId("test-value")
+            .characters(
+              java.util.List.of(
+                CommittedTranscriptWithTimestampsWordsItemCharactersItem.builder()
+                  .text("test-value")
+                  .build()
+              )
+            )
+            .channelIndex(1)
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    CommittedTranscriptWithTimestamps roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      CommittedTranscriptWithTimestamps.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_channelIndex() throws Exception {
+    CommittedTranscriptWithTimestamps value = CommittedTranscriptWithTimestamps.builder()
+      .text("test-value")
+      .messageType(
+        CommittedTranscriptWithTimestampsMessageType.COMMITTED_TRANSCRIPT_WITH_TIMESTAMPS
+      )
+      .channelIndex((Integer) null)
       .languageCode("test-value")
       .words(
         java.util.List.of(
@@ -93,6 +170,7 @@ class CommittedTranscriptWithTimestampsTest {
       .messageType(
         CommittedTranscriptWithTimestampsMessageType.COMMITTED_TRANSCRIPT_WITH_TIMESTAMPS
       )
+      .channelIndex(1)
       .words(
         java.util.List.of(
           CommittedTranscriptWithTimestampsWordsItem.builder()
@@ -129,6 +207,7 @@ class CommittedTranscriptWithTimestampsTest {
       .messageType(
         CommittedTranscriptWithTimestampsMessageType.COMMITTED_TRANSCRIPT_WITH_TIMESTAMPS
       )
+      .channelIndex(1)
       .languageCode((String) null)
       .words(
         java.util.List.of(
@@ -166,6 +245,7 @@ class CommittedTranscriptWithTimestampsTest {
       .messageType(
         CommittedTranscriptWithTimestampsMessageType.COMMITTED_TRANSCRIPT_WITH_TIMESTAMPS
       )
+      .channelIndex(1)
       .languageCode("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -183,6 +263,7 @@ class CommittedTranscriptWithTimestampsTest {
       .messageType(
         CommittedTranscriptWithTimestampsMessageType.COMMITTED_TRANSCRIPT_WITH_TIMESTAMPS
       )
+      .channelIndex(1)
       .languageCode("test-value")
       .words((java.util.List<CommittedTranscriptWithTimestampsWordsItem>) null)
       .build();

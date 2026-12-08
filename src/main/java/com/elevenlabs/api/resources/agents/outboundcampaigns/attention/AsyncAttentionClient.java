@@ -47,7 +47,7 @@ public class AsyncAttentionClient {
    * @param config The SDK configuration
    */
   public AsyncAttentionClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncAttentionClient(OkHttpClient httpClient, ApiConfig config) {

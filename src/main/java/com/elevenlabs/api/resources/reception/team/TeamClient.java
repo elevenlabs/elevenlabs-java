@@ -35,7 +35,7 @@ public class TeamClient {
    * @param config The SDK configuration
    */
   public TeamClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TeamClient(OkHttpClient httpClient, ApiConfig config) {

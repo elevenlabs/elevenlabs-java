@@ -43,7 +43,7 @@ public class SummariesClient {
    * @param config The SDK configuration
    */
   public SummariesClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public SummariesClient(OkHttpClient httpClient, ApiConfig config) {

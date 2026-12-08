@@ -37,6 +37,16 @@ public final class WidgetStyles {
   private final Optional<String> accentBorder;
   private final Optional<String> accentSubtle;
   private final Optional<String> accentPrimary;
+  private final Optional<String> launcherBase;
+  private final Optional<String> launcherBaseHover;
+  private final Optional<String> launcherBaseActive;
+  private final Optional<String> launcherBaseBorder;
+  private final Optional<String> launcherBaseSubtle;
+  private final Optional<String> launcherBasePrimary;
+  private final Optional<String> launcherAccent;
+  private final Optional<String> launcherAccentHover;
+  private final Optional<String> launcherAccentActive;
+  private final Optional<String> launcherAccentPrimary;
   private final Optional<Double> overlayPadding;
   private final Optional<Double> buttonRadius;
   private final Optional<Double> inputRadius;
@@ -60,6 +70,16 @@ public final class WidgetStyles {
     this.accentBorder = builder.accentBorder;
     this.accentSubtle = builder.accentSubtle;
     this.accentPrimary = builder.accentPrimary;
+    this.launcherBase = builder.launcherBase;
+    this.launcherBaseHover = builder.launcherBaseHover;
+    this.launcherBaseActive = builder.launcherBaseActive;
+    this.launcherBaseBorder = builder.launcherBaseBorder;
+    this.launcherBaseSubtle = builder.launcherBaseSubtle;
+    this.launcherBasePrimary = builder.launcherBasePrimary;
+    this.launcherAccent = builder.launcherAccent;
+    this.launcherAccentHover = builder.launcherAccentHover;
+    this.launcherAccentActive = builder.launcherAccentActive;
+    this.launcherAccentPrimary = builder.launcherAccentPrimary;
     this.overlayPadding = builder.overlayPadding;
     this.buttonRadius = builder.buttonRadius;
     this.inputRadius = builder.inputRadius;
@@ -253,6 +273,146 @@ public final class WidgetStyles {
   }
 
   /**
+   * @return The launcher background color. Defaults to base.
+   */
+  @JsonIgnore
+  public Optional<String> getLauncherBase() {
+    return launcherBase == null ? Optional.empty() : launcherBase;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("launcher_base")
+  private Optional<String> _getLauncherBase() {
+    return launcherBase;
+  }
+
+  /**
+   * @return The color of the launcher background when hovered. Defaults to base_hover.
+   */
+  @JsonIgnore
+  public Optional<String> getLauncherBaseHover() {
+    return launcherBaseHover == null ? Optional.empty() : launcherBaseHover;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("launcher_base_hover")
+  private Optional<String> _getLauncherBaseHover() {
+    return launcherBaseHover;
+  }
+
+  /**
+   * @return The color of the launcher background when active (clicked). Defaults to base_active.
+   */
+  @JsonIgnore
+  public Optional<String> getLauncherBaseActive() {
+    return launcherBaseActive == null ? Optional.empty() : launcherBaseActive;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("launcher_base_active")
+  private Optional<String> _getLauncherBaseActive() {
+    return launcherBaseActive;
+  }
+
+  /**
+   * @return The color of the border against the launcher background. Defaults to base_border.
+   */
+  @JsonIgnore
+  public Optional<String> getLauncherBaseBorder() {
+    return launcherBaseBorder == null ? Optional.empty() : launcherBaseBorder;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("launcher_base_border")
+  private Optional<String> _getLauncherBaseBorder() {
+    return launcherBaseBorder;
+  }
+
+  /**
+   * @return The color of subtle text against the launcher background. Defaults to base_subtle.
+   */
+  @JsonIgnore
+  public Optional<String> getLauncherBaseSubtle() {
+    return launcherBaseSubtle == null ? Optional.empty() : launcherBaseSubtle;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("launcher_base_subtle")
+  private Optional<String> _getLauncherBaseSubtle() {
+    return launcherBaseSubtle;
+  }
+
+  /**
+   * @return The color of primary text against the launcher background. Defaults to base_primary.
+   */
+  @JsonIgnore
+  public Optional<String> getLauncherBasePrimary() {
+    return launcherBasePrimary == null ? Optional.empty() : launcherBasePrimary;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("launcher_base_primary")
+  private Optional<String> _getLauncherBasePrimary() {
+    return launcherBasePrimary;
+  }
+
+  /**
+   * @return The launcher accent background color. Defaults to accent.
+   */
+  @JsonIgnore
+  public Optional<String> getLauncherAccent() {
+    return launcherAccent == null ? Optional.empty() : launcherAccent;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("launcher_accent")
+  private Optional<String> _getLauncherAccent() {
+    return launcherAccent;
+  }
+
+  /**
+   * @return The color of the launcher accent background when hovered. Defaults to accent_hover.
+   */
+  @JsonIgnore
+  public Optional<String> getLauncherAccentHover() {
+    return launcherAccentHover == null ? Optional.empty() : launcherAccentHover;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("launcher_accent_hover")
+  private Optional<String> _getLauncherAccentHover() {
+    return launcherAccentHover;
+  }
+
+  /**
+   * @return The color of the launcher accent background when active (clicked). Defaults to accent_active.
+   */
+  @JsonIgnore
+  public Optional<String> getLauncherAccentActive() {
+    return launcherAccentActive == null ? Optional.empty() : launcherAccentActive;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("launcher_accent_active")
+  private Optional<String> _getLauncherAccentActive() {
+    return launcherAccentActive;
+  }
+
+  /**
+   * @return The color of primary text against the launcher accent background. Defaults to accent_primary.
+   */
+  @JsonIgnore
+  public Optional<String> getLauncherAccentPrimary() {
+    return launcherAccentPrimary == null ? Optional.empty() : launcherAccentPrimary;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("launcher_accent_primary")
+  private Optional<String> _getLauncherAccentPrimary() {
+    return launcherAccentPrimary;
+  }
+
+  /**
    * @return The padding around the edges of the viewport.
    */
   @JsonIgnore
@@ -374,6 +534,16 @@ public final class WidgetStyles {
       Objects.equals(accentBorder, that.accentBorder) &&
       Objects.equals(accentSubtle, that.accentSubtle) &&
       Objects.equals(accentPrimary, that.accentPrimary) &&
+      Objects.equals(launcherBase, that.launcherBase) &&
+      Objects.equals(launcherBaseHover, that.launcherBaseHover) &&
+      Objects.equals(launcherBaseActive, that.launcherBaseActive) &&
+      Objects.equals(launcherBaseBorder, that.launcherBaseBorder) &&
+      Objects.equals(launcherBaseSubtle, that.launcherBaseSubtle) &&
+      Objects.equals(launcherBasePrimary, that.launcherBasePrimary) &&
+      Objects.equals(launcherAccent, that.launcherAccent) &&
+      Objects.equals(launcherAccentHover, that.launcherAccentHover) &&
+      Objects.equals(launcherAccentActive, that.launcherAccentActive) &&
+      Objects.equals(launcherAccentPrimary, that.launcherAccentPrimary) &&
       Objects.equals(overlayPadding, that.overlayPadding) &&
       Objects.equals(buttonRadius, that.buttonRadius) &&
       Objects.equals(inputRadius, that.inputRadius) &&
@@ -400,6 +570,16 @@ public final class WidgetStyles {
       this.accentBorder,
       this.accentSubtle,
       this.accentPrimary,
+      this.launcherBase,
+      this.launcherBaseHover,
+      this.launcherBaseActive,
+      this.launcherBaseBorder,
+      this.launcherBaseSubtle,
+      this.launcherBasePrimary,
+      this.launcherAccent,
+      this.launcherAccentHover,
+      this.launcherAccentActive,
+      this.launcherAccentPrimary,
       this.overlayPadding,
       this.buttonRadius,
       this.inputRadius,
@@ -435,6 +615,16 @@ public final class WidgetStyles {
     private Optional<String> accentBorder = Optional.empty();
     private Optional<String> accentSubtle = Optional.empty();
     private Optional<String> accentPrimary = Optional.empty();
+    private Optional<String> launcherBase = Optional.empty();
+    private Optional<String> launcherBaseHover = Optional.empty();
+    private Optional<String> launcherBaseActive = Optional.empty();
+    private Optional<String> launcherBaseBorder = Optional.empty();
+    private Optional<String> launcherBaseSubtle = Optional.empty();
+    private Optional<String> launcherBasePrimary = Optional.empty();
+    private Optional<String> launcherAccent = Optional.empty();
+    private Optional<String> launcherAccentHover = Optional.empty();
+    private Optional<String> launcherAccentActive = Optional.empty();
+    private Optional<String> launcherAccentPrimary = Optional.empty();
     private Optional<Double> overlayPadding = Optional.empty();
     private Optional<Double> buttonRadius = Optional.empty();
     private Optional<Double> inputRadius = Optional.empty();
@@ -462,6 +652,16 @@ public final class WidgetStyles {
       accentBorder(other.getAccentBorder());
       accentSubtle(other.getAccentSubtle());
       accentPrimary(other.getAccentPrimary());
+      launcherBase(other.getLauncherBase());
+      launcherBaseHover(other.getLauncherBaseHover());
+      launcherBaseActive(other.getLauncherBaseActive());
+      launcherBaseBorder(other.getLauncherBaseBorder());
+      launcherBaseSubtle(other.getLauncherBaseSubtle());
+      launcherBasePrimary(other.getLauncherBasePrimary());
+      launcherAccent(other.getLauncherAccent());
+      launcherAccentHover(other.getLauncherAccentHover());
+      launcherAccentActive(other.getLauncherAccentActive());
+      launcherAccentPrimary(other.getLauncherAccentPrimary());
       overlayPadding(other.getOverlayPadding());
       buttonRadius(other.getButtonRadius());
       inputRadius(other.getInputRadius());
@@ -754,6 +954,226 @@ public final class WidgetStyles {
         this.accentPrimary = Optional.empty();
       } else {
         this.accentPrimary = Optional.of(accentPrimary.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "launcher_base", nulls = Nulls.SKIP)
+    public Builder launcherBase(Optional<String> launcherBase) {
+      this.launcherBase = launcherBase;
+      return this;
+    }
+
+    public Builder launcherBase(String launcherBase) {
+      this.launcherBase = Optional.ofNullable(launcherBase);
+      return this;
+    }
+
+    public Builder launcherBase(Nullable<String> launcherBase) {
+      if (launcherBase.isNull()) {
+        this.launcherBase = null;
+      } else if (launcherBase.isEmpty()) {
+        this.launcherBase = Optional.empty();
+      } else {
+        this.launcherBase = Optional.of(launcherBase.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "launcher_base_hover", nulls = Nulls.SKIP)
+    public Builder launcherBaseHover(Optional<String> launcherBaseHover) {
+      this.launcherBaseHover = launcherBaseHover;
+      return this;
+    }
+
+    public Builder launcherBaseHover(String launcherBaseHover) {
+      this.launcherBaseHover = Optional.ofNullable(launcherBaseHover);
+      return this;
+    }
+
+    public Builder launcherBaseHover(Nullable<String> launcherBaseHover) {
+      if (launcherBaseHover.isNull()) {
+        this.launcherBaseHover = null;
+      } else if (launcherBaseHover.isEmpty()) {
+        this.launcherBaseHover = Optional.empty();
+      } else {
+        this.launcherBaseHover = Optional.of(launcherBaseHover.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "launcher_base_active", nulls = Nulls.SKIP)
+    public Builder launcherBaseActive(Optional<String> launcherBaseActive) {
+      this.launcherBaseActive = launcherBaseActive;
+      return this;
+    }
+
+    public Builder launcherBaseActive(String launcherBaseActive) {
+      this.launcherBaseActive = Optional.ofNullable(launcherBaseActive);
+      return this;
+    }
+
+    public Builder launcherBaseActive(Nullable<String> launcherBaseActive) {
+      if (launcherBaseActive.isNull()) {
+        this.launcherBaseActive = null;
+      } else if (launcherBaseActive.isEmpty()) {
+        this.launcherBaseActive = Optional.empty();
+      } else {
+        this.launcherBaseActive = Optional.of(launcherBaseActive.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "launcher_base_border", nulls = Nulls.SKIP)
+    public Builder launcherBaseBorder(Optional<String> launcherBaseBorder) {
+      this.launcherBaseBorder = launcherBaseBorder;
+      return this;
+    }
+
+    public Builder launcherBaseBorder(String launcherBaseBorder) {
+      this.launcherBaseBorder = Optional.ofNullable(launcherBaseBorder);
+      return this;
+    }
+
+    public Builder launcherBaseBorder(Nullable<String> launcherBaseBorder) {
+      if (launcherBaseBorder.isNull()) {
+        this.launcherBaseBorder = null;
+      } else if (launcherBaseBorder.isEmpty()) {
+        this.launcherBaseBorder = Optional.empty();
+      } else {
+        this.launcherBaseBorder = Optional.of(launcherBaseBorder.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "launcher_base_subtle", nulls = Nulls.SKIP)
+    public Builder launcherBaseSubtle(Optional<String> launcherBaseSubtle) {
+      this.launcherBaseSubtle = launcherBaseSubtle;
+      return this;
+    }
+
+    public Builder launcherBaseSubtle(String launcherBaseSubtle) {
+      this.launcherBaseSubtle = Optional.ofNullable(launcherBaseSubtle);
+      return this;
+    }
+
+    public Builder launcherBaseSubtle(Nullable<String> launcherBaseSubtle) {
+      if (launcherBaseSubtle.isNull()) {
+        this.launcherBaseSubtle = null;
+      } else if (launcherBaseSubtle.isEmpty()) {
+        this.launcherBaseSubtle = Optional.empty();
+      } else {
+        this.launcherBaseSubtle = Optional.of(launcherBaseSubtle.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "launcher_base_primary", nulls = Nulls.SKIP)
+    public Builder launcherBasePrimary(Optional<String> launcherBasePrimary) {
+      this.launcherBasePrimary = launcherBasePrimary;
+      return this;
+    }
+
+    public Builder launcherBasePrimary(String launcherBasePrimary) {
+      this.launcherBasePrimary = Optional.ofNullable(launcherBasePrimary);
+      return this;
+    }
+
+    public Builder launcherBasePrimary(Nullable<String> launcherBasePrimary) {
+      if (launcherBasePrimary.isNull()) {
+        this.launcherBasePrimary = null;
+      } else if (launcherBasePrimary.isEmpty()) {
+        this.launcherBasePrimary = Optional.empty();
+      } else {
+        this.launcherBasePrimary = Optional.of(launcherBasePrimary.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "launcher_accent", nulls = Nulls.SKIP)
+    public Builder launcherAccent(Optional<String> launcherAccent) {
+      this.launcherAccent = launcherAccent;
+      return this;
+    }
+
+    public Builder launcherAccent(String launcherAccent) {
+      this.launcherAccent = Optional.ofNullable(launcherAccent);
+      return this;
+    }
+
+    public Builder launcherAccent(Nullable<String> launcherAccent) {
+      if (launcherAccent.isNull()) {
+        this.launcherAccent = null;
+      } else if (launcherAccent.isEmpty()) {
+        this.launcherAccent = Optional.empty();
+      } else {
+        this.launcherAccent = Optional.of(launcherAccent.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "launcher_accent_hover", nulls = Nulls.SKIP)
+    public Builder launcherAccentHover(Optional<String> launcherAccentHover) {
+      this.launcherAccentHover = launcherAccentHover;
+      return this;
+    }
+
+    public Builder launcherAccentHover(String launcherAccentHover) {
+      this.launcherAccentHover = Optional.ofNullable(launcherAccentHover);
+      return this;
+    }
+
+    public Builder launcherAccentHover(Nullable<String> launcherAccentHover) {
+      if (launcherAccentHover.isNull()) {
+        this.launcherAccentHover = null;
+      } else if (launcherAccentHover.isEmpty()) {
+        this.launcherAccentHover = Optional.empty();
+      } else {
+        this.launcherAccentHover = Optional.of(launcherAccentHover.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "launcher_accent_active", nulls = Nulls.SKIP)
+    public Builder launcherAccentActive(Optional<String> launcherAccentActive) {
+      this.launcherAccentActive = launcherAccentActive;
+      return this;
+    }
+
+    public Builder launcherAccentActive(String launcherAccentActive) {
+      this.launcherAccentActive = Optional.ofNullable(launcherAccentActive);
+      return this;
+    }
+
+    public Builder launcherAccentActive(Nullable<String> launcherAccentActive) {
+      if (launcherAccentActive.isNull()) {
+        this.launcherAccentActive = null;
+      } else if (launcherAccentActive.isEmpty()) {
+        this.launcherAccentActive = Optional.empty();
+      } else {
+        this.launcherAccentActive = Optional.of(launcherAccentActive.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "launcher_accent_primary", nulls = Nulls.SKIP)
+    public Builder launcherAccentPrimary(Optional<String> launcherAccentPrimary) {
+      this.launcherAccentPrimary = launcherAccentPrimary;
+      return this;
+    }
+
+    public Builder launcherAccentPrimary(String launcherAccentPrimary) {
+      this.launcherAccentPrimary = Optional.ofNullable(launcherAccentPrimary);
+      return this;
+    }
+
+    public Builder launcherAccentPrimary(Nullable<String> launcherAccentPrimary) {
+      if (launcherAccentPrimary.isNull()) {
+        this.launcherAccentPrimary = null;
+      } else if (launcherAccentPrimary.isEmpty()) {
+        this.launcherAccentPrimary = Optional.empty();
+      } else {
+        this.launcherAccentPrimary = Optional.of(launcherAccentPrimary.get());
       }
       return this;
     }

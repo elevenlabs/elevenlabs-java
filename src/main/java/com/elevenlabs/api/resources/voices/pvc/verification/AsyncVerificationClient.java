@@ -47,7 +47,7 @@ public class AsyncVerificationClient {
    * @param config The SDK configuration
    */
   public AsyncVerificationClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncVerificationClient(OkHttpClient httpClient, ApiConfig config) {

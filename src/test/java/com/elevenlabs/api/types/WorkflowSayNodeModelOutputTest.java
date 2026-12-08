@@ -38,7 +38,6 @@ class WorkflowSayNodeModelOutputTest {
           .build()
       )
       .additionalPrompt("test-value")
-      .label("test-value")
       .message(
         WorkflowSayNodeModelOutputMessage.literal(
           SayNodeLiteralMessageOutput.builder().text("test-value").build()
@@ -46,6 +45,59 @@ class WorkflowSayNodeModelOutputTest {
       )
       .waitForSpeechCompletion(true)
       .waitForUserResponse(true)
+      .label("test-value")
+      .edgeOrder(java.util.List.of("test-value"))
+      .additionalKnowledgeBase(
+        java.util.List.of(
+          KnowledgeBaseLocator.builder()
+            .type(KnowledgeBaseDocumentType.FILE)
+            .name("test-value")
+            .id("test-value")
+            .usageMode(DocumentUsageModeEnum.PROMPT)
+            .build()
+        )
+      )
+      .additionalToolIds(java.util.List.of("test-value"))
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    WorkflowSayNodeModelOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      WorkflowSayNodeModelOutput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_label() throws Exception {
+    WorkflowSayNodeModelOutput value = WorkflowSayNodeModelOutput.builder()
+      .position(PositionOutput.builder().x(1d).y(1d).build())
+      .conversationConfig(
+        ConversationalConfigApiModelWorkflowOverrideOutput.builder()
+          .asr(AsrConversationalConfigWorkflowOverride.builder().build())
+          .turn(TurnConfigWorkflowOverride.builder().build())
+          .tts(TtsConversationalConfigWorkflowOverrideOutput.builder().build())
+          .conversation(ConversationConfigWorkflowOverrideOutput.builder().build())
+          .languagePresets(
+            java.util.Map.of(
+              "key",
+              LanguagePresetOutput.builder()
+                .overrides(ConversationConfigClientOverrideOutput.builder().build())
+                .build()
+            )
+          )
+          .vad(VadConfigWorkflowOverride.builder().build())
+          .agent(AgentConfigApiModelWorkflowOverrideOutput.builder().build())
+          .build()
+      )
+      .additionalPrompt("test-value")
+      .message(
+        WorkflowSayNodeModelOutputMessage.literal(
+          SayNodeLiteralMessageOutput.builder().text("test-value").build()
+        )
+      )
+      .waitForSpeechCompletion(true)
+      .waitForUserResponse(true)
+      .label((String) null)
       .edgeOrder(java.util.List.of("test-value"))
       .additionalKnowledgeBase(
         java.util.List.of(

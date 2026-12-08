@@ -56,7 +56,7 @@ public class AsyncHistoryClient {
    * @param config The SDK configuration
    */
   public AsyncHistoryClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncHistoryClient(OkHttpClient httpClient, ApiConfig config) {

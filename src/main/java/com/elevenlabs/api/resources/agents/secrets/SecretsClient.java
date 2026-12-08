@@ -56,7 +56,7 @@ public class SecretsClient {
    * @param config The SDK configuration
    */
   public SecretsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public SecretsClient(OkHttpClient httpClient, ApiConfig config) {

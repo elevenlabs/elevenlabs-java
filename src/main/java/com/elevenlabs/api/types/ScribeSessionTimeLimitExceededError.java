@@ -4,16 +4,21 @@
 package com.elevenlabs.api.types;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonDeserialize(builder = ScribeSessionTimeLimitExceededError.Builder.class)
@@ -21,16 +26,32 @@ import org.jetbrains.annotations.NotNull;
 public final class ScribeSessionTimeLimitExceededError {
 
   private final String error;
+  private final Optional<Integer> channelIndex;
   private final Map<String, Object> additionalProperties;
 
   private ScribeSessionTimeLimitExceededError(Builder builder) {
     this.error = builder.error;
+    this.channelIndex = builder.channelIndex;
     this.additionalProperties = builder.additionalProperties;
   }
 
   @JsonProperty("error")
   public String getError() {
     return error;
+  }
+
+  /**
+   * @return Zero-based audio channel index, present on multichannel sessions.
+   */
+  @JsonIgnore
+  public Optional<Integer> getChannelIndex() {
+    return channelIndex == null ? Optional.empty() : channelIndex;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("channel_index")
+  private Optional<Integer> _getChannelIndex() {
+    return channelIndex;
   }
 
   @JsonProperty("message_type")
@@ -48,12 +69,12 @@ public final class ScribeSessionTimeLimitExceededError {
     if (this == other) return true;
     if (!(other instanceof ScribeSessionTimeLimitExceededError)) return false;
     ScribeSessionTimeLimitExceededError that = (ScribeSessionTimeLimitExceededError) other;
-    return Objects.equals(error, that.error);
+    return Objects.equals(error, that.error) && Objects.equals(channelIndex, that.channelIndex);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.error);
+    return Objects.hash(this.error, this.channelIndex);
   }
 
   @java.lang.Override
@@ -77,12 +98,19 @@ public final class ScribeSessionTimeLimitExceededError {
     _FinalStage additionalProperty(String key, Object value);
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+    _FinalStage channelIndex(Optional<Integer> channelIndex);
+
+    _FinalStage channelIndex(Integer channelIndex);
+
+    _FinalStage channelIndex(Nullable<Integer> channelIndex);
   }
 
   @JsonIgnoreProperties(value = { "message_type" }, ignoreUnknown = true)
   public static final class Builder implements ErrorStage, _FinalStage {
 
     private String error;
+    private Optional<Integer> channelIndex = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -91,6 +119,7 @@ public final class ScribeSessionTimeLimitExceededError {
 
     public Builder from(ScribeSessionTimeLimitExceededError other) {
       error(other.getError());
+      channelIndex(other.getChannelIndex());
       return this;
     }
 
@@ -98,6 +127,31 @@ public final class ScribeSessionTimeLimitExceededError {
     @JsonSetter("error")
     public _FinalStage error(@NotNull String error) {
       this.error = Objects.requireNonNull(error, "error must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "channel_index", nulls = Nulls.SKIP)
+    public _FinalStage channelIndex(Optional<Integer> channelIndex) {
+      this.channelIndex = channelIndex;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Integer channelIndex) {
+      this.channelIndex = Optional.ofNullable(channelIndex);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelIndex(Nullable<Integer> channelIndex) {
+      if (channelIndex.isNull()) {
+        this.channelIndex = null;
+      } else if (channelIndex.isEmpty()) {
+        this.channelIndex = Optional.empty();
+      } else {
+        this.channelIndex = Optional.of(channelIndex.get());
+      }
       return this;
     }
 

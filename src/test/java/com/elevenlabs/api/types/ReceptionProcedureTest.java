@@ -23,6 +23,7 @@ class ReceptionProcedureTest {
       .body("test-value")
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .sourceKey("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -40,6 +41,7 @@ class ReceptionProcedureTest {
       .trigger("test-value")
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .sourceKey("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -57,6 +59,7 @@ class ReceptionProcedureTest {
       .trigger("test-value")
       .body("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .sourceKey("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -74,6 +77,44 @@ class ReceptionProcedureTest {
       .trigger("test-value")
       .body("test-value")
       .id("test-value")
+      .updatedAtUnix(1)
+      .sourceKey("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceptionProcedure roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceptionProcedure.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_updatedAtUnix() throws Exception {
+    ReceptionProcedure value = ReceptionProcedure.builder()
+      .name("test-value")
+      .trigger("test-value")
+      .body("test-value")
+      .id("test-value")
+      .createdAtUnix(1)
+      .sourceKey("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceptionProcedure roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceptionProcedure.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_updatedAtUnix() throws Exception {
+    ReceptionProcedure value = ReceptionProcedure.builder()
+      .name("test-value")
+      .trigger("test-value")
+      .body("test-value")
+      .id("test-value")
+      .createdAtUnix(1)
+      .updatedAtUnix((Integer) null)
       .sourceKey("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -92,6 +133,7 @@ class ReceptionProcedureTest {
       .body("test-value")
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceptionProcedure roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -109,6 +151,7 @@ class ReceptionProcedureTest {
       .body("test-value")
       .id("test-value")
       .createdAtUnix(1)
+      .updatedAtUnix(1)
       .sourceKey((String) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

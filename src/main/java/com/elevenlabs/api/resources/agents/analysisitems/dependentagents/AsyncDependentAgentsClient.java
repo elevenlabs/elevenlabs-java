@@ -42,7 +42,7 @@ public class AsyncDependentAgentsClient {
    * @param config The SDK configuration
    */
   public AsyncDependentAgentsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncDependentAgentsClient(OkHttpClient httpClient, ApiConfig config) {

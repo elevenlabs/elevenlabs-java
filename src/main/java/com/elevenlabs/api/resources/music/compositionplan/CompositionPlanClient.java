@@ -43,7 +43,7 @@ public class CompositionPlanClient {
    * @param config The SDK configuration
    */
   public CompositionPlanClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public CompositionPlanClient(OkHttpClient httpClient, ApiConfig config) {

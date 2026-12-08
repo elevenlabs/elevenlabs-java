@@ -56,7 +56,7 @@ public class AsyncMergeProposalsClient {
    * @param config The SDK configuration
    */
   public AsyncMergeProposalsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncMergeProposalsClient(OkHttpClient httpClient, ApiConfig config) {

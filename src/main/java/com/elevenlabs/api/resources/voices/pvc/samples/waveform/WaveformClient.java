@@ -42,7 +42,7 @@ public class WaveformClient {
    * @param config The SDK configuration
    */
   public WaveformClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public WaveformClient(OkHttpClient httpClient, ApiConfig config) {

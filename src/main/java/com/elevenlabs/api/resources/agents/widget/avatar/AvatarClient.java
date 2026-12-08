@@ -46,7 +46,7 @@ public class AvatarClient {
    * @param config The SDK configuration
    */
   public AvatarClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AvatarClient(OkHttpClient httpClient, ApiConfig config) {

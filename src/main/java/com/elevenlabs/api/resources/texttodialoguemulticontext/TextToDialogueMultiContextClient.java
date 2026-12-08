@@ -31,7 +31,7 @@ public class TextToDialogueMultiContextClient {
    * @param config The SDK configuration
    */
   public TextToDialogueMultiContextClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public TextToDialogueMultiContextClient(OkHttpClient httpClient, ApiConfig config) {

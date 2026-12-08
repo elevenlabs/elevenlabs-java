@@ -77,7 +77,7 @@ public class ProjectsClient {
    * @param config The SDK configuration
    */
   public ProjectsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ProjectsClient(OkHttpClient httpClient, ApiConfig config) {

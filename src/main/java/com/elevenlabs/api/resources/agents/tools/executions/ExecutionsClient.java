@@ -42,7 +42,7 @@ public class ExecutionsClient {
    * @param config The SDK configuration
    */
   public ExecutionsClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public ExecutionsClient(OkHttpClient httpClient, ApiConfig config) {

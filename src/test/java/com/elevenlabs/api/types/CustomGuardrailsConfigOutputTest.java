@@ -31,6 +31,7 @@ class CustomGuardrailsConfigOutputTest {
             .triggerAction(
               CustomGuardrailConfigTriggerAction.endCall(EndCallTriggerAction.builder().build())
             )
+            .includeRationale(true)
             .evaluateFullResponseOnly(true)
             .build()
         )

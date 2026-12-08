@@ -42,7 +42,7 @@ public class AsyncLiveCountClient {
    * @param config The SDK configuration
    */
   public AsyncLiveCountClient(ClientOptions clientOptions) {
-    this(clientOptions.httpClient(), clientOptions.toSdkConfig(), clientOptions);
+    this(clientOptions.httpClientWithDefaultHeaders(), clientOptions.toSdkConfig(), clientOptions);
   }
 
   public AsyncLiveCountClient(OkHttpClient httpClient, ApiConfig config) {
