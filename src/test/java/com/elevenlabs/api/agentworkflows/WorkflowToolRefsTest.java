@@ -144,4 +144,20 @@ class WorkflowToolRefsTest {
     // Without the map, ids load as plain strings.
     assertEquals(Collections.<Tool>emptyList(), Workflow.fromJson(raw).tools());
   }
+
+  @Test
+  void reportsLoadedToolIdsBoundToDifferentToolsWithOneName() {
+    Workflow built = new Workflow();
+    built.converse("a", "A", new ConverseOptions().toolIds(Collections.singletonList("tool_a")));
+    built.converse("b", "B", new ConverseOptions().toolIds(Collections.singletonList("tool_b")));
+    Map<String, Tool> byId = new LinkedHashMap<>();
+    byId.put("tool_a", Tool.client("lookup", "Look up an order"));
+    byId.put("tool_b", Tool.client("lookup", "Look up a customer"));
+    Workflow wf = Workflow.fromJson(built.toJsonString(), byId);
+    assertEquals(Collections.singletonList("duplicate_tool_name"), codes(() -> wf.build(ids("lookup", "tool_9"))));
+    // The error goes away with the node that caused it.
+    wf.remove("b");
+    assertEquals(CanonicalJson.parse("[\"tool_9\"]"), wf.toJson(ids("lookup", "tool_9")).at("/nodes/a/additional_tool_ids"));
+    assertDoesNotThrow(() -> wf.build(ids("lookup", "tool_9")));
+  }
 }

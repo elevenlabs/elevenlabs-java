@@ -86,6 +86,24 @@ final class WorkflowGraph {
   /** {@link Tool} objects referenced by nodes, by placeholder, in the order they were first used. */
   final Map<String, Tool> toolRefs = new LinkedHashMap<>();
 
+  /**
+   * Loaded tool ids left as they were because a different tool already held their name's placeholder. An error only
+   * while the node still uses the id and the placeholder is in use.
+   */
+  final List<ToolClash> toolClashes = new ArrayList<>();
+
+  static final class ToolClash {
+    final String nodeId;
+    final String placeholder;
+    final String toolId;
+
+    ToolClash(String nodeId, String placeholder, String toolId) {
+      this.nodeId = nodeId;
+      this.placeholder = placeholder;
+      this.toolId = toolId;
+    }
+  }
+
   /** The placeholder a {@link Tool} object stands under in the graph until {@code build()} swaps in its id. */
   static String toolPlaceholder(String name) {
     return "<tool:" + name + ">";
@@ -353,6 +371,7 @@ final class WorkflowGraph {
     issues.clear();
     loadedOrder.clear();
     toolRefs.clear();
+    toolClashes.clear();
     JsonNode psl = workflow.get("prevent_subagent_loops");
     preventSubagentLoops = psl != null && psl.isBoolean() ? psl.booleanValue() : null;
 
