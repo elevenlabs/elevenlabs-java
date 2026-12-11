@@ -144,4 +144,48 @@ class WorkflowToolRefsTest {
     // Without the map, ids load as plain strings.
     assertEquals(Collections.<Tool>emptyList(), Workflow.fromJson(raw).tools());
   }
+
+  @Test
+  void reportsLoadedToolIdsBoundToDifferentToolsWithOneName() {
+    Workflow built = new Workflow();
+    built.converse("a", "A", new ConverseOptions().toolIds(Collections.singletonList("tool_a")));
+    built.converse("b", "B", new ConverseOptions().toolIds(Collections.singletonList("tool_b")));
+    Map<String, Tool> byId = new LinkedHashMap<>();
+    byId.put("tool_a", Tool.client("lookup", "Look up an order"));
+    byId.put("tool_b", Tool.client("lookup", "Look up a customer"));
+    Workflow wf = Workflow.fromJson(built.toJsonString(), byId);
+    assertEquals(Collections.singletonList("duplicate_tool_name"), codes(() -> wf.build(ids("lookup", "tool_9"))));
+    // The error goes away with the node that caused it.
+    wf.remove("b");
+    assertEquals(CanonicalJson.parse("[\"tool_9\"]"), wf.toJson(ids("lookup", "tool_9")).at("/nodes/a/additional_tool_ids"));
+    assertDoesNotThrow(() -> wf.build(ids("lookup", "tool_9")));
+    // Nor does it come back for a new node that reuses the id.
+    wf.converse("b", "B", new ConverseOptions().toolIds(Collections.singletonList("tool_b")));
+    assertDoesNotThrow(() -> wf.build(ids("lookup", "tool_9")));
+  }
+
+  @Test
+  void letsAFreedToolNameBeTakenByTheLoadedToolThatClashedWithIt() {
+    Workflow built = new Workflow();
+    built.converse("a", "A", new ConverseOptions().toolIds(Collections.singletonList("tool_a")));
+    built.converse("b", "B", new ConverseOptions().toolIds(Collections.singletonList("tool_b")));
+    Tool customer = Tool.client("lookup", "Look up a customer");
+    Map<String, Tool> byId = new LinkedHashMap<>();
+    byId.put("tool_a", Tool.client("lookup", "Look up an order"));
+    byId.put("tool_b", customer);
+    Workflow wf = Workflow.fromJson(built.toJsonString(), byId);
+    // Node "a" drops the first tool, so the name is free for the tool node "b" was loaded with.
+    wf.node("a").update(new NodeUpdate().toolIds(Collections.singletonList("tool_raw")));
+    wf.converse("c", "C", new ConverseOptions().tools(customer));
+    // Nodes "b" and "c" now use one tool, so both get its id.
+    JsonNode nodes = wf.toJson(ids("lookup", "tool_9")).at("/nodes");
+    assertEquals(CanonicalJson.parse("[\"tool_9\"]"), nodes.at("/b/additional_tool_ids"));
+    assertEquals(CanonicalJson.parse("[\"tool_9\"]"), nodes.at("/c/additional_tool_ids"));
+    // Once no node uses the name, node "b" keeps the id it was loaded with.
+    wf.node("c").update(new NodeUpdate().toolIds(Collections.singletonList("tool_raw")));
+    assertEquals(CanonicalJson.parse("[\"tool_b\"]"), wf.toJson(ids("lookup", "tool_9")).at("/nodes/b/additional_tool_ids"));
+    // A different tool taking the name still clashes with node "b".
+    wf.node("c").update(new NodeUpdate().tools(Tool.client("lookup", "Look up a refund")));
+    assertEquals(Collections.singletonList("duplicate_tool_name"), codes(() -> wf.build(ids("lookup", "tool_9"))));
+  }
 }
