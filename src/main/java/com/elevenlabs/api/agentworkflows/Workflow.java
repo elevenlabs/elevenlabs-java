@@ -512,8 +512,21 @@ public final class Workflow extends WorkflowChain {
       Tool tool = graph.toolRefs.get(toolId);
       return tool == null ? toolId : toolIds.get(tool.getName());
     };
+    // A loaded id whose own tool has since taken the name's placeholder resolves like that tool, so one tool isn't
+    // sent under two ids.
+    Map<String, Map<String, String>> sameTool = new HashMap<>();
+    for (WorkflowGraph.ToolClash clash : graph.toolClashes) {
+      if (graph.toolRefs.get(clash.placeholder) == clash.tool) {
+        sameTool.computeIfAbsent(clash.nodeId, key -> new HashMap<>()).put(clash.toolId, clash.tool.getName());
+      }
+    }
     for (String id : graph.nodeOrder()) {
-      ObjectNode out = graph.toolRefs.isEmpty() ? graph.getNode(id).deepCopy() : WorkflowGraph.mapNodeToolIds(graph.getNode(id), resolve);
+      final Map<String, String> names = sameTool.containsKey(id) ? sameTool.get(id) : Collections.<String, String>emptyMap();
+      Function<String, String> resolveNode = toolId -> {
+        String name = names.get(toolId);
+        return name != null && toolIds.get(name) != null ? toolIds.get(name) : resolve.apply(toolId);
+      };
+      ObjectNode out = graph.toolRefs.isEmpty() ? graph.getNode(id).deepCopy() : WorkflowGraph.mapNodeToolIds(graph.getNode(id), resolveNode);
       out.set("position", positions.get(id).deepCopy());
       List<GraphEdge> loaded = graph.loadedOrder.containsKey(id) ? graph.loadedOrder.get(id) : new ArrayList<>();
       List<GraphEdge> current = outgoing.containsKey(id) ? outgoing.get(id) : new ArrayList<>();
