@@ -96,11 +96,14 @@ final class WorkflowGraph {
     final String nodeId;
     final String placeholder;
     final String toolId;
+    /** The tool {@code toolId} stands for. The same tool under the placeholder is no clash. */
+    final Tool tool;
 
-    ToolClash(String nodeId, String placeholder, String toolId) {
+    ToolClash(String nodeId, String placeholder, String toolId, Tool tool) {
       this.nodeId = nodeId;
       this.placeholder = placeholder;
       this.toolId = toolId;
+      this.tool = tool;
     }
   }
 
@@ -215,6 +218,8 @@ final class WorkflowGraph {
 
   void removeNode(String id) {
     nodes.remove(id);
+    // A new node that reuses the id starts without the removed node's clashes.
+    toolClashes.removeIf(clash -> clash.nodeId.equals(id));
   }
 
   void issue(String code, String message, String nodeId) {

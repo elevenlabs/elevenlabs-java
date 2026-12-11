@@ -144,7 +144,7 @@ public final class Workflow extends WorkflowChain {
           // Placeholders are keyed by name, so two different tools sharing one would merge. The later one keeps its
           // id, and the clash is reported for as long as both are still used.
           if (known != null && known != tool) {
-            graph.toolClashes.add(new WorkflowGraph.ToolClash(nodeId, key, toolId));
+            graph.toolClashes.add(new WorkflowGraph.ToolClash(nodeId, key, toolId, tool));
             return toolId;
           }
           graph.toolRefs.put(key, tool);
@@ -542,7 +542,9 @@ public final class Workflow extends WorkflowChain {
     List<WorkflowIssue> issues = new ArrayList<>();
     for (WorkflowGraph.ToolClash clash : graph.toolClashes) {
       ObjectNode node = graph.getNode(clash.nodeId);
-      if (used.contains(clash.placeholder) && node != null && WorkflowGraph.nodeToolIds(node).contains(clash.toolId)) {
+      // The placeholder may since have been freed and taken by another tool; the clashing id's own tool is no clash.
+      boolean taken = used.contains(clash.placeholder) && graph.toolRefs.get(clash.placeholder) != clash.tool;
+      if (taken && node != null && WorkflowGraph.nodeToolIds(node).contains(clash.toolId)) {
         issues.add(
           new WorkflowIssue(
             "duplicate_tool_name",
