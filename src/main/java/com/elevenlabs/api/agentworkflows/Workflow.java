@@ -513,10 +513,15 @@ public final class Workflow extends WorkflowChain {
       return tool == null ? toolId : toolIds.get(tool.getName());
     };
     // A loaded id whose own tool has since taken the name's placeholder resolves like that tool, so one tool isn't
-    // sent under two ids.
+    // sent under two ids. Only while a node uses the placeholder: toolRefs keeps tools that removed or edited nodes
+    // left behind.
+    Set<String> placeholdersUsed = new HashSet<>();
+    for (String id : graph.nodeOrder()) {
+      placeholdersUsed.addAll(WorkflowGraph.nodeToolIds(graph.getNode(id)));
+    }
     Map<String, Map<String, String>> sameTool = new HashMap<>();
     for (WorkflowGraph.ToolClash clash : graph.toolClashes) {
-      if (graph.toolRefs.get(clash.placeholder) == clash.tool) {
+      if (placeholdersUsed.contains(clash.placeholder) && graph.toolRefs.get(clash.placeholder) == clash.tool) {
         sameTool.computeIfAbsent(clash.nodeId, key -> new HashMap<>()).put(clash.toolId, clash.tool.getName());
       }
     }

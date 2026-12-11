@@ -181,6 +181,9 @@ class WorkflowToolRefsTest {
     JsonNode nodes = wf.toJson(ids("lookup", "tool_9")).at("/nodes");
     assertEquals(CanonicalJson.parse("[\"tool_9\"]"), nodes.at("/b/additional_tool_ids"));
     assertEquals(CanonicalJson.parse("[\"tool_9\"]"), nodes.at("/c/additional_tool_ids"));
+    // Once no node uses the name, node "b" keeps the id it was loaded with.
+    wf.node("c").update(new NodeUpdate().toolIds(Collections.singletonList("tool_raw")));
+    assertEquals(CanonicalJson.parse("[\"tool_b\"]"), wf.toJson(ids("lookup", "tool_9")).at("/nodes/b/additional_tool_ids"));
     // A different tool taking the name still clashes with node "b".
     wf.node("c").update(new NodeUpdate().tools(Tool.client("lookup", "Look up a refund")));
     assertEquals(Collections.singletonList("duplicate_tool_name"), codes(() -> wf.build(ids("lookup", "tool_9"))));
