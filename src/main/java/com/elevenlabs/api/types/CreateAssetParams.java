@@ -30,7 +30,7 @@ public final class CreateAssetParams {
   }
 
   /**
-   * @return Whether to offer an available_hours timezone, set from the workspace's enable_per_resource_timezones.
+   * @return Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones.
    */
   @JsonProperty("per_resource_timezones")
   public Optional<Boolean> getPerResourceTimezones() {

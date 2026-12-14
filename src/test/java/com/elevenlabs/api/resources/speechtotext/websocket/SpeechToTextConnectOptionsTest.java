@@ -27,6 +27,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -63,6 +64,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -99,6 +101,7 @@ class SpeechToTextConnectOptionsTest {
       .modelId(SpeechToTextRealtimeModelId.SCRIBE_V_2_REALTIME)
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -135,6 +138,7 @@ class SpeechToTextConnectOptionsTest {
       .modelId(SpeechToTextRealtimeModelId.SCRIBE_V_2_REALTIME)
       .token("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -171,6 +175,44 @@ class SpeechToTextConnectOptionsTest {
       .modelId(SpeechToTextRealtimeModelId.SCRIBE_V_2_REALTIME)
       .token("test-value")
       .audioFormat("test-value")
+      .useMultiChannel(true)
+      .languageCode("test-value")
+      .secondaryLanguages(java.util.List.of("test-value"))
+      .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
+      .vadThreshold(1d)
+      .vadSilenceThresholdSecs(1d)
+      .minSpeechDurationMs(1)
+      .minSilenceDurationMs(1)
+      .includeTimestamps(true)
+      .includeLanguageDetection(true)
+      .keyterms(java.util.List.of("test-value"))
+      .noVerbatim(true)
+      .multilangMode(true)
+      .diarize(true)
+      .inferSpeakerNames(true)
+      .entityDetection(V1SpeechToTextRealtimeRequestEntityDetection.of("test-value"))
+      .entityRedaction(V1SpeechToTextRealtimeRequestEntityRedaction.of("test-value"))
+      .entityRedactionMode(SpeechToTextRealtimeEntityRedactionMode.ENTITY_TYPE)
+      .transcriptEdit("test-value")
+      .filterBackgroundAudio(true)
+      .keepaliveIntervalMs(500)
+      .enableLogging(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SpeechToTextConnectOptions roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SpeechToTextConnectOptions.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_useMultiChannel() throws Exception {
+    SpeechToTextConnectOptions value = SpeechToTextConnectOptions.builder()
+      .modelId(SpeechToTextRealtimeModelId.SCRIBE_V_2_REALTIME)
+      .token("test-value")
+      .audioFormat("test-value")
+      .numChannels(1)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -208,6 +250,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
       .vadThreshold(1d)
@@ -244,6 +287,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
       .vadThreshold(1d)
@@ -280,6 +324,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .vadThreshold(1d)
@@ -316,6 +361,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -352,6 +398,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -388,6 +435,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -424,6 +472,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -460,6 +509,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -496,6 +546,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -532,6 +583,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -568,6 +620,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -604,6 +657,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -640,6 +694,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -676,6 +731,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -712,6 +768,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -748,6 +805,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -784,6 +842,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -820,6 +879,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -856,6 +916,7 @@ class SpeechToTextConnectOptionsTest {
       .token("test-value")
       .audioFormat("test-value")
       .numChannels(1)
+      .useMultiChannel(true)
       .languageCode("test-value")
       .secondaryLanguages(java.util.List.of("test-value"))
       .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
@@ -876,78 +937,6 @@ class SpeechToTextConnectOptionsTest {
       .transcriptEdit("test-value")
       .keepaliveIntervalMs(500)
       .enableLogging(true)
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    SpeechToTextConnectOptions roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      SpeechToTextConnectOptions.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_keepaliveIntervalMs() throws Exception {
-    SpeechToTextConnectOptions value = SpeechToTextConnectOptions.builder()
-      .modelId(SpeechToTextRealtimeModelId.SCRIBE_V_2_REALTIME)
-      .token("test-value")
-      .audioFormat("test-value")
-      .numChannels(1)
-      .languageCode("test-value")
-      .secondaryLanguages(java.util.List.of("test-value"))
-      .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
-      .vadThreshold(1d)
-      .vadSilenceThresholdSecs(1d)
-      .minSpeechDurationMs(1)
-      .minSilenceDurationMs(1)
-      .includeTimestamps(true)
-      .includeLanguageDetection(true)
-      .keyterms(java.util.List.of("test-value"))
-      .noVerbatim(true)
-      .multilangMode(true)
-      .diarize(true)
-      .inferSpeakerNames(true)
-      .entityDetection(V1SpeechToTextRealtimeRequestEntityDetection.of("test-value"))
-      .entityRedaction(V1SpeechToTextRealtimeRequestEntityRedaction.of("test-value"))
-      .entityRedactionMode(SpeechToTextRealtimeEntityRedactionMode.ENTITY_TYPE)
-      .transcriptEdit("test-value")
-      .filterBackgroundAudio(true)
-      .enableLogging(true)
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    SpeechToTextConnectOptions roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      SpeechToTextConnectOptions.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_enableLogging() throws Exception {
-    SpeechToTextConnectOptions value = SpeechToTextConnectOptions.builder()
-      .modelId(SpeechToTextRealtimeModelId.SCRIBE_V_2_REALTIME)
-      .token("test-value")
-      .audioFormat("test-value")
-      .numChannels(1)
-      .languageCode("test-value")
-      .secondaryLanguages(java.util.List.of("test-value"))
-      .commitStrategy(SpeechToTextRealtimeCommitStrategy.MANUAL)
-      .vadThreshold(1d)
-      .vadSilenceThresholdSecs(1d)
-      .minSpeechDurationMs(1)
-      .minSilenceDurationMs(1)
-      .includeTimestamps(true)
-      .includeLanguageDetection(true)
-      .keyterms(java.util.List.of("test-value"))
-      .noVerbatim(true)
-      .multilangMode(true)
-      .diarize(true)
-      .inferSpeakerNames(true)
-      .entityDetection(V1SpeechToTextRealtimeRequestEntityDetection.of("test-value"))
-      .entityRedaction(V1SpeechToTextRealtimeRequestEntityRedaction.of("test-value"))
-      .entityRedactionMode(SpeechToTextRealtimeEntityRedactionMode.ENTITY_TYPE)
-      .transcriptEdit("test-value")
-      .filterBackgroundAudio(true)
-      .keepaliveIntervalMs(500)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SpeechToTextConnectOptions roundTripped = ObjectMappers.JSON_MAPPER.readValue(

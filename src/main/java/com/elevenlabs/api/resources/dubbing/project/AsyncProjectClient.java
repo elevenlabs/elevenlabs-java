@@ -396,6 +396,12 @@ public class AsyncProjectClient {
         bodyCreateDubbingProjectV1DubbingProjectPost.getTargetLanguage().orElse(null)
       );
     }
+    if (bodyCreateDubbingProjectV1DubbingProjectPost.getPriority().orElse(null) != null) {
+      multipartBodyBuilder.addFormDataPart(
+        "priority",
+        bodyCreateDubbingProjectV1DubbingProjectPost.getPriority().orElse(null).toString()
+      );
+    }
     if (bodyCreateDubbingProjectV1DubbingProjectPost.getTranscript().orElse(null) != null) {
       multipartBodyBuilder.addFormDataPart(
         "transcript",

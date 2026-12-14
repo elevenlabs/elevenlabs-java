@@ -154,7 +154,7 @@ public final class TurnConfigWorkflowOverride {
   }
 
   /**
-   * @return List of terms that should not trigger an interruption when spoken by the user (e.g. 'gotcha', 'understood'). Uses case-insensitive exact matching.
+   * @return Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing "okay" and "got it" matches "Okay, got it."
    */
   @JsonIgnore
   public Optional<List<String>> getInterruptionIgnoreTerms() {

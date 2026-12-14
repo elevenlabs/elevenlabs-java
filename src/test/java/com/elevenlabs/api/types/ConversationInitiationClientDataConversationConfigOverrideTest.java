@@ -51,6 +51,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .pronunciationDictionaryLocators(
               java.util.List.of(
                 ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()
@@ -119,6 +120,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .pronunciationDictionaryLocators(
               java.util.List.of(
                 ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()
@@ -183,6 +185,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .pronunciationDictionaryLocators(
               java.util.List.of(
                 ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()
@@ -301,6 +304,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .pronunciationDictionaryLocators(
               java.util.List.of(
                 ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()
@@ -368,6 +372,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .pronunciationDictionaryLocators(
               java.util.List.of(
                 ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()

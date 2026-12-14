@@ -180,7 +180,7 @@ public final class SubmitCampaignRequest {
   }
 
   /**
-   * @return <code>simple</code> runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with <code>policy</code>. <code>advanced</code> uses <code>policy</code> or the workspace configuration, and is the default for phone campaigns.
+   * @return <code>simple</code> runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with <code>policy</code>. <code>advanced</code> uses <code>policy</code> or the workspace configuration, and is the default for voice campaigns.
    */
   @JsonProperty("variant")
   public Optional<CampaignVariant> getVariant() {

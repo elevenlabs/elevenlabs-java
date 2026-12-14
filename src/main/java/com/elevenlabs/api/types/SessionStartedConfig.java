@@ -28,6 +28,7 @@ public final class SessionStartedConfig {
 
   private final int sampleRate;
   private final Optional<Integer> numChannels;
+  private final Optional<Boolean> useMultiChannel;
   private final SessionStartedConfigAudioFormat audioFormat;
   private final String languageCode;
   private final Optional<List<String>> secondaryLanguages;
@@ -54,6 +55,7 @@ public final class SessionStartedConfig {
   private SessionStartedConfig(Builder builder) {
     this.sampleRate = builder.sampleRate;
     this.numChannels = builder.numChannels;
+    this.useMultiChannel = builder.useMultiChannel;
     this.audioFormat = builder.audioFormat;
     this.languageCode = builder.languageCode;
     this.secondaryLanguages = builder.secondaryLanguages;
@@ -86,6 +88,11 @@ public final class SessionStartedConfig {
   @JsonProperty("num_channels")
   public Optional<Integer> getNumChannels() {
     return numChannels;
+  }
+
+  @JsonProperty("use_multi_channel")
+  public Optional<Boolean> getUseMultiChannel() {
+    return useMultiChannel;
   }
 
   @JsonProperty("audio_format")
@@ -225,6 +232,7 @@ public final class SessionStartedConfig {
     return (
       Objects.equals(sampleRate, that.sampleRate) &&
       Objects.equals(numChannels, that.numChannels) &&
+      Objects.equals(useMultiChannel, that.useMultiChannel) &&
       Objects.equals(audioFormat, that.audioFormat) &&
       Objects.equals(languageCode, that.languageCode) &&
       Objects.equals(secondaryLanguages, that.secondaryLanguages) &&
@@ -254,6 +262,7 @@ public final class SessionStartedConfig {
     return Objects.hash(
       this.sampleRate,
       this.numChannels,
+      this.useMultiChannel,
       this.audioFormat,
       this.languageCode,
       this.secondaryLanguages,
@@ -307,6 +316,10 @@ public final class SessionStartedConfig {
     _FinalStage numChannels(Optional<Integer> numChannels);
 
     _FinalStage numChannels(Integer numChannels);
+
+    _FinalStage useMultiChannel(Optional<Boolean> useMultiChannel);
+
+    _FinalStage useMultiChannel(Boolean useMultiChannel);
 
     _FinalStage languageCode(String languageCode);
 
@@ -402,6 +415,7 @@ public final class SessionStartedConfig {
 
     private int sampleRate;
     private Optional<Integer> numChannels = Optional.empty();
+    private Optional<Boolean> useMultiChannel = Optional.empty();
     private SessionStartedConfigAudioFormat audioFormat;
     private String languageCode;
     private Optional<List<String>> secondaryLanguages = Optional.empty();
@@ -433,6 +447,7 @@ public final class SessionStartedConfig {
     public Builder from(SessionStartedConfig other) {
       sampleRate(other.getSampleRate());
       numChannels(other.getNumChannels());
+      useMultiChannel(other.getUseMultiChannel());
       audioFormat(other.getAudioFormat());
       languageCode(other.getLanguageCode());
       secondaryLanguages(other.getSecondaryLanguages());
@@ -481,6 +496,19 @@ public final class SessionStartedConfig {
     @java.lang.Override
     public _FinalStage numChannels(Integer numChannels) {
       this.numChannels = Optional.ofNullable(numChannels);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "use_multi_channel", nulls = Nulls.SKIP)
+    public _FinalStage useMultiChannel(Optional<Boolean> useMultiChannel) {
+      this.useMultiChannel = useMultiChannel;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage useMultiChannel(Boolean useMultiChannel) {
+      this.useMultiChannel = Optional.ofNullable(useMultiChannel);
       return this;
     }
 

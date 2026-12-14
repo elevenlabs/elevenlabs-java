@@ -24,11 +24,13 @@ public final class SubagentConfigOutput {
 
   private final Optional<List<SubAgentOutput>> agents;
   private final Optional<SelfSubagent> selfSubagent;
+  private final Optional<SubagentConfigOutputPreToolSpeech> preToolSpeech;
   private final Map<String, Object> additionalProperties;
 
   private SubagentConfigOutput(Builder builder) {
     this.agents = builder.agents;
     this.selfSubagent = builder.selfSubagent;
+    this.preToolSpeech = builder.preToolSpeech;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -48,6 +50,14 @@ public final class SubagentConfigOutput {
     return selfSubagent;
   }
 
+  /**
+   * @return Whether the agent says a short line before it runs a sub-agent. 'force' always asks it to, 'off' never does.
+   */
+  @JsonProperty("pre_tool_speech")
+  public Optional<SubagentConfigOutputPreToolSpeech> getPreToolSpeech() {
+    return preToolSpeech;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -58,12 +68,16 @@ public final class SubagentConfigOutput {
     if (this == other) return true;
     if (!(other instanceof SubagentConfigOutput)) return false;
     SubagentConfigOutput that = (SubagentConfigOutput) other;
-    return Objects.equals(agents, that.agents) && Objects.equals(selfSubagent, that.selfSubagent);
+    return (
+      Objects.equals(agents, that.agents) &&
+      Objects.equals(selfSubagent, that.selfSubagent) &&
+      Objects.equals(preToolSpeech, that.preToolSpeech)
+    );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.agents, this.selfSubagent);
+    return Objects.hash(this.agents, this.selfSubagent, this.preToolSpeech);
   }
 
   @java.lang.Override
@@ -80,6 +94,7 @@ public final class SubagentConfigOutput {
 
     private Optional<List<SubAgentOutput>> agents = Optional.empty();
     private Optional<SelfSubagent> selfSubagent = Optional.empty();
+    private Optional<SubagentConfigOutputPreToolSpeech> preToolSpeech = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -89,6 +104,7 @@ public final class SubagentConfigOutput {
     public Builder from(SubagentConfigOutput other) {
       agents(other.getAgents());
       selfSubagent(other.getSelfSubagent());
+      preToolSpeech(other.getPreToolSpeech());
       return this;
     }
 
@@ -111,6 +127,17 @@ public final class SubagentConfigOutput {
 
     public Builder selfSubagent(SelfSubagent selfSubagent) {
       this.selfSubagent = Optional.ofNullable(selfSubagent);
+      return this;
+    }
+
+    @JsonSetter(value = "pre_tool_speech", nulls = Nulls.SKIP)
+    public Builder preToolSpeech(Optional<SubagentConfigOutputPreToolSpeech> preToolSpeech) {
+      this.preToolSpeech = preToolSpeech;
+      return this;
+    }
+
+    public Builder preToolSpeech(SubagentConfigOutputPreToolSpeech preToolSpeech) {
+      this.preToolSpeech = Optional.ofNullable(preToolSpeech);
       return this;
     }
 

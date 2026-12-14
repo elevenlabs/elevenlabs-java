@@ -111,7 +111,7 @@ public final class LiteralJsonSchemaProperty {
   }
 
   /**
-   * @return DEPRECATED: use <code>allowed_values</code> instead. When set, the LLM provides the value but the runtime rejects any value not present in the list held by this dynamic variable (must be a JSON array such as ["ws_alpha", "ws_beta"]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.
+   * @return DEPRECATED: use <code>allowed_values</code> instead. When set, the LLM provides the value but the runtime rejects any value not held by this dynamic variable (a single value, or a JSON array such as ["ws_alpha", "ws_beta"]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.
    */
   @JsonProperty("allowed_values_dynamic_variable")
   public Optional<String> getAllowedValuesDynamicVariable() {

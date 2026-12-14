@@ -148,6 +148,31 @@ public final class AuditActivityName {
     Value.DOMAIN_VERIFICATION_STATUS_UPDATE,
     "Domain Verification Status Update"
   );
+  public static final AuditActivityName ELEVEN_AI_ACCOUNT_CREATED = new AuditActivityName(
+    Value.ELEVEN_AI_ACCOUNT_CREATED,
+    "ElevenAI Account Created"
+  );
+  public static final AuditActivityName ELEVEN_AI_MEETING_ACCESS_UPDATED = new AuditActivityName(
+    Value.ELEVEN_AI_MEETING_ACCESS_UPDATED,
+    "ElevenAI Meeting Access Updated"
+  );
+  public static final AuditActivityName ELEVEN_AI_MEETING_AUTO_SHARED = new AuditActivityName(
+    Value.ELEVEN_AI_MEETING_AUTO_SHARED,
+    "ElevenAI Meeting Auto Shared"
+  );
+  public static final AuditActivityName ELEVEN_AI_MEETING_PUBLISHED = new AuditActivityName(
+    Value.ELEVEN_AI_MEETING_PUBLISHED,
+    "ElevenAI Meeting Published"
+  );
+  public static final AuditActivityName ELEVEN_AI_MEETING_SHARE_LINK_ROTATED =
+    new AuditActivityName(
+      Value.ELEVEN_AI_MEETING_SHARE_LINK_ROTATED,
+      "ElevenAI Meeting Share Link Rotated"
+    );
+  public static final AuditActivityName ELEVEN_AI_MEETING_UNPUBLISHED = new AuditActivityName(
+    Value.ELEVEN_AI_MEETING_UNPUBLISHED,
+    "ElevenAI Meeting Unpublished"
+  );
   public static final AuditActivityName ENCRYPTION_KEY_DELETED = new AuditActivityName(
     Value.ENCRYPTION_KEY_DELETED,
     "Encryption Key Deleted"
@@ -696,6 +721,18 @@ public final class AuditActivityName {
         return visitor.visitDomainVerificationRemoval();
       case DOMAIN_VERIFICATION_STATUS_UPDATE:
         return visitor.visitDomainVerificationStatusUpdate();
+      case ELEVEN_AI_ACCOUNT_CREATED:
+        return visitor.visitElevenAiAccountCreated();
+      case ELEVEN_AI_MEETING_ACCESS_UPDATED:
+        return visitor.visitElevenAiMeetingAccessUpdated();
+      case ELEVEN_AI_MEETING_AUTO_SHARED:
+        return visitor.visitElevenAiMeetingAutoShared();
+      case ELEVEN_AI_MEETING_PUBLISHED:
+        return visitor.visitElevenAiMeetingPublished();
+      case ELEVEN_AI_MEETING_SHARE_LINK_ROTATED:
+        return visitor.visitElevenAiMeetingShareLinkRotated();
+      case ELEVEN_AI_MEETING_UNPUBLISHED:
+        return visitor.visitElevenAiMeetingUnpublished();
       case ENCRYPTION_KEY_DELETED:
         return visitor.visitEncryptionKeyDeleted();
       case ENCRYPTION_KEY_PAUSED:
@@ -994,6 +1031,18 @@ public final class AuditActivityName {
         return DOMAIN_VERIFICATION_REMOVAL;
       case "Domain Verification Status Update":
         return DOMAIN_VERIFICATION_STATUS_UPDATE;
+      case "ElevenAI Account Created":
+        return ELEVEN_AI_ACCOUNT_CREATED;
+      case "ElevenAI Meeting Access Updated":
+        return ELEVEN_AI_MEETING_ACCESS_UPDATED;
+      case "ElevenAI Meeting Auto Shared":
+        return ELEVEN_AI_MEETING_AUTO_SHARED;
+      case "ElevenAI Meeting Published":
+        return ELEVEN_AI_MEETING_PUBLISHED;
+      case "ElevenAI Meeting Share Link Rotated":
+        return ELEVEN_AI_MEETING_SHARE_LINK_ROTATED;
+      case "ElevenAI Meeting Unpublished":
+        return ELEVEN_AI_MEETING_UNPUBLISHED;
       case "Encryption Key Deleted":
         return ENCRYPTION_KEY_DELETED;
       case "Encryption Key Paused":
@@ -1252,6 +1301,12 @@ public final class AuditActivityName {
     DOMAIN_VERIFICATION_MANAGEMENT,
     DOMAIN_VERIFICATION_REMOVAL,
     DOMAIN_VERIFICATION_STATUS_UPDATE,
+    ELEVEN_AI_ACCOUNT_CREATED,
+    ELEVEN_AI_MEETING_ACCESS_UPDATED,
+    ELEVEN_AI_MEETING_AUTO_SHARED,
+    ELEVEN_AI_MEETING_PUBLISHED,
+    ELEVEN_AI_MEETING_SHARE_LINK_ROTATED,
+    ELEVEN_AI_MEETING_UNPUBLISHED,
     ENCRYPTION_KEY_DELETED,
     ENCRYPTION_KEY_PAUSED,
     ENCRYPTION_KEY_REGISTERED,
@@ -1399,6 +1454,12 @@ public final class AuditActivityName {
     T visitDomainVerificationManagement();
     T visitDomainVerificationRemoval();
     T visitDomainVerificationStatusUpdate();
+    T visitElevenAiAccountCreated();
+    T visitElevenAiMeetingAccessUpdated();
+    T visitElevenAiMeetingAutoShared();
+    T visitElevenAiMeetingPublished();
+    T visitElevenAiMeetingShareLinkRotated();
+    T visitElevenAiMeetingUnpublished();
     T visitEncryptionKeyDeleted();
     T visitEncryptionKeyPaused();
     T visitEncryptionKeyRegistered();

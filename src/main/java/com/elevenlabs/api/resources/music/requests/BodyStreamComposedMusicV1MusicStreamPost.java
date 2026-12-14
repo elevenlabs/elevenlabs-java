@@ -38,6 +38,7 @@ public final class BodyStreamComposedMusicV1MusicStreamPost {
   private final Optional<Integer> seed;
   private final Optional<Boolean> forceInstrumental;
   private final Optional<String> finetuneId;
+  private final Optional<Double> finetuneStrength;
   private final Optional<Boolean> storeForInpainting;
   private final Map<String, Object> additionalProperties;
 
@@ -51,6 +52,7 @@ public final class BodyStreamComposedMusicV1MusicStreamPost {
     this.seed = builder.seed;
     this.forceInstrumental = builder.forceInstrumental;
     this.finetuneId = builder.finetuneId;
+    this.finetuneStrength = builder.finetuneStrength;
     this.storeForInpainting = builder.storeForInpainting;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -155,6 +157,14 @@ public final class BodyStreamComposedMusicV1MusicStreamPost {
   }
 
   /**
+   * @return How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when <code>finetune_id</code> is also provided.
+   */
+  @JsonProperty("finetune_strength")
+  public Optional<Double> getFinetuneStrength() {
+    return finetuneStrength;
+  }
+
+  /**
    * @return Whether to store the generated song for inpainting.
    */
   @JsonProperty("store_for_inpainting")
@@ -183,6 +193,7 @@ public final class BodyStreamComposedMusicV1MusicStreamPost {
       Objects.equals(seed, that.seed) &&
       Objects.equals(forceInstrumental, that.forceInstrumental) &&
       Objects.equals(finetuneId, that.finetuneId) &&
+      Objects.equals(finetuneStrength, that.finetuneStrength) &&
       Objects.equals(storeForInpainting, that.storeForInpainting)
     );
   }
@@ -199,6 +210,7 @@ public final class BodyStreamComposedMusicV1MusicStreamPost {
       this.seed,
       this.forceInstrumental,
       this.finetuneId,
+      this.finetuneStrength,
       this.storeForInpainting
     );
   }
@@ -225,6 +237,7 @@ public final class BodyStreamComposedMusicV1MusicStreamPost {
     private Optional<Integer> seed = Optional.empty();
     private Optional<Boolean> forceInstrumental = Optional.empty();
     private Optional<String> finetuneId = Optional.empty();
+    private Optional<Double> finetuneStrength = Optional.empty();
     private Optional<Boolean> storeForInpainting = Optional.empty();
 
     @JsonAnySetter
@@ -242,6 +255,7 @@ public final class BodyStreamComposedMusicV1MusicStreamPost {
       seed(other.getSeed());
       forceInstrumental(other.getForceInstrumental());
       finetuneId(other.getFinetuneId());
+      finetuneStrength(other.getFinetuneStrength());
       storeForInpainting(other.getStoreForInpainting());
       return this;
     }
@@ -425,6 +439,17 @@ public final class BodyStreamComposedMusicV1MusicStreamPost {
       } else {
         this.finetuneId = Optional.of(finetuneId.get());
       }
+      return this;
+    }
+
+    @JsonSetter(value = "finetune_strength", nulls = Nulls.SKIP)
+    public Builder finetuneStrength(Optional<Double> finetuneStrength) {
+      this.finetuneStrength = finetuneStrength;
+      return this;
+    }
+
+    public Builder finetuneStrength(Double finetuneStrength) {
+      this.finetuneStrength = Optional.ofNullable(finetuneStrength);
       return this;
     }
 

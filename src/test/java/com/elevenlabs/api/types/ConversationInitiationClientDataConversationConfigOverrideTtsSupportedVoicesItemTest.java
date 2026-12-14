@@ -33,6 +33,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
         .speed(0.7d)
         .similarityBoost(0d)
         .cloneStrength(0d)
+        .gainDb(-12d)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem roundTripped =
@@ -60,6 +61,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
         .speed(0.7d)
         .similarityBoost(0d)
         .cloneStrength(0d)
+        .gainDb(-12d)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem roundTripped =
@@ -87,6 +89,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
         .speed(0.7d)
         .similarityBoost(0d)
         .cloneStrength(0d)
+        .gainDb(-12d)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem roundTripped =
@@ -112,6 +115,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
         .speed(0.7d)
         .similarityBoost(0d)
         .cloneStrength(0d)
+        .gainDb(-12d)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem roundTripped =
@@ -137,6 +141,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
         .speed(0.7d)
         .similarityBoost(0d)
         .cloneStrength(0d)
+        .gainDb(-12d)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem roundTripped =
@@ -164,6 +169,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
         .speed(0.7d)
         .similarityBoost(0d)
         .cloneStrength(0d)
+        .gainDb(-12d)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem roundTripped =
@@ -191,6 +197,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
         .stability(0d)
         .similarityBoost(0d)
         .cloneStrength(0d)
+        .gainDb(-12d)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem roundTripped =
@@ -218,6 +225,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
         .stability(0d)
         .speed(0.7d)
         .cloneStrength(0d)
+        .gainDb(-12d)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem roundTripped =
@@ -245,6 +253,35 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
         .stability(0d)
         .speed(0.7d)
         .similarityBoost(0d)
+        .gainDb(-12d)
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_gainDb() throws Exception {
+    ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem value =
+      ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem.builder()
+        .label("test-value")
+        .voiceId("test-value")
+        .description("test-value")
+        .language("test-value")
+        .modelFamily(
+          ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItemModelFamily.TURBO
+        )
+        .optimizeStreamingLatency(
+          ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItemOptimizeStreamingLatency._0
+        )
+        .stability(0d)
+        .speed(0.7d)
+        .similarityBoost(0d)
+        .cloneStrength(0d)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem roundTripped =

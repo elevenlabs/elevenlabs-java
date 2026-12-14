@@ -25,7 +25,7 @@ public class ApiConfig {
 
   @NonNull
   @Builder.Default
-  private String userAgent = "io.elevenlabs:elevenlabs-java/1.2.1";
+  private String userAgent = "io.elevenlabs:elevenlabs-java/1.3.1";
 
   @Setter
   private String baseUrl;

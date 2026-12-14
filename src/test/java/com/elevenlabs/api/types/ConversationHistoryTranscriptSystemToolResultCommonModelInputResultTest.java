@@ -376,6 +376,16 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelInputResultTest {
           .status(KnowledgeBaseToolStatus.SUCCESS)
           .chunkCount(1)
           .message("test-value")
+          .entries(
+            java.util.List.of(
+              KnowledgeBaseToolResultModelEntriesItem.document(
+                KnowledgeBaseDocumentEntry.builder()
+                  .documentId("test-value")
+                  .content("test-value")
+                  .build()
+              )
+            )
+          )
           .build()
       );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

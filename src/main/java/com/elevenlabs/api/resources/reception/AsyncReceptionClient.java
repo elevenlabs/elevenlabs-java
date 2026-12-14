@@ -46,6 +46,7 @@ public class AsyncReceptionClient {
   private final AsyncTeamClient teamClient;
   private final AsyncPhoneNumbersClient phoneNumbersClient;
   private final AsyncAssetsClient assetsClient;
+  private final AsyncWorkspacesClient workspacesClient;
   private final AsyncServicesClient servicesClient;
   private final AsyncProductsClient productsClient;
   private final AsyncStaffClient staffClient;
@@ -54,7 +55,6 @@ public class AsyncReceptionClient {
   private final AsyncLocationsClient locationsClient;
   private final AsyncBusinessProfileClient businessProfileClient;
   private final AsyncKnowledgeSourcesClient knowledgeSourcesClient;
-  private final AsyncWorkspacesClient workspacesClient;
   private final AsyncSubscriptionsClient subscriptionsClient;
   private final AsyncTiersClient tiersClient;
   private final AsyncEmailBrandingClient emailBrandingClient;
@@ -88,6 +88,7 @@ public class AsyncReceptionClient {
     this.teamClient = new AsyncTeamClient(httpClient, config, clientOptions);
     this.phoneNumbersClient = new AsyncPhoneNumbersClient(httpClient, config, clientOptions);
     this.assetsClient = new AsyncAssetsClient(httpClient, config, clientOptions);
+    this.workspacesClient = new AsyncWorkspacesClient(httpClient, config, clientOptions);
     this.servicesClient = new AsyncServicesClient(httpClient, config, clientOptions);
     this.productsClient = new AsyncProductsClient(httpClient, config, clientOptions);
     this.staffClient = new AsyncStaffClient(httpClient, config, clientOptions);
@@ -104,7 +105,6 @@ public class AsyncReceptionClient {
       config,
       clientOptions
     );
-    this.workspacesClient = new AsyncWorkspacesClient(httpClient, config, clientOptions);
     this.subscriptionsClient = new AsyncSubscriptionsClient(httpClient, config, clientOptions);
     this.tiersClient = new AsyncTiersClient(httpClient, config, clientOptions);
     this.emailBrandingClient = new AsyncEmailBrandingClient(httpClient, config, clientOptions);
@@ -131,6 +131,11 @@ public class AsyncReceptionClient {
   /** Returns the nested AsyncAssetsClient. */
   public AsyncAssetsClient assets() {
     return this.assetsClient;
+  }
+
+  /** Returns the nested AsyncWorkspacesClient. */
+  public AsyncWorkspacesClient workspaces() {
+    return this.workspacesClient;
   }
 
   /** Returns the nested AsyncServicesClient. */
@@ -171,11 +176,6 @@ public class AsyncReceptionClient {
   /** Returns the nested AsyncKnowledgeSourcesClient. */
   public AsyncKnowledgeSourcesClient knowledgeSources() {
     return this.knowledgeSourcesClient;
-  }
-
-  /** Returns the nested AsyncWorkspacesClient. */
-  public AsyncWorkspacesClient workspaces() {
-    return this.workspacesClient;
   }
 
   /** Returns the nested AsyncSubscriptionsClient. */

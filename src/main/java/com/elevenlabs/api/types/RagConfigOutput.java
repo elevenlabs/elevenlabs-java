@@ -32,6 +32,7 @@ public final class RagConfigOutput {
   private final Optional<Integer> numCandidates;
   private final Optional<String> queryRewritePromptOverride;
   private final Optional<KnowledgeBaseToolInfo> knowledgeBaseToolInfo;
+  private final Optional<Boolean> includeSourceUrls;
   private final Map<String, Object> additionalProperties;
 
   private RagConfigOutput(Builder builder) {
@@ -43,6 +44,7 @@ public final class RagConfigOutput {
     this.numCandidates = builder.numCandidates;
     this.queryRewritePromptOverride = builder.queryRewritePromptOverride;
     this.knowledgeBaseToolInfo = builder.knowledgeBaseToolInfo;
+    this.includeSourceUrls = builder.includeSourceUrls;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -116,6 +118,14 @@ public final class RagConfigOutput {
     return knowledgeBaseToolInfo;
   }
 
+  /**
+   * @return When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.
+   */
+  @JsonProperty("include_source_urls")
+  public Optional<Boolean> getIncludeSourceUrls() {
+    return includeSourceUrls;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -134,7 +144,8 @@ public final class RagConfigOutput {
       Objects.equals(maxRetrievedRagChunksCount, that.maxRetrievedRagChunksCount) &&
       Objects.equals(numCandidates, that.numCandidates) &&
       Objects.equals(queryRewritePromptOverride, that.queryRewritePromptOverride) &&
-      Objects.equals(knowledgeBaseToolInfo, that.knowledgeBaseToolInfo)
+      Objects.equals(knowledgeBaseToolInfo, that.knowledgeBaseToolInfo) &&
+      Objects.equals(includeSourceUrls, that.includeSourceUrls)
     );
   }
 
@@ -148,7 +159,8 @@ public final class RagConfigOutput {
       this.maxRetrievedRagChunksCount,
       this.numCandidates,
       this.queryRewritePromptOverride,
-      this.knowledgeBaseToolInfo
+      this.knowledgeBaseToolInfo,
+      this.includeSourceUrls
     );
   }
 
@@ -172,6 +184,7 @@ public final class RagConfigOutput {
     private Optional<Integer> numCandidates = Optional.empty();
     private Optional<String> queryRewritePromptOverride = Optional.empty();
     private Optional<KnowledgeBaseToolInfo> knowledgeBaseToolInfo = Optional.empty();
+    private Optional<Boolean> includeSourceUrls = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -187,6 +200,7 @@ public final class RagConfigOutput {
       numCandidates(other.getNumCandidates());
       queryRewritePromptOverride(other.getQueryRewritePromptOverride());
       knowledgeBaseToolInfo(other.getKnowledgeBaseToolInfo());
+      includeSourceUrls(other.getIncludeSourceUrls());
       return this;
     }
 
@@ -297,6 +311,17 @@ public final class RagConfigOutput {
 
     public Builder knowledgeBaseToolInfo(KnowledgeBaseToolInfo knowledgeBaseToolInfo) {
       this.knowledgeBaseToolInfo = Optional.ofNullable(knowledgeBaseToolInfo);
+      return this;
+    }
+
+    @JsonSetter(value = "include_source_urls", nulls = Nulls.SKIP)
+    public Builder includeSourceUrls(Optional<Boolean> includeSourceUrls) {
+      this.includeSourceUrls = includeSourceUrls;
+      return this;
+    }
+
+    public Builder includeSourceUrls(Boolean includeSourceUrls) {
+      this.includeSourceUrls = Optional.ofNullable(includeSourceUrls);
       return this;
     }
 

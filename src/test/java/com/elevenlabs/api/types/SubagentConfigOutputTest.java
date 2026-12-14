@@ -37,6 +37,7 @@ class SubagentConfigOutputTest {
           .description("test-value")
           .build()
       )
+      .preToolSpeech(SubagentConfigOutputPreToolSpeech.FORCE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SubagentConfigOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -56,6 +57,7 @@ class SubagentConfigOutputTest {
           .description("test-value")
           .build()
       )
+      .preToolSpeech(SubagentConfigOutputPreToolSpeech.FORCE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SubagentConfigOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -79,6 +81,38 @@ class SubagentConfigOutputTest {
             .parameters(ObjectJsonSchemaPropertyOutput.builder().build())
             .build()
         )
+      )
+      .preToolSpeech(SubagentConfigOutputPreToolSpeech.FORCE)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SubagentConfigOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SubagentConfigOutput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_preToolSpeech() throws Exception {
+    SubagentConfigOutput value = SubagentConfigOutput.builder()
+      .agents(
+        java.util.List.of(
+          SubAgentOutput.builder()
+            .agentId("test-value")
+            .description("test-value")
+            .executionMode(SubAgentOutputExecutionMode.IMMEDIATE)
+            .timeoutSecs(10)
+            .branchId("test-value")
+            .parameters(ObjectJsonSchemaPropertyOutput.builder().build())
+            .build()
+        )
+      )
+      .selfSubagent(
+        SelfSubagent.builder()
+          .executionMode(SelfSubagentExecutionMode.IMMEDIATE)
+          .timeoutSecs(10)
+          .description("test-value")
+          .build()
       )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

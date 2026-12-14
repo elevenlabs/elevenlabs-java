@@ -32,6 +32,7 @@ public final class RagConfigWorkflowOverrideInput {
   private final Optional<Integer> numCandidates;
   private final Optional<String> queryRewritePromptOverride;
   private final Optional<KnowledgeBaseToolInfo> knowledgeBaseToolInfo;
+  private final Optional<Boolean> includeSourceUrls;
   private final Map<String, Object> additionalProperties;
 
   private RagConfigWorkflowOverrideInput(Builder builder) {
@@ -43,6 +44,7 @@ public final class RagConfigWorkflowOverrideInput {
     this.numCandidates = builder.numCandidates;
     this.queryRewritePromptOverride = builder.queryRewritePromptOverride;
     this.knowledgeBaseToolInfo = builder.knowledgeBaseToolInfo;
+    this.includeSourceUrls = builder.includeSourceUrls;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -140,6 +142,20 @@ public final class RagConfigWorkflowOverrideInput {
     return knowledgeBaseToolInfo;
   }
 
+  /**
+   * @return When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.
+   */
+  @JsonIgnore
+  public Optional<Boolean> getIncludeSourceUrls() {
+    return includeSourceUrls == null ? Optional.empty() : includeSourceUrls;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("include_source_urls")
+  private Optional<Boolean> _getIncludeSourceUrls() {
+    return includeSourceUrls;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -158,7 +174,8 @@ public final class RagConfigWorkflowOverrideInput {
       Objects.equals(maxRetrievedRagChunksCount, that.maxRetrievedRagChunksCount) &&
       Objects.equals(numCandidates, that.numCandidates) &&
       Objects.equals(queryRewritePromptOverride, that.queryRewritePromptOverride) &&
-      Objects.equals(knowledgeBaseToolInfo, that.knowledgeBaseToolInfo)
+      Objects.equals(knowledgeBaseToolInfo, that.knowledgeBaseToolInfo) &&
+      Objects.equals(includeSourceUrls, that.includeSourceUrls)
     );
   }
 
@@ -172,7 +189,8 @@ public final class RagConfigWorkflowOverrideInput {
       this.maxRetrievedRagChunksCount,
       this.numCandidates,
       this.queryRewritePromptOverride,
-      this.knowledgeBaseToolInfo
+      this.knowledgeBaseToolInfo,
+      this.includeSourceUrls
     );
   }
 
@@ -196,6 +214,7 @@ public final class RagConfigWorkflowOverrideInput {
     private Optional<Integer> numCandidates = Optional.empty();
     private Optional<String> queryRewritePromptOverride = Optional.empty();
     private Optional<KnowledgeBaseToolInfo> knowledgeBaseToolInfo = Optional.empty();
+    private Optional<Boolean> includeSourceUrls = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -211,6 +230,7 @@ public final class RagConfigWorkflowOverrideInput {
       numCandidates(other.getNumCandidates());
       queryRewritePromptOverride(other.getQueryRewritePromptOverride());
       knowledgeBaseToolInfo(other.getKnowledgeBaseToolInfo());
+      includeSourceUrls(other.getIncludeSourceUrls());
       return this;
     }
 
@@ -365,6 +385,28 @@ public final class RagConfigWorkflowOverrideInput {
 
     public Builder knowledgeBaseToolInfo(KnowledgeBaseToolInfo knowledgeBaseToolInfo) {
       this.knowledgeBaseToolInfo = Optional.ofNullable(knowledgeBaseToolInfo);
+      return this;
+    }
+
+    @JsonSetter(value = "include_source_urls", nulls = Nulls.SKIP)
+    public Builder includeSourceUrls(Optional<Boolean> includeSourceUrls) {
+      this.includeSourceUrls = includeSourceUrls;
+      return this;
+    }
+
+    public Builder includeSourceUrls(Boolean includeSourceUrls) {
+      this.includeSourceUrls = Optional.ofNullable(includeSourceUrls);
+      return this;
+    }
+
+    public Builder includeSourceUrls(Nullable<Boolean> includeSourceUrls) {
+      if (includeSourceUrls.isNull()) {
+        this.includeSourceUrls = null;
+      } else if (includeSourceUrls.isEmpty()) {
+        this.includeSourceUrls = Optional.empty();
+      } else {
+        this.includeSourceUrls = Optional.of(includeSourceUrls.get());
+      }
       return this;
     }
 

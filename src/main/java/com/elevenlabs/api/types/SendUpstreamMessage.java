@@ -3,7 +3,7 @@
  */
 package com.elevenlabs.api.types;
 
-import com.elevenlabs.api.core.OneOf2;
+import com.elevenlabs.api.core.OneOf3;
 import com.elevenlabs.api.core.OneOfJsonDeserializer;
 import com.elevenlabs.api.core.OneOfJsonSerializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -12,7 +12,7 @@ import java.util.Optional;
 
 @JsonSerialize(using = OneOfJsonSerializer.class)
 @JsonDeserialize(using = OneOfJsonDeserializer.class)
-public class SendUpstreamMessage extends OneOf2<AgentResponse, Pong> {
+public class SendUpstreamMessage extends OneOf3<InitAck, AgentResponse, Pong> {
 
   private static int getDiscriminatorIndex(com.fasterxml.jackson.databind.JsonNode node) {
     com.fasterxml.jackson.databind.JsonNode value = node.get("type");
@@ -20,10 +20,12 @@ public class SendUpstreamMessage extends OneOf2<AgentResponse, Pong> {
       return -1;
     }
     switch (value.asText()) {
-      case "agent_response":
+      case "init_ack":
         return 0;
-      case "pong":
+      case "agent_response":
         return 1;
+      case "pong":
+        return 2;
       default:
         return -1;
     }
@@ -38,7 +40,7 @@ public class SendUpstreamMessage extends OneOf2<AgentResponse, Pong> {
 
   private SendUpstreamMessage(int index, Object value) {
     super(index, value);
-    this.unknown = index < 0 || index >= 2;
+    this.unknown = index < 0 || index >= 3;
     this.unknownValue = unknown ? value : null;
   }
 
@@ -52,33 +54,46 @@ public class SendUpstreamMessage extends OneOf2<AgentResponse, Pong> {
       return visitor._visitUnknown(unknownValue);
     }
     return match(
+      initAck -> visitor.visitInitAck(initAck),
       agentResponse -> visitor.visitAgentResponse(agentResponse),
       pong -> visitor.visitPong(pong)
     );
   }
 
-  public static SendUpstreamMessage agentResponse(AgentResponse value) {
+  public static SendUpstreamMessage initAck(InitAck value) {
     return new SendUpstreamMessage(0, value);
   }
 
-  public boolean isAgentResponse() {
+  public boolean isInitAck() {
     return getValue0() != null;
   }
 
-  public Optional<AgentResponse> getAgentResponse() {
+  public Optional<InitAck> getInitAck() {
     return Optional.ofNullable(getValue0());
   }
 
-  public static SendUpstreamMessage pong(Pong value) {
+  public static SendUpstreamMessage agentResponse(AgentResponse value) {
     return new SendUpstreamMessage(1, value);
   }
 
-  public boolean isPong() {
+  public boolean isAgentResponse() {
     return getValue1() != null;
   }
 
-  public Optional<Pong> getPong() {
+  public Optional<AgentResponse> getAgentResponse() {
     return Optional.ofNullable(getValue1());
+  }
+
+  public static SendUpstreamMessage pong(Pong value) {
+    return new SendUpstreamMessage(2, value);
+  }
+
+  public boolean isPong() {
+    return getValue2() != null;
+  }
+
+  public Optional<Pong> getPong() {
+    return Optional.ofNullable(getValue2());
   }
 
   public boolean _isUnknown() {
@@ -90,6 +105,8 @@ public class SendUpstreamMessage extends OneOf2<AgentResponse, Pong> {
   }
 
   public interface Visitor<T> {
+    T visitInitAck(InitAck initAck);
+
     T visitAgentResponse(AgentResponse agentResponse);
 
     T visitPong(Pong pong);

@@ -33,6 +33,7 @@ class TranslationConnectOptionsTest {
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
       .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
+      .pronunciationDictionaryLocators(java.util.List.of("test-value"))
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
       .enableLogging(true)
@@ -56,6 +57,7 @@ class TranslationConnectOptionsTest {
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
       .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
+      .pronunciationDictionaryLocators(java.util.List.of("test-value"))
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
       .enableLogging(true)
@@ -79,6 +81,7 @@ class TranslationConnectOptionsTest {
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
       .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
+      .pronunciationDictionaryLocators(java.util.List.of("test-value"))
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
       .enableLogging(true)
@@ -102,6 +105,7 @@ class TranslationConnectOptionsTest {
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
       .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
+      .pronunciationDictionaryLocators(java.util.List.of("test-value"))
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
       .enableLogging(true)
@@ -125,6 +129,7 @@ class TranslationConnectOptionsTest {
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
       .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
+      .pronunciationDictionaryLocators(java.util.List.of("test-value"))
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
       .enableLogging(true)
@@ -148,6 +153,7 @@ class TranslationConnectOptionsTest {
       .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
       .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
+      .pronunciationDictionaryLocators(java.util.List.of("test-value"))
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
       .enableLogging(true)
@@ -171,6 +177,7 @@ class TranslationConnectOptionsTest {
       .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
+      .pronunciationDictionaryLocators(java.util.List.of("test-value"))
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
       .enableLogging(true)
@@ -194,6 +201,31 @@ class TranslationConnectOptionsTest {
       .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
       .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
+      .pronunciationDictionaryLocators(java.util.List.of("test-value"))
+      .eagerness(TranslationRealtimeEagerness.LOW)
+      .clientSessionId("test-value")
+      .enableLogging(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TranslationConnectOptions roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TranslationConnectOptions.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_pronunciationDictionaryLocators() throws Exception {
+    TranslationConnectOptions value = TranslationConnectOptions.builder()
+      .targetLanguage("test-value")
+      .voiceId("test-value")
+      .authorization("test-value")
+      .sourceLanguage("test-value")
+      .inputFormat(TranslationRealtimeInputFormat.PCM_8000)
+      .outputFormat(TranslationRealtimeOutputFormat.MP_3_22050_32)
+      .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
+      .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
+      .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
       .enableLogging(true)
@@ -218,6 +250,7 @@ class TranslationConnectOptionsTest {
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
       .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
+      .pronunciationDictionaryLocators(java.util.List.of("test-value"))
       .clientSessionId("test-value")
       .enableLogging(true)
       .build();
@@ -241,6 +274,7 @@ class TranslationConnectOptionsTest {
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
       .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
+      .pronunciationDictionaryLocators(java.util.List.of("test-value"))
       .eagerness(TranslationRealtimeEagerness.LOW)
       .enableLogging(true)
       .build();
@@ -264,6 +298,7 @@ class TranslationConnectOptionsTest {
       .ttsModelId(TranslationRealtimeTtsModelId.ELEVEN_FLASH_V_2_5)
       .sttModelId(TranslationRealtimeSttModelId.SCRIBE_V_3_LIVE)
       .applyTextNormalization(TranslationRealtimeApplyTextNormalization.AUTO)
+      .pronunciationDictionaryLocators(java.util.List.of("test-value"))
       .eagerness(TranslationRealtimeEagerness.LOW)
       .clientSessionId("test-value")
       .build();

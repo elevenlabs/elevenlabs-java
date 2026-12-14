@@ -40,6 +40,7 @@ class ConversationConfigClientOverrideOutputTest {
           .speed(1d)
           .similarityBoost(1d)
           .cloneStrength(1d)
+          .gainDb(1d)
           .pronunciationDictionaryLocators(
             java.util.List.of(
               PydanticPronunciationDictionaryVersionLocator.builder()
@@ -91,6 +92,7 @@ class ConversationConfigClientOverrideOutputTest {
           .speed(1d)
           .similarityBoost(1d)
           .cloneStrength(1d)
+          .gainDb(1d)
           .pronunciationDictionaryLocators(
             java.util.List.of(
               PydanticPronunciationDictionaryVersionLocator.builder()
@@ -139,6 +141,7 @@ class ConversationConfigClientOverrideOutputTest {
           .speed(1d)
           .similarityBoost(1d)
           .cloneStrength(1d)
+          .gainDb(1d)
           .pronunciationDictionaryLocators(
             java.util.List.of(
               PydanticPronunciationDictionaryVersionLocator.builder()
@@ -225,6 +228,7 @@ class ConversationConfigClientOverrideOutputTest {
           .speed(1d)
           .similarityBoost(1d)
           .cloneStrength(1d)
+          .gainDb(1d)
           .pronunciationDictionaryLocators(
             java.util.List.of(
               PydanticPronunciationDictionaryVersionLocator.builder()
@@ -276,6 +280,7 @@ class ConversationConfigClientOverrideOutputTest {
           .speed(1d)
           .similarityBoost(1d)
           .cloneStrength(1d)
+          .gainDb(1d)
           .pronunciationDictionaryLocators(
             java.util.List.of(
               PydanticPronunciationDictionaryVersionLocator.builder()
@@ -322,6 +327,7 @@ class ConversationConfigClientOverrideOutputTest {
           .speed(1d)
           .similarityBoost(1d)
           .cloneStrength(1d)
+          .gainDb(1d)
           .pronunciationDictionaryLocators(
             java.util.List.of(
               PydanticPronunciationDictionaryVersionLocator.builder()

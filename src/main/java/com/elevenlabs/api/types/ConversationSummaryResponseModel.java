@@ -48,6 +48,8 @@ public final class ConversationSummaryResponseModel {
   private final Optional<ConversationInitiationSource> conversationInitiationSource;
   private final Optional<List<String>> toolNames;
   private final Optional<TelephonyDirection> direction;
+  private final Optional<String> userPhoneNumber;
+  private final Optional<String> agentPhoneNumber;
   private final Optional<Double> rating;
   private final Optional<ConversationSentimentAnalysis> sentimentAnalysis;
   private final Optional<Map<String, Object>> dataCollectionResults;
@@ -78,6 +80,8 @@ public final class ConversationSummaryResponseModel {
     this.conversationInitiationSource = builder.conversationInitiationSource;
     this.toolNames = builder.toolNames;
     this.direction = builder.direction;
+    this.userPhoneNumber = builder.userPhoneNumber;
+    this.agentPhoneNumber = builder.agentPhoneNumber;
     this.rating = builder.rating;
     this.sentimentAnalysis = builder.sentimentAnalysis;
     this.dataCollectionResults = builder.dataCollectionResults;
@@ -283,6 +287,34 @@ public final class ConversationSummaryResponseModel {
     return direction;
   }
 
+  /**
+   * @return The user's phone number for a call, SMS, or WhatsApp conversation, when available. For calls, this is the inbound caller or outbound destination.
+   */
+  @JsonIgnore
+  public Optional<String> getUserPhoneNumber() {
+    return userPhoneNumber == null ? Optional.empty() : userPhoneNumber;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("user_phone_number")
+  private Optional<String> _getUserPhoneNumber() {
+    return userPhoneNumber;
+  }
+
+  /**
+   * @return The agent's phone number for a call, SMS, or WhatsApp conversation, when available.
+   */
+  @JsonIgnore
+  public Optional<String> getAgentPhoneNumber() {
+    return agentPhoneNumber == null ? Optional.empty() : agentPhoneNumber;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("agent_phone_number")
+  private Optional<String> _getAgentPhoneNumber() {
+    return agentPhoneNumber;
+  }
+
   @JsonIgnore
   public Optional<Double> getRating() {
     return rating == null ? Optional.empty() : rating;
@@ -368,6 +400,8 @@ public final class ConversationSummaryResponseModel {
       Objects.equals(conversationInitiationSource, that.conversationInitiationSource) &&
       Objects.equals(toolNames, that.toolNames) &&
       Objects.equals(direction, that.direction) &&
+      Objects.equals(userPhoneNumber, that.userPhoneNumber) &&
+      Objects.equals(agentPhoneNumber, that.agentPhoneNumber) &&
       Objects.equals(rating, that.rating) &&
       Objects.equals(sentimentAnalysis, that.sentimentAnalysis) &&
       Objects.equals(dataCollectionResults, that.dataCollectionResults) &&
@@ -401,6 +435,8 @@ public final class ConversationSummaryResponseModel {
       this.conversationInitiationSource,
       this.toolNames,
       this.direction,
+      this.userPhoneNumber,
+      this.agentPhoneNumber,
       this.rating,
       this.sentimentAnalysis,
       this.dataCollectionResults,
@@ -546,6 +582,18 @@ public final class ConversationSummaryResponseModel {
 
     _FinalStage direction(TelephonyDirection direction);
 
+    _FinalStage userPhoneNumber(Optional<String> userPhoneNumber);
+
+    _FinalStage userPhoneNumber(String userPhoneNumber);
+
+    _FinalStage userPhoneNumber(Nullable<String> userPhoneNumber);
+
+    _FinalStage agentPhoneNumber(Optional<String> agentPhoneNumber);
+
+    _FinalStage agentPhoneNumber(String agentPhoneNumber);
+
+    _FinalStage agentPhoneNumber(Nullable<String> agentPhoneNumber);
+
     _FinalStage rating(Optional<Double> rating);
 
     _FinalStage rating(Double rating);
@@ -615,6 +663,8 @@ public final class ConversationSummaryResponseModel {
     private Optional<ConversationInitiationSource> conversationInitiationSource = Optional.empty();
     private Optional<List<String>> toolNames = Optional.empty();
     private Optional<TelephonyDirection> direction = Optional.empty();
+    private Optional<String> userPhoneNumber = Optional.empty();
+    private Optional<String> agentPhoneNumber = Optional.empty();
     private Optional<Double> rating = Optional.empty();
     private Optional<ConversationSentimentAnalysis> sentimentAnalysis = Optional.empty();
     private Optional<Map<String, Object>> dataCollectionResults = Optional.empty();
@@ -650,6 +700,8 @@ public final class ConversationSummaryResponseModel {
       conversationInitiationSource(other.getConversationInitiationSource());
       toolNames(other.getToolNames());
       direction(other.getDirection());
+      userPhoneNumber(other.getUserPhoneNumber());
+      agentPhoneNumber(other.getAgentPhoneNumber());
       rating(other.getRating());
       sentimentAnalysis(other.getSentimentAnalysis());
       dataCollectionResults(other.getDataCollectionResults());
@@ -1053,6 +1105,56 @@ public final class ConversationSummaryResponseModel {
     @java.lang.Override
     public _FinalStage direction(TelephonyDirection direction) {
       this.direction = Optional.ofNullable(direction);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "user_phone_number", nulls = Nulls.SKIP)
+    public _FinalStage userPhoneNumber(Optional<String> userPhoneNumber) {
+      this.userPhoneNumber = userPhoneNumber;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage userPhoneNumber(String userPhoneNumber) {
+      this.userPhoneNumber = Optional.ofNullable(userPhoneNumber);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage userPhoneNumber(Nullable<String> userPhoneNumber) {
+      if (userPhoneNumber.isNull()) {
+        this.userPhoneNumber = null;
+      } else if (userPhoneNumber.isEmpty()) {
+        this.userPhoneNumber = Optional.empty();
+      } else {
+        this.userPhoneNumber = Optional.of(userPhoneNumber.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "agent_phone_number", nulls = Nulls.SKIP)
+    public _FinalStage agentPhoneNumber(Optional<String> agentPhoneNumber) {
+      this.agentPhoneNumber = agentPhoneNumber;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage agentPhoneNumber(String agentPhoneNumber) {
+      this.agentPhoneNumber = Optional.ofNullable(agentPhoneNumber);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage agentPhoneNumber(Nullable<String> agentPhoneNumber) {
+      if (agentPhoneNumber.isNull()) {
+        this.agentPhoneNumber = null;
+      } else if (agentPhoneNumber.isEmpty()) {
+        this.agentPhoneNumber = Optional.empty();
+      } else {
+        this.agentPhoneNumber = Optional.of(agentPhoneNumber.get());
+      }
       return this;
     }
 

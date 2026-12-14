@@ -35,6 +35,7 @@ public final class BodyCreateDubbingProjectV1DubbingProjectPost {
   private final Optional<List<String>> keyterms;
   private final Optional<List<String>> webhookIds;
   private final Optional<String> targetLanguage;
+  private final Optional<Integer> priority;
   private final Optional<FileStream> transcript;
   private final Map<String, Object> additionalProperties;
 
@@ -47,6 +48,7 @@ public final class BodyCreateDubbingProjectV1DubbingProjectPost {
     this.keyterms = builder.keyterms;
     this.webhookIds = builder.webhookIds;
     this.targetLanguage = builder.targetLanguage;
+    this.priority = builder.priority;
     this.transcript = builder.transcript;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -152,6 +154,14 @@ public final class BodyCreateDubbingProjectV1DubbingProjectPost {
   }
 
   /**
+   * @return Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.
+   */
+  @JsonProperty("priority")
+  public Optional<Integer> getPriority() {
+    return priority;
+  }
+
+  /**
    * @return Enterprise only. Optional JSON transcript to use instead of transcribing the source: a <code>{"segments": [...]}</code> document, at most 20,000 segments and 4 MiB. See [Bring your own transcript](https://elevenlabs.io/docs/eleven-api/guides/how-to/dubbing/bring-your-own-transcript) for the segment fields and their constraints. <code>source_language</code> is required whenever a transcript is provided. If any segment carries a <code>translation</code>, <code>target_language</code> is required and every segment must carry one; those translations seed the target created via <code>target_language</code>, which then skips machine translation.
    */
   @JsonIgnore
@@ -185,6 +195,7 @@ public final class BodyCreateDubbingProjectV1DubbingProjectPost {
       Objects.equals(keyterms, that.keyterms) &&
       Objects.equals(webhookIds, that.webhookIds) &&
       Objects.equals(targetLanguage, that.targetLanguage) &&
+      Objects.equals(priority, that.priority) &&
       Objects.equals(transcript, that.transcript)
     );
   }
@@ -200,6 +211,7 @@ public final class BodyCreateDubbingProjectV1DubbingProjectPost {
       this.keyterms,
       this.webhookIds,
       this.targetLanguage,
+      this.priority,
       this.transcript
     );
   }
@@ -224,6 +236,7 @@ public final class BodyCreateDubbingProjectV1DubbingProjectPost {
     private Optional<List<String>> keyterms = Optional.empty();
     private Optional<List<String>> webhookIds = Optional.empty();
     private Optional<String> targetLanguage = Optional.empty();
+    private Optional<Integer> priority = Optional.empty();
     private Optional<FileStream> transcript = Optional.empty();
 
     @JsonAnySetter
@@ -240,6 +253,7 @@ public final class BodyCreateDubbingProjectV1DubbingProjectPost {
       keyterms(other.getKeyterms());
       webhookIds(other.getWebhookIds());
       targetLanguage(other.getTargetLanguage());
+      priority(other.getPriority());
       transcript(other.getTranscript());
       return this;
     }
@@ -395,6 +409,17 @@ public final class BodyCreateDubbingProjectV1DubbingProjectPost {
       } else {
         this.targetLanguage = Optional.of(targetLanguage.get());
       }
+      return this;
+    }
+
+    @JsonSetter(value = "priority", nulls = Nulls.SKIP)
+    public Builder priority(Optional<Integer> priority) {
+      this.priority = priority;
+      return this;
+    }
+
+    public Builder priority(Integer priority) {
+      this.priority = Optional.ofNullable(priority);
       return this;
     }
 

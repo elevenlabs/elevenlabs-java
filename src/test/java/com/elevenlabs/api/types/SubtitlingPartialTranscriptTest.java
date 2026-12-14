@@ -19,6 +19,20 @@ class SubtitlingPartialTranscriptTest {
   void roundTrips_fully_populated() throws Exception {
     SubtitlingPartialTranscript value = SubtitlingPartialTranscript.builder()
       .text("test-value")
+      .languageCode("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SubtitlingPartialTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SubtitlingPartialTranscript.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_languageCode() throws Exception {
+    SubtitlingPartialTranscript value = SubtitlingPartialTranscript.builder()
+      .text("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SubtitlingPartialTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(

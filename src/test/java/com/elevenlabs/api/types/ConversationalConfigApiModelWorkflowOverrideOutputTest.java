@@ -64,6 +64,7 @@ class ConversationalConfigApiModelWorkflowOverrideOutputTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
             .pronunciationDictionaryLocators(
               java.util.List.of(
@@ -179,6 +180,7 @@ class ConversationalConfigApiModelWorkflowOverrideOutputTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
             .pronunciationDictionaryLocators(
               java.util.List.of(
@@ -284,6 +286,7 @@ class ConversationalConfigApiModelWorkflowOverrideOutputTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
             .pronunciationDictionaryLocators(
               java.util.List.of(
@@ -592,6 +595,7 @@ class ConversationalConfigApiModelWorkflowOverrideOutputTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
             .pronunciationDictionaryLocators(
               java.util.List.of(
@@ -702,6 +706,7 @@ class ConversationalConfigApiModelWorkflowOverrideOutputTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
             .pronunciationDictionaryLocators(
               java.util.List.of(
@@ -813,6 +818,7 @@ class ConversationalConfigApiModelWorkflowOverrideOutputTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
             .pronunciationDictionaryLocators(
               java.util.List.of(
@@ -910,6 +916,7 @@ class ConversationalConfigApiModelWorkflowOverrideOutputTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
             .pronunciationDictionaryLocators(
               java.util.List.of(
@@ -1008,6 +1015,7 @@ class ConversationalConfigApiModelWorkflowOverrideOutputTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
             .pronunciationDictionaryLocators(
               java.util.List.of(
@@ -1130,6 +1138,7 @@ class ConversationalConfigApiModelWorkflowOverrideOutputTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
             .pronunciationDictionaryLocators(
               java.util.List.of(
@@ -1241,6 +1250,7 @@ class ConversationalConfigApiModelWorkflowOverrideOutputTest {
             .speed(1d)
             .similarityBoost(1d)
             .cloneStrength(1d)
+            .gainDb(1d)
             .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
             .pronunciationDictionaryLocators(
               java.util.List.of(

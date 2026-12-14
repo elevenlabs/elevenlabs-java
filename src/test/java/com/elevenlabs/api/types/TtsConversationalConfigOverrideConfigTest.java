@@ -25,6 +25,7 @@ class TtsConversationalConfigOverrideConfigTest {
       .speed(true)
       .similarityBoost(true)
       .cloneStrength(true)
+      .gainDb(true)
       .pronunciationDictionaryLocators(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -44,6 +45,7 @@ class TtsConversationalConfigOverrideConfigTest {
       .speed(true)
       .similarityBoost(true)
       .cloneStrength(true)
+      .gainDb(true)
       .pronunciationDictionaryLocators(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -63,6 +65,7 @@ class TtsConversationalConfigOverrideConfigTest {
       .speed(true)
       .similarityBoost(true)
       .cloneStrength(true)
+      .gainDb(true)
       .pronunciationDictionaryLocators(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -82,6 +85,7 @@ class TtsConversationalConfigOverrideConfigTest {
       .speed(true)
       .similarityBoost(true)
       .cloneStrength(true)
+      .gainDb(true)
       .pronunciationDictionaryLocators(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -101,6 +105,7 @@ class TtsConversationalConfigOverrideConfigTest {
       .speed(true)
       .similarityBoost(true)
       .cloneStrength(true)
+      .gainDb(true)
       .pronunciationDictionaryLocators(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -120,6 +125,7 @@ class TtsConversationalConfigOverrideConfigTest {
       .stability(true)
       .similarityBoost(true)
       .cloneStrength(true)
+      .gainDb(true)
       .pronunciationDictionaryLocators(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -139,6 +145,7 @@ class TtsConversationalConfigOverrideConfigTest {
       .stability(true)
       .speed(true)
       .cloneStrength(true)
+      .gainDb(true)
       .pronunciationDictionaryLocators(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -158,6 +165,27 @@ class TtsConversationalConfigOverrideConfigTest {
       .stability(true)
       .speed(true)
       .similarityBoost(true)
+      .gainDb(true)
+      .pronunciationDictionaryLocators(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TtsConversationalConfigOverrideConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TtsConversationalConfigOverrideConfig.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_gainDb() throws Exception {
+    TtsConversationalConfigOverrideConfig value = TtsConversationalConfigOverrideConfig.builder()
+      .modelId(true)
+      .voiceId(true)
+      .supportedVoices(true)
+      .stability(true)
+      .speed(true)
+      .similarityBoost(true)
+      .cloneStrength(true)
       .pronunciationDictionaryLocators(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -178,6 +206,7 @@ class TtsConversationalConfigOverrideConfigTest {
       .speed(true)
       .similarityBoost(true)
       .cloneStrength(true)
+      .gainDb(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TtsConversationalConfigOverrideConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(

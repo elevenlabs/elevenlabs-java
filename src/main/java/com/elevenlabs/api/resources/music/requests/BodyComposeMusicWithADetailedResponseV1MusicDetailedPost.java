@@ -40,6 +40,7 @@ public final class BodyComposeMusicWithADetailedResponseV1MusicDetailedPost {
   private final Optional<Integer> seed;
   private final Optional<Boolean> forceInstrumental;
   private final Optional<String> finetuneId;
+  private final Optional<Double> finetuneStrength;
   private final Optional<Boolean> respectSectionsDurations;
   private final Optional<Boolean> storeForInpainting;
   private final Optional<Boolean> withTimestamps;
@@ -57,6 +58,7 @@ public final class BodyComposeMusicWithADetailedResponseV1MusicDetailedPost {
     this.seed = builder.seed;
     this.forceInstrumental = builder.forceInstrumental;
     this.finetuneId = builder.finetuneId;
+    this.finetuneStrength = builder.finetuneStrength;
     this.respectSectionsDurations = builder.respectSectionsDurations;
     this.storeForInpainting = builder.storeForInpainting;
     this.withTimestamps = builder.withTimestamps;
@@ -169,6 +171,14 @@ public final class BodyComposeMusicWithADetailedResponseV1MusicDetailedPost {
   }
 
   /**
+   * @return How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when <code>finetune_id</code> is also provided.
+   */
+  @JsonProperty("finetune_strength")
+  public Optional<Double> getFinetuneStrength() {
+    return finetuneStrength;
+  }
+
+  /**
    * @return Controls how strictly section durations in the <code>composition_plan</code> are enforced. Only used with <code>composition_plan</code> and only applies to <code>music_v1</code>; for <code>music_v2</code> and <code>music_v2_5</code> section durations are always enforced and this is ignored. When false for <code>music_v1</code>, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
    */
   @JsonProperty("respect_sections_durations")
@@ -229,6 +239,7 @@ public final class BodyComposeMusicWithADetailedResponseV1MusicDetailedPost {
       Objects.equals(seed, that.seed) &&
       Objects.equals(forceInstrumental, that.forceInstrumental) &&
       Objects.equals(finetuneId, that.finetuneId) &&
+      Objects.equals(finetuneStrength, that.finetuneStrength) &&
       Objects.equals(respectSectionsDurations, that.respectSectionsDurations) &&
       Objects.equals(storeForInpainting, that.storeForInpainting) &&
       Objects.equals(withTimestamps, that.withTimestamps) &&
@@ -249,6 +260,7 @@ public final class BodyComposeMusicWithADetailedResponseV1MusicDetailedPost {
       this.seed,
       this.forceInstrumental,
       this.finetuneId,
+      this.finetuneStrength,
       this.respectSectionsDurations,
       this.storeForInpainting,
       this.withTimestamps,
@@ -280,6 +292,7 @@ public final class BodyComposeMusicWithADetailedResponseV1MusicDetailedPost {
     private Optional<Integer> seed = Optional.empty();
     private Optional<Boolean> forceInstrumental = Optional.empty();
     private Optional<String> finetuneId = Optional.empty();
+    private Optional<Double> finetuneStrength = Optional.empty();
     private Optional<Boolean> respectSectionsDurations = Optional.empty();
     private Optional<Boolean> storeForInpainting = Optional.empty();
     private Optional<Boolean> withTimestamps = Optional.empty();
@@ -301,6 +314,7 @@ public final class BodyComposeMusicWithADetailedResponseV1MusicDetailedPost {
       seed(other.getSeed());
       forceInstrumental(other.getForceInstrumental());
       finetuneId(other.getFinetuneId());
+      finetuneStrength(other.getFinetuneStrength());
       respectSectionsDurations(other.getRespectSectionsDurations());
       storeForInpainting(other.getStoreForInpainting());
       withTimestamps(other.getWithTimestamps());
@@ -492,6 +506,17 @@ public final class BodyComposeMusicWithADetailedResponseV1MusicDetailedPost {
       } else {
         this.finetuneId = Optional.of(finetuneId.get());
       }
+      return this;
+    }
+
+    @JsonSetter(value = "finetune_strength", nulls = Nulls.SKIP)
+    public Builder finetuneStrength(Optional<Double> finetuneStrength) {
+      this.finetuneStrength = finetuneStrength;
+      return this;
+    }
+
+    public Builder finetuneStrength(Double finetuneStrength) {
+      this.finetuneStrength = Optional.ofNullable(finetuneStrength);
       return this;
     }
 

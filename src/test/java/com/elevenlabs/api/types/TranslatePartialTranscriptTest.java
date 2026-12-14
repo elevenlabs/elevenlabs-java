@@ -19,6 +19,20 @@ class TranslatePartialTranscriptTest {
   void roundTrips_fully_populated() throws Exception {
     TranslatePartialTranscript value = TranslatePartialTranscript.builder()
       .text("test-value")
+      .languageCode("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TranslatePartialTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TranslatePartialTranscript.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_languageCode() throws Exception {
+    TranslatePartialTranscript value = TranslatePartialTranscript.builder()
+      .text("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TranslatePartialTranscript roundTripped = ObjectMappers.JSON_MAPPER.readValue(

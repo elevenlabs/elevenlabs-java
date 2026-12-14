@@ -4,8 +4,11 @@
 package com.elevenlabs.api.types;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -13,6 +16,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -24,12 +28,14 @@ public final class KnowledgeBaseToolResultModel {
   private final Optional<KnowledgeBaseToolStatus> status;
   private final Optional<Integer> chunkCount;
   private final Optional<String> message;
+  private final Optional<List<KnowledgeBaseToolResultModelEntriesItem>> entries;
   private final Map<String, Object> additionalProperties;
 
   private KnowledgeBaseToolResultModel(Builder builder) {
     this.status = builder.status;
     this.chunkCount = builder.chunkCount;
     this.message = builder.message;
+    this.entries = builder.entries;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -46,6 +52,20 @@ public final class KnowledgeBaseToolResultModel {
   @JsonProperty("message")
   public Optional<String> getMessage() {
     return message;
+  }
+
+  /**
+   * @return Document content returned by the cat and keyword strategies.
+   */
+  @JsonIgnore
+  public Optional<List<KnowledgeBaseToolResultModelEntriesItem>> getEntries() {
+    return entries == null ? Optional.empty() : entries;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("entries")
+  private Optional<List<KnowledgeBaseToolResultModelEntriesItem>> _getEntries() {
+    return entries;
   }
 
   @JsonProperty("result_type")
@@ -66,13 +86,14 @@ public final class KnowledgeBaseToolResultModel {
     return (
       Objects.equals(status, that.status) &&
       Objects.equals(chunkCount, that.chunkCount) &&
-      Objects.equals(message, that.message)
+      Objects.equals(message, that.message) &&
+      Objects.equals(entries, that.entries)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.status, this.chunkCount, this.message);
+    return Objects.hash(this.status, this.chunkCount, this.message, this.entries);
   }
 
   @java.lang.Override
@@ -90,6 +111,7 @@ public final class KnowledgeBaseToolResultModel {
     private Optional<KnowledgeBaseToolStatus> status = Optional.empty();
     private Optional<Integer> chunkCount = Optional.empty();
     private Optional<String> message = Optional.empty();
+    private Optional<List<KnowledgeBaseToolResultModelEntriesItem>> entries = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -100,6 +122,7 @@ public final class KnowledgeBaseToolResultModel {
       status(other.getStatus());
       chunkCount(other.getChunkCount());
       message(other.getMessage());
+      entries(other.getEntries());
       return this;
     }
 
@@ -133,6 +156,28 @@ public final class KnowledgeBaseToolResultModel {
 
     public Builder message(String message) {
       this.message = Optional.ofNullable(message);
+      return this;
+    }
+
+    @JsonSetter(value = "entries", nulls = Nulls.SKIP)
+    public Builder entries(Optional<List<KnowledgeBaseToolResultModelEntriesItem>> entries) {
+      this.entries = entries;
+      return this;
+    }
+
+    public Builder entries(List<KnowledgeBaseToolResultModelEntriesItem> entries) {
+      this.entries = Optional.ofNullable(entries);
+      return this;
+    }
+
+    public Builder entries(Nullable<List<KnowledgeBaseToolResultModelEntriesItem>> entries) {
+      if (entries.isNull()) {
+        this.entries = null;
+      } else if (entries.isEmpty()) {
+        this.entries = Optional.empty();
+      } else {
+        this.entries = Optional.of(entries.get());
+      }
       return this;
     }
 

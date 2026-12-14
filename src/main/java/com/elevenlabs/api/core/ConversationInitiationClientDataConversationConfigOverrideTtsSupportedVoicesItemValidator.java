@@ -105,6 +105,17 @@ public class ConversationInitiationClientDataConversationConfigOverrideTtsSuppor
               .orElse(null)
           )
       )
+      .add(
+        new NumericValidator<Double>("gainDb")
+          .min(-12D)
+          .max(12D)
+          .optional()
+          .validate(
+            conversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem
+              .getGainDb()
+              .orElse(null)
+          )
+      )
       .aggregate();
   }
 }

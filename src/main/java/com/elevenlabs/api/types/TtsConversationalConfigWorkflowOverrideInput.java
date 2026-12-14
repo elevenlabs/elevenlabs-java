@@ -36,6 +36,7 @@ public final class TtsConversationalConfigWorkflowOverrideInput {
   private final Optional<Double> speed;
   private final Optional<Double> similarityBoost;
   private final Optional<Double> cloneStrength;
+  private final Optional<Double> gainDb;
   private final Optional<TextNormalisationType> textNormalisationType;
   private final Optional<
     List<PydanticPronunciationDictionaryVersionLocator>
@@ -56,6 +57,7 @@ public final class TtsConversationalConfigWorkflowOverrideInput {
     this.speed = builder.speed;
     this.similarityBoost = builder.similarityBoost;
     this.cloneStrength = builder.cloneStrength;
+    this.gainDb = builder.gainDb;
     this.textNormalisationType = builder.textNormalisationType;
     this.pronunciationDictionaryLocators = builder.pronunciationDictionaryLocators;
     this.enablePhonemeTags = builder.enablePhonemeTags;
@@ -200,6 +202,20 @@ public final class TtsConversationalConfigWorkflowOverrideInput {
   }
 
   /**
+   * @return The gain in dB for generated speech
+   */
+  @JsonIgnore
+  public Optional<Double> getGainDb() {
+    return gainDb == null ? Optional.empty() : gainDb;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("gain_db")
+  private Optional<Double> _getGainDb() {
+    return gainDb;
+  }
+
+  /**
    * @return Method for converting numbers to words before converting text to speech. If set to SYSTEM_PROMPT, the system prompt will be updated to include normalization instructions. If set to ELEVENLABS, the text will be normalized after generation, incurring slight additional latency.
    */
   @JsonProperty("text_normalisation_type")
@@ -272,6 +288,7 @@ public final class TtsConversationalConfigWorkflowOverrideInput {
       Objects.equals(speed, that.speed) &&
       Objects.equals(similarityBoost, that.similarityBoost) &&
       Objects.equals(cloneStrength, that.cloneStrength) &&
+      Objects.equals(gainDb, that.gainDb) &&
       Objects.equals(textNormalisationType, that.textNormalisationType) &&
       Objects.equals(pronunciationDictionaryLocators, that.pronunciationDictionaryLocators) &&
       Objects.equals(enablePhonemeTags, that.enablePhonemeTags) &&
@@ -293,6 +310,7 @@ public final class TtsConversationalConfigWorkflowOverrideInput {
       this.speed,
       this.similarityBoost,
       this.cloneStrength,
+      this.gainDb,
       this.textNormalisationType,
       this.pronunciationDictionaryLocators,
       this.enablePhonemeTags,
@@ -323,6 +341,7 @@ public final class TtsConversationalConfigWorkflowOverrideInput {
     private Optional<Double> speed = Optional.empty();
     private Optional<Double> similarityBoost = Optional.empty();
     private Optional<Double> cloneStrength = Optional.empty();
+    private Optional<Double> gainDb = Optional.empty();
     private Optional<TextNormalisationType> textNormalisationType = Optional.empty();
     private Optional<
       List<PydanticPronunciationDictionaryVersionLocator>
@@ -347,6 +366,7 @@ public final class TtsConversationalConfigWorkflowOverrideInput {
       speed(other.getSpeed());
       similarityBoost(other.getSimilarityBoost());
       cloneStrength(other.getCloneStrength());
+      gainDb(other.getGainDb());
       textNormalisationType(other.getTextNormalisationType());
       pronunciationDictionaryLocators(other.getPronunciationDictionaryLocators());
       enablePhonemeTags(other.getEnablePhonemeTags());
@@ -561,6 +581,28 @@ public final class TtsConversationalConfigWorkflowOverrideInput {
         this.cloneStrength = Optional.empty();
       } else {
         this.cloneStrength = Optional.of(cloneStrength.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "gain_db", nulls = Nulls.SKIP)
+    public Builder gainDb(Optional<Double> gainDb) {
+      this.gainDb = gainDb;
+      return this;
+    }
+
+    public Builder gainDb(Double gainDb) {
+      this.gainDb = Optional.ofNullable(gainDb);
+      return this;
+    }
+
+    public Builder gainDb(Nullable<Double> gainDb) {
+      if (gainDb.isNull()) {
+        this.gainDb = null;
+      } else if (gainDb.isEmpty()) {
+        this.gainDb = Optional.empty();
+      } else {
+        this.gainDb = Optional.of(gainDb.get());
       }
       return this;
     }

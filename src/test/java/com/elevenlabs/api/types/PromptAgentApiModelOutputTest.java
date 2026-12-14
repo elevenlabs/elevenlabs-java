@@ -124,6 +124,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -261,6 +262,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -398,6 +400,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -535,6 +538,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -672,6 +676,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -809,6 +814,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -947,6 +953,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -1084,6 +1091,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -1221,6 +1229,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -1359,6 +1368,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -1496,6 +1506,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -1633,6 +1644,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -1770,6 +1782,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -1856,6 +1869,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -1993,6 +2007,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -2130,6 +2145,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -2267,6 +2283,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -2395,6 +2412,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -2513,6 +2531,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -2650,6 +2669,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -2788,6 +2808,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -3052,6 +3073,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .backupLlmConfig(
@@ -3189,6 +3211,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone((String) null)
@@ -3327,6 +3350,7 @@ class PromptAgentApiModelOutputTest {
           .numCandidates(10000)
           .queryRewritePromptOverride("test-value")
           .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
+          .includeSourceUrls(true)
           .build()
       )
       .timezone("test-value")
@@ -3342,270 +3366,6 @@ class PromptAgentApiModelOutputTest {
           )
         )
       )
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    PromptAgentApiModelOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      PromptAgentApiModelOutput.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_cascadeTimeoutSeconds() throws Exception {
-    PromptAgentApiModelOutput value = PromptAgentApiModelOutput.builder()
-      .prompt("test-value")
-      .llm(Llm.GPT_4_O_MINI)
-      .reasoningEffort(LlmReasoningEffort.NONE)
-      .serviceTier(LlmServiceTier.STANDARD)
-      .thinkingBudget(1)
-      .enableReasoningSummary(true)
-      .temperature(1d)
-      .maxTokens(1)
-      .toolIds(java.util.List.of("test-value"))
-      .toolIdsStrict(true)
-      .builtInTools(
-        BuiltInToolsOutput.builder()
-          .transferToAgent(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .updateState(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .endCall(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .languageDetection(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .transferToNumber(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .skipTurn(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .playKeypadTouchTone(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .voicemailDetection(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .build()
-      )
-      .enableParallelToolCalls(true)
-      .mcpServerIds(java.util.List.of("test-value"))
-      .nativeMcpServerIds(java.util.List.of("test-value"))
-      .knowledgeBase(
-        java.util.List.of(
-          KnowledgeBaseLocator.builder()
-            .type(KnowledgeBaseDocumentType.FILE)
-            .name("test-value")
-            .id("test-value")
-            .usageMode(DocumentUsageModeEnum.PROMPT)
-            .build()
-        )
-      )
-      .customLlm(
-        CustomLlm.builder()
-          .url("test-value")
-          .modelId("test-value")
-          .apiKey(CustomLlmApiKey.of(ConvAiSecretLocator.builder().secretId("test-value").build()))
-          .authConnection(
-            CustomLlmAuthConnection.of(
-              AuthConnectionLocator.builder().authConnectionId("test-value").build()
-            )
-          )
-          .mtlsAuthConnection(
-            CustomLlmMtlsAuthConnection.of(
-              AuthConnectionLocator.builder().authConnectionId("test-value").build()
-            )
-          )
-          .requestHeaders(java.util.Map.of("key", CustomLlmRequestHeadersValue.of("test-value")))
-          .apiVersion("test-value")
-          .apiType(CustomLlmapiType.CHAT_COMPLETIONS)
-          .build()
-      )
-      .ignoreDefaultPersonality(true)
-      .rag(
-        RagConfigOutput.builder()
-          .enabled(true)
-          .embeddingModel(EmbeddingModelEnum.E_5_MISTRAL_7_B_INSTRUCT)
-          .maxVectorDistance(1d)
-          .maxDocumentsLength(1)
-          .maxRetrievedRagChunksCount(20)
-          .numCandidates(10000)
-          .queryRewritePromptOverride("test-value")
-          .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
-          .build()
-      )
-      .timezone("test-value")
-      .backupLlmConfig(
-        PromptAgentApiModelOutputBackupLlmConfig.default_(
-          BackupLlmDefault.builder().preference(BackupLlmDefaultPreference.DEFAULT).build()
-        )
-      )
-      .tools(
-        java.util.List.of(
-          PromptAgentApiModelOutputToolsItem.webhook(
-            WebhookToolConfigOutput.builder()
-              .name("test-value")
-              .description("test-value")
-              .apiSchema(WebhookToolApiSchemaConfigOutput.builder().url("test-value").build())
-              .build()
-          )
-        )
-      )
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    PromptAgentApiModelOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      PromptAgentApiModelOutput.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_tools() throws Exception {
-    PromptAgentApiModelOutput value = PromptAgentApiModelOutput.builder()
-      .prompt("test-value")
-      .llm(Llm.GPT_4_O_MINI)
-      .reasoningEffort(LlmReasoningEffort.NONE)
-      .serviceTier(LlmServiceTier.STANDARD)
-      .thinkingBudget(1)
-      .enableReasoningSummary(true)
-      .temperature(1d)
-      .maxTokens(1)
-      .toolIds(java.util.List.of("test-value"))
-      .toolIdsStrict(true)
-      .builtInTools(
-        BuiltInToolsOutput.builder()
-          .transferToAgent(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .updateState(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .endCall(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .languageDetection(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .transferToNumber(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .skipTurn(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .playKeypadTouchTone(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .voicemailDetection(
-            SystemToolConfigOutput.builder()
-              .name("test-value")
-              .params(SystemToolConfigOutputParams.endCall(EndCallToolConfig.builder().build()))
-              .build()
-          )
-          .build()
-      )
-      .enableParallelToolCalls(true)
-      .mcpServerIds(java.util.List.of("test-value"))
-      .nativeMcpServerIds(java.util.List.of("test-value"))
-      .knowledgeBase(
-        java.util.List.of(
-          KnowledgeBaseLocator.builder()
-            .type(KnowledgeBaseDocumentType.FILE)
-            .name("test-value")
-            .id("test-value")
-            .usageMode(DocumentUsageModeEnum.PROMPT)
-            .build()
-        )
-      )
-      .customLlm(
-        CustomLlm.builder()
-          .url("test-value")
-          .modelId("test-value")
-          .apiKey(CustomLlmApiKey.of(ConvAiSecretLocator.builder().secretId("test-value").build()))
-          .authConnection(
-            CustomLlmAuthConnection.of(
-              AuthConnectionLocator.builder().authConnectionId("test-value").build()
-            )
-          )
-          .mtlsAuthConnection(
-            CustomLlmMtlsAuthConnection.of(
-              AuthConnectionLocator.builder().authConnectionId("test-value").build()
-            )
-          )
-          .requestHeaders(java.util.Map.of("key", CustomLlmRequestHeadersValue.of("test-value")))
-          .apiVersion("test-value")
-          .apiType(CustomLlmapiType.CHAT_COMPLETIONS)
-          .build()
-      )
-      .ignoreDefaultPersonality(true)
-      .rag(
-        RagConfigOutput.builder()
-          .enabled(true)
-          .embeddingModel(EmbeddingModelEnum.E_5_MISTRAL_7_B_INSTRUCT)
-          .maxVectorDistance(1d)
-          .maxDocumentsLength(1)
-          .maxRetrievedRagChunksCount(20)
-          .numCandidates(10000)
-          .queryRewritePromptOverride("test-value")
-          .knowledgeBaseToolInfo(KnowledgeBaseToolInfo.builder().build())
-          .build()
-      )
-      .timezone("test-value")
-      .backupLlmConfig(
-        PromptAgentApiModelOutputBackupLlmConfig.default_(
-          BackupLlmDefault.builder().preference(BackupLlmDefaultPreference.DEFAULT).build()
-        )
-      )
-      .cascadeTimeoutSeconds(2d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PromptAgentApiModelOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(

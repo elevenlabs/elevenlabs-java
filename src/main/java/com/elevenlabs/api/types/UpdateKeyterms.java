@@ -17,30 +17,27 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
 
 @JsonDeserialize(builder = UpdateKeyterms.Builder.class)
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class UpdateKeyterms {
 
-  private final Optional<String> messageType;
   private final List<String> keyterms;
   private final Map<String, Object> additionalProperties;
 
   private UpdateKeyterms(Builder builder) {
-    this.messageType = builder.messageType;
     this.keyterms = builder.keyterms;
     this.additionalProperties = builder.additionalProperties;
-  }
-
-  @JsonProperty("message_type")
-  public Optional<String> getMessageType() {
-    return messageType;
   }
 
   @JsonProperty("keyterms")
   public List<String> getKeyterms() {
     return keyterms;
+  }
+
+  @JsonProperty("message_type")
+  public String getMessageType() {
+    return "update_keyterms";
   }
 
   @JsonAnyGetter
@@ -53,12 +50,12 @@ public final class UpdateKeyterms {
     if (this == other) return true;
     if (!(other instanceof UpdateKeyterms)) return false;
     UpdateKeyterms that = (UpdateKeyterms) other;
-    return Objects.equals(messageType, that.messageType) && Objects.equals(keyterms, that.keyterms);
+    return Objects.equals(keyterms, that.keyterms);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.messageType, this.keyterms);
+    return Objects.hash(this.keyterms);
   }
 
   @java.lang.Override
@@ -70,10 +67,9 @@ public final class UpdateKeyterms {
     return new Builder();
   }
 
-  @JsonIgnoreProperties(ignoreUnknown = true)
+  @JsonIgnoreProperties(value = { "message_type" }, ignoreUnknown = true)
   public static final class Builder {
 
-    private Optional<String> messageType = Optional.empty();
     private List<String> keyterms = new ArrayList<>();
 
     @JsonAnySetter
@@ -82,19 +78,7 @@ public final class UpdateKeyterms {
     private Builder() {}
 
     public Builder from(UpdateKeyterms other) {
-      messageType(other.getMessageType());
       keyterms(other.getKeyterms());
-      return this;
-    }
-
-    @JsonSetter(value = "message_type", nulls = Nulls.SKIP)
-    public Builder messageType(Optional<String> messageType) {
-      this.messageType = messageType;
-      return this;
-    }
-
-    public Builder messageType(String messageType) {
-      this.messageType = Optional.ofNullable(messageType);
       return this;
     }
 
