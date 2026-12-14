@@ -14,6 +14,7 @@ import com.elevenlabs.api.core.ModelConverter;
 import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
+import com.elevenlabs.api.core.ResponseBodyInputStream;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.voices.pvc.verification.captcha.requests.BodyVerifyPvcVoiceCaptchaV1VoicesPvcVoiceIdCaptchaPost;
 import com.elevenlabs.api.resources.voices.pvc.verification.captcha.requests.GetCaptchaRequest;
@@ -132,31 +133,22 @@ public class CaptchaClient {
    * Get captcha for PVC voice verification.
    *
    * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
-   * @return response of {@code void}
+   * @return response of {@code InputStream}
+   * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
    */
-  public void get(String voiceId) {
-    this.get(voiceId, GetCaptchaRequest.builder().build());
+  public InputStream get(String voiceId) {
+    return this.get(voiceId, GetCaptchaRequest.builder().build());
   }
 
   /**
    * Get captcha for PVC voice verification.
    *
    * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
-   * @return response of {@code void}
+   * @return response of {@code InputStream}
+   * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
    */
-  public void get(String voiceId, RequestOptions requestOptions) {
-    this.get(voiceId, GetCaptchaRequest.builder().build(), requestOptions);
-  }
-
-  /**
-   * Get captcha for PVC voice verification.
-   *
-   * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
-   * @param requestParameters {@link GetCaptchaRequest} Request Parameters Object
-   * @return response of {@code void}
-   */
-  public void get(String voiceId, GetCaptchaRequest requestParameters) {
-    this.get(voiceId, requestParameters, null);
+  public InputStream get(String voiceId, RequestOptions requestOptions) {
+    return this.get(voiceId, GetCaptchaRequest.builder().build(), requestOptions);
   }
 
   /**
@@ -164,14 +156,27 @@ public class CaptchaClient {
    *
    * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
    * @param requestParameters {@link GetCaptchaRequest} Request Parameters Object
-   * @return response of {@code void}
+   * @return response of {@code InputStream}
+   * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
    */
-  public void get(
+  public InputStream get(String voiceId, GetCaptchaRequest requestParameters) {
+    return this.get(voiceId, requestParameters, null);
+  }
+
+  /**
+   * Get captcha for PVC voice verification.
+   *
+   * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
+   * @param requestParameters {@link GetCaptchaRequest} Request Parameters Object
+   * @return response of {@code InputStream}
+   * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
+   */
+  public InputStream get(
     String voiceId,
     GetCaptchaRequest requestParameters,
     RequestOptions requestOptions
   ) {
-    withRawResponse().get(voiceId, requestParameters, requestOptions);
+    return withRawResponse().get(voiceId, requestParameters, requestOptions).getData();
   }
 
   private Request buildGetRequest(
@@ -350,9 +355,10 @@ public class CaptchaClient {
      * Get captcha for PVC voice verification.
      *
      * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
-     * @return response of {@code ElevenlabsApiHttpResponse<Void>}
+     * @return response of {@code ElevenlabsApiHttpResponse<InputStream>}
+     * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
      */
-    public ElevenlabsApiHttpResponse<Void> get(String voiceId) {
+    public ElevenlabsApiHttpResponse<InputStream> get(String voiceId) {
       return this.get(voiceId, GetCaptchaRequest.builder().build());
     }
 
@@ -360,9 +366,13 @@ public class CaptchaClient {
      * Get captcha for PVC voice verification.
      *
      * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
-     * @return response of {@code ElevenlabsApiHttpResponse<Void>}
+     * @return response of {@code ElevenlabsApiHttpResponse<InputStream>}
+     * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
      */
-    public ElevenlabsApiHttpResponse<Void> get(String voiceId, RequestOptions requestOptions) {
+    public ElevenlabsApiHttpResponse<InputStream> get(
+      String voiceId,
+      RequestOptions requestOptions
+    ) {
       return this.get(voiceId, GetCaptchaRequest.builder().build(), requestOptions);
     }
 
@@ -371,9 +381,10 @@ public class CaptchaClient {
      *
      * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
      * @param requestParameters {@link GetCaptchaRequest} Request Parameters Object
-     * @return response of {@code ElevenlabsApiHttpResponse<Void>}
+     * @return response of {@code ElevenlabsApiHttpResponse<InputStream>}
+     * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
      */
-    public ElevenlabsApiHttpResponse<Void> get(
+    public ElevenlabsApiHttpResponse<InputStream> get(
       String voiceId,
       GetCaptchaRequest requestParameters
     ) {
@@ -385,9 +396,10 @@ public class CaptchaClient {
      *
      * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
      * @param requestParameters {@link GetCaptchaRequest} Request Parameters Object
-     * @return response of {@code ElevenlabsApiHttpResponse<Void>}
+     * @return response of {@code ElevenlabsApiHttpResponse<InputStream>}
+     * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
      */
-    public ElevenlabsApiHttpResponse<Void> get(
+    public ElevenlabsApiHttpResponse<InputStream> get(
       String voiceId,
       GetCaptchaRequest requestParameters,
       RequestOptions requestOptions
@@ -401,8 +413,11 @@ public class CaptchaClient {
       );
       Request request = buildGetRequest(voiceId, requestParameters, resolvedConfig);
       Response response = execute(request, resolvedConfig);
-      byte[] bodyBytes = ModelConverter.readBytes(response);
-      return new ElevenlabsApiHttpResponse<Void>(response, bodyBytes, null);
+      return new ElevenlabsApiHttpResponse<>(
+        response,
+        new byte[0],
+        ResponseBodyInputStream.of(response)
+      );
     }
 
     /**

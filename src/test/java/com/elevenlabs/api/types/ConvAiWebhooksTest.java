@@ -23,6 +23,8 @@ class ConvAiWebhooksTest {
       .transcriptFormat(WebhookTranscriptFormat.JSON)
       .includeEnvelope(true)
       .excludeTranscript(true)
+      .litePayload(true)
+      .audioAsUrl(true)
       .sendAudio(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -37,6 +39,8 @@ class ConvAiWebhooksTest {
       .transcriptFormat(WebhookTranscriptFormat.JSON)
       .includeEnvelope(true)
       .excludeTranscript(true)
+      .litePayload(true)
+      .audioAsUrl(true)
       .sendAudio(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -52,6 +56,8 @@ class ConvAiWebhooksTest {
       .transcriptFormat(WebhookTranscriptFormat.JSON)
       .includeEnvelope(true)
       .excludeTranscript(true)
+      .litePayload(true)
+      .audioAsUrl(true)
       .sendAudio(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -66,6 +72,8 @@ class ConvAiWebhooksTest {
       .transcriptFormat(WebhookTranscriptFormat.JSON)
       .includeEnvelope(true)
       .excludeTranscript(true)
+      .litePayload(true)
+      .audioAsUrl(true)
       .sendAudio(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -80,6 +88,8 @@ class ConvAiWebhooksTest {
       .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
       .includeEnvelope(true)
       .excludeTranscript(true)
+      .litePayload(true)
+      .audioAsUrl(true)
       .sendAudio(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -94,6 +104,8 @@ class ConvAiWebhooksTest {
       .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
       .transcriptFormat(WebhookTranscriptFormat.JSON)
       .excludeTranscript(true)
+      .litePayload(true)
+      .audioAsUrl(true)
       .sendAudio(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -108,6 +120,40 @@ class ConvAiWebhooksTest {
       .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
       .transcriptFormat(WebhookTranscriptFormat.JSON)
       .includeEnvelope(true)
+      .litePayload(true)
+      .audioAsUrl(true)
+      .sendAudio(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConvAiWebhooks roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, ConvAiWebhooks.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_litePayload() throws Exception {
+    ConvAiWebhooks value = ConvAiWebhooks.builder()
+      .postCallWebhookId("test-value")
+      .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
+      .transcriptFormat(WebhookTranscriptFormat.JSON)
+      .includeEnvelope(true)
+      .excludeTranscript(true)
+      .audioAsUrl(true)
+      .sendAudio(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConvAiWebhooks roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, ConvAiWebhooks.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_audioAsUrl() throws Exception {
+    ConvAiWebhooks value = ConvAiWebhooks.builder()
+      .postCallWebhookId("test-value")
+      .events(java.util.List.of(WebhookEventType.TRANSCRIPT))
+      .transcriptFormat(WebhookTranscriptFormat.JSON)
+      .includeEnvelope(true)
+      .excludeTranscript(true)
+      .litePayload(true)
       .sendAudio(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -123,6 +169,8 @@ class ConvAiWebhooksTest {
       .transcriptFormat(WebhookTranscriptFormat.JSON)
       .includeEnvelope(true)
       .excludeTranscript(true)
+      .litePayload(true)
+      .audioAsUrl(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConvAiWebhooks roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, ConvAiWebhooks.class);
@@ -137,6 +185,8 @@ class ConvAiWebhooksTest {
       .transcriptFormat(WebhookTranscriptFormat.JSON)
       .includeEnvelope(true)
       .excludeTranscript(true)
+      .litePayload(true)
+      .audioAsUrl(true)
       .sendAudio((Boolean) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

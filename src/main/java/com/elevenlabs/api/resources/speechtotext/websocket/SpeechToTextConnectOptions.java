@@ -31,6 +31,7 @@ public final class SpeechToTextConnectOptions {
   private final Optional<String> token;
   private final Optional<String> audioFormat;
   private final Optional<Integer> numChannels;
+  private final Optional<Boolean> useMultiChannel;
   private final Optional<String> languageCode;
   private final Optional<List<String>> secondaryLanguages;
   private final Optional<SpeechToTextRealtimeCommitStrategy> commitStrategy;
@@ -59,6 +60,7 @@ public final class SpeechToTextConnectOptions {
     this.token = builder.token;
     this.audioFormat = builder.audioFormat;
     this.numChannels = builder.numChannels;
+    this.useMultiChannel = builder.useMultiChannel;
     this.languageCode = builder.languageCode;
     this.secondaryLanguages = builder.secondaryLanguages;
     this.commitStrategy = builder.commitStrategy;
@@ -101,6 +103,11 @@ public final class SpeechToTextConnectOptions {
   @JsonProperty("num_channels")
   public Optional<Integer> getNumChannels() {
     return numChannels;
+  }
+
+  @JsonProperty("use_multi_channel")
+  public Optional<Boolean> getUseMultiChannel() {
+    return useMultiChannel;
   }
 
   @JsonProperty("language_code")
@@ -223,6 +230,7 @@ public final class SpeechToTextConnectOptions {
       Objects.equals(token, that.token) &&
       Objects.equals(audioFormat, that.audioFormat) &&
       Objects.equals(numChannels, that.numChannels) &&
+      Objects.equals(useMultiChannel, that.useMultiChannel) &&
       Objects.equals(languageCode, that.languageCode) &&
       Objects.equals(secondaryLanguages, that.secondaryLanguages) &&
       Objects.equals(commitStrategy, that.commitStrategy) &&
@@ -254,6 +262,7 @@ public final class SpeechToTextConnectOptions {
       this.token,
       this.audioFormat,
       this.numChannels,
+      this.useMultiChannel,
       this.languageCode,
       this.secondaryLanguages,
       this.commitStrategy,
@@ -294,6 +303,7 @@ public final class SpeechToTextConnectOptions {
     private Optional<String> token = Optional.empty();
     private Optional<String> audioFormat = Optional.empty();
     private Optional<Integer> numChannels = Optional.empty();
+    private Optional<Boolean> useMultiChannel = Optional.empty();
     private Optional<String> languageCode = Optional.empty();
     private Optional<List<String>> secondaryLanguages = Optional.empty();
     private Optional<SpeechToTextRealtimeCommitStrategy> commitStrategy = Optional.empty();
@@ -329,6 +339,7 @@ public final class SpeechToTextConnectOptions {
       token(other.getToken());
       audioFormat(other.getAudioFormat());
       numChannels(other.getNumChannels());
+      useMultiChannel(other.getUseMultiChannel());
       languageCode(other.getLanguageCode());
       secondaryLanguages(other.getSecondaryLanguages());
       commitStrategy(other.getCommitStrategy());
@@ -394,6 +405,17 @@ public final class SpeechToTextConnectOptions {
 
     public Builder numChannels(Integer numChannels) {
       this.numChannels = Optional.ofNullable(numChannels);
+      return this;
+    }
+
+    @JsonSetter(value = "use_multi_channel", nulls = Nulls.SKIP)
+    public Builder useMultiChannel(Optional<Boolean> useMultiChannel) {
+      this.useMultiChannel = useMultiChannel;
+      return this;
+    }
+
+    public Builder useMultiChannel(Boolean useMultiChannel) {
+      this.useMultiChannel = Optional.ofNullable(useMultiChannel);
       return this;
     }
 

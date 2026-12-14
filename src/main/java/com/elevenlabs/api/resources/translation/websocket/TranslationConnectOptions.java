@@ -19,6 +19,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -37,6 +38,7 @@ public final class TranslationConnectOptions {
   private final Optional<TranslationRealtimeTtsModelId> ttsModelId;
   private final Optional<TranslationRealtimeSttModelId> sttModelId;
   private final Optional<TranslationRealtimeApplyTextNormalization> applyTextNormalization;
+  private final Optional<List<String>> pronunciationDictionaryLocators;
   private final Optional<TranslationRealtimeEagerness> eagerness;
   private final Optional<String> clientSessionId;
   private final Optional<Boolean> enableLogging;
@@ -52,6 +54,7 @@ public final class TranslationConnectOptions {
     this.ttsModelId = builder.ttsModelId;
     this.sttModelId = builder.sttModelId;
     this.applyTextNormalization = builder.applyTextNormalization;
+    this.pronunciationDictionaryLocators = builder.pronunciationDictionaryLocators;
     this.eagerness = builder.eagerness;
     this.clientSessionId = builder.clientSessionId;
     this.enableLogging = builder.enableLogging;
@@ -103,6 +106,11 @@ public final class TranslationConnectOptions {
     return applyTextNormalization;
   }
 
+  @JsonProperty("pronunciation_dictionary_locators")
+  public Optional<List<String>> getPronunciationDictionaryLocators() {
+    return pronunciationDictionaryLocators;
+  }
+
   @JsonProperty("eagerness")
   public Optional<TranslationRealtimeEagerness> getEagerness() {
     return eagerness;
@@ -138,6 +146,7 @@ public final class TranslationConnectOptions {
       Objects.equals(ttsModelId, that.ttsModelId) &&
       Objects.equals(sttModelId, that.sttModelId) &&
       Objects.equals(applyTextNormalization, that.applyTextNormalization) &&
+      Objects.equals(pronunciationDictionaryLocators, that.pronunciationDictionaryLocators) &&
       Objects.equals(eagerness, that.eagerness) &&
       Objects.equals(clientSessionId, that.clientSessionId) &&
       Objects.equals(enableLogging, that.enableLogging)
@@ -156,6 +165,7 @@ public final class TranslationConnectOptions {
       this.ttsModelId,
       this.sttModelId,
       this.applyTextNormalization,
+      this.pronunciationDictionaryLocators,
       this.eagerness,
       this.clientSessionId,
       this.enableLogging
@@ -220,6 +230,12 @@ public final class TranslationConnectOptions {
       TranslationRealtimeApplyTextNormalization applyTextNormalization
     );
 
+    _FinalStage pronunciationDictionaryLocators(
+      Optional<List<String>> pronunciationDictionaryLocators
+    );
+
+    _FinalStage pronunciationDictionaryLocators(List<String> pronunciationDictionaryLocators);
+
     _FinalStage eagerness(Optional<TranslationRealtimeEagerness> eagerness);
 
     _FinalStage eagerness(TranslationRealtimeEagerness eagerness);
@@ -246,6 +262,7 @@ public final class TranslationConnectOptions {
     private Optional<TranslationRealtimeSttModelId> sttModelId = Optional.empty();
     private Optional<TranslationRealtimeApplyTextNormalization> applyTextNormalization =
       Optional.empty();
+    private Optional<List<String>> pronunciationDictionaryLocators = Optional.empty();
     private Optional<TranslationRealtimeEagerness> eagerness = Optional.empty();
     private Optional<String> clientSessionId = Optional.empty();
     private Optional<Boolean> enableLogging = Optional.empty();
@@ -265,6 +282,7 @@ public final class TranslationConnectOptions {
       ttsModelId(other.getTtsModelId());
       sttModelId(other.getSttModelId());
       applyTextNormalization(other.getApplyTextNormalization());
+      pronunciationDictionaryLocators(other.getPronunciationDictionaryLocators());
       eagerness(other.getEagerness());
       clientSessionId(other.getClientSessionId());
       enableLogging(other.getEnableLogging());
@@ -380,6 +398,23 @@ public final class TranslationConnectOptions {
       TranslationRealtimeApplyTextNormalization applyTextNormalization
     ) {
       this.applyTextNormalization = Optional.ofNullable(applyTextNormalization);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "pronunciation_dictionary_locators", nulls = Nulls.SKIP)
+    public _FinalStage pronunciationDictionaryLocators(
+      Optional<List<String>> pronunciationDictionaryLocators
+    ) {
+      this.pronunciationDictionaryLocators = pronunciationDictionaryLocators;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage pronunciationDictionaryLocators(
+      List<String> pronunciationDictionaryLocators
+    ) {
+      this.pronunciationDictionaryLocators = Optional.ofNullable(pronunciationDictionaryLocators);
       return this;
     }
 

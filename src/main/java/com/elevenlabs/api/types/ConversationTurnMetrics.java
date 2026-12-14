@@ -29,6 +29,7 @@ public final class ConversationTurnMetrics {
   private final Optional<String> convaiTtsModel;
   private final Optional<String> convaiTtsCascade;
   private final Optional<String> voiceId;
+  private final Optional<String> language;
   private final Map<String, Object> additionalProperties;
 
   private ConversationTurnMetrics(Builder builder) {
@@ -37,6 +38,7 @@ public final class ConversationTurnMetrics {
     this.convaiTtsModel = builder.convaiTtsModel;
     this.convaiTtsCascade = builder.convaiTtsCascade;
     this.voiceId = builder.voiceId;
+    this.language = builder.language;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -89,6 +91,20 @@ public final class ConversationTurnMetrics {
     return voiceId;
   }
 
+  /**
+   * @return Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in.
+   */
+  @JsonIgnore
+  public Optional<String> getLanguage() {
+    return language == null ? Optional.empty() : language;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("language")
+  private Optional<String> _getLanguage() {
+    return language;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -104,7 +120,8 @@ public final class ConversationTurnMetrics {
       Objects.equals(convaiAsrProvider, that.convaiAsrProvider) &&
       Objects.equals(convaiTtsModel, that.convaiTtsModel) &&
       Objects.equals(convaiTtsCascade, that.convaiTtsCascade) &&
-      Objects.equals(voiceId, that.voiceId)
+      Objects.equals(voiceId, that.voiceId) &&
+      Objects.equals(language, that.language)
     );
   }
 
@@ -115,7 +132,8 @@ public final class ConversationTurnMetrics {
       this.convaiAsrProvider,
       this.convaiTtsModel,
       this.convaiTtsCascade,
-      this.voiceId
+      this.voiceId,
+      this.language
     );
   }
 
@@ -136,6 +154,7 @@ public final class ConversationTurnMetrics {
     private Optional<String> convaiTtsModel = Optional.empty();
     private Optional<String> convaiTtsCascade = Optional.empty();
     private Optional<String> voiceId = Optional.empty();
+    private Optional<String> language = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -148,6 +167,7 @@ public final class ConversationTurnMetrics {
       convaiTtsModel(other.getConvaiTtsModel());
       convaiTtsCascade(other.getConvaiTtsCascade());
       voiceId(other.getVoiceId());
+      language(other.getLanguage());
       return this;
     }
 
@@ -246,6 +266,28 @@ public final class ConversationTurnMetrics {
         this.voiceId = Optional.empty();
       } else {
         this.voiceId = Optional.of(voiceId.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "language", nulls = Nulls.SKIP)
+    public Builder language(Optional<String> language) {
+      this.language = language;
+      return this;
+    }
+
+    public Builder language(String language) {
+      this.language = Optional.ofNullable(language);
+      return this;
+    }
+
+    public Builder language(Nullable<String> language) {
+      if (language.isNull()) {
+        this.language = null;
+      } else if (language.isEmpty()) {
+        this.language = Optional.empty();
+      } else {
+        this.language = Optional.of(language.get());
       }
       return this;
     }

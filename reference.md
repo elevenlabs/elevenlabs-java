@@ -1,5 +1,58 @@
 # Reference
 
+## ElevenlabsApiClient
+
+<details><summary><code>client.deleteV1SupportTicketsByTicketId(ticketId, requestParameters)</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.deleteV1SupportTicketsByTicketId(
+    ticketId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ticketId:** `String`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `DeleteV1SupportTicketsByTicketIdRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
 ## History
 
 <details><summary><code>client.history.list(requestParameters) -> GetSpeechHistoryResponse</code></summary>
@@ -2094,7 +2147,7 @@ client.voices().pvc().verification().request(
 
 ## Voices Pvc Verification Captcha
 
-<details><summary><code>client.voices.pvc.verification.captcha.get(voiceId, requestParameters)</code></summary>
+<details><summary><code>client.voices.pvc.verification.captcha.get(voiceId, requestParameters) -> InputStream</code></summary>
 <dl>
 <dd>
 
@@ -17389,7 +17442,7 @@ client.agents().procedures().get(
 <dl>
 <dd>
 
-Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
 
 </dd>
 </dl>
@@ -26794,6 +26847,903 @@ client.reception().assets().delete(
 </dl>
 </details>
 
+## Reception Workspaces
+
+<details><summary><code>client.reception.workspaces.list(requestParameters) -> ResellerWorkspacesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List workspaces attributed to the caller's reseller, with cursor-based pagination
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().list(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `ListWorkspacesRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.create(receptionProvisionResellerWorkspaceRequest) -> ProvisionResellerWorkspaceResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a workspace for one of your customers, optionally with a tier, a phone number and team invites.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().create(receptionProvisionResellerWorkspaceRequest);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**receptionProvisionResellerWorkspaceRequest:** `ReceptionProvisionResellerWorkspaceRequest` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.update(workspaceId, updateResellerWorkspaceRequest) -> ResellerWorkspaceSummary</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a customer workspace. Only the fields sent are changed.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().update(
+    workspaceId,
+    updateResellerWorkspaceRequest
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**updateResellerWorkspaceRequest:** `UpdateResellerWorkspaceRequest` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.delete(workspaceId, requestParameters) -> ResellerWorkspaceSoftDeleteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().delete(
+    workspaceId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `DeleteWorkspacesRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.completeOnboarding(workspaceId, requestParameters) -> ResellerWorkspaceOnboardingResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Finish setting up the workspace: create its receptionist and assistant from the business profile, reusing a receptionist from a setup already started, and connect your phone number, if you supply one. Safe to retry.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().completeOnboarding(
+    workspaceId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `CompleteOnboardingWorkspacesRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## Reception Workspaces Usage
+
+<details><summary><code>client.reception.workspaces.usage.list(requestParameters) -> ResellerWorkspacesUsageResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Usage per channel over the window for each workspace attributed to the caller's reseller, with cursor-based pagination; a workspace with no usage has empty totals. On an enterprise contract usage counts by when it was recorded, the same windows ElevenLabs bills from; otherwise by when the conversation started
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().usage().list(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `ListUsageRequest` — Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.usage.get(workspaceId, requestParameters) -> ResellerWorkspaceUsage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Usage per channel for one workspace over the window
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().usage().get(
+    workspaceId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `GetUsageRequest` — Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## Reception Workspaces BillingPeriods
+
+<details><summary><code>client.reception.workspaces.billingPeriods.list(requestParameters) -> ReceptionResellerWorkspacesBillingPeriodsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Closed billing periods for each workspace attributed to the caller's reseller: the tier's allowance and what was used against it, as of the close. With cursor-based pagination over workspaces
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().billingPeriods().list(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `ListBillingPeriodsRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.billingPeriods.get(workspaceId, requestParameters) -> ReceptionResellerWorkspaceBillingPeriods</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Closed billing periods for one workspace
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().billingPeriods().get(
+    workspaceId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `GetBillingPeriodsRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## Reception Workspaces Team
+
+<details><summary><code>client.reception.workspaces.team.get(workspaceId, requestParameters) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The workspace's members, pending invites and team cap.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().team().get(
+    workspaceId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `GetTeamRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.invite(workspaceId, createTeamInviteRequest) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().team().invite(
+    workspaceId,
+    createTeamInviteRequest
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**createTeamInviteRequest:** `CreateTeamInviteRequest` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.resendInvite(workspaceId, bodySmbResellerResendWorkspaceInvite) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email a pending invite again. Returns the updated team.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().team().resendInvite(
+    workspaceId,
+    bodySmbResellerResendWorkspaceInvite
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**bodySmbResellerResendWorkspaceInvite:** `BodySmbResellerResendWorkspaceInvite` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.revokeInvite(workspaceId, bodySmbResellerRevokeWorkspaceInvite) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancel a pending invite, freeing its seat. Returns the updated team.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().team().revokeInvite(
+    workspaceId,
+    bodySmbResellerRevokeWorkspaceInvite
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**bodySmbResellerRevokeWorkspaceInvite:** `BodySmbResellerRevokeWorkspaceInvite` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.workspaces.team.removeMember(workspaceId, userId, requestParameters) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().workspaces().team().removeMember(
+    workspaceId,
+    userId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userId:** `String` — User ID of the member to remove
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `RemoveMemberTeamRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
 ## Reception Services
 
 <details><summary><code>client.reception.services.list(requestParameters) -> List&lt;ReceptionService&gt;</code></summary>
@@ -29057,591 +30007,6 @@ client.reception().knowledgeSources().addUrl(requestParameters);
 <dd>
 
 **requestParameters:** `AddUrlRequest` — Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-## Reception Workspaces
-
-<details><summary><code>client.reception.workspaces.list(requestParameters) -> ResellerWorkspacesResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-List workspaces attributed to the caller's reseller, with cursor-based pagination
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.reception().workspaces().list(requestParameters);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestParameters:** `ListWorkspacesRequest` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.reception.workspaces.create(receptionProvisionResellerWorkspaceRequest) -> ProvisionResellerWorkspaceResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a workspace for one of your customers, optionally with a tier, a phone number and team invites.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.reception().workspaces().create(receptionProvisionResellerWorkspaceRequest);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**receptionProvisionResellerWorkspaceRequest:** `ReceptionProvisionResellerWorkspaceRequest` — Request Body
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.reception.workspaces.update(workspaceId, updateResellerWorkspaceRequest) -> ResellerWorkspaceSummary</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Update a customer workspace. Only the fields sent are changed.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.reception().workspaces().update(
-    workspaceId,
-    updateResellerWorkspaceRequest
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**updateResellerWorkspaceRequest:** `UpdateResellerWorkspaceRequest` — Request Body
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.reception.workspaces.completeOnboarding(workspaceId, requestParameters) -> ResellerWorkspaceOnboardingResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Finish setting up the workspace: create its receptionist and assistant from the business profile, reusing a receptionist from a setup already started, and connect your phone number, if you supply one. Safe to retry.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.reception().workspaces().completeOnboarding(
-    workspaceId,
-    requestParameters
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestParameters:** `CompleteOnboardingWorkspacesRequest` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-## Reception Workspaces Team
-
-<details><summary><code>client.reception.workspaces.team.get(workspaceId, requestParameters) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-The workspace's members, pending invites and team cap.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.reception().workspaces().team().get(
-    workspaceId,
-    requestParameters
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestParameters:** `GetTeamRequest` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.reception.workspaces.team.invite(workspaceId, createTeamInviteRequest) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.reception().workspaces().team().invite(
-    workspaceId,
-    createTeamInviteRequest
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**createTeamInviteRequest:** `CreateTeamInviteRequest` — Request Body
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.reception.workspaces.team.resendInvite(workspaceId, bodySmbResellerResendWorkspaceInvite) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Email a pending invite again. Returns the updated team.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.reception().workspaces().team().resendInvite(
-    workspaceId,
-    bodySmbResellerResendWorkspaceInvite
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**bodySmbResellerResendWorkspaceInvite:** `BodySmbResellerResendWorkspaceInvite` — Request Body
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.reception.workspaces.team.revokeInvite(workspaceId, bodySmbResellerRevokeWorkspaceInvite) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Cancel a pending invite, freeing its seat. Returns the updated team.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.reception().workspaces().team().revokeInvite(
-    workspaceId,
-    bodySmbResellerRevokeWorkspaceInvite
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**bodySmbResellerRevokeWorkspaceInvite:** `BodySmbResellerRevokeWorkspaceInvite` — Request Body
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.reception.workspaces.team.removeMember(workspaceId, userId, requestParameters) -> ReceptionResellerWorkspaceTeamResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.reception().workspaces().team().removeMember(
-    workspaceId,
-    userId,
-    requestParameters
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**workspaceId:** `String` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**userId:** `String` — User ID of the member to remove
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestParameters:** `RemoveMemberTeamRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -33893,72 +34258,6 @@ client.customerSupport().tickets().update(
 <dd>
 
 **updateTicketRequest:** `UpdateTicketRequest` — Request Body
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.customerSupport.tickets.delete(ticketId, requestParameters)</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Delete ticket
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.customerSupport().tickets().delete(
-    ticketId,
-    requestParameters
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**ticketId:** `String`
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestParameters:** `DeleteTicketsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>

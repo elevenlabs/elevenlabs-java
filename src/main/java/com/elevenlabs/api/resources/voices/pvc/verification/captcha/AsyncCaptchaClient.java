@@ -14,6 +14,7 @@ import com.elevenlabs.api.core.ModelConverter;
 import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
+import com.elevenlabs.api.core.ResponseBodyInputStream;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.voices.pvc.verification.captcha.requests.BodyVerifyPvcVoiceCaptchaV1VoicesPvcVoiceIdCaptchaPost;
 import com.elevenlabs.api.resources.voices.pvc.verification.captcha.requests.GetCaptchaRequest;
@@ -136,9 +137,10 @@ public class AsyncCaptchaClient {
    * Get captcha for PVC voice verification.
    *
    * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
-   * @return response of {@code CompletableFuture<Void>}
+   * @return response of {@code CompletableFuture<InputStream>}
+   * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
    */
-  public CompletableFuture<Void> get(String voiceId) {
+  public CompletableFuture<InputStream> get(String voiceId) {
     return this.get(voiceId, GetCaptchaRequest.builder().build());
   }
 
@@ -146,9 +148,10 @@ public class AsyncCaptchaClient {
    * Get captcha for PVC voice verification.
    *
    * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
-   * @return response of {@code CompletableFuture<Void>}
+   * @return response of {@code CompletableFuture<InputStream>}
+   * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
    */
-  public CompletableFuture<Void> get(String voiceId, RequestOptions requestOptions) {
+  public CompletableFuture<InputStream> get(String voiceId, RequestOptions requestOptions) {
     return this.get(voiceId, GetCaptchaRequest.builder().build(), requestOptions);
   }
 
@@ -157,9 +160,10 @@ public class AsyncCaptchaClient {
    *
    * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
    * @param requestParameters {@link GetCaptchaRequest} Request Parameters Object
-   * @return response of {@code CompletableFuture<Void>}
+   * @return response of {@code CompletableFuture<InputStream>}
+   * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
    */
-  public CompletableFuture<Void> get(String voiceId, GetCaptchaRequest requestParameters) {
+  public CompletableFuture<InputStream> get(String voiceId, GetCaptchaRequest requestParameters) {
     return this.get(voiceId, requestParameters, null);
   }
 
@@ -168,9 +172,10 @@ public class AsyncCaptchaClient {
    *
    * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
    * @param requestParameters {@link GetCaptchaRequest} Request Parameters Object
-   * @return response of {@code CompletableFuture<Void>}
+   * @return response of {@code CompletableFuture<InputStream>}
+   * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
    */
-  public CompletableFuture<Void> get(
+  public CompletableFuture<InputStream> get(
     String voiceId,
     GetCaptchaRequest requestParameters,
     RequestOptions requestOptions
@@ -356,9 +361,10 @@ public class AsyncCaptchaClient {
      * Get captcha for PVC voice verification.
      *
      * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<Void>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<InputStream>>}
+     * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
      */
-    public CompletableFuture<ElevenlabsApiHttpResponse<Void>> get(String voiceId) {
+    public CompletableFuture<ElevenlabsApiHttpResponse<InputStream>> get(String voiceId) {
       return this.get(voiceId, GetCaptchaRequest.builder().build());
     }
 
@@ -366,9 +372,10 @@ public class AsyncCaptchaClient {
      * Get captcha for PVC voice verification.
      *
      * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<Void>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<InputStream>>}
+     * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
      */
-    public CompletableFuture<ElevenlabsApiHttpResponse<Void>> get(
+    public CompletableFuture<ElevenlabsApiHttpResponse<InputStream>> get(
       String voiceId,
       RequestOptions requestOptions
     ) {
@@ -380,9 +387,10 @@ public class AsyncCaptchaClient {
      *
      * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
      * @param requestParameters {@link GetCaptchaRequest} Request Parameters Object
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<Void>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<InputStream>>}
+     * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
      */
-    public CompletableFuture<ElevenlabsApiHttpResponse<Void>> get(
+    public CompletableFuture<ElevenlabsApiHttpResponse<InputStream>> get(
       String voiceId,
       GetCaptchaRequest requestParameters
     ) {
@@ -394,9 +402,10 @@ public class AsyncCaptchaClient {
      *
      * @param voiceId String Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
      * @param requestParameters {@link GetCaptchaRequest} Request Parameters Object
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<Void>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<InputStream>>}
+     * The returned InputStream owns the HTTP response and must be closed, preferably with try-with-resources.
      */
-    public CompletableFuture<ElevenlabsApiHttpResponse<Void>> get(
+    public CompletableFuture<ElevenlabsApiHttpResponse<InputStream>> get(
       String voiceId,
       GetCaptchaRequest requestParameters,
       RequestOptions requestOptions
@@ -409,9 +418,14 @@ public class AsyncCaptchaClient {
         new UnprocessableEntityError((HttpValidationError) body, rawResponse)
       );
       Request request = buildGetRequest(voiceId, requestParameters, resolvedConfig);
-      return executeAsync(request, resolvedConfig).thenApplyAsync(response ->
-        new ElevenlabsApiHttpResponse<Void>(response, null, null)
-      );
+      CompletableFuture<Response> futureResponse = executeAsync(request, resolvedConfig);
+      return futureResponse.thenApplyAsync(response -> {
+        return new ElevenlabsApiHttpResponse<>(
+          response,
+          new byte[0],
+          ResponseBodyInputStream.of(response)
+        );
+      });
     }
 
     /**

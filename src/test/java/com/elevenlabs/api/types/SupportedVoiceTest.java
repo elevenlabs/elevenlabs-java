@@ -28,6 +28,7 @@ class SupportedVoiceTest {
       .speed(0.7d)
       .similarityBoost(0d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -46,6 +47,7 @@ class SupportedVoiceTest {
       .speed(0.7d)
       .similarityBoost(0d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -65,6 +67,7 @@ class SupportedVoiceTest {
       .speed(0.7d)
       .similarityBoost(0d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -83,6 +86,7 @@ class SupportedVoiceTest {
       .speed(0.7d)
       .similarityBoost(0d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -102,6 +106,7 @@ class SupportedVoiceTest {
       .speed(0.7d)
       .similarityBoost(0d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -120,6 +125,7 @@ class SupportedVoiceTest {
       .speed(0.7d)
       .similarityBoost(0d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -139,6 +145,7 @@ class SupportedVoiceTest {
       .speed(0.7d)
       .similarityBoost(0d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -157,6 +164,7 @@ class SupportedVoiceTest {
       .speed(0.7d)
       .similarityBoost(0d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -176,6 +184,7 @@ class SupportedVoiceTest {
       .speed(0.7d)
       .similarityBoost(0d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -194,6 +203,7 @@ class SupportedVoiceTest {
       .speed(0.7d)
       .similarityBoost(0d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -213,6 +223,7 @@ class SupportedVoiceTest {
       .speed(0.7d)
       .similarityBoost(0d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -231,6 +242,7 @@ class SupportedVoiceTest {
       .stability(0d)
       .similarityBoost(0d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -250,6 +262,7 @@ class SupportedVoiceTest {
       .speed((Double) null)
       .similarityBoost(0d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -268,6 +281,7 @@ class SupportedVoiceTest {
       .stability(0d)
       .speed(0.7d)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -287,6 +301,7 @@ class SupportedVoiceTest {
       .speed(0.7d)
       .similarityBoost((Double) null)
       .cloneStrength(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -305,6 +320,7 @@ class SupportedVoiceTest {
       .stability(0d)
       .speed(0.7d)
       .similarityBoost(0d)
+      .gainDb(-12d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
@@ -324,6 +340,26 @@ class SupportedVoiceTest {
       .speed(0.7d)
       .similarityBoost(0d)
       .cloneStrength((Double) null)
+      .gainDb(-12d)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_gainDb() throws Exception {
+    SupportedVoice value = SupportedVoice.builder()
+      .label("test-value")
+      .voiceId("test-value")
+      .description("test-value")
+      .language("test-value")
+      .modelFamily(TtsModelFamily.TURBO)
+      .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
+      .stability(0d)
+      .speed(0.7d)
+      .similarityBoost(0d)
+      .cloneStrength(0d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SupportedVoice roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SupportedVoice.class);

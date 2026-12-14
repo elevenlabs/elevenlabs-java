@@ -55,6 +55,154 @@ class SpeechEngineResponseTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
+          .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
+          .pronunciationDictionaryLocators(
+            java.util.List.of(
+              PydanticPronunciationDictionaryVersionLocator.builder()
+                .pronunciationDictionaryId("test-value")
+                .build()
+            )
+          )
+          .enablePhonemeTags(true)
+          .audioEffects(EffectsSpecOutput.builder().distance(0d).sendLevel(0d).pan(-1d).build())
+          .build()
+      )
+      .turn(
+        BaseTurnConfig.builder()
+          .turnTimeout(1d)
+          .initialWaitTime(1d)
+          .silenceEndCallTimeout(1d)
+          .turnEagerness(TurnEagerness.PATIENT)
+          .spellingPatience(SpellingPatience.AUTO)
+          .speculativeTurn(true)
+          .retranscribeOnTurnTimeout(true)
+          .turnModel(TurnModel.TURN_V_2)
+          .interruptionIgnoreTerms(java.util.List.of("test-value"))
+          .interruptionIgnoreTermLanguages(java.util.List.of("test-value"))
+          .mergeWithDefaultIgnoreTerms(true)
+          .transcribeOnDisabledInterruptions(true)
+          .build()
+      )
+      .vad(VadConfig.builder().build())
+      .conversation(
+        ConversationConfigOutput.builder()
+          .textOnly(true)
+          .maxDurationSeconds(1)
+          .maxDurationWarningSeconds(1)
+          .clientEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
+          .fileInput(FileInputConfig.builder().build())
+          .monitoringEnabled(true)
+          .monitoringEvents(java.util.List.of(ClientEvent.CONVERSATION_INITIATION_METADATA))
+          .dtmfInputSettings(DtmfInputConfig.builder().build())
+          .backgroundSound(BackgroundSoundConfig.builder().build())
+          .sourceAttribution(true)
+          .build()
+      )
+      .privacy(
+        PrivacyConfigOutput.builder()
+          .recordVoice(true)
+          .retentionDays(1)
+          .deleteTranscriptAndPii(true)
+          .deleteAudio(true)
+          .applyToExistingConversations(true)
+          .zeroRetentionMode(true)
+          .conversationHistoryRedaction(ConversationHistoryRedactionConfig.builder().build())
+          .userMemory(UserMemorySettingsOutput.builder().build())
+          .build()
+      )
+      .callLimits(
+        AgentCallLimits.builder()
+          .agentConcurrencyLimit(1)
+          .dailyLimit(1)
+          .burstingEnabled(true)
+          .build()
+      )
+      .auth(SpeechEngineAuthConfig.builder().enableAuth(true).build())
+      .language("test-value")
+      .cascadeTimeoutSeconds(1d)
+      .overrides(
+        SpeechEngineConversationInitiationClientDataConfig.builder().firstMessage(true).build()
+      )
+      .metadata(
+        AgentMetadataDbModel.builder()
+          .createdAtUnixSecs(1)
+          .updatedAtUnixSecs(1)
+          .createdFrom(AgentDefinitionSource.CLI)
+          .lastUpdatedFrom(AgentDefinitionSource.CLI)
+          .build()
+      )
+      .upstreamAuth(
+        SpeechEngineUpstreamAuthConfig.builder()
+          .issuer("test-value")
+          .keys(
+            java.util.List.of(
+              SpeechEnginePublicJwk.builder().kid("test-value").pub("test-value").build()
+            )
+          )
+          .build()
+      )
+      .tags(java.util.List.of("test-value"))
+      .accessInfo(
+        ResourceAccessInfo.builder()
+          .isCreator(true)
+          .creatorName("test-value")
+          .creatorEmail("test-value")
+          .role(ResourceAccessInfoRole.ADMIN)
+          .anonymousAccessLevelOverride(ResourceAccessInfoAnonymousAccessLevelOverride.ADMIN)
+          .accessSource(ResourceAccessInfoAccessSource.CREATOR)
+          .build()
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SpeechEngineResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SpeechEngineResponse.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_upstreamAuth() throws Exception {
+    SpeechEngineResponse value = SpeechEngineResponse.builder()
+      .speechEngineId("test-value")
+      .name("test-value")
+      .speechEngine(
+        SpeechEngineConfig.builder()
+          .wsUrl("test-value")
+          .requestHeaders(
+            java.util.Map.of("key", SpeechEngineConfigRequestHeadersValue.of("test-value"))
+          )
+          .build()
+      )
+      .asr(
+        AsrConversationalConfig.builder()
+          .quality(AsrQuality.HIGH)
+          .provider(AsrProvider.ELEVENLABS)
+          .userInputAudioFormat(AsrInputFormat.PCM_8000)
+          .keywords(java.util.List.of("test-value"))
+          .build()
+      )
+      .tts(
+        TtsConversationalConfigOutput.builder()
+          .modelId(TtsConversationalModel.ELEVEN_TURBO_V_2)
+          .voiceId("test-value")
+          .supportedVoices(
+            java.util.List.of(
+              SupportedVoice.builder().label("test-value").voiceId("test-value").build()
+            )
+          )
+          .expressiveMode(true)
+          .suggestedAudioTags(
+            java.util.List.of(SuggestedAudioTag.builder().tag("test-value").build())
+          )
+          .agentOutputAudioFormat(TtsOutputFormat.PCM_8000)
+          .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
+          .stability(0d)
+          .speed(0.7d)
+          .similarityBoost(0d)
+          .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -191,6 +339,7 @@ class SpeechEngineResponseTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -265,6 +414,16 @@ class SpeechEngineResponseTest {
           .updatedAtUnixSecs(1)
           .createdFrom(AgentDefinitionSource.CLI)
           .lastUpdatedFrom(AgentDefinitionSource.CLI)
+          .build()
+      )
+      .upstreamAuth(
+        SpeechEngineUpstreamAuthConfig.builder()
+          .issuer("test-value")
+          .keys(
+            java.util.List.of(
+              SpeechEnginePublicJwk.builder().kid("test-value").pub("test-value").build()
+            )
+          )
           .build()
       )
       .tags(java.util.List.of("test-value"))

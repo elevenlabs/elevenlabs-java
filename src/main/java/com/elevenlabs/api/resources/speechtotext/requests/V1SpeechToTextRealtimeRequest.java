@@ -33,6 +33,7 @@ public final class V1SpeechToTextRealtimeRequest {
   private final Optional<String> token;
   private final Optional<String> audioFormat;
   private final Optional<Integer> numChannels;
+  private final Optional<Boolean> useMultiChannel;
   private final Optional<String> languageCode;
   private final Optional<List<String>> secondaryLanguages;
   private final Optional<SpeechToTextRealtimeCommitStrategy> commitStrategy;
@@ -61,6 +62,7 @@ public final class V1SpeechToTextRealtimeRequest {
     this.token = builder.token;
     this.audioFormat = builder.audioFormat;
     this.numChannels = builder.numChannels;
+    this.useMultiChannel = builder.useMultiChannel;
     this.languageCode = builder.languageCode;
     this.secondaryLanguages = builder.secondaryLanguages;
     this.commitStrategy = builder.commitStrategy;
@@ -103,6 +105,11 @@ public final class V1SpeechToTextRealtimeRequest {
   @JsonIgnore
   public Optional<Integer> getNumChannels() {
     return numChannels;
+  }
+
+  @JsonIgnore
+  public Optional<Boolean> getUseMultiChannel() {
+    return useMultiChannel;
   }
 
   @JsonIgnore
@@ -225,6 +232,7 @@ public final class V1SpeechToTextRealtimeRequest {
       Objects.equals(token, that.token) &&
       Objects.equals(audioFormat, that.audioFormat) &&
       Objects.equals(numChannels, that.numChannels) &&
+      Objects.equals(useMultiChannel, that.useMultiChannel) &&
       Objects.equals(languageCode, that.languageCode) &&
       Objects.equals(secondaryLanguages, that.secondaryLanguages) &&
       Objects.equals(commitStrategy, that.commitStrategy) &&
@@ -256,6 +264,7 @@ public final class V1SpeechToTextRealtimeRequest {
       this.token,
       this.audioFormat,
       this.numChannels,
+      this.useMultiChannel,
       this.languageCode,
       this.secondaryLanguages,
       this.commitStrategy,
@@ -313,6 +322,10 @@ public final class V1SpeechToTextRealtimeRequest {
     _FinalStage numChannels(Optional<Integer> numChannels);
 
     _FinalStage numChannels(Integer numChannels);
+
+    _FinalStage useMultiChannel(Optional<Boolean> useMultiChannel);
+
+    _FinalStage useMultiChannel(Boolean useMultiChannel);
 
     _FinalStage languageCode(Optional<String> languageCode);
 
@@ -412,6 +425,7 @@ public final class V1SpeechToTextRealtimeRequest {
     private Optional<String> token = Optional.empty();
     private Optional<String> audioFormat = Optional.empty();
     private Optional<Integer> numChannels = Optional.empty();
+    private Optional<Boolean> useMultiChannel = Optional.empty();
     private Optional<String> languageCode = Optional.empty();
     private Optional<List<String>> secondaryLanguages = Optional.empty();
     private Optional<SpeechToTextRealtimeCommitStrategy> commitStrategy = Optional.empty();
@@ -447,6 +461,7 @@ public final class V1SpeechToTextRealtimeRequest {
       token(other.getToken());
       audioFormat(other.getAudioFormat());
       numChannels(other.getNumChannels());
+      useMultiChannel(other.getUseMultiChannel());
       languageCode(other.getLanguageCode());
       secondaryLanguages(other.getSecondaryLanguages());
       commitStrategy(other.getCommitStrategy());
@@ -514,6 +529,19 @@ public final class V1SpeechToTextRealtimeRequest {
     @java.lang.Override
     public _FinalStage numChannels(Integer numChannels) {
       this.numChannels = Optional.ofNullable(numChannels);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "use_multi_channel", nulls = Nulls.SKIP)
+    public _FinalStage useMultiChannel(Optional<Boolean> useMultiChannel) {
+      this.useMultiChannel = useMultiChannel;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage useMultiChannel(Boolean useMultiChannel) {
+      this.useMultiChannel = Optional.ofNullable(useMultiChannel);
       return this;
     }
 

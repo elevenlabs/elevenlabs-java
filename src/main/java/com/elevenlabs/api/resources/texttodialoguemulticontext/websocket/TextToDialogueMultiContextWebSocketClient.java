@@ -141,10 +141,10 @@ public class TextToDialogueMultiContextWebSocketClient implements AutoCloseable 
       requestBuilder.header("X-Fern-SDK-Name", "io.elevenlabs:elevenlabs-java");
     }
     if (!containsHeader(handshakeHeaders, "X-Fern-SDK-Version")) {
-      requestBuilder.header("X-Fern-SDK-Version", "1.2.1");
+      requestBuilder.header("X-Fern-SDK-Version", "1.3.0");
     }
     if (!containsHeader(handshakeHeaders, "User-Agent")) {
-      requestBuilder.header("User-Agent", "io.elevenlabs:elevenlabs-java/1.2.1");
+      requestBuilder.header("User-Agent", "io.elevenlabs:elevenlabs-java/1.3.0");
     }
     connectHeaders.forEach((name, value) -> {
       if (value == null) {

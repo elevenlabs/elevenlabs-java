@@ -54,6 +54,7 @@ public final class ConversationHistoryMetadataCommonModel {
   private final Optional<AgentDefinitionSource> agentCreatedFrom;
   private final Optional<AgentDefinitionSource> agentLastUpdatedFrom;
   private final Optional<List<ConversationVoiceRewardModel>> voiceRewards;
+  private final Optional<Map<String, PostCallWebhookDelivery>> postCallWebhooks;
   private final Optional<Double> costFiat;
   private final Map<String, Object> additionalProperties;
 
@@ -87,6 +88,7 @@ public final class ConversationHistoryMetadataCommonModel {
     this.agentCreatedFrom = builder.agentCreatedFrom;
     this.agentLastUpdatedFrom = builder.agentLastUpdatedFrom;
     this.voiceRewards = builder.voiceRewards;
+    this.postCallWebhooks = builder.postCallWebhooks;
     this.costFiat = builder.costFiat;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -329,6 +331,20 @@ public final class ConversationHistoryMetadataCommonModel {
   }
 
   /**
+   * @return Delivery status of each post-call webhook event the conversation's webhook settings send. Unset until the conversation's post-call webhooks run, and for conversations from before this field was added.
+   */
+  @JsonIgnore
+  public Optional<Map<String, PostCallWebhookDelivery>> getPostCallWebhooks() {
+    return postCallWebhooks == null ? Optional.empty() : postCallWebhooks;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("post_call_webhooks")
+  private Optional<Map<String, PostCallWebhookDelivery>> _getPostCallWebhooks() {
+    return postCallWebhooks;
+  }
+
+  /**
    * @return Total fiat cost of the conversation in USD, i.e. the sum of the LLM price and the non-LLM platform price (the fiat analogue of `<code>cost</code><code>). </code><code>None</code>` when neither is set (e.g. conversations that predate fiat cost tracking).
    */
   @JsonIgnore
@@ -385,6 +401,7 @@ public final class ConversationHistoryMetadataCommonModel {
       Objects.equals(agentCreatedFrom, that.agentCreatedFrom) &&
       Objects.equals(agentLastUpdatedFrom, that.agentLastUpdatedFrom) &&
       Objects.equals(voiceRewards, that.voiceRewards) &&
+      Objects.equals(postCallWebhooks, that.postCallWebhooks) &&
       Objects.equals(costFiat, that.costFiat)
     );
   }
@@ -421,6 +438,7 @@ public final class ConversationHistoryMetadataCommonModel {
       this.agentCreatedFrom,
       this.agentLastUpdatedFrom,
       this.voiceRewards,
+      this.postCallWebhooks,
       this.costFiat
     );
   }
@@ -597,6 +615,12 @@ public final class ConversationHistoryMetadataCommonModel {
 
     _FinalStage voiceRewards(List<ConversationVoiceRewardModel> voiceRewards);
 
+    _FinalStage postCallWebhooks(Optional<Map<String, PostCallWebhookDelivery>> postCallWebhooks);
+
+    _FinalStage postCallWebhooks(Map<String, PostCallWebhookDelivery> postCallWebhooks);
+
+    _FinalStage postCallWebhooks(Nullable<Map<String, PostCallWebhookDelivery>> postCallWebhooks);
+
     _FinalStage costFiat(Optional<Double> costFiat);
 
     _FinalStage costFiat(Double costFiat);
@@ -638,6 +662,7 @@ public final class ConversationHistoryMetadataCommonModel {
     private Optional<AgentDefinitionSource> agentCreatedFrom = Optional.empty();
     private Optional<AgentDefinitionSource> agentLastUpdatedFrom = Optional.empty();
     private Optional<List<ConversationVoiceRewardModel>> voiceRewards = Optional.empty();
+    private Optional<Map<String, PostCallWebhookDelivery>> postCallWebhooks = Optional.empty();
     private Optional<Double> costFiat = Optional.empty();
 
     @JsonAnySetter
@@ -675,6 +700,7 @@ public final class ConversationHistoryMetadataCommonModel {
       agentCreatedFrom(other.getAgentCreatedFrom());
       agentLastUpdatedFrom(other.getAgentLastUpdatedFrom());
       voiceRewards(other.getVoiceRewards());
+      postCallWebhooks(other.getPostCallWebhooks());
       costFiat(other.getCostFiat());
       return this;
     }
@@ -1231,6 +1257,35 @@ public final class ConversationHistoryMetadataCommonModel {
     @java.lang.Override
     public _FinalStage voiceRewards(List<ConversationVoiceRewardModel> voiceRewards) {
       this.voiceRewards = Optional.ofNullable(voiceRewards);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "post_call_webhooks", nulls = Nulls.SKIP)
+    public _FinalStage postCallWebhooks(
+      Optional<Map<String, PostCallWebhookDelivery>> postCallWebhooks
+    ) {
+      this.postCallWebhooks = postCallWebhooks;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage postCallWebhooks(Map<String, PostCallWebhookDelivery> postCallWebhooks) {
+      this.postCallWebhooks = Optional.ofNullable(postCallWebhooks);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage postCallWebhooks(
+      Nullable<Map<String, PostCallWebhookDelivery>> postCallWebhooks
+    ) {
+      if (postCallWebhooks.isNull()) {
+        this.postCallWebhooks = null;
+      } else if (postCallWebhooks.isEmpty()) {
+        this.postCallWebhooks = Optional.empty();
+      } else {
+        this.postCallWebhooks = Optional.of(postCallWebhooks.get());
+      }
       return this;
     }
 

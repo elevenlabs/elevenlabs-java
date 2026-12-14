@@ -107,6 +107,12 @@ public class SpeechToTextWebSocketClient implements AutoCloseable {
     if (options.getNumChannels() != null && options.getNumChannels().isPresent()) {
       urlBuilder.addQueryParameter("num_channels", String.valueOf(options.getNumChannels().get()));
     }
+    if (options.getUseMultiChannel() != null && options.getUseMultiChannel().isPresent()) {
+      urlBuilder.addQueryParameter(
+        "use_multi_channel",
+        String.valueOf(options.getUseMultiChannel().get())
+      );
+    }
     if (options.getLanguageCode() != null && options.getLanguageCode().isPresent()) {
       urlBuilder.addQueryParameter(
         "language_code",
@@ -246,10 +252,10 @@ public class SpeechToTextWebSocketClient implements AutoCloseable {
       requestBuilder.header("X-Fern-SDK-Name", "io.elevenlabs:elevenlabs-java");
     }
     if (!containsHeader(handshakeHeaders, "X-Fern-SDK-Version")) {
-      requestBuilder.header("X-Fern-SDK-Version", "1.2.1");
+      requestBuilder.header("X-Fern-SDK-Version", "1.3.0");
     }
     if (!containsHeader(handshakeHeaders, "User-Agent")) {
-      requestBuilder.header("User-Agent", "io.elevenlabs:elevenlabs-java/1.2.1");
+      requestBuilder.header("User-Agent", "io.elevenlabs:elevenlabs-java/1.3.0");
     }
     connectHeaders.forEach((name, value) -> {
       if (value == null) {

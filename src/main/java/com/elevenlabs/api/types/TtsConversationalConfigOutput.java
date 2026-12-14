@@ -33,6 +33,7 @@ public final class TtsConversationalConfigOutput {
   private final Optional<Double> speed;
   private final Optional<Double> similarityBoost;
   private final Optional<Double> cloneStrength;
+  private final Optional<Double> gainDb;
   private final Optional<TextNormalisationType> textNormalisationType;
   private final Optional<
     List<PydanticPronunciationDictionaryVersionLocator>
@@ -53,6 +54,7 @@ public final class TtsConversationalConfigOutput {
     this.speed = builder.speed;
     this.similarityBoost = builder.similarityBoost;
     this.cloneStrength = builder.cloneStrength;
+    this.gainDb = builder.gainDb;
     this.textNormalisationType = builder.textNormalisationType;
     this.pronunciationDictionaryLocators = builder.pronunciationDictionaryLocators;
     this.enablePhonemeTags = builder.enablePhonemeTags;
@@ -140,6 +142,14 @@ public final class TtsConversationalConfigOutput {
   }
 
   /**
+   * @return The gain in dB for generated speech
+   */
+  @JsonProperty("gain_db")
+  public Optional<Double> getGainDb() {
+    return gainDb;
+  }
+
+  /**
    * @return Method for converting numbers to words before sending to TTS
    */
   @JsonProperty("text_normalisation_type")
@@ -195,6 +205,7 @@ public final class TtsConversationalConfigOutput {
       Objects.equals(speed, that.speed) &&
       Objects.equals(similarityBoost, that.similarityBoost) &&
       Objects.equals(cloneStrength, that.cloneStrength) &&
+      Objects.equals(gainDb, that.gainDb) &&
       Objects.equals(textNormalisationType, that.textNormalisationType) &&
       Objects.equals(pronunciationDictionaryLocators, that.pronunciationDictionaryLocators) &&
       Objects.equals(enablePhonemeTags, that.enablePhonemeTags) &&
@@ -216,6 +227,7 @@ public final class TtsConversationalConfigOutput {
       this.speed,
       this.similarityBoost,
       this.cloneStrength,
+      this.gainDb,
       this.textNormalisationType,
       this.pronunciationDictionaryLocators,
       this.enablePhonemeTags,
@@ -246,6 +258,7 @@ public final class TtsConversationalConfigOutput {
     private Optional<Double> speed = Optional.empty();
     private Optional<Double> similarityBoost = Optional.empty();
     private Optional<Double> cloneStrength = Optional.empty();
+    private Optional<Double> gainDb = Optional.empty();
     private Optional<TextNormalisationType> textNormalisationType = Optional.empty();
     private Optional<
       List<PydanticPronunciationDictionaryVersionLocator>
@@ -270,6 +283,7 @@ public final class TtsConversationalConfigOutput {
       speed(other.getSpeed());
       similarityBoost(other.getSimilarityBoost());
       cloneStrength(other.getCloneStrength());
+      gainDb(other.getGainDb());
       textNormalisationType(other.getTextNormalisationType());
       pronunciationDictionaryLocators(other.getPronunciationDictionaryLocators());
       enablePhonemeTags(other.getEnablePhonemeTags());
@@ -397,6 +411,17 @@ public final class TtsConversationalConfigOutput {
 
     public Builder cloneStrength(Double cloneStrength) {
       this.cloneStrength = Optional.ofNullable(cloneStrength);
+      return this;
+    }
+
+    @JsonSetter(value = "gain_db", nulls = Nulls.SKIP)
+    public Builder gainDb(Optional<Double> gainDb) {
+      this.gainDb = gainDb;
+      return this;
+    }
+
+    public Builder gainDb(Double gainDb) {
+      this.gainDb = Optional.ofNullable(gainDb);
       return this;
     }
 

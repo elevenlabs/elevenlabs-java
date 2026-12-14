@@ -21,6 +21,16 @@ class KnowledgeBaseToolResultModelTest {
       .status(KnowledgeBaseToolStatus.SUCCESS)
       .chunkCount(1)
       .message("test-value")
+      .entries(
+        java.util.List.of(
+          KnowledgeBaseToolResultModelEntriesItem.document(
+            KnowledgeBaseDocumentEntry.builder()
+              .documentId("test-value")
+              .content("test-value")
+              .build()
+          )
+        )
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     KnowledgeBaseToolResultModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -35,6 +45,16 @@ class KnowledgeBaseToolResultModelTest {
     KnowledgeBaseToolResultModel value = KnowledgeBaseToolResultModel.builder()
       .chunkCount(1)
       .message("test-value")
+      .entries(
+        java.util.List.of(
+          KnowledgeBaseToolResultModelEntriesItem.document(
+            KnowledgeBaseDocumentEntry.builder()
+              .documentId("test-value")
+              .content("test-value")
+              .build()
+          )
+        )
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     KnowledgeBaseToolResultModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -49,6 +69,16 @@ class KnowledgeBaseToolResultModelTest {
     KnowledgeBaseToolResultModel value = KnowledgeBaseToolResultModel.builder()
       .status(KnowledgeBaseToolStatus.SUCCESS)
       .message("test-value")
+      .entries(
+        java.util.List.of(
+          KnowledgeBaseToolResultModelEntriesItem.document(
+            KnowledgeBaseDocumentEntry.builder()
+              .documentId("test-value")
+              .content("test-value")
+              .build()
+          )
+        )
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     KnowledgeBaseToolResultModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -63,6 +93,47 @@ class KnowledgeBaseToolResultModelTest {
     KnowledgeBaseToolResultModel value = KnowledgeBaseToolResultModel.builder()
       .status(KnowledgeBaseToolStatus.SUCCESS)
       .chunkCount(1)
+      .entries(
+        java.util.List.of(
+          KnowledgeBaseToolResultModelEntriesItem.document(
+            KnowledgeBaseDocumentEntry.builder()
+              .documentId("test-value")
+              .content("test-value")
+              .build()
+          )
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    KnowledgeBaseToolResultModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      KnowledgeBaseToolResultModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_entries() throws Exception {
+    KnowledgeBaseToolResultModel value = KnowledgeBaseToolResultModel.builder()
+      .status(KnowledgeBaseToolStatus.SUCCESS)
+      .chunkCount(1)
+      .message("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    KnowledgeBaseToolResultModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      KnowledgeBaseToolResultModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_entries() throws Exception {
+    KnowledgeBaseToolResultModel value = KnowledgeBaseToolResultModel.builder()
+      .status(KnowledgeBaseToolStatus.SUCCESS)
+      .chunkCount(1)
+      .message("test-value")
+      .entries((java.util.List<KnowledgeBaseToolResultModelEntriesItem>) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     KnowledgeBaseToolResultModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(

@@ -35,6 +35,7 @@ import com.elevenlabs.api.types.SpeechEngineConfig;
 import com.elevenlabs.api.types.SpeechEngineConversationInitiationClientDataConfig;
 import com.elevenlabs.api.types.SpeechEngineResponse;
 import com.elevenlabs.api.types.SpeechEngineSummaryResponse;
+import com.elevenlabs.api.types.SpeechEngineUpstreamAuthConfig;
 import com.elevenlabs.api.types.TtsConversationalConfigInput;
 import com.elevenlabs.api.types.TtsConversationalConfigOutput;
 import com.elevenlabs.api.types.VadConfig;
@@ -216,6 +217,7 @@ class SpeechEngineClientWireTest {
               .metadata(
                 AgentMetadataDbModel.builder().createdAtUnixSecs(1).updatedAtUnixSecs(1).build()
               )
+              .upstreamAuth(SpeechEngineUpstreamAuthConfig.builder().build())
               .tags(java.util.List.of("test-value"))
               .accessInfo(
                 ResourceAccessInfo.builder()
@@ -269,6 +271,7 @@ class SpeechEngineClientWireTest {
           .metadata(
             AgentMetadataDbModel.builder().createdAtUnixSecs(1).updatedAtUnixSecs(1).build()
           )
+          .upstreamAuth(SpeechEngineUpstreamAuthConfig.builder().build())
           .tags(java.util.List.of("test-value"))
           .accessInfo(
             ResourceAccessInfo.builder()
@@ -375,6 +378,7 @@ class SpeechEngineClientWireTest {
               .metadata(
                 AgentMetadataDbModel.builder().createdAtUnixSecs(1).updatedAtUnixSecs(1).build()
               )
+              .upstreamAuth(SpeechEngineUpstreamAuthConfig.builder().build())
               .tags(java.util.List.of("test-value"))
               .accessInfo(
                 ResourceAccessInfo.builder()
@@ -414,6 +418,7 @@ class SpeechEngineClientWireTest {
           .metadata(
             AgentMetadataDbModel.builder().createdAtUnixSecs(1).updatedAtUnixSecs(1).build()
           )
+          .upstreamAuth(SpeechEngineUpstreamAuthConfig.builder().build())
           .tags(java.util.List.of("test-value"))
           .accessInfo(
             ResourceAccessInfo.builder()
@@ -483,6 +488,7 @@ class SpeechEngineClientWireTest {
               .metadata(
                 AgentMetadataDbModel.builder().createdAtUnixSecs(1).updatedAtUnixSecs(1).build()
               )
+              .upstreamAuth(SpeechEngineUpstreamAuthConfig.builder().build())
               .tags(java.util.List.of("test-value"))
               .accessInfo(
                 ResourceAccessInfo.builder()
@@ -537,6 +543,7 @@ class SpeechEngineClientWireTest {
           .metadata(
             AgentMetadataDbModel.builder().createdAtUnixSecs(1).updatedAtUnixSecs(1).build()
           )
+          .upstreamAuth(SpeechEngineUpstreamAuthConfig.builder().build())
           .tags(java.util.List.of("test-value"))
           .accessInfo(
             ResourceAccessInfo.builder()
@@ -681,6 +688,7 @@ class SpeechEngineClientWireTest {
               .metadata(
                 AgentMetadataDbModel.builder().createdAtUnixSecs(1).updatedAtUnixSecs(1).build()
               )
+              .upstreamAuth(SpeechEngineUpstreamAuthConfig.builder().build())
               .tags(java.util.List.of("test-value"))
               .accessInfo(
                 ResourceAccessInfo.builder()
@@ -720,6 +728,7 @@ class SpeechEngineClientWireTest {
           .metadata(
             AgentMetadataDbModel.builder().createdAtUnixSecs(1).updatedAtUnixSecs(1).build()
           )
+          .upstreamAuth(SpeechEngineUpstreamAuthConfig.builder().build())
           .tags(java.util.List.of("test-value"))
           .accessInfo(
             ResourceAccessInfo.builder()

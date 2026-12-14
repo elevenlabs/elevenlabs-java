@@ -30,6 +30,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -53,6 +54,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -77,6 +79,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -100,6 +103,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -123,6 +127,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -147,6 +152,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -170,6 +176,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -194,6 +201,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -217,6 +225,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -241,6 +250,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -264,6 +274,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -288,6 +299,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -311,6 +323,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -335,6 +348,7 @@ class RagConfigWorkflowOverrideOutputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -354,6 +368,56 @@ class RagConfigWorkflowOverrideOutputTest {
       .maxRetrievedRagChunksCount(1)
       .numCandidates(1)
       .queryRewritePromptOverride("test-value")
+      .includeSourceUrls(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      RagConfigWorkflowOverrideOutput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_includeSourceUrls() throws Exception {
+    RagConfigWorkflowOverrideOutput value = RagConfigWorkflowOverrideOutput.builder()
+      .enabled(true)
+      .embeddingModel(EmbeddingModelEnum.E_5_MISTRAL_7_B_INSTRUCT)
+      .maxVectorDistance(1d)
+      .maxDocumentsLength(1)
+      .maxRetrievedRagChunksCount(1)
+      .numCandidates(1)
+      .queryRewritePromptOverride("test-value")
+      .knowledgeBaseToolInfo(
+        KnowledgeBaseToolInfo.builder()
+          .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
+          .build()
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      RagConfigWorkflowOverrideOutput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_includeSourceUrls() throws Exception {
+    RagConfigWorkflowOverrideOutput value = RagConfigWorkflowOverrideOutput.builder()
+      .enabled(true)
+      .embeddingModel(EmbeddingModelEnum.E_5_MISTRAL_7_B_INSTRUCT)
+      .maxVectorDistance(1d)
+      .maxDocumentsLength(1)
+      .maxRetrievedRagChunksCount(1)
+      .numCandidates(1)
+      .queryRewritePromptOverride("test-value")
+      .knowledgeBaseToolInfo(
+        KnowledgeBaseToolInfo.builder()
+          .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
+          .build()
+      )
+      .includeSourceUrls((Boolean) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigWorkflowOverrideOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(

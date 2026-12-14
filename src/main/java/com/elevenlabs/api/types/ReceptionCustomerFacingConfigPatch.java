@@ -202,7 +202,7 @@ public final class ReceptionCustomerFacingConfigPatch {
   }
 
   /**
-   * @return Keep recording after a call is transferred and add that audio to the call recording.
+   * @return Legacy per-receptionist switch for recording after a transfer, superseded by the workspace's agent-info record_after_transfers. Only read to seed that setting for agent info saved before it existed; changing it here has no effect.
    */
   @JsonProperty("record_after_transfers")
   public Optional<Boolean> getRecordAfterTransfers() {

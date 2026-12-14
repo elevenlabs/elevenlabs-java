@@ -10,10 +10,12 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonDeserialize(builder = AllowedValues.Builder.class)
@@ -21,19 +23,29 @@ import org.jetbrains.annotations.NotNull;
 public final class AllowedValues {
 
   private final String dynamicVariable;
+  private final Optional<Boolean> skipIfMissing;
   private final Map<String, Object> additionalProperties;
 
   private AllowedValues(Builder builder) {
     this.dynamicVariable = builder.dynamicVariable;
+    this.skipIfMissing = builder.skipIfMissing;
     this.additionalProperties = builder.additionalProperties;
   }
 
   /**
-   * @return Name of a dynamic variable that must resolve to a JSON array of permitted values, e.g. ["ws_alpha", "ws_beta"]. System variables work only if they resolve to a list.
+   * @return Name of a dynamic variable that must resolve to a single permitted value, e.g. "ws_alpha", or a JSON array of permitted values, e.g. ["ws_alpha", "ws_beta"]. System variables work only if they resolve to a value or a list.
    */
   @JsonProperty("dynamic_variable")
   public String getDynamicVariable() {
     return dynamicVariable;
+  }
+
+  /**
+   * @return If true, the guard applies only when the dynamic variable is set; when it is missing, the LLM-provided value is accepted. If false, a missing variable rejects the call.
+   */
+  @JsonProperty("skip_if_missing")
+  public Optional<Boolean> getSkipIfMissing() {
+    return skipIfMissing;
   }
 
   @JsonAnyGetter
@@ -46,12 +58,15 @@ public final class AllowedValues {
     if (this == other) return true;
     if (!(other instanceof AllowedValues)) return false;
     AllowedValues that = (AllowedValues) other;
-    return Objects.equals(dynamicVariable, that.dynamicVariable);
+    return (
+      Objects.equals(dynamicVariable, that.dynamicVariable) &&
+      Objects.equals(skipIfMissing, that.skipIfMissing)
+    );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.dynamicVariable);
+    return Objects.hash(this.dynamicVariable, this.skipIfMissing);
   }
 
   @java.lang.Override
@@ -65,7 +80,7 @@ public final class AllowedValues {
 
   public interface DynamicVariableStage {
     /**
-     * Name of a dynamic variable that must resolve to a JSON array of permitted values, e.g. ["ws_alpha", "ws_beta"]. System variables work only if they resolve to a list.
+     * Name of a dynamic variable that must resolve to a single permitted value, e.g. "ws_alpha", or a JSON array of permitted values, e.g. ["ws_alpha", "ws_beta"]. System variables work only if they resolve to a value or a list.
      */
     _FinalStage dynamicVariable(@NotNull String dynamicVariable);
 
@@ -78,12 +93,17 @@ public final class AllowedValues {
     _FinalStage additionalProperty(String key, Object value);
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+    _FinalStage skipIfMissing(Optional<Boolean> skipIfMissing);
+
+    _FinalStage skipIfMissing(Boolean skipIfMissing);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
   public static final class Builder implements DynamicVariableStage, _FinalStage {
 
     private String dynamicVariable;
+    private Optional<Boolean> skipIfMissing = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -92,6 +112,7 @@ public final class AllowedValues {
 
     public Builder from(AllowedValues other) {
       dynamicVariable(other.getDynamicVariable());
+      skipIfMissing(other.getSkipIfMissing());
       return this;
     }
 
@@ -102,6 +123,19 @@ public final class AllowedValues {
         dynamicVariable,
         "dynamicVariable must not be null"
       );
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "skip_if_missing", nulls = Nulls.SKIP)
+    public _FinalStage skipIfMissing(Optional<Boolean> skipIfMissing) {
+      this.skipIfMissing = skipIfMissing;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage skipIfMissing(Boolean skipIfMissing) {
+      this.skipIfMissing = Optional.ofNullable(skipIfMissing);
       return this;
     }
 

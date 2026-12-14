@@ -85,6 +85,7 @@ class CreateSpeechEngineRequestTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -201,6 +202,7 @@ class CreateSpeechEngineRequestTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -310,6 +312,7 @@ class CreateSpeechEngineRequestTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -513,6 +516,7 @@ class CreateSpeechEngineRequestTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -614,6 +618,7 @@ class CreateSpeechEngineRequestTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -730,6 +735,7 @@ class CreateSpeechEngineRequestTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -833,6 +839,7 @@ class CreateSpeechEngineRequestTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -938,6 +945,7 @@ class CreateSpeechEngineRequestTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -1048,6 +1056,7 @@ class CreateSpeechEngineRequestTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -1164,6 +1173,7 @@ class CreateSpeechEngineRequestTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -1280,6 +1290,7 @@ class CreateSpeechEngineRequestTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -1396,6 +1407,7 @@ class CreateSpeechEngineRequestTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(
@@ -1512,6 +1524,7 @@ class CreateSpeechEngineRequestTest {
           .speed(0.7d)
           .similarityBoost(0d)
           .cloneStrength(0d)
+          .gainDb(-12d)
           .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
           .pronunciationDictionaryLocators(
             java.util.List.of(

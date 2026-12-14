@@ -4,13 +4,20 @@
 package com.elevenlabs.api;
 
 import com.elevenlabs.api.core.ApiConfig;
+import com.elevenlabs.api.core.BaseService;
 import com.elevenlabs.api.core.ClientOptions;
 import com.elevenlabs.api.core.ConcurrencyLimitingInterceptor;
 import com.elevenlabs.api.core.DefaultHeadersInterceptor;
+import com.elevenlabs.api.core.ElevenlabsApiHttpResponse;
 import com.elevenlabs.api.core.Environment;
+import com.elevenlabs.api.core.HttpMethod;
 import com.elevenlabs.api.core.Logger;
 import com.elevenlabs.api.core.LoggingInterceptor;
+import com.elevenlabs.api.core.RequestBuilder;
+import com.elevenlabs.api.core.RequestConfig;
+import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.core.RetryInterceptor;
+import com.elevenlabs.api.requests.DeleteV1SupportTicketsByTicketIdRequest;
 import com.elevenlabs.api.resources.agents.AsyncAgentsClient;
 import com.elevenlabs.api.resources.assets.AsyncAssetsClient;
 import com.elevenlabs.api.resources.audioeffects.AsyncAudioEffectsClient;
@@ -49,8 +56,12 @@ import com.elevenlabs.api.resources.voices.AsyncVoicesClient;
 import com.elevenlabs.api.resources.webhooks.AsyncWebhooksClient;
 import com.elevenlabs.api.resources.workspace.AsyncWorkspaceClient;
 import com.elevenlabs.api.resources.workspaces.AsyncWorkspacesClient;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
+import lombok.NonNull;
 import okhttp3.OkHttpClient;
+import okhttp3.Request;
 
 /**
  * This is the documentation for the ElevenLabs API. You can use this API to use our service programmatically, this is done by using your API key. You can find your API key in the dashboard at https://elevenlabs.io/app/settings/api-keys.
@@ -99,6 +110,8 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
   private final ApiConfig config;
 
   final ClientOptions clientOptions;
+
+  final ElevenlabsApiClientRootService rootService;
 
   /**
    * Constructs a new instance of AsyncElevenlabsApiClient with default configuration.
@@ -207,6 +220,7 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
     );
     this.translationClient = new AsyncTranslationClient(httpClient, config, clientOptions);
     this.subtitlingClient = new AsyncSubtitlingClient(httpClient, config, clientOptions);
+    this.rootService = new ElevenlabsApiClientRootService(httpClient, config);
   }
 
   private static void placeConcurrencyLimiterAfterRetry(OkHttpClient.Builder builder) {
@@ -440,6 +454,74 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
   }
 
   /**
+   * Method deleteV1SupportTicketsByTicketId
+   * DELETE /v1/support/tickets/{ticket_id}
+   *
+   * @param ticketId String
+   * @return response of {@code CompletableFuture<Void>}
+   */
+  public CompletableFuture<Void> deleteV1SupportTicketsByTicketId(String ticketId) {
+    return this.rootService.deleteV1SupportTicketsByTicketId(ticketId);
+  }
+
+  /**
+   * Method deleteV1SupportTicketsByTicketId
+   * DELETE /v1/support/tickets/{ticket_id}
+   *
+   * @param ticketId String
+   * @return response of {@code CompletableFuture<Void>}
+   */
+  public CompletableFuture<Void> deleteV1SupportTicketsByTicketId(
+    String ticketId,
+    RequestOptions requestOptions
+  ) {
+    return this.rootService.deleteV1SupportTicketsByTicketId(ticketId, requestOptions);
+  }
+
+  /**
+   * Method deleteV1SupportTicketsByTicketId
+   * DELETE /v1/support/tickets/{ticket_id}
+   *
+   * @param ticketId String
+   * @param requestParameters {@link DeleteV1SupportTicketsByTicketIdRequest} Request Parameters Object
+   * @return response of {@code CompletableFuture<Void>}
+   */
+  public CompletableFuture<Void> deleteV1SupportTicketsByTicketId(
+    String ticketId,
+    DeleteV1SupportTicketsByTicketIdRequest requestParameters
+  ) {
+    return this.rootService.deleteV1SupportTicketsByTicketId(ticketId, requestParameters);
+  }
+
+  /**
+   * Method deleteV1SupportTicketsByTicketId
+   * DELETE /v1/support/tickets/{ticket_id}
+   *
+   * @param ticketId String
+   * @param requestParameters {@link DeleteV1SupportTicketsByTicketIdRequest} Request Parameters Object
+   * @return response of {@code CompletableFuture<Void>}
+   */
+  public CompletableFuture<Void> deleteV1SupportTicketsByTicketId(
+    String ticketId,
+    DeleteV1SupportTicketsByTicketIdRequest requestParameters,
+    RequestOptions requestOptions
+  ) {
+    return this.rootService.deleteV1SupportTicketsByTicketId(
+        ticketId,
+        requestParameters,
+        requestOptions
+      );
+  }
+
+  /**
+   * Returns a client whose methods mirror the root methods but return the full HTTP response
+   * (status code, headers, and raw body) wrapped alongside the parsed data.
+   */
+  public AsyncRawElevenlabsApiClient withRawResponse() {
+    return new AsyncRawElevenlabsApiClient(this);
+  }
+
+  /**
    * Sets the environment for all API requests.
    *
    * @param environment The environment to use (e.g., DEFAULT, PRODUCTION, STAGING)
@@ -455,6 +537,179 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
    */
   public void setBaseUrl(String baseUrl) {
     this.config.setBaseUrl(baseUrl);
+  }
+
+  static final class ElevenlabsApiClientRootService extends BaseService {
+
+    private RequestConfig deleteV1SupportTicketsByTicketIdConfig;
+
+    private ElevenlabsApiClientRootService(OkHttpClient httpClient, ApiConfig config) {
+      super(httpClient, config);
+    }
+
+    /**
+     * Method deleteV1SupportTicketsByTicketId
+     * DELETE /v1/support/tickets/{ticket_id}
+     *
+     * @param ticketId String
+     * @return response of {@code CompletableFuture<Void>}
+     */
+    public CompletableFuture<Void> deleteV1SupportTicketsByTicketId(String ticketId) {
+      return this.deleteV1SupportTicketsByTicketId(
+          ticketId,
+          DeleteV1SupportTicketsByTicketIdRequest.builder().build()
+        );
+    }
+
+    /**
+     * Method deleteV1SupportTicketsByTicketId
+     * DELETE /v1/support/tickets/{ticket_id}
+     *
+     * @param ticketId String
+     * @return response of {@code CompletableFuture<Void>}
+     */
+    public CompletableFuture<Void> deleteV1SupportTicketsByTicketId(
+      String ticketId,
+      RequestOptions requestOptions
+    ) {
+      return this.deleteV1SupportTicketsByTicketId(
+          ticketId,
+          DeleteV1SupportTicketsByTicketIdRequest.builder().build(),
+          requestOptions
+        );
+    }
+
+    /**
+     * Method deleteV1SupportTicketsByTicketId
+     * DELETE /v1/support/tickets/{ticket_id}
+     *
+     * @param ticketId String
+     * @param requestParameters {@link DeleteV1SupportTicketsByTicketIdRequest} Request Parameters Object
+     * @return response of {@code CompletableFuture<Void>}
+     */
+    public CompletableFuture<Void> deleteV1SupportTicketsByTicketId(
+      String ticketId,
+      DeleteV1SupportTicketsByTicketIdRequest requestParameters
+    ) {
+      return this.deleteV1SupportTicketsByTicketId(ticketId, requestParameters, null);
+    }
+
+    /**
+     * Method deleteV1SupportTicketsByTicketId
+     * DELETE /v1/support/tickets/{ticket_id}
+     *
+     * @param ticketId String
+     * @param requestParameters {@link DeleteV1SupportTicketsByTicketIdRequest} Request Parameters Object
+     * @return response of {@code CompletableFuture<Void>}
+     */
+    public CompletableFuture<Void> deleteV1SupportTicketsByTicketId(
+      String ticketId,
+      DeleteV1SupportTicketsByTicketIdRequest requestParameters,
+      RequestOptions requestOptions
+    ) {
+      return withRawResponse()
+        .deleteV1SupportTicketsByTicketId(ticketId, requestParameters, requestOptions)
+        .thenApply(response -> response.getData());
+    }
+
+    private Request buildDeleteV1SupportTicketsByTicketIdRequest(
+      String ticketId,
+      DeleteV1SupportTicketsByTicketIdRequest requestParameters,
+      RequestConfig resolvedConfig
+    ) {
+      return new RequestBuilder(
+        HttpMethod.DELETE,
+        resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
+        "v1/support/tickets/{ticket_id}"
+      )
+        .setPathParameter("ticket_id", ticketId)
+        .applyRequestConfig(resolvedConfig)
+        .build();
+    }
+
+    WithRawResponse withRawResponse() {
+      return new WithRawResponse();
+    }
+
+    /** Raw-response variants of the root methods; reuses this service's request builders. */
+    class WithRawResponse {
+
+      /**
+       * Method deleteV1SupportTicketsByTicketId
+       * DELETE /v1/support/tickets/{ticket_id}
+       *
+       * @param ticketId String
+       * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<Void>>}
+       */
+      public CompletableFuture<ElevenlabsApiHttpResponse<Void>> deleteV1SupportTicketsByTicketId(
+        String ticketId
+      ) {
+        return this.deleteV1SupportTicketsByTicketId(
+            ticketId,
+            DeleteV1SupportTicketsByTicketIdRequest.builder().build()
+          );
+      }
+
+      /**
+       * Method deleteV1SupportTicketsByTicketId
+       * DELETE /v1/support/tickets/{ticket_id}
+       *
+       * @param ticketId String
+       * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<Void>>}
+       */
+      public CompletableFuture<ElevenlabsApiHttpResponse<Void>> deleteV1SupportTicketsByTicketId(
+        String ticketId,
+        RequestOptions requestOptions
+      ) {
+        return this.deleteV1SupportTicketsByTicketId(
+            ticketId,
+            DeleteV1SupportTicketsByTicketIdRequest.builder().build(),
+            requestOptions
+          );
+      }
+
+      /**
+       * Method deleteV1SupportTicketsByTicketId
+       * DELETE /v1/support/tickets/{ticket_id}
+       *
+       * @param ticketId String
+       * @param requestParameters {@link DeleteV1SupportTicketsByTicketIdRequest} Request Parameters Object
+       * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<Void>>}
+       */
+      public CompletableFuture<ElevenlabsApiHttpResponse<Void>> deleteV1SupportTicketsByTicketId(
+        String ticketId,
+        DeleteV1SupportTicketsByTicketIdRequest requestParameters
+      ) {
+        return this.deleteV1SupportTicketsByTicketId(ticketId, requestParameters, null);
+      }
+
+      /**
+       * Method deleteV1SupportTicketsByTicketId
+       * DELETE /v1/support/tickets/{ticket_id}
+       *
+       * @param ticketId String
+       * @param requestParameters {@link DeleteV1SupportTicketsByTicketIdRequest} Request Parameters Object
+       * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<Void>>}
+       */
+      public CompletableFuture<ElevenlabsApiHttpResponse<Void>> deleteV1SupportTicketsByTicketId(
+        String ticketId,
+        DeleteV1SupportTicketsByTicketIdRequest requestParameters,
+        RequestOptions requestOptions
+      ) {
+        RequestConfig resolvedConfig = getResolvedConfig(
+          deleteV1SupportTicketsByTicketIdConfig,
+          requestOptions == null ? null : requestOptions.toRequestConfig()
+        );
+        Request request = buildDeleteV1SupportTicketsByTicketIdRequest(
+          ticketId,
+          requestParameters,
+          resolvedConfig
+        );
+        return executeAsync(request, resolvedConfig).thenApplyAsync(response ->
+          new ElevenlabsApiHttpResponse<Void>(response, null, null)
+        );
+      }
+    }
   }
 }
 // c029837e0e474b76bc487506e8799df5e3335891efe4fb02bda7a1441840310c

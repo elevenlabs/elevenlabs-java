@@ -10,10 +10,13 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * A tier's prices and the limits shown on its tier card.
@@ -25,6 +28,7 @@ public final class ResellerTierEconomics {
   private final double monthlyPriceUsd;
   private final Double annualPriceUsd;
   private final double includedMinutesPerMonth;
+  private final Optional<List<ChannelPool>> channelPools;
   private final Double overagePricePerMinuteUsd;
   private final int maxPhoneNumbers;
   private final int concurrentCalls;
@@ -38,6 +42,7 @@ public final class ResellerTierEconomics {
     this.monthlyPriceUsd = builder.monthlyPriceUsd;
     this.annualPriceUsd = builder.annualPriceUsd;
     this.includedMinutesPerMonth = builder.includedMinutesPerMonth;
+    this.channelPools = builder.channelPools;
     this.overagePricePerMinuteUsd = builder.overagePricePerMinuteUsd;
     this.maxPhoneNumbers = builder.maxPhoneNumbers;
     this.concurrentCalls = builder.concurrentCalls;
@@ -66,7 +71,7 @@ public final class ResellerTierEconomics {
   }
 
   /**
-   * @return Phone minutes included each month. A web minute draws half a minute, a chat message a tenth.
+   * @return Phone minutes included each month. A web minute draws half a minute, a chat message a tenth. 0 when channel_pools is set.
    */
   @JsonProperty("included_minutes_per_month")
   public double getIncludedMinutesPerMonth() {
@@ -74,7 +79,15 @@ public final class ResellerTierEconomics {
   }
 
   /**
-   * @return Charged per minute past the included ones. Null for the trial.
+   * @return Monthly allowances per channel, in place of the included minutes, counted in minutes or messages, each with its overage price or none for a hard cap. Empty when the tier has included minutes.
+   */
+  @JsonProperty("channel_pools")
+  public Optional<List<ChannelPool>> getChannelPools() {
+    return channelPools;
+  }
+
+  /**
+   * @return Charged per minute past the included ones. Null for the trial and when channel_pools is set.
    */
   @JsonInclude(JsonInclude.Include.ALWAYS)
   @JsonProperty("overage_price_per_minute_usd")
@@ -144,6 +157,7 @@ public final class ResellerTierEconomics {
       Objects.equals(monthlyPriceUsd, that.monthlyPriceUsd) &&
       Objects.equals(annualPriceUsd, that.annualPriceUsd) &&
       Objects.equals(includedMinutesPerMonth, that.includedMinutesPerMonth) &&
+      Objects.equals(channelPools, that.channelPools) &&
       Objects.equals(overagePricePerMinuteUsd, that.overagePricePerMinuteUsd) &&
       Objects.equals(maxPhoneNumbers, that.maxPhoneNumbers) &&
       Objects.equals(concurrentCalls, that.concurrentCalls) &&
@@ -160,6 +174,7 @@ public final class ResellerTierEconomics {
       this.monthlyPriceUsd,
       this.annualPriceUsd,
       this.includedMinutesPerMonth,
+      this.channelPools,
       this.overagePricePerMinuteUsd,
       this.maxPhoneNumbers,
       this.concurrentCalls,
@@ -190,7 +205,7 @@ public final class ResellerTierEconomics {
 
   public interface IncludedMinutesPerMonthStage {
     /**
-     * Phone minutes included each month. A web minute draws half a minute, a chat message a tenth.
+     * Phone minutes included each month. A web minute draws half a minute, a chat message a tenth. 0 when channel_pools is set.
      */
     MaxPhoneNumbersStage includedMinutesPerMonth(double includedMinutesPerMonth);
   }
@@ -246,6 +261,10 @@ public final class ResellerTierEconomics {
 
     _FinalStage annualPriceUsd(Double annualPriceUsd);
 
+    _FinalStage channelPools(Optional<List<ChannelPool>> channelPools);
+
+    _FinalStage channelPools(List<ChannelPool> channelPools);
+
     _FinalStage overagePricePerMinuteUsd(Double overagePricePerMinuteUsd);
   }
 
@@ -265,6 +284,7 @@ public final class ResellerTierEconomics {
     private double monthlyPriceUsd;
     private Double annualPriceUsd;
     private double includedMinutesPerMonth;
+    private Optional<List<ChannelPool>> channelPools = Optional.empty();
     private Double overagePricePerMinuteUsd;
     private int maxPhoneNumbers;
     private int concurrentCalls;
@@ -282,6 +302,7 @@ public final class ResellerTierEconomics {
       monthlyPriceUsd(other.getMonthlyPriceUsd());
       annualPriceUsd(other.getAnnualPriceUsd());
       includedMinutesPerMonth(other.getIncludedMinutesPerMonth());
+      channelPools(other.getChannelPools());
       overagePricePerMinuteUsd(other.getOveragePricePerMinuteUsd());
       maxPhoneNumbers(other.getMaxPhoneNumbers());
       concurrentCalls(other.getConcurrentCalls());
@@ -352,6 +373,19 @@ public final class ResellerTierEconomics {
     @JsonSetter("annual_price_usd")
     public _FinalStage annualPriceUsd(Double annualPriceUsd) {
       this.annualPriceUsd = annualPriceUsd;
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "channel_pools", nulls = Nulls.SKIP)
+    public _FinalStage channelPools(Optional<List<ChannelPool>> channelPools) {
+      this.channelPools = channelPools;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage channelPools(List<ChannelPool> channelPools) {
+      this.channelPools = Optional.ofNullable(channelPools);
       return this;
     }
 

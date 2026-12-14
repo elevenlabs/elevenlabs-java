@@ -44,6 +44,8 @@ class GetConversationsPageResponseModelTest {
             .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
             .toolNames(java.util.List.of("test-value"))
             .direction(TelephonyDirection.INBOUND)
+            .userPhoneNumber("test-value")
+            .agentPhoneNumber("test-value")
             .rating(1d)
             .sentimentAnalysis(
               ConversationSentimentAnalysis.builder()
@@ -107,6 +109,8 @@ class GetConversationsPageResponseModelTest {
             .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
             .toolNames(java.util.List.of("test-value"))
             .direction(TelephonyDirection.INBOUND)
+            .userPhoneNumber("test-value")
+            .agentPhoneNumber("test-value")
             .rating(1d)
             .sentimentAnalysis(
               ConversationSentimentAnalysis.builder()
@@ -169,6 +173,8 @@ class GetConversationsPageResponseModelTest {
             .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
             .toolNames(java.util.List.of("test-value"))
             .direction(TelephonyDirection.INBOUND)
+            .userPhoneNumber("test-value")
+            .agentPhoneNumber("test-value")
             .rating(1d)
             .sentimentAnalysis(
               ConversationSentimentAnalysis.builder()

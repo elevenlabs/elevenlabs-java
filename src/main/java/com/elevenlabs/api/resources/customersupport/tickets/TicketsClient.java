@@ -16,7 +16,6 @@ import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.CreateTicketMessageRequest;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.CreateTicketRequest;
-import com.elevenlabs.api.resources.customersupport.tickets.requests.DeleteTicketsRequest;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.GetTicketsRequest;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.ListTicketsRequest;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.UpdateTicketRequest;
@@ -45,7 +44,6 @@ public class TicketsClient {
   private RequestConfig createMessageConfig;
   private RequestConfig getConfig;
   private RequestConfig updateConfig;
-  private RequestConfig deleteConfig;
 
   /**
    * Constructs a new instance of TicketsClient.
@@ -170,19 +168,6 @@ public class TicketsClient {
    */
   public TicketsClient setUpdateConfig(RequestConfig config) {
     this.updateConfig = config;
-    return this;
-  }
-
-  /**
-   * Sets method-level configuration for {@code delete}.
-   * Method-level overrides take precedence over service-level configuration but are
-   * overridden by request-level configurations.
-   *
-   * @param config The configuration overrides to apply at the method level
-   * @return This service instance for method chaining
-   */
-  public TicketsClient setDeleteConfig(RequestConfig config) {
-    this.deleteConfig = config;
     return this;
   }
 
@@ -482,67 +467,6 @@ public class TicketsClient {
   }
 
   /**
-   * Delete ticket
-   *
-   * @param ticketId String
-   * @return response of {@code void}
-   */
-  public void delete(String ticketId) {
-    this.delete(ticketId, DeleteTicketsRequest.builder().build());
-  }
-
-  /**
-   * Delete ticket
-   *
-   * @param ticketId String
-   * @return response of {@code void}
-   */
-  public void delete(String ticketId, RequestOptions requestOptions) {
-    this.delete(ticketId, DeleteTicketsRequest.builder().build(), requestOptions);
-  }
-
-  /**
-   * Delete ticket
-   *
-   * @param ticketId String
-   * @param requestParameters {@link DeleteTicketsRequest} Request Parameters Object
-   * @return response of {@code void}
-   */
-  public void delete(String ticketId, DeleteTicketsRequest requestParameters) {
-    this.delete(ticketId, requestParameters, null);
-  }
-
-  /**
-   * Delete ticket
-   *
-   * @param ticketId String
-   * @param requestParameters {@link DeleteTicketsRequest} Request Parameters Object
-   * @return response of {@code void}
-   */
-  public void delete(
-    String ticketId,
-    DeleteTicketsRequest requestParameters,
-    RequestOptions requestOptions
-  ) {
-    withRawResponse().delete(ticketId, requestParameters, requestOptions);
-  }
-
-  private Request buildDeleteRequest(
-    String ticketId,
-    DeleteTicketsRequest requestParameters,
-    RequestConfig resolvedConfig
-  ) {
-    return new RequestBuilder(
-      HttpMethod.DELETE,
-      resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
-      "v1/support/tickets/{ticket_id}"
-    )
-      .setPathParameter("ticket_id", ticketId)
-      .applyRequestConfig(resolvedConfig)
-      .build();
-  }
-
-  /**
    * Returns an accessor whose methods mirror this service but return the full HTTP response
    * (status code, headers, and raw body) wrapped alongside the parsed data.
    *
@@ -836,65 +760,6 @@ public class TicketsClient {
         bodyBytes,
         ModelConverter.convert(bodyBytes, new TypeReference<GetTicketResponse>() {})
       );
-    }
-
-    /**
-     * Delete ticket
-     *
-     * @param ticketId String
-     * @return response of {@code ElevenlabsApiHttpResponse<Void>}
-     */
-    public ElevenlabsApiHttpResponse<Void> delete(String ticketId) {
-      return this.delete(ticketId, DeleteTicketsRequest.builder().build());
-    }
-
-    /**
-     * Delete ticket
-     *
-     * @param ticketId String
-     * @return response of {@code ElevenlabsApiHttpResponse<Void>}
-     */
-    public ElevenlabsApiHttpResponse<Void> delete(String ticketId, RequestOptions requestOptions) {
-      return this.delete(ticketId, DeleteTicketsRequest.builder().build(), requestOptions);
-    }
-
-    /**
-     * Delete ticket
-     *
-     * @param ticketId String
-     * @param requestParameters {@link DeleteTicketsRequest} Request Parameters Object
-     * @return response of {@code ElevenlabsApiHttpResponse<Void>}
-     */
-    public ElevenlabsApiHttpResponse<Void> delete(
-      String ticketId,
-      DeleteTicketsRequest requestParameters
-    ) {
-      return this.delete(ticketId, requestParameters, null);
-    }
-
-    /**
-     * Delete ticket
-     *
-     * @param ticketId String
-     * @param requestParameters {@link DeleteTicketsRequest} Request Parameters Object
-     * @return response of {@code ElevenlabsApiHttpResponse<Void>}
-     */
-    public ElevenlabsApiHttpResponse<Void> delete(
-      String ticketId,
-      DeleteTicketsRequest requestParameters,
-      RequestOptions requestOptions
-    ) {
-      RequestConfig resolvedConfig = getResolvedConfig(
-        deleteConfig,
-        requestOptions == null ? null : requestOptions.toRequestConfig()
-      );
-      addErrorMapping(422, HttpValidationError.class, (message, code, body, rawResponse) ->
-        new UnprocessableEntityError((HttpValidationError) body, rawResponse)
-      );
-      Request request = buildDeleteRequest(ticketId, requestParameters, resolvedConfig);
-      Response response = execute(request, resolvedConfig);
-      byte[] bodyBytes = ModelConverter.readBytes(response);
-      return new ElevenlabsApiHttpResponse<Void>(response, bodyBytes, null);
     }
   }
 }

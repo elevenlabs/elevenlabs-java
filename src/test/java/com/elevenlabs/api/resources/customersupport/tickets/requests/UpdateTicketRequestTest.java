@@ -25,6 +25,78 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
+      .subject("test-value")
+      .status(TicketStatus.OPEN)
+      .priority(TicketPriority.LOW)
+      .deadlineAtUnixSecs(1)
+      .tagIds(java.util.List.of("test-value"))
+      .assignee(
+        UpdateTicketRequestAssignee.aiAgent(
+          TicketAiAgentAssigneeRequest.builder().id("test-value").build()
+        )
+      )
+      .secondaryAssignee(
+        UpdateTicketRequestSecondaryAssignee.aiAgent(
+          TicketAiAgentAssigneeRequest.builder().id("test-value").build()
+        )
+      )
+      .subscribers(
+        java.util.List.of(
+          TicketSubscriberRequest.builder()
+            .id("test-value")
+            .type(TicketSubscriberRequestType.HUMAN_AGENT)
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    UpdateTicketRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      UpdateTicketRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_archived() throws Exception {
+    UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .subject("test-value")
+      .status(TicketStatus.OPEN)
+      .priority(TicketPriority.LOW)
+      .deadlineAtUnixSecs(1)
+      .tagIds(java.util.List.of("test-value"))
+      .assignee(
+        UpdateTicketRequestAssignee.aiAgent(
+          TicketAiAgentAssigneeRequest.builder().id("test-value").build()
+        )
+      )
+      .secondaryAssignee(
+        UpdateTicketRequestSecondaryAssignee.aiAgent(
+          TicketAiAgentAssigneeRequest.builder().id("test-value").build()
+        )
+      )
+      .subscribers(
+        java.util.List.of(
+          TicketSubscriberRequest.builder()
+            .id("test-value")
+            .type(TicketSubscriberRequestType.HUMAN_AGENT)
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    UpdateTicketRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      UpdateTicketRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_archived() throws Exception {
+    UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived((Boolean) null)
       .subject("test-value")
       .status(TicketStatus.OPEN)
       .priority(TicketPriority.LOW)
@@ -60,6 +132,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_omit_subject() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .status(TicketStatus.OPEN)
       .priority(TicketPriority.LOW)
       .deadlineAtUnixSecs(1)
@@ -94,6 +167,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_null_subject() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .subject((String) null)
       .status(TicketStatus.OPEN)
       .priority(TicketPriority.LOW)
@@ -129,6 +203,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_omit_status() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .subject("test-value")
       .priority(TicketPriority.LOW)
       .deadlineAtUnixSecs(1)
@@ -163,6 +238,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_omit_priority() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .subject("test-value")
       .status(TicketStatus.OPEN)
       .deadlineAtUnixSecs(1)
@@ -197,6 +273,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_omit_deadlineAtUnixSecs() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .subject("test-value")
       .status(TicketStatus.OPEN)
       .priority(TicketPriority.LOW)
@@ -231,6 +308,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_null_deadlineAtUnixSecs() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .subject("test-value")
       .status(TicketStatus.OPEN)
       .priority(TicketPriority.LOW)
@@ -266,6 +344,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_omit_tagIds() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .subject("test-value")
       .status(TicketStatus.OPEN)
       .priority(TicketPriority.LOW)
@@ -300,6 +379,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_null_tagIds() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .subject("test-value")
       .status(TicketStatus.OPEN)
       .priority(TicketPriority.LOW)
@@ -335,6 +415,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_omit_assignee() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .subject("test-value")
       .status(TicketStatus.OPEN)
       .priority(TicketPriority.LOW)
@@ -365,6 +446,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_null_assignee() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .subject("test-value")
       .status(TicketStatus.OPEN)
       .priority(TicketPriority.LOW)
@@ -396,6 +478,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_omit_secondaryAssignee() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .subject("test-value")
       .status(TicketStatus.OPEN)
       .priority(TicketPriority.LOW)
@@ -426,6 +509,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_null_secondaryAssignee() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .subject("test-value")
       .status(TicketStatus.OPEN)
       .priority(TicketPriority.LOW)
@@ -457,6 +541,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_omit_subscribers() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .subject("test-value")
       .status(TicketStatus.OPEN)
       .priority(TicketPriority.LOW)
@@ -484,6 +569,7 @@ class UpdateTicketRequestTest {
   @Test
   void roundTrips_null_subscribers() throws Exception {
     UpdateTicketRequest value = UpdateTicketRequest.builder()
+      .archived(true)
       .subject("test-value")
       .status(TicketStatus.OPEN)
       .priority(TicketPriority.LOW)

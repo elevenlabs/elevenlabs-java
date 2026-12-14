@@ -32,6 +32,7 @@ class ResellerTierResponseTest {
           .maxTeamMembers(1)
           .assistantDailyMessages(1)
           .annualPriceUsd(1d)
+          .channelPools(java.util.List.of(ChannelPool.builder().includedUnits(0d).build()))
           .overagePricePerMinuteUsd(1d)
           .build()
       )

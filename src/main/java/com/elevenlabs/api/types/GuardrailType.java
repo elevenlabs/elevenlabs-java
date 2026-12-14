@@ -51,6 +51,14 @@ public final class GuardrailType {
     Value.MEDICAL_AND_LEGAL,
     "medical_and_legal"
   );
+  public static final GuardrailType SYNTHETIC_VOICE = new GuardrailType(
+    Value.SYNTHETIC_VOICE,
+    "synthetic_voice"
+  );
+  public static final GuardrailType HUMAN_VOICE = new GuardrailType(
+    Value.HUMAN_VOICE,
+    "human_voice"
+  );
   public static final GuardrailType GUARDRAIL = new GuardrailType(Value.GUARDRAIL, "guardrail");
 
   private final Value value;
@@ -119,6 +127,10 @@ public final class GuardrailType {
         return visitor.visitReligionOrPolitics();
       case MEDICAL_AND_LEGAL:
         return visitor.visitMedicalAndLegal();
+      case SYNTHETIC_VOICE:
+        return visitor.visitSyntheticVoice();
+      case HUMAN_VOICE:
+        return visitor.visitHumanVoice();
       case GUARDRAIL:
         return visitor.visitGuardrail();
       case UNKNOWN:
@@ -165,6 +177,10 @@ public final class GuardrailType {
         return RELIGION_OR_POLITICS;
       case "medical_and_legal":
         return MEDICAL_AND_LEGAL;
+      case "synthetic_voice":
+        return SYNTHETIC_VOICE;
+      case "human_voice":
+        return HUMAN_VOICE;
       case "guardrail":
         return GUARDRAIL;
       default:
@@ -189,6 +205,8 @@ public final class GuardrailType {
     PROFANITY,
     RELIGION_OR_POLITICS,
     MEDICAL_AND_LEGAL,
+    SYNTHETIC_VOICE,
+    HUMAN_VOICE,
     GUARDRAIL,
     UNKNOWN,
   }
@@ -210,6 +228,8 @@ public final class GuardrailType {
     T visitProfanity();
     T visitReligionOrPolitics();
     T visitMedicalAndLegal();
+    T visitSyntheticVoice();
+    T visitHumanVoice();
     T visitGuardrail();
     T visitUnknown(String unknownType);
   }

@@ -40,6 +40,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -47,6 +48,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .pronunciationDictionaryLocators(
           java.util.List.of(
             ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()
@@ -87,6 +89,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -94,6 +97,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .pronunciationDictionaryLocators(
           java.util.List.of(
             ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()
@@ -136,6 +140,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -143,6 +148,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .pronunciationDictionaryLocators(
           java.util.List.of(
             ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()
@@ -173,6 +179,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .pronunciationDictionaryLocators(
           java.util.List.of(
             ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()
@@ -216,12 +223,14 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .pronunciationDictionaryLocators(
           java.util.List.of(
             ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()
@@ -265,12 +274,14 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
         .stability(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .pronunciationDictionaryLocators(
           java.util.List.of(
             ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()
@@ -314,12 +325,14 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
         .stability(1d)
         .speed(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .pronunciationDictionaryLocators(
           java.util.List.of(
             ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()
@@ -363,12 +376,65 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
         .stability(1d)
         .speed(1d)
         .similarityBoost(1d)
+        .gainDb(1d)
+        .pronunciationDictionaryLocators(
+          java.util.List.of(
+            ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()
+              .pronunciationDictionaryId("test-value")
+              .versionId("test-value")
+              .build()
+          )
+        )
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConversationInitiationClientDataConversationConfigOverrideTts roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        ConversationInitiationClientDataConversationConfigOverrideTts.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_gainDb() throws Exception {
+    ConversationInitiationClientDataConversationConfigOverrideTts value =
+      ConversationInitiationClientDataConversationConfigOverrideTts.builder()
+        .modelId(
+          ConversationInitiationClientDataConversationConfigOverrideTtsModelId.ELEVEN_TURBO_V_2
+        )
+        .voiceId("test-value")
+        .supportedVoices(
+          java.util.List.of(
+            ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem.builder()
+              .label("test-value")
+              .voiceId("test-value")
+              .description("test-value")
+              .language("test-value")
+              .modelFamily(
+                ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItemModelFamily.TURBO
+              )
+              .optimizeStreamingLatency(
+                ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItemOptimizeStreamingLatency._0
+              )
+              .stability(0d)
+              .speed(0.7d)
+              .similarityBoost(0d)
+              .cloneStrength(0d)
+              .gainDb(-12d)
+              .build()
+          )
+        )
+        .stability(1d)
+        .speed(1d)
+        .similarityBoost(1d)
+        .cloneStrength(1d)
         .pronunciationDictionaryLocators(
           java.util.List.of(
             ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem.builder()
@@ -412,6 +478,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -419,6 +486,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationInitiationClientDataConversationConfigOverrideTts roundTripped =

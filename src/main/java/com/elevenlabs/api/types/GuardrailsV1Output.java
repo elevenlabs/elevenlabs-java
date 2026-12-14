@@ -24,6 +24,8 @@ public final class GuardrailsV1Output {
   private final Optional<GuardrailsV1OutputVersion> version;
   private final Optional<FocusGuardrail> focus;
   private final Optional<PromptInjectionGuardrail> promptInjection;
+  private final Optional<SyntheticVoiceGuardrail> syntheticVoice;
+  private final Optional<HumanVoiceGuardrail> humanVoice;
   private final Optional<ContentGuardrailOutput> content;
   private final Optional<CustomGuardrailOutput> custom;
   private final Map<String, Object> additionalProperties;
@@ -32,6 +34,8 @@ public final class GuardrailsV1Output {
     this.version = builder.version;
     this.focus = builder.focus;
     this.promptInjection = builder.promptInjection;
+    this.syntheticVoice = builder.syntheticVoice;
+    this.humanVoice = builder.humanVoice;
     this.content = builder.content;
     this.custom = builder.custom;
     this.additionalProperties = builder.additionalProperties;
@@ -50,6 +54,22 @@ public final class GuardrailsV1Output {
   @JsonProperty("prompt_injection")
   public Optional<PromptInjectionGuardrail> getPromptInjection() {
     return promptInjection;
+  }
+
+  /**
+   * @return Flags caller audio as synthetic. There is no configurable trigger action.
+   */
+  @JsonProperty("synthetic_voice")
+  public Optional<SyntheticVoiceGuardrail> getSyntheticVoice() {
+    return syntheticVoice;
+  }
+
+  /**
+   * @return Flags caller audio as human. There is no configurable trigger action.
+   */
+  @JsonProperty("human_voice")
+  public Optional<HumanVoiceGuardrail> getHumanVoice() {
+    return humanVoice;
   }
 
   @JsonProperty("content")
@@ -79,6 +99,8 @@ public final class GuardrailsV1Output {
       Objects.equals(version, that.version) &&
       Objects.equals(focus, that.focus) &&
       Objects.equals(promptInjection, that.promptInjection) &&
+      Objects.equals(syntheticVoice, that.syntheticVoice) &&
+      Objects.equals(humanVoice, that.humanVoice) &&
       Objects.equals(content, that.content) &&
       Objects.equals(custom, that.custom)
     );
@@ -86,7 +108,15 @@ public final class GuardrailsV1Output {
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.version, this.focus, this.promptInjection, this.content, this.custom);
+    return Objects.hash(
+      this.version,
+      this.focus,
+      this.promptInjection,
+      this.syntheticVoice,
+      this.humanVoice,
+      this.content,
+      this.custom
+    );
   }
 
   @java.lang.Override
@@ -104,6 +134,8 @@ public final class GuardrailsV1Output {
     private Optional<GuardrailsV1OutputVersion> version = Optional.empty();
     private Optional<FocusGuardrail> focus = Optional.empty();
     private Optional<PromptInjectionGuardrail> promptInjection = Optional.empty();
+    private Optional<SyntheticVoiceGuardrail> syntheticVoice = Optional.empty();
+    private Optional<HumanVoiceGuardrail> humanVoice = Optional.empty();
     private Optional<ContentGuardrailOutput> content = Optional.empty();
     private Optional<CustomGuardrailOutput> custom = Optional.empty();
 
@@ -116,6 +148,8 @@ public final class GuardrailsV1Output {
       version(other.getVersion());
       focus(other.getFocus());
       promptInjection(other.getPromptInjection());
+      syntheticVoice(other.getSyntheticVoice());
+      humanVoice(other.getHumanVoice());
       content(other.getContent());
       custom(other.getCustom());
       return this;
@@ -151,6 +185,28 @@ public final class GuardrailsV1Output {
 
     public Builder promptInjection(PromptInjectionGuardrail promptInjection) {
       this.promptInjection = Optional.ofNullable(promptInjection);
+      return this;
+    }
+
+    @JsonSetter(value = "synthetic_voice", nulls = Nulls.SKIP)
+    public Builder syntheticVoice(Optional<SyntheticVoiceGuardrail> syntheticVoice) {
+      this.syntheticVoice = syntheticVoice;
+      return this;
+    }
+
+    public Builder syntheticVoice(SyntheticVoiceGuardrail syntheticVoice) {
+      this.syntheticVoice = Optional.ofNullable(syntheticVoice);
+      return this;
+    }
+
+    @JsonSetter(value = "human_voice", nulls = Nulls.SKIP)
+    public Builder humanVoice(Optional<HumanVoiceGuardrail> humanVoice) {
+      this.humanVoice = humanVoice;
+      return this;
+    }
+
+    public Builder humanVoice(HumanVoiceGuardrail humanVoice) {
+      this.humanVoice = Optional.ofNullable(humanVoice);
       return this;
     }
 

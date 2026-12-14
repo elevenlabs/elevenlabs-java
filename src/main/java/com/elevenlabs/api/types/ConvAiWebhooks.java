@@ -30,6 +30,8 @@ public final class ConvAiWebhooks {
   private final Optional<WebhookTranscriptFormat> transcriptFormat;
   private final Optional<Boolean> includeEnvelope;
   private final Optional<Boolean> excludeTranscript;
+  private final Optional<Boolean> litePayload;
+  private final Optional<Boolean> audioAsUrl;
   private final Optional<Boolean> sendAudio;
   private final Map<String, Object> additionalProperties;
 
@@ -39,6 +41,8 @@ public final class ConvAiWebhooks {
     this.transcriptFormat = builder.transcriptFormat;
     this.includeEnvelope = builder.includeEnvelope;
     this.excludeTranscript = builder.excludeTranscript;
+    this.litePayload = builder.litePayload;
+    this.audioAsUrl = builder.audioAsUrl;
     this.sendAudio = builder.sendAudio;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -84,6 +88,27 @@ public final class ConvAiWebhooks {
   }
 
   /**
+   * @return When true, JSON post-call transcription and analysis webhooks send a smaller payload with the same structure. It leaves out:
+   * - null, <code>{}</code> and <code>[]</code> fields, and <code>false</code> booleans in transcript turns (a missing boolean means <code>false</code>);
+   * - fields that repeat another one, such as the <code>analysis</code> <code>*_list</code> copies (the keyed results and <code>scoped</code> stay), <code>detailed_model_usage</code>, <code>system__conversation_history</code>, the <code>system__time</code> variables, and a tool result's parsed <code>result</code>;
+   * - <code>metadata.features_usage</code> and each data collection item's <code>json_schema.description</code>.
+   *
+   * Combines with <code>exclude_transcript</code>. Ignored for the OpenTelemetry format.
+   */
+  @JsonProperty("lite_payload")
+  public Optional<Boolean> getLitePayload() {
+    return litePayload;
+  }
+
+  /**
+   * @return When true, post-call audio webhooks carry a download link to the stored recording (<code>audio_url</code>, valid for 24 hours) instead of the base64 MP3 (<code>full_audio</code>). Cannot be enabled in zero retention mode or with conversation encryption. The MP3 is still sent when the recording is not stored, and for unredacted audio.
+   */
+  @JsonProperty("audio_as_url")
+  public Optional<Boolean> getAudioAsUrl() {
+    return audioAsUrl;
+  }
+
+  /**
    * @return DEPRECATED: Use 'events' field instead. Whether to send audio data with post-call webhooks for ConvAI conversations
    */
   @JsonIgnore
@@ -113,6 +138,8 @@ public final class ConvAiWebhooks {
       Objects.equals(transcriptFormat, that.transcriptFormat) &&
       Objects.equals(includeEnvelope, that.includeEnvelope) &&
       Objects.equals(excludeTranscript, that.excludeTranscript) &&
+      Objects.equals(litePayload, that.litePayload) &&
+      Objects.equals(audioAsUrl, that.audioAsUrl) &&
       Objects.equals(sendAudio, that.sendAudio)
     );
   }
@@ -125,6 +152,8 @@ public final class ConvAiWebhooks {
       this.transcriptFormat,
       this.includeEnvelope,
       this.excludeTranscript,
+      this.litePayload,
+      this.audioAsUrl,
       this.sendAudio
     );
   }
@@ -146,6 +175,8 @@ public final class ConvAiWebhooks {
     private Optional<WebhookTranscriptFormat> transcriptFormat = Optional.empty();
     private Optional<Boolean> includeEnvelope = Optional.empty();
     private Optional<Boolean> excludeTranscript = Optional.empty();
+    private Optional<Boolean> litePayload = Optional.empty();
+    private Optional<Boolean> audioAsUrl = Optional.empty();
     private Optional<Boolean> sendAudio = Optional.empty();
 
     @JsonAnySetter
@@ -159,6 +190,8 @@ public final class ConvAiWebhooks {
       transcriptFormat(other.getTranscriptFormat());
       includeEnvelope(other.getIncludeEnvelope());
       excludeTranscript(other.getExcludeTranscript());
+      litePayload(other.getLitePayload());
+      audioAsUrl(other.getAudioAsUrl());
       sendAudio(other.getSendAudio());
       return this;
     }
@@ -226,6 +259,28 @@ public final class ConvAiWebhooks {
 
     public Builder excludeTranscript(Boolean excludeTranscript) {
       this.excludeTranscript = Optional.ofNullable(excludeTranscript);
+      return this;
+    }
+
+    @JsonSetter(value = "lite_payload", nulls = Nulls.SKIP)
+    public Builder litePayload(Optional<Boolean> litePayload) {
+      this.litePayload = litePayload;
+      return this;
+    }
+
+    public Builder litePayload(Boolean litePayload) {
+      this.litePayload = Optional.ofNullable(litePayload);
+      return this;
+    }
+
+    @JsonSetter(value = "audio_as_url", nulls = Nulls.SKIP)
+    public Builder audioAsUrl(Optional<Boolean> audioAsUrl) {
+      this.audioAsUrl = audioAsUrl;
+      return this;
+    }
+
+    public Builder audioAsUrl(Boolean audioAsUrl) {
+      this.audioAsUrl = Optional.ofNullable(audioAsUrl);
       return this;
     }
 

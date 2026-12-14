@@ -42,6 +42,7 @@ class AgentConfigTest {
             )
           )
           .selfSubagent(SelfSubagent.builder().build())
+          .preToolSpeech(SubagentConfigInputPreToolSpeech.FORCE)
           .build()
       )
       .prompt(
@@ -124,6 +125,7 @@ class AgentConfigTest {
             )
           )
           .selfSubagent(SelfSubagent.builder().build())
+          .preToolSpeech(SubagentConfigInputPreToolSpeech.FORCE)
           .build()
       )
       .prompt(
@@ -206,6 +208,7 @@ class AgentConfigTest {
             )
           )
           .selfSubagent(SelfSubagent.builder().build())
+          .preToolSpeech(SubagentConfigInputPreToolSpeech.FORCE)
           .build()
       )
       .prompt(
@@ -288,6 +291,7 @@ class AgentConfigTest {
             )
           )
           .selfSubagent(SelfSubagent.builder().build())
+          .preToolSpeech(SubagentConfigInputPreToolSpeech.FORCE)
           .build()
       )
       .prompt(
@@ -370,6 +374,7 @@ class AgentConfigTest {
             )
           )
           .selfSubagent(SelfSubagent.builder().build())
+          .preToolSpeech(SubagentConfigInputPreToolSpeech.FORCE)
           .build()
       )
       .prompt(
@@ -452,6 +457,7 @@ class AgentConfigTest {
             )
           )
           .selfSubagent(SelfSubagent.builder().build())
+          .preToolSpeech(SubagentConfigInputPreToolSpeech.FORCE)
           .build()
       )
       .prompt(
@@ -534,6 +540,7 @@ class AgentConfigTest {
             )
           )
           .selfSubagent(SelfSubagent.builder().build())
+          .preToolSpeech(SubagentConfigInputPreToolSpeech.FORCE)
           .build()
       )
       .prompt(
@@ -607,6 +614,7 @@ class AgentConfigTest {
             )
           )
           .selfSubagent(SelfSubagent.builder().build())
+          .preToolSpeech(SubagentConfigInputPreToolSpeech.FORCE)
           .build()
       )
       .prompt(
@@ -681,6 +689,7 @@ class AgentConfigTest {
             )
           )
           .selfSubagent(SelfSubagent.builder().build())
+          .preToolSpeech(SubagentConfigInputPreToolSpeech.FORCE)
           .build()
       )
       .prompt(
@@ -837,6 +846,7 @@ class AgentConfigTest {
             )
           )
           .selfSubagent(SelfSubagent.builder().build())
+          .preToolSpeech(SubagentConfigInputPreToolSpeech.FORCE)
           .build()
       )
       .build();

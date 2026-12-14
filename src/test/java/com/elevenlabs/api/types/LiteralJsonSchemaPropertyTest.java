@@ -23,7 +23,9 @@ class LiteralJsonSchemaPropertyTest {
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(LiteralJsonSchemaPropertyConstantValue.of("test-value"))
       .isOmitted(true)
@@ -43,7 +45,9 @@ class LiteralJsonSchemaPropertyTest {
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(LiteralJsonSchemaPropertyConstantValue.of("test-value"))
       .isOmitted(true)
@@ -63,7 +67,9 @@ class LiteralJsonSchemaPropertyTest {
       .description("test-value")
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(LiteralJsonSchemaPropertyConstantValue.of("test-value"))
       .isOmitted(true)
@@ -84,7 +90,9 @@ class LiteralJsonSchemaPropertyTest {
       .enum_((java.util.List<String>) null)
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(LiteralJsonSchemaPropertyConstantValue.of("test-value"))
       .isOmitted(true)
@@ -104,7 +112,9 @@ class LiteralJsonSchemaPropertyTest {
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(LiteralJsonSchemaPropertyConstantValue.of("test-value"))
       .isOmitted(true)
@@ -124,7 +134,9 @@ class LiteralJsonSchemaPropertyTest {
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(LiteralJsonSchemaPropertyConstantValue.of("test-value"))
       .isOmitted(true)
@@ -186,7 +198,9 @@ class LiteralJsonSchemaPropertyTest {
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .constantValue(LiteralJsonSchemaPropertyConstantValue.of("test-value"))
       .isOmitted(true)
       .build();
@@ -206,7 +220,9 @@ class LiteralJsonSchemaPropertyTest {
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .isOmitted(true)
       .build();
@@ -226,7 +242,9 @@ class LiteralJsonSchemaPropertyTest {
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue((LiteralJsonSchemaPropertyConstantValue) null)
       .isOmitted(true)
@@ -247,7 +265,9 @@ class LiteralJsonSchemaPropertyTest {
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(LiteralJsonSchemaPropertyConstantValue.of("test-value"))
       .build();

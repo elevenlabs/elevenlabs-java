@@ -46,6 +46,7 @@ public class ReceptionClient {
   private final TeamClient teamClient;
   private final PhoneNumbersClient phoneNumbersClient;
   private final AssetsClient assetsClient;
+  private final WorkspacesClient workspacesClient;
   private final ServicesClient servicesClient;
   private final ProductsClient productsClient;
   private final StaffClient staffClient;
@@ -54,7 +55,6 @@ public class ReceptionClient {
   private final LocationsClient locationsClient;
   private final BusinessProfileClient businessProfileClient;
   private final KnowledgeSourcesClient knowledgeSourcesClient;
-  private final WorkspacesClient workspacesClient;
   private final SubscriptionsClient subscriptionsClient;
   private final TiersClient tiersClient;
   private final EmailBrandingClient emailBrandingClient;
@@ -84,6 +84,7 @@ public class ReceptionClient {
     this.teamClient = new TeamClient(httpClient, config, clientOptions);
     this.phoneNumbersClient = new PhoneNumbersClient(httpClient, config, clientOptions);
     this.assetsClient = new AssetsClient(httpClient, config, clientOptions);
+    this.workspacesClient = new WorkspacesClient(httpClient, config, clientOptions);
     this.servicesClient = new ServicesClient(httpClient, config, clientOptions);
     this.productsClient = new ProductsClient(httpClient, config, clientOptions);
     this.staffClient = new StaffClient(httpClient, config, clientOptions);
@@ -92,7 +93,6 @@ public class ReceptionClient {
     this.locationsClient = new LocationsClient(httpClient, config, clientOptions);
     this.businessProfileClient = new BusinessProfileClient(httpClient, config, clientOptions);
     this.knowledgeSourcesClient = new KnowledgeSourcesClient(httpClient, config, clientOptions);
-    this.workspacesClient = new WorkspacesClient(httpClient, config, clientOptions);
     this.subscriptionsClient = new SubscriptionsClient(httpClient, config, clientOptions);
     this.tiersClient = new TiersClient(httpClient, config, clientOptions);
     this.emailBrandingClient = new EmailBrandingClient(httpClient, config, clientOptions);
@@ -119,6 +119,11 @@ public class ReceptionClient {
   /** Returns the nested AssetsClient. */
   public AssetsClient assets() {
     return this.assetsClient;
+  }
+
+  /** Returns the nested WorkspacesClient. */
+  public WorkspacesClient workspaces() {
+    return this.workspacesClient;
   }
 
   /** Returns the nested ServicesClient. */
@@ -159,11 +164,6 @@ public class ReceptionClient {
   /** Returns the nested KnowledgeSourcesClient. */
   public KnowledgeSourcesClient knowledgeSources() {
     return this.knowledgeSourcesClient;
-  }
-
-  /** Returns the nested WorkspacesClient. */
-  public WorkspacesClient workspaces() {
-    return this.workspacesClient;
   }
 
   /** Returns the nested SubscriptionsClient. */
