@@ -91,6 +91,16 @@ class GetConversationResponseModelTest {
                 .build()
             )
           )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
           .costFiat(1d)
           .build()
       )
@@ -350,6 +360,16 @@ class GetConversationResponseModelTest {
                 .build()
             )
           )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
           .costFiat(1d)
           .build()
       )
@@ -605,6 +625,16 @@ class GetConversationResponseModelTest {
               ConversationVoiceRewardModel.builder()
                 .voiceId("test-value")
                 .rewardUsdCents(1d)
+                .build()
+            )
+          )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
                 .build()
             )
           )
@@ -867,6 +897,16 @@ class GetConversationResponseModelTest {
                 .build()
             )
           )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
           .costFiat(1d)
           .build()
       )
@@ -1125,6 +1165,16 @@ class GetConversationResponseModelTest {
                 .build()
             )
           )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
           .costFiat(1d)
           .build()
       )
@@ -1380,6 +1430,16 @@ class GetConversationResponseModelTest {
               ConversationVoiceRewardModel.builder()
                 .voiceId("test-value")
                 .rewardUsdCents(1d)
+                .build()
+            )
+          )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
                 .build()
             )
           )
@@ -1642,6 +1702,16 @@ class GetConversationResponseModelTest {
                 .build()
             )
           )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
           .costFiat(1d)
           .build()
       )
@@ -1897,6 +1967,16 @@ class GetConversationResponseModelTest {
               ConversationVoiceRewardModel.builder()
                 .voiceId("test-value")
                 .rewardUsdCents(1d)
+                .build()
+            )
+          )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
                 .build()
             )
           )
@@ -2159,6 +2239,16 @@ class GetConversationResponseModelTest {
                 .build()
             )
           )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
           .costFiat(1d)
           .build()
       )
@@ -2414,6 +2504,16 @@ class GetConversationResponseModelTest {
               ConversationVoiceRewardModel.builder()
                 .voiceId("test-value")
                 .rewardUsdCents(1d)
+                .build()
+            )
+          )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
                 .build()
             )
           )
@@ -2676,6 +2776,16 @@ class GetConversationResponseModelTest {
                 .build()
             )
           )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
           .costFiat(1d)
           .build()
       )
@@ -2879,6 +2989,16 @@ class GetConversationResponseModelTest {
               ConversationVoiceRewardModel.builder()
                 .voiceId("test-value")
                 .rewardUsdCents(1d)
+                .build()
+            )
+          )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
                 .build()
             )
           )
@@ -3086,6 +3206,16 @@ class GetConversationResponseModelTest {
               ConversationVoiceRewardModel.builder()
                 .voiceId("test-value")
                 .rewardUsdCents(1d)
+                .build()
+            )
+          )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
                 .build()
             )
           )
@@ -3344,6 +3474,16 @@ class GetConversationResponseModelTest {
               ConversationVoiceRewardModel.builder()
                 .voiceId("test-value")
                 .rewardUsdCents(1d)
+                .build()
+            )
+          )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
                 .build()
             )
           )
@@ -3606,6 +3746,16 @@ class GetConversationResponseModelTest {
                 .build()
             )
           )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
           .costFiat(1d)
           .build()
       )
@@ -3861,6 +4011,16 @@ class GetConversationResponseModelTest {
               ConversationVoiceRewardModel.builder()
                 .voiceId("test-value")
                 .rewardUsdCents(1d)
+                .build()
+            )
+          )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
                 .build()
             )
           )
@@ -4123,6 +4283,16 @@ class GetConversationResponseModelTest {
                 .build()
             )
           )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
           .costFiat(1d)
           .build()
       )
@@ -4377,6 +4547,16 @@ class GetConversationResponseModelTest {
                 .build()
             )
           )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
           .costFiat(1d)
           .build()
       )
@@ -4619,6 +4799,16 @@ class GetConversationResponseModelTest {
               ConversationVoiceRewardModel.builder()
                 .voiceId("test-value")
                 .rewardUsdCents(1d)
+                .build()
+            )
+          )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
                 .build()
             )
           )
@@ -4880,6 +5070,16 @@ class GetConversationResponseModelTest {
                 .build()
             )
           )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
           .costFiat(1d)
           .build()
       )
@@ -5138,6 +5338,16 @@ class GetConversationResponseModelTest {
                 .build()
             )
           )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
+                .build()
+            )
+          )
           .costFiat(1d)
           .build()
       )
@@ -5393,6 +5603,16 @@ class GetConversationResponseModelTest {
               ConversationVoiceRewardModel.builder()
                 .voiceId("test-value")
                 .rewardUsdCents(1d)
+                .build()
+            )
+          )
+          .postCallWebhooks(
+            java.util.Map.of(
+              "key",
+              PostCallWebhookDelivery.builder()
+                .status(PostCallWebhookDeliveryStatus.DELIVERED)
+                .attempts(1)
+                .updatedAtUnixSecs(1)
                 .build()
             )
           )

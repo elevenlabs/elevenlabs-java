@@ -50,6 +50,12 @@ public class ReceptionProvisionResellerWorkspaceRequestValidator
           .validate(receptionProvisionResellerWorkspaceRequest.getBusinessName())
       )
       .add(
+        new StringValidator("templateId")
+          .maxLength(100)
+          .optional()
+          .validate(receptionProvisionResellerWorkspaceRequest.getTemplateId().orElse(null))
+      )
+      .add(
         new ListValidator<TeamInviteRequest>("members")
           .maxLength(100)
           .itemValidator(new TeamInviteRequestValidator().required())

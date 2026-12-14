@@ -16,6 +16,23 @@ import org.junit.jupiter.api.Test;
 class SendUpstreamMessageTest {
 
   @Test
+  void roundTrips_branch_initAck() throws Exception {
+    SendUpstreamMessage value = SendUpstreamMessage.initAck(
+      InitAck.builder()
+        .authScheme(InitAckAuthScheme.ML_DSA_44)
+        .sdkName("test-value")
+        .sdkVersion("test-value")
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SendUpstreamMessage roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SendUpstreamMessage.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
   void roundTrips_branch_agentResponse() throws Exception {
     SendUpstreamMessage value = SendUpstreamMessage.agentResponse(
       AgentResponse.builder().eventId(1).content("test-value").isFinal(true).build()

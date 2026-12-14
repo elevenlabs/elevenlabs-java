@@ -19,8 +19,12 @@ import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.speechtospeech.requests.BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost;
 import com.elevenlabs.api.resources.speechtospeech.requests.BodySpeechToSpeechV1SpeechToSpeechVoiceIdPost;
 import com.elevenlabs.api.types.ConvertSpeechToSpeechRequestFileFormat;
+import com.elevenlabs.api.types.ConvertSpeechToSpeechRequestTargetAccent;
+import com.elevenlabs.api.types.ConvertSpeechToSpeechRequestVoiceChangerMode;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.StreamSpeechToSpeechRequestFileFormat;
+import com.elevenlabs.api.types.StreamSpeechToSpeechRequestTargetAccent;
+import com.elevenlabs.api.types.StreamSpeechToSpeechRequestVoiceChangerMode;
 import java.io.InputStream;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -215,6 +219,52 @@ public class AsyncSpeechToSpeechClient {
         )
       );
     }
+    if (requestParameters.getSpeechToSpeechRequest().getVoiceChangerMode().orElse(null) != null) {
+      multipartBodyBuilder.addFormDataPart(
+        "voice_changer_mode",
+        String.valueOf(
+          requestParameters.getSpeechToSpeechRequest().getVoiceChangerMode().orElse(null).toString()
+        )
+      );
+    }
+    if (
+      requestParameters.getSpeechToSpeechRequest().getPitchShiftSemitones().orElse(null) != null
+    ) {
+      multipartBodyBuilder.addFormDataPart(
+        "pitch_shift_semitones",
+        requestParameters
+          .getSpeechToSpeechRequest()
+          .getPitchShiftSemitones()
+          .orElse(null)
+          .toString()
+      );
+    }
+    if (requestParameters.getSpeechToSpeechRequest().getAccentStrength().orElse(null) != null) {
+      multipartBodyBuilder.addFormDataPart(
+        "accent_strength",
+        requestParameters.getSpeechToSpeechRequest().getAccentStrength().orElse(null).toString()
+      );
+    }
+    if (requestParameters.getSpeechToSpeechRequest().getMelodyStrength().orElse(null) != null) {
+      multipartBodyBuilder.addFormDataPart(
+        "melody_strength",
+        requestParameters.getSpeechToSpeechRequest().getMelodyStrength().orElse(null).toString()
+      );
+    }
+    if (requestParameters.getSpeechToSpeechRequest().getCadenceStrength().orElse(null) != null) {
+      multipartBodyBuilder.addFormDataPart(
+        "cadence_strength",
+        requestParameters.getSpeechToSpeechRequest().getCadenceStrength().orElse(null).toString()
+      );
+    }
+    if (requestParameters.getSpeechToSpeechRequest().getTargetAccent().orElse(null) != null) {
+      multipartBodyBuilder.addFormDataPart(
+        "target_accent",
+        String.valueOf(
+          requestParameters.getSpeechToSpeechRequest().getTargetAccent().orElse(null).toString()
+        )
+      );
+    }
     RequestBuilder builder = new RequestBuilder(
       HttpMethod.POST,
       resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
@@ -323,6 +373,81 @@ public class AsyncSpeechToSpeechClient {
         "file_format",
         String.valueOf(
           requestParameters.getSpeechToSpeechStreamRequest().getFileFormat().orElse(null).toString()
+        )
+      );
+    }
+    if (
+      requestParameters.getSpeechToSpeechStreamRequest().getVoiceChangerMode().orElse(null) != null
+    ) {
+      multipartBodyBuilder.addFormDataPart(
+        "voice_changer_mode",
+        String.valueOf(
+          requestParameters
+            .getSpeechToSpeechStreamRequest()
+            .getVoiceChangerMode()
+            .orElse(null)
+            .toString()
+        )
+      );
+    }
+    if (
+      requestParameters.getSpeechToSpeechStreamRequest().getPitchShiftSemitones().orElse(null) !=
+      null
+    ) {
+      multipartBodyBuilder.addFormDataPart(
+        "pitch_shift_semitones",
+        requestParameters
+          .getSpeechToSpeechStreamRequest()
+          .getPitchShiftSemitones()
+          .orElse(null)
+          .toString()
+      );
+    }
+    if (
+      requestParameters.getSpeechToSpeechStreamRequest().getAccentStrength().orElse(null) != null
+    ) {
+      multipartBodyBuilder.addFormDataPart(
+        "accent_strength",
+        requestParameters
+          .getSpeechToSpeechStreamRequest()
+          .getAccentStrength()
+          .orElse(null)
+          .toString()
+      );
+    }
+    if (
+      requestParameters.getSpeechToSpeechStreamRequest().getMelodyStrength().orElse(null) != null
+    ) {
+      multipartBodyBuilder.addFormDataPart(
+        "melody_strength",
+        requestParameters
+          .getSpeechToSpeechStreamRequest()
+          .getMelodyStrength()
+          .orElse(null)
+          .toString()
+      );
+    }
+    if (
+      requestParameters.getSpeechToSpeechStreamRequest().getCadenceStrength().orElse(null) != null
+    ) {
+      multipartBodyBuilder.addFormDataPart(
+        "cadence_strength",
+        requestParameters
+          .getSpeechToSpeechStreamRequest()
+          .getCadenceStrength()
+          .orElse(null)
+          .toString()
+      );
+    }
+    if (requestParameters.getSpeechToSpeechStreamRequest().getTargetAccent().orElse(null) != null) {
+      multipartBodyBuilder.addFormDataPart(
+        "target_accent",
+        String.valueOf(
+          requestParameters
+            .getSpeechToSpeechStreamRequest()
+            .getTargetAccent()
+            .orElse(null)
+            .toString()
         )
       );
     }

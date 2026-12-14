@@ -34,6 +34,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -49,6 +50,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -97,6 +99,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -112,6 +115,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -160,6 +164,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -175,6 +180,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -224,6 +230,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -239,6 +246,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -287,6 +295,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -336,6 +345,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -385,6 +395,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -399,6 +410,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -448,6 +460,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -463,6 +476,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -512,6 +526,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -522,6 +537,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -571,6 +587,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -582,6 +599,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -631,6 +649,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -645,6 +664,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -694,6 +714,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -708,6 +729,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -757,6 +779,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -771,6 +794,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -820,6 +844,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -835,6 +860,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -884,6 +910,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -898,6 +925,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .stability(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -947,6 +975,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -962,6 +991,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed((Double) null)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -1011,6 +1041,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -1025,6 +1056,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .stability(1d)
         .speed(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -1074,6 +1106,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -1089,6 +1122,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost((Double) null)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -1138,6 +1172,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -1152,6 +1187,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .stability(1d)
         .speed(1d)
         .similarityBoost(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -1201,6 +1237,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -1216,6 +1253,138 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength((Double) null)
+        .gainDb(1d)
+        .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
+        .pronunciationDictionaryLocators(
+          java.util.List.of(
+            PydanticPronunciationDictionaryVersionLocator.builder()
+              .pronunciationDictionaryId("test-value")
+              .versionId("test-value")
+              .build()
+          )
+        )
+        .enablePhonemeTags(true)
+        .audioEffects(
+          EffectsSpecOutput.builder()
+            .distance(0d)
+            .sendLevel(0d)
+            .pan(-1d)
+            .filterPresetId("test-value")
+            .environmentId("test-value")
+            .backgroundNoiseId("test-value")
+            .build()
+        )
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TtsConversationalConfigWorkflowOverrideOutput roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        TtsConversationalConfigWorkflowOverrideOutput.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_gainDb() throws Exception {
+    TtsConversationalConfigWorkflowOverrideOutput value =
+      TtsConversationalConfigWorkflowOverrideOutput.builder()
+        .modelId(TtsConversationalModel.ELEVEN_TURBO_V_2)
+        .voiceId("test-value")
+        .supportedVoices(
+          java.util.List.of(
+            SupportedVoice.builder()
+              .label("test-value")
+              .voiceId("test-value")
+              .description("test-value")
+              .language("test-value")
+              .modelFamily(TtsModelFamily.TURBO)
+              .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
+              .stability(0d)
+              .speed(0.7d)
+              .similarityBoost(0d)
+              .cloneStrength(0d)
+              .gainDb(-12d)
+              .build()
+          )
+        )
+        .expressiveMode(true)
+        .suggestedAudioTags(
+          java.util.List.of(
+            SuggestedAudioTag.builder().tag("test-value").description("test-value").build()
+          )
+        )
+        .agentOutputAudioFormat(TtsOutputFormat.PCM_8000)
+        .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
+        .stability(1d)
+        .speed(1d)
+        .similarityBoost(1d)
+        .cloneStrength(1d)
+        .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
+        .pronunciationDictionaryLocators(
+          java.util.List.of(
+            PydanticPronunciationDictionaryVersionLocator.builder()
+              .pronunciationDictionaryId("test-value")
+              .versionId("test-value")
+              .build()
+          )
+        )
+        .enablePhonemeTags(true)
+        .audioEffects(
+          EffectsSpecOutput.builder()
+            .distance(0d)
+            .sendLevel(0d)
+            .pan(-1d)
+            .filterPresetId("test-value")
+            .environmentId("test-value")
+            .backgroundNoiseId("test-value")
+            .build()
+        )
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TtsConversationalConfigWorkflowOverrideOutput roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        TtsConversationalConfigWorkflowOverrideOutput.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_gainDb() throws Exception {
+    TtsConversationalConfigWorkflowOverrideOutput value =
+      TtsConversationalConfigWorkflowOverrideOutput.builder()
+        .modelId(TtsConversationalModel.ELEVEN_TURBO_V_2)
+        .voiceId("test-value")
+        .supportedVoices(
+          java.util.List.of(
+            SupportedVoice.builder()
+              .label("test-value")
+              .voiceId("test-value")
+              .description("test-value")
+              .language("test-value")
+              .modelFamily(TtsModelFamily.TURBO)
+              .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
+              .stability(0d)
+              .speed(0.7d)
+              .similarityBoost(0d)
+              .cloneStrength(0d)
+              .gainDb(-12d)
+              .build()
+          )
+        )
+        .expressiveMode(true)
+        .suggestedAudioTags(
+          java.util.List.of(
+            SuggestedAudioTag.builder().tag("test-value").description("test-value").build()
+          )
+        )
+        .agentOutputAudioFormat(TtsOutputFormat.PCM_8000)
+        .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
+        .stability(1d)
+        .speed(1d)
+        .similarityBoost(1d)
+        .cloneStrength(1d)
+        .gainDb((Double) null)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           java.util.List.of(
@@ -1265,6 +1434,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -1280,6 +1450,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .pronunciationDictionaryLocators(
           java.util.List.of(
             PydanticPronunciationDictionaryVersionLocator.builder()
@@ -1328,6 +1499,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -1343,6 +1515,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .enablePhonemeTags(true)
         .audioEffects(
@@ -1384,6 +1557,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
               .speed(0.7d)
               .similarityBoost(0d)
               .cloneStrength(0d)
+              .gainDb(-12d)
               .build()
           )
         )
@@ -1399,6 +1573,7 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
         .speed(1d)
         .similarityBoost(1d)
         .cloneStrength(1d)
+        .gainDb(1d)
         .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
         .pronunciationDictionaryLocators(
           (java.util.List<PydanticPronunciationDictionaryVersionLocator>) null
@@ -1414,242 +1589,6 @@ class TtsConversationalConfigWorkflowOverrideOutputTest {
             .backgroundNoiseId("test-value")
             .build()
         )
-        .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    TtsConversationalConfigWorkflowOverrideOutput roundTripped =
-      ObjectMappers.JSON_MAPPER.readValue(
-        json,
-        TtsConversationalConfigWorkflowOverrideOutput.class
-      );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_enablePhonemeTags() throws Exception {
-    TtsConversationalConfigWorkflowOverrideOutput value =
-      TtsConversationalConfigWorkflowOverrideOutput.builder()
-        .modelId(TtsConversationalModel.ELEVEN_TURBO_V_2)
-        .voiceId("test-value")
-        .supportedVoices(
-          java.util.List.of(
-            SupportedVoice.builder()
-              .label("test-value")
-              .voiceId("test-value")
-              .description("test-value")
-              .language("test-value")
-              .modelFamily(TtsModelFamily.TURBO)
-              .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
-              .stability(0d)
-              .speed(0.7d)
-              .similarityBoost(0d)
-              .cloneStrength(0d)
-              .build()
-          )
-        )
-        .expressiveMode(true)
-        .suggestedAudioTags(
-          java.util.List.of(
-            SuggestedAudioTag.builder().tag("test-value").description("test-value").build()
-          )
-        )
-        .agentOutputAudioFormat(TtsOutputFormat.PCM_8000)
-        .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
-        .stability(1d)
-        .speed(1d)
-        .similarityBoost(1d)
-        .cloneStrength(1d)
-        .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
-        .pronunciationDictionaryLocators(
-          java.util.List.of(
-            PydanticPronunciationDictionaryVersionLocator.builder()
-              .pronunciationDictionaryId("test-value")
-              .versionId("test-value")
-              .build()
-          )
-        )
-        .audioEffects(
-          EffectsSpecOutput.builder()
-            .distance(0d)
-            .sendLevel(0d)
-            .pan(-1d)
-            .filterPresetId("test-value")
-            .environmentId("test-value")
-            .backgroundNoiseId("test-value")
-            .build()
-        )
-        .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    TtsConversationalConfigWorkflowOverrideOutput roundTripped =
-      ObjectMappers.JSON_MAPPER.readValue(
-        json,
-        TtsConversationalConfigWorkflowOverrideOutput.class
-      );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_enablePhonemeTags() throws Exception {
-    TtsConversationalConfigWorkflowOverrideOutput value =
-      TtsConversationalConfigWorkflowOverrideOutput.builder()
-        .modelId(TtsConversationalModel.ELEVEN_TURBO_V_2)
-        .voiceId("test-value")
-        .supportedVoices(
-          java.util.List.of(
-            SupportedVoice.builder()
-              .label("test-value")
-              .voiceId("test-value")
-              .description("test-value")
-              .language("test-value")
-              .modelFamily(TtsModelFamily.TURBO)
-              .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
-              .stability(0d)
-              .speed(0.7d)
-              .similarityBoost(0d)
-              .cloneStrength(0d)
-              .build()
-          )
-        )
-        .expressiveMode(true)
-        .suggestedAudioTags(
-          java.util.List.of(
-            SuggestedAudioTag.builder().tag("test-value").description("test-value").build()
-          )
-        )
-        .agentOutputAudioFormat(TtsOutputFormat.PCM_8000)
-        .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
-        .stability(1d)
-        .speed(1d)
-        .similarityBoost(1d)
-        .cloneStrength(1d)
-        .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
-        .pronunciationDictionaryLocators(
-          java.util.List.of(
-            PydanticPronunciationDictionaryVersionLocator.builder()
-              .pronunciationDictionaryId("test-value")
-              .versionId("test-value")
-              .build()
-          )
-        )
-        .enablePhonemeTags((Boolean) null)
-        .audioEffects(
-          EffectsSpecOutput.builder()
-            .distance(0d)
-            .sendLevel(0d)
-            .pan(-1d)
-            .filterPresetId("test-value")
-            .environmentId("test-value")
-            .backgroundNoiseId("test-value")
-            .build()
-        )
-        .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    TtsConversationalConfigWorkflowOverrideOutput roundTripped =
-      ObjectMappers.JSON_MAPPER.readValue(
-        json,
-        TtsConversationalConfigWorkflowOverrideOutput.class
-      );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_audioEffects() throws Exception {
-    TtsConversationalConfigWorkflowOverrideOutput value =
-      TtsConversationalConfigWorkflowOverrideOutput.builder()
-        .modelId(TtsConversationalModel.ELEVEN_TURBO_V_2)
-        .voiceId("test-value")
-        .supportedVoices(
-          java.util.List.of(
-            SupportedVoice.builder()
-              .label("test-value")
-              .voiceId("test-value")
-              .description("test-value")
-              .language("test-value")
-              .modelFamily(TtsModelFamily.TURBO)
-              .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
-              .stability(0d)
-              .speed(0.7d)
-              .similarityBoost(0d)
-              .cloneStrength(0d)
-              .build()
-          )
-        )
-        .expressiveMode(true)
-        .suggestedAudioTags(
-          java.util.List.of(
-            SuggestedAudioTag.builder().tag("test-value").description("test-value").build()
-          )
-        )
-        .agentOutputAudioFormat(TtsOutputFormat.PCM_8000)
-        .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
-        .stability(1d)
-        .speed(1d)
-        .similarityBoost(1d)
-        .cloneStrength(1d)
-        .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
-        .pronunciationDictionaryLocators(
-          java.util.List.of(
-            PydanticPronunciationDictionaryVersionLocator.builder()
-              .pronunciationDictionaryId("test-value")
-              .versionId("test-value")
-              .build()
-          )
-        )
-        .enablePhonemeTags(true)
-        .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    TtsConversationalConfigWorkflowOverrideOutput roundTripped =
-      ObjectMappers.JSON_MAPPER.readValue(
-        json,
-        TtsConversationalConfigWorkflowOverrideOutput.class
-      );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_audioEffects() throws Exception {
-    TtsConversationalConfigWorkflowOverrideOutput value =
-      TtsConversationalConfigWorkflowOverrideOutput.builder()
-        .modelId(TtsConversationalModel.ELEVEN_TURBO_V_2)
-        .voiceId("test-value")
-        .supportedVoices(
-          java.util.List.of(
-            SupportedVoice.builder()
-              .label("test-value")
-              .voiceId("test-value")
-              .description("test-value")
-              .language("test-value")
-              .modelFamily(TtsModelFamily.TURBO)
-              .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
-              .stability(0d)
-              .speed(0.7d)
-              .similarityBoost(0d)
-              .cloneStrength(0d)
-              .build()
-          )
-        )
-        .expressiveMode(true)
-        .suggestedAudioTags(
-          java.util.List.of(
-            SuggestedAudioTag.builder().tag("test-value").description("test-value").build()
-          )
-        )
-        .agentOutputAudioFormat(TtsOutputFormat.PCM_8000)
-        .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
-        .stability(1d)
-        .speed(1d)
-        .similarityBoost(1d)
-        .cloneStrength(1d)
-        .textNormalisationType(TextNormalisationType.SYSTEM_PROMPT)
-        .pronunciationDictionaryLocators(
-          java.util.List.of(
-            PydanticPronunciationDictionaryVersionLocator.builder()
-              .pronunciationDictionaryId("test-value")
-              .versionId("test-value")
-              .build()
-          )
-        )
-        .enablePhonemeTags(true)
-        .audioEffects((EffectsSpecOutput) null)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TtsConversationalConfigWorkflowOverrideOutput roundTripped =

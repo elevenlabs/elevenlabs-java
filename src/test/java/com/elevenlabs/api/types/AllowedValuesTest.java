@@ -17,6 +17,17 @@ class AllowedValuesTest {
 
   @Test
   void roundTrips_fully_populated() throws Exception {
+    AllowedValues value = AllowedValues.builder()
+      .dynamicVariable("test-value")
+      .skipIfMissing(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    AllowedValues roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, AllowedValues.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_skipIfMissing() throws Exception {
     AllowedValues value = AllowedValues.builder().dynamicVariable("test-value").build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     AllowedValues roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, AllowedValues.class);

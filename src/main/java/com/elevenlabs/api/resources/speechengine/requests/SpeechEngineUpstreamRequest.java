@@ -9,27 +9,36 @@ import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import org.jetbrains.annotations.NotNull;
+import java.util.Optional;
 
 @JsonDeserialize(builder = SpeechEngineUpstreamRequest.Builder.class)
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class SpeechEngineUpstreamRequest {
 
-  private final String elevenLabsSpeechEngineAuthorization;
+  private final Optional<String> elevenLabsSpeechEngineSignature;
+  private final Optional<String> elevenLabsSpeechEngineAuthorization;
   private final Map<String, Object> additionalProperties;
 
   private SpeechEngineUpstreamRequest(Builder builder) {
+    this.elevenLabsSpeechEngineSignature = builder.elevenLabsSpeechEngineSignature;
     this.elevenLabsSpeechEngineAuthorization = builder.elevenLabsSpeechEngineAuthorization;
     this.additionalProperties = builder.additionalProperties;
   }
 
   @JsonIgnore
-  public String getElevenLabsSpeechEngineAuthorization() {
+  public Optional<String> getElevenLabsSpeechEngineSignature() {
+    return elevenLabsSpeechEngineSignature;
+  }
+
+  @JsonIgnore
+  public Optional<String> getElevenLabsSpeechEngineAuthorization() {
     return elevenLabsSpeechEngineAuthorization;
   }
 
@@ -43,15 +52,18 @@ public final class SpeechEngineUpstreamRequest {
     if (this == other) return true;
     if (!(other instanceof SpeechEngineUpstreamRequest)) return false;
     SpeechEngineUpstreamRequest that = (SpeechEngineUpstreamRequest) other;
-    return Objects.equals(
-      elevenLabsSpeechEngineAuthorization,
-      that.elevenLabsSpeechEngineAuthorization
+    return (
+      Objects.equals(elevenLabsSpeechEngineSignature, that.elevenLabsSpeechEngineSignature) &&
+      Objects.equals(elevenLabsSpeechEngineAuthorization, that.elevenLabsSpeechEngineAuthorization)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.elevenLabsSpeechEngineAuthorization);
+    return Objects.hash(
+      this.elevenLabsSpeechEngineSignature,
+      this.elevenLabsSpeechEngineAuthorization
+    );
   }
 
   @java.lang.Override
@@ -59,31 +71,15 @@ public final class SpeechEngineUpstreamRequest {
     return ModelConverter.modelToJson(this);
   }
 
-  public static ElevenLabsSpeechEngineAuthorizationStage builder() {
+  public static Builder builder() {
     return new Builder();
   }
 
-  public interface ElevenLabsSpeechEngineAuthorizationStage {
-    _FinalStage elevenLabsSpeechEngineAuthorization(
-      @NotNull String elevenLabsSpeechEngineAuthorization
-    );
-
-    Builder from(SpeechEngineUpstreamRequest other);
-  }
-
-  public interface _FinalStage {
-    SpeechEngineUpstreamRequest build();
-
-    _FinalStage additionalProperty(String key, Object value);
-
-    _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-  }
-
   @JsonIgnoreProperties(ignoreUnknown = true)
-  public static final class Builder
-    implements ElevenLabsSpeechEngineAuthorizationStage, _FinalStage {
+  public static final class Builder {
 
-    private String elevenLabsSpeechEngineAuthorization;
+    private Optional<String> elevenLabsSpeechEngineSignature = Optional.empty();
+    private Optional<String> elevenLabsSpeechEngineAuthorization = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -91,34 +87,48 @@ public final class SpeechEngineUpstreamRequest {
     private Builder() {}
 
     public Builder from(SpeechEngineUpstreamRequest other) {
+      elevenLabsSpeechEngineSignature(other.getElevenLabsSpeechEngineSignature());
       elevenLabsSpeechEngineAuthorization(other.getElevenLabsSpeechEngineAuthorization());
       return this;
     }
 
-    @java.lang.Override
-    @JsonSetter("X-ElevenLabs-Speech-Engine-Authorization")
-    public _FinalStage elevenLabsSpeechEngineAuthorization(
-      @NotNull String elevenLabsSpeechEngineAuthorization
+    @JsonSetter(value = "X-ElevenLabs-Speech-Engine-Signature", nulls = Nulls.SKIP)
+    public Builder elevenLabsSpeechEngineSignature(
+      Optional<String> elevenLabsSpeechEngineSignature
     ) {
-      this.elevenLabsSpeechEngineAuthorization = Objects.requireNonNull(
-        elevenLabsSpeechEngineAuthorization,
-        "elevenLabsSpeechEngineAuthorization must not be null"
+      this.elevenLabsSpeechEngineSignature = elevenLabsSpeechEngineSignature;
+      return this;
+    }
+
+    public Builder elevenLabsSpeechEngineSignature(String elevenLabsSpeechEngineSignature) {
+      this.elevenLabsSpeechEngineSignature = Optional.ofNullable(elevenLabsSpeechEngineSignature);
+      return this;
+    }
+
+    @JsonSetter(value = "X-ElevenLabs-Speech-Engine-Authorization", nulls = Nulls.SKIP)
+    public Builder elevenLabsSpeechEngineAuthorization(
+      Optional<String> elevenLabsSpeechEngineAuthorization
+    ) {
+      this.elevenLabsSpeechEngineAuthorization = elevenLabsSpeechEngineAuthorization;
+      return this;
+    }
+
+    public Builder elevenLabsSpeechEngineAuthorization(String elevenLabsSpeechEngineAuthorization) {
+      this.elevenLabsSpeechEngineAuthorization = Optional.ofNullable(
+        elevenLabsSpeechEngineAuthorization
       );
       return this;
     }
 
-    @java.lang.Override
     public SpeechEngineUpstreamRequest build() {
       return new SpeechEngineUpstreamRequest(this);
     }
 
-    @java.lang.Override
     public Builder additionalProperty(String key, Object value) {
       this.additionalProperties.put(key, value);
       return this;
     }
 
-    @java.lang.Override
     public Builder additionalProperties(Map<String, Object> additionalProperties) {
       this.additionalProperties.putAll(additionalProperties);
       return this;

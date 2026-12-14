@@ -32,6 +32,7 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class UpdateTicketRequest {
 
+  private final Optional<Boolean> archived;
   private final Optional<String> subject;
   private final Optional<TicketStatus> status;
   private final Optional<TicketPriority> priority;
@@ -43,6 +44,7 @@ public final class UpdateTicketRequest {
   private final Map<String, Object> additionalProperties;
 
   private UpdateTicketRequest(Builder builder) {
+    this.archived = builder.archived;
     this.subject = builder.subject;
     this.status = builder.status;
     this.priority = builder.priority;
@@ -52,6 +54,17 @@ public final class UpdateTicketRequest {
     this.secondaryAssignee = builder.secondaryAssignee;
     this.subscribers = builder.subscribers;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  @JsonIgnore
+  public Optional<Boolean> getArchived() {
+    return archived == null ? Optional.empty() : archived;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("archived")
+  private Optional<Boolean> _getArchived() {
+    return archived;
   }
 
   @JsonIgnore
@@ -141,6 +154,7 @@ public final class UpdateTicketRequest {
     if (!(other instanceof UpdateTicketRequest)) return false;
     UpdateTicketRequest that = (UpdateTicketRequest) other;
     return (
+      Objects.equals(archived, that.archived) &&
       Objects.equals(subject, that.subject) &&
       Objects.equals(status, that.status) &&
       Objects.equals(priority, that.priority) &&
@@ -155,6 +169,7 @@ public final class UpdateTicketRequest {
   @java.lang.Override
   public int hashCode() {
     return Objects.hash(
+      this.archived,
       this.subject,
       this.status,
       this.priority,
@@ -178,6 +193,7 @@ public final class UpdateTicketRequest {
   @JsonIgnoreProperties(ignoreUnknown = true)
   public static final class Builder {
 
+    private Optional<Boolean> archived = Optional.empty();
     private Optional<String> subject = Optional.empty();
     private Optional<TicketStatus> status = Optional.empty();
     private Optional<TicketPriority> priority = Optional.empty();
@@ -193,6 +209,7 @@ public final class UpdateTicketRequest {
     private Builder() {}
 
     public Builder from(UpdateTicketRequest other) {
+      archived(other.getArchived());
       subject(other.getSubject());
       status(other.getStatus());
       priority(other.getPriority());
@@ -201,6 +218,28 @@ public final class UpdateTicketRequest {
       assignee(other.getAssignee());
       secondaryAssignee(other.getSecondaryAssignee());
       subscribers(other.getSubscribers());
+      return this;
+    }
+
+    @JsonSetter(value = "archived", nulls = Nulls.SKIP)
+    public Builder archived(Optional<Boolean> archived) {
+      this.archived = archived;
+      return this;
+    }
+
+    public Builder archived(Boolean archived) {
+      this.archived = Optional.ofNullable(archived);
+      return this;
+    }
+
+    public Builder archived(Nullable<Boolean> archived) {
+      if (archived.isNull()) {
+        this.archived = null;
+      } else if (archived.isEmpty()) {
+        this.archived = Optional.empty();
+      } else {
+        this.archived = Optional.of(archived.get());
+      }
       return this;
     }
 

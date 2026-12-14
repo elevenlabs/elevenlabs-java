@@ -21,6 +21,8 @@ class GuardrailsV1InputTest {
       .version(GuardrailsV1InputVersion._1)
       .focus(FocusGuardrail.builder().isEnabled(true).build())
       .promptInjection(PromptInjectionGuardrail.builder().isEnabled(true).build())
+      .syntheticVoice(SyntheticVoiceGuardrail.builder().isEnabled(true).build())
+      .humanVoice(HumanVoiceGuardrail.builder().isEnabled(true).build())
       .content(
         ContentGuardrailInput.builder()
           .executionMode(GuardrailExecutionMode.STREAMING)
@@ -47,6 +49,8 @@ class GuardrailsV1InputTest {
     GuardrailsV1Input value = GuardrailsV1Input.builder()
       .focus(FocusGuardrail.builder().isEnabled(true).build())
       .promptInjection(PromptInjectionGuardrail.builder().isEnabled(true).build())
+      .syntheticVoice(SyntheticVoiceGuardrail.builder().isEnabled(true).build())
+      .humanVoice(HumanVoiceGuardrail.builder().isEnabled(true).build())
       .content(
         ContentGuardrailInput.builder()
           .executionMode(GuardrailExecutionMode.STREAMING)
@@ -73,6 +77,8 @@ class GuardrailsV1InputTest {
     GuardrailsV1Input value = GuardrailsV1Input.builder()
       .version(GuardrailsV1InputVersion._1)
       .promptInjection(PromptInjectionGuardrail.builder().isEnabled(true).build())
+      .syntheticVoice(SyntheticVoiceGuardrail.builder().isEnabled(true).build())
+      .humanVoice(HumanVoiceGuardrail.builder().isEnabled(true).build())
       .content(
         ContentGuardrailInput.builder()
           .executionMode(GuardrailExecutionMode.STREAMING)
@@ -99,6 +105,64 @@ class GuardrailsV1InputTest {
     GuardrailsV1Input value = GuardrailsV1Input.builder()
       .version(GuardrailsV1InputVersion._1)
       .focus(FocusGuardrail.builder().isEnabled(true).build())
+      .syntheticVoice(SyntheticVoiceGuardrail.builder().isEnabled(true).build())
+      .humanVoice(HumanVoiceGuardrail.builder().isEnabled(true).build())
+      .content(
+        ContentGuardrailInput.builder()
+          .executionMode(GuardrailExecutionMode.STREAMING)
+          .config(ContentConfig.builder().build())
+          .triggerAction(
+            ContentGuardrailInputTriggerAction.endCall(EndCallTriggerAction.builder().build())
+          )
+          .build()
+      )
+      .custom(
+        CustomGuardrailInput.builder().config(CustomGuardrailsConfigInput.builder().build()).build()
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    GuardrailsV1Input roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      GuardrailsV1Input.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_syntheticVoice() throws Exception {
+    GuardrailsV1Input value = GuardrailsV1Input.builder()
+      .version(GuardrailsV1InputVersion._1)
+      .focus(FocusGuardrail.builder().isEnabled(true).build())
+      .promptInjection(PromptInjectionGuardrail.builder().isEnabled(true).build())
+      .humanVoice(HumanVoiceGuardrail.builder().isEnabled(true).build())
+      .content(
+        ContentGuardrailInput.builder()
+          .executionMode(GuardrailExecutionMode.STREAMING)
+          .config(ContentConfig.builder().build())
+          .triggerAction(
+            ContentGuardrailInputTriggerAction.endCall(EndCallTriggerAction.builder().build())
+          )
+          .build()
+      )
+      .custom(
+        CustomGuardrailInput.builder().config(CustomGuardrailsConfigInput.builder().build()).build()
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    GuardrailsV1Input roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      GuardrailsV1Input.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_humanVoice() throws Exception {
+    GuardrailsV1Input value = GuardrailsV1Input.builder()
+      .version(GuardrailsV1InputVersion._1)
+      .focus(FocusGuardrail.builder().isEnabled(true).build())
+      .promptInjection(PromptInjectionGuardrail.builder().isEnabled(true).build())
+      .syntheticVoice(SyntheticVoiceGuardrail.builder().isEnabled(true).build())
       .content(
         ContentGuardrailInput.builder()
           .executionMode(GuardrailExecutionMode.STREAMING)
@@ -126,6 +190,8 @@ class GuardrailsV1InputTest {
       .version(GuardrailsV1InputVersion._1)
       .focus(FocusGuardrail.builder().isEnabled(true).build())
       .promptInjection(PromptInjectionGuardrail.builder().isEnabled(true).build())
+      .syntheticVoice(SyntheticVoiceGuardrail.builder().isEnabled(true).build())
+      .humanVoice(HumanVoiceGuardrail.builder().isEnabled(true).build())
       .custom(
         CustomGuardrailInput.builder().config(CustomGuardrailsConfigInput.builder().build()).build()
       )
@@ -144,6 +210,8 @@ class GuardrailsV1InputTest {
       .version(GuardrailsV1InputVersion._1)
       .focus(FocusGuardrail.builder().isEnabled(true).build())
       .promptInjection(PromptInjectionGuardrail.builder().isEnabled(true).build())
+      .syntheticVoice(SyntheticVoiceGuardrail.builder().isEnabled(true).build())
+      .humanVoice(HumanVoiceGuardrail.builder().isEnabled(true).build())
       .content(
         ContentGuardrailInput.builder()
           .executionMode(GuardrailExecutionMode.STREAMING)

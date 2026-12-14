@@ -23,6 +23,7 @@ class ConversationTurnMetricsTest {
       .convaiTtsModel("test-value")
       .convaiTtsCascade("test-value")
       .voiceId("test-value")
+      .language("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationTurnMetrics roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -39,6 +40,7 @@ class ConversationTurnMetricsTest {
       .convaiTtsModel("test-value")
       .convaiTtsCascade("test-value")
       .voiceId("test-value")
+      .language("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationTurnMetrics roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -55,6 +57,7 @@ class ConversationTurnMetricsTest {
       .convaiTtsModel("test-value")
       .convaiTtsCascade("test-value")
       .voiceId("test-value")
+      .language("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationTurnMetrics roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -72,6 +75,7 @@ class ConversationTurnMetricsTest {
       .convaiTtsModel("test-value")
       .convaiTtsCascade("test-value")
       .voiceId("test-value")
+      .language("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationTurnMetrics roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -88,6 +92,7 @@ class ConversationTurnMetricsTest {
       .convaiAsrProvider("test-value")
       .convaiTtsCascade("test-value")
       .voiceId("test-value")
+      .language("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationTurnMetrics roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -105,6 +110,7 @@ class ConversationTurnMetricsTest {
       .convaiTtsModel((String) null)
       .convaiTtsCascade("test-value")
       .voiceId("test-value")
+      .language("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationTurnMetrics roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -121,6 +127,7 @@ class ConversationTurnMetricsTest {
       .convaiAsrProvider("test-value")
       .convaiTtsModel("test-value")
       .voiceId("test-value")
+      .language("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationTurnMetrics roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -138,6 +145,7 @@ class ConversationTurnMetricsTest {
       .convaiTtsModel("test-value")
       .convaiTtsCascade((String) null)
       .voiceId("test-value")
+      .language("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationTurnMetrics roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -154,6 +162,7 @@ class ConversationTurnMetricsTest {
       .convaiAsrProvider("test-value")
       .convaiTtsModel("test-value")
       .convaiTtsCascade("test-value")
+      .language("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationTurnMetrics roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -171,6 +180,42 @@ class ConversationTurnMetricsTest {
       .convaiTtsModel("test-value")
       .convaiTtsCascade("test-value")
       .voiceId((String) null)
+      .language("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConversationTurnMetrics roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ConversationTurnMetrics.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_language() throws Exception {
+    ConversationTurnMetrics value = ConversationTurnMetrics.builder()
+      .metrics(java.util.Map.of("key", MetricRecord.builder().elapsedTime(1d).build()))
+      .convaiAsrProvider("test-value")
+      .convaiTtsModel("test-value")
+      .convaiTtsCascade("test-value")
+      .voiceId("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConversationTurnMetrics roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ConversationTurnMetrics.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_language() throws Exception {
+    ConversationTurnMetrics value = ConversationTurnMetrics.builder()
+      .metrics(java.util.Map.of("key", MetricRecord.builder().elapsedTime(1d).build()))
+      .convaiAsrProvider("test-value")
+      .convaiTtsModel("test-value")
+      .convaiTtsCascade("test-value")
+      .voiceId("test-value")
+      .language((String) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationTurnMetrics roundTripped = ObjectMappers.JSON_MAPPER.readValue(

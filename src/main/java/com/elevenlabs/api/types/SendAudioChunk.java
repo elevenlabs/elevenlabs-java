@@ -102,16 +102,20 @@ public final class SendAudioChunk {
   private static SendAudioChunk fromJson(JsonParser p) throws IOException {
     Object value = p.readValueAs(Object.class);
     RuntimeException lastFailure = null;
-    if (value instanceof Map<?, ?> && ((Map<?, ?>) value).containsKey("audio_base_64")) {
+    if (
+      value instanceof Map<?, ?> &&
+      ((Map<?, ?>) value).containsKey("keyterms") &&
+      "update_keyterms".equals(((Map<?, ?>) value).get("message_type"))
+    ) {
       try {
-        return of(ModelConverter.convertValue(value, InputAudioChunk.class));
+        return of(ModelConverter.convertValue(value, UpdateKeyterms.class));
       } catch (RuntimeException e) {
         lastFailure = e;
       }
     }
-    if (value instanceof Map<?, ?> && ((Map<?, ?>) value).containsKey("keyterms")) {
+    if (value instanceof Map<?, ?> && ((Map<?, ?>) value).containsKey("audio_base_64")) {
       try {
-        return of(ModelConverter.convertValue(value, UpdateKeyterms.class));
+        return of(ModelConverter.convertValue(value, InputAudioChunk.class));
       } catch (RuntimeException e) {
         lastFailure = e;
       }
@@ -124,10 +128,16 @@ public final class SendAudioChunk {
     } catch (RuntimeException e) {
       lastFailure = e;
     }
-    try {
-      return of(ModelConverter.convertValue(value, UpdateKeyterms.class));
-    } catch (RuntimeException e) {
-      lastFailure = e;
+    if (
+      value instanceof Map<?, ?> &&
+      (!((Map<?, ?>) value).containsKey("message_type") ||
+        "update_keyterms".equals(((Map<?, ?>) value).get("message_type")))
+    ) {
+      try {
+        return of(ModelConverter.convertValue(value, UpdateKeyterms.class));
+      } catch (RuntimeException e) {
+        lastFailure = e;
+      }
     }
     throw new JsonParseException(p, "Failed to deserialize", lastFailure);
   }

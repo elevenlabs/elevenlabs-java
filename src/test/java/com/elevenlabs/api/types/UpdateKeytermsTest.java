@@ -18,17 +18,6 @@ class UpdateKeytermsTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     UpdateKeyterms value = UpdateKeyterms.builder()
-      .messageType("test-value")
-      .keyterms(java.util.List.of("test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    UpdateKeyterms roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, UpdateKeyterms.class);
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_messageType() throws Exception {
-    UpdateKeyterms value = UpdateKeyterms.builder()
       .keyterms(java.util.List.of("test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

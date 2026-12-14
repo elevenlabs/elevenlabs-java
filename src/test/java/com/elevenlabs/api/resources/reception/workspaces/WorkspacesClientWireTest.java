@@ -11,6 +11,7 @@ import com.elevenlabs.api.core.ApiConfig;
 import com.elevenlabs.api.core.ObjectMappers;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.reception.workspaces.requests.CompleteOnboardingWorkspacesRequest;
+import com.elevenlabs.api.resources.reception.workspaces.requests.DeleteWorkspacesRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.ListWorkspacesRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.ReceptionProvisionResellerWorkspaceRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.UpdateResellerWorkspaceRequest;
@@ -19,6 +20,7 @@ import com.elevenlabs.api.types.ProvisionResellerWorkspaceResponse;
 import com.elevenlabs.api.types.ProvisionResellerWorkspaceSubscription;
 import com.elevenlabs.api.types.ReceptionVertical;
 import com.elevenlabs.api.types.ResellerWorkspaceOnboardingResponse;
+import com.elevenlabs.api.types.ResellerWorkspaceSoftDeleteResponse;
 import com.elevenlabs.api.types.ResellerWorkspaceSort;
 import com.elevenlabs.api.types.ResellerWorkspaceSubscription;
 import com.elevenlabs.api.types.ResellerWorkspaceSummary;
@@ -209,6 +211,7 @@ class WorkspacesClientWireTest {
         .vertical(ReceptionVertical.SALON_BARBERSHOP)
         .businessCountry("test-value")
         .language("test-value")
+        .templateId("test-value")
         .chargeCustomer(true)
         .subscription(ProvisionResellerWorkspaceSubscription.builder().tierId("test-value").build())
         .phoneNumber("test-value")
@@ -261,6 +264,7 @@ class WorkspacesClientWireTest {
           .vertical(ReceptionVertical.SALON_BARBERSHOP)
           .businessCountry("test-value")
           .language("test-value")
+          .templateId("test-value")
           .chargeCustomer(true)
           .subscription(
             ProvisionResellerWorkspaceSubscription.builder().tierId("test-value").build()
@@ -302,6 +306,7 @@ class WorkspacesClientWireTest {
           .vertical(ReceptionVertical.SALON_BARBERSHOP)
           .businessCountry("test-value")
           .language("test-value")
+          .templateId("test-value")
           .chargeCustomer(true)
           .subscription(
             ProvisionResellerWorkspaceSubscription.builder().tierId("test-value").build()
@@ -423,6 +428,69 @@ class WorkspacesClientWireTest {
           .metadata(java.util.Map.of("key", "test-value"))
           .build()
       )
+    );
+    assertEquals(422, thrown.statusCode());
+  }
+
+  @Test
+  void delete_sendsExpectedRequest() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(200)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            ResellerWorkspaceSoftDeleteResponse.builder()
+              .workspaceId("test-value")
+              .isDeleted(true)
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    ResellerWorkspaceSoftDeleteResponse result = client.delete(
+      "test-value",
+      DeleteWorkspacesRequest.builder().build()
+    );
+    assertEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        ResellerWorkspaceSoftDeleteResponse.builder()
+          .workspaceId("test-value")
+          .isDeleted(true)
+          .build()
+      ),
+      ObjectMappers.JSON_MAPPER.writeValueAsString(result)
+    );
+
+    RecordedRequest recordedRequest = server.takeRequest();
+    assertEquals("DELETE", recordedRequest.getMethod());
+    assertEquals(
+      true,
+      recordedRequest.getPath().contains("/v1/reception/reseller/workspaces/test-value")
+    );
+  }
+
+  @Test
+  void delete_throwsOnErrorResponse() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(422)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            HttpValidationError.builder()
+              .detail(
+                java.util.List.of(
+                  ValidationError.builder().msg("test-value").type("test-value").build()
+                )
+              )
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
+      client.delete("test-value", DeleteWorkspacesRequest.builder().build())
     );
     assertEquals(422, thrown.statusCode());
   }

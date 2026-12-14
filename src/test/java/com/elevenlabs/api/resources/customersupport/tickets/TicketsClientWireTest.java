@@ -12,7 +12,6 @@ import com.elevenlabs.api.core.ObjectMappers;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.CreateTicketMessageRequest;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.CreateTicketRequest;
-import com.elevenlabs.api.resources.customersupport.tickets.requests.DeleteTicketsRequest;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.GetTicketsRequest;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.ListTicketsRequest;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.UpdateTicketRequest;
@@ -778,6 +777,7 @@ class TicketsClientWireTest {
     GetTicketResponse result = client.update(
       "test-value",
       UpdateTicketRequest.builder()
+        .archived(true)
         .subject("test-value")
         .status(TicketStatus.OPEN)
         .priority(TicketPriority.LOW)
@@ -858,6 +858,7 @@ class TicketsClientWireTest {
     assertJsonEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
         UpdateTicketRequest.builder()
+          .archived(true)
           .subject("test-value")
           .status(TicketStatus.OPEN)
           .priority(TicketPriority.LOW)
@@ -905,6 +906,7 @@ class TicketsClientWireTest {
       client.update(
         "test-value",
         UpdateTicketRequest.builder()
+          .archived(true)
           .subject("test-value")
           .status(TicketStatus.OPEN)
           .priority(TicketPriority.LOW)
@@ -925,42 +927,6 @@ class TicketsClientWireTest {
           )
           .build()
       )
-    );
-    assertEquals(422, thrown.statusCode());
-  }
-
-  @Test
-  void delete_sendsExpectedRequest() throws Exception {
-    server.enqueue(new MockResponse().setResponseCode(204));
-
-    client.delete("test-value", DeleteTicketsRequest.builder().build());
-
-    RecordedRequest recordedRequest = server.takeRequest();
-    assertEquals("DELETE", recordedRequest.getMethod());
-    assertEquals(true, recordedRequest.getPath().contains("/v1/support/tickets/test-value"));
-  }
-
-  @Test
-  void delete_throwsOnErrorResponse() throws Exception {
-    server.enqueue(
-      new MockResponse()
-        .setResponseCode(422)
-        .setBody(
-          ObjectMappers.JSON_MAPPER.writeValueAsString(
-            HttpValidationError.builder()
-              .detail(
-                java.util.List.of(
-                  ValidationError.builder().msg("test-value").type("test-value").build()
-                )
-              )
-              .build()
-          )
-        )
-        .addHeader("Content-Type", "application/json")
-    );
-
-    UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
-      client.delete("test-value", DeleteTicketsRequest.builder().build())
     );
     assertEquals(422, thrown.statusCode());
   }

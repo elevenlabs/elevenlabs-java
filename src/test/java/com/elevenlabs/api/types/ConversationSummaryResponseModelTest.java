@@ -40,6 +40,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -96,6 +98,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -153,6 +157,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -209,6 +215,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -266,6 +274,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -322,6 +332,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -379,6 +391,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -435,6 +449,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -492,6 +508,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -548,6 +566,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -605,6 +625,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -661,6 +683,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -718,6 +742,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -774,6 +800,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -831,6 +859,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -887,6 +917,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -943,6 +975,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -1000,6 +1034,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -1056,6 +1092,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -1113,6 +1151,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -1169,6 +1209,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -1226,6 +1268,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -1282,6 +1326,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -1339,6 +1385,8 @@ class ConversationSummaryResponseModelTest {
       .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -1395,6 +1443,8 @@ class ConversationSummaryResponseModelTest {
       .mainLanguage("test-value")
       .toolNames(java.util.List.of("test-value"))
       .direction(TelephonyDirection.INBOUND)
+      .userPhoneNumber("test-value")
+      .agentPhoneNumber("test-value")
       .rating(1d)
       .sentimentAnalysis(
         ConversationSentimentAnalysis.builder()
@@ -1418,647 +1468,6 @@ class ConversationSummaryResponseModelTest {
         )
       )
       .tagIds(java.util.List.of("test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationSummaryResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ConversationSummaryResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_toolNames() throws Exception {
-    ConversationSummaryResponseModel value = ConversationSummaryResponseModel.builder()
-      .agentId("test-value")
-      .conversationId("test-value")
-      .startTimeUnixSecs(1)
-      .callDurationSecs(1)
-      .messageCount(1)
-      .status(ConversationSummaryResponseModelStatus.INITIATED)
-      .callSuccessful(EvaluationSuccessResult.SUCCESS)
-      .branchId("test-value")
-      .versionId("test-value")
-      .agentName("test-value")
-      .cost(1)
-      .costFiat(1d)
-      .userMessageCount(1)
-      .agentMessageCount(1)
-      .terminationReason("test-value")
-      .callSuccessScore(1d)
-      .transcriptSummary("test-value")
-      .callSummaryTitle("test-value")
-      .mainLanguage("test-value")
-      .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
-      .direction(TelephonyDirection.INBOUND)
-      .rating(1d)
-      .sentimentAnalysis(
-        ConversationSentimentAnalysis.builder()
-          .overallLabel(ConversationSentimentAnalysisOverallLabel.POSITIVE)
-          .overallSentimentScore(-1d)
-          .overallFrustrationScore(0d)
-          .minUserSentimentScore(-1d)
-          .maxUserFrustrationScore(0d)
-          .numScoredUserTurns(0)
-          .build()
-      )
-      .dataCollectionResults(java.util.Map.of())
-      .evaluationCriteriaResults(
-        java.util.Map.of(
-          "key",
-          EvaluationCriteriaSummaryResult.builder()
-            .result(EvaluationSuccessResult.SUCCESS)
-            .score(1)
-            .maxScore(1)
-            .build()
-        )
-      )
-      .tagIds(java.util.List.of("test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationSummaryResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ConversationSummaryResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_toolNames() throws Exception {
-    ConversationSummaryResponseModel value = ConversationSummaryResponseModel.builder()
-      .agentId("test-value")
-      .conversationId("test-value")
-      .startTimeUnixSecs(1)
-      .callDurationSecs(1)
-      .messageCount(1)
-      .status(ConversationSummaryResponseModelStatus.INITIATED)
-      .callSuccessful(EvaluationSuccessResult.SUCCESS)
-      .branchId("test-value")
-      .versionId("test-value")
-      .agentName("test-value")
-      .cost(1)
-      .costFiat(1d)
-      .userMessageCount(1)
-      .agentMessageCount(1)
-      .terminationReason("test-value")
-      .callSuccessScore(1d)
-      .transcriptSummary("test-value")
-      .callSummaryTitle("test-value")
-      .mainLanguage("test-value")
-      .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
-      .toolNames((java.util.List<String>) null)
-      .direction(TelephonyDirection.INBOUND)
-      .rating(1d)
-      .sentimentAnalysis(
-        ConversationSentimentAnalysis.builder()
-          .overallLabel(ConversationSentimentAnalysisOverallLabel.POSITIVE)
-          .overallSentimentScore(-1d)
-          .overallFrustrationScore(0d)
-          .minUserSentimentScore(-1d)
-          .maxUserFrustrationScore(0d)
-          .numScoredUserTurns(0)
-          .build()
-      )
-      .dataCollectionResults(java.util.Map.of())
-      .evaluationCriteriaResults(
-        java.util.Map.of(
-          "key",
-          EvaluationCriteriaSummaryResult.builder()
-            .result(EvaluationSuccessResult.SUCCESS)
-            .score(1)
-            .maxScore(1)
-            .build()
-        )
-      )
-      .tagIds(java.util.List.of("test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationSummaryResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ConversationSummaryResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_direction() throws Exception {
-    ConversationSummaryResponseModel value = ConversationSummaryResponseModel.builder()
-      .agentId("test-value")
-      .conversationId("test-value")
-      .startTimeUnixSecs(1)
-      .callDurationSecs(1)
-      .messageCount(1)
-      .status(ConversationSummaryResponseModelStatus.INITIATED)
-      .callSuccessful(EvaluationSuccessResult.SUCCESS)
-      .branchId("test-value")
-      .versionId("test-value")
-      .agentName("test-value")
-      .cost(1)
-      .costFiat(1d)
-      .userMessageCount(1)
-      .agentMessageCount(1)
-      .terminationReason("test-value")
-      .callSuccessScore(1d)
-      .transcriptSummary("test-value")
-      .callSummaryTitle("test-value")
-      .mainLanguage("test-value")
-      .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
-      .toolNames(java.util.List.of("test-value"))
-      .rating(1d)
-      .sentimentAnalysis(
-        ConversationSentimentAnalysis.builder()
-          .overallLabel(ConversationSentimentAnalysisOverallLabel.POSITIVE)
-          .overallSentimentScore(-1d)
-          .overallFrustrationScore(0d)
-          .minUserSentimentScore(-1d)
-          .maxUserFrustrationScore(0d)
-          .numScoredUserTurns(0)
-          .build()
-      )
-      .dataCollectionResults(java.util.Map.of())
-      .evaluationCriteriaResults(
-        java.util.Map.of(
-          "key",
-          EvaluationCriteriaSummaryResult.builder()
-            .result(EvaluationSuccessResult.SUCCESS)
-            .score(1)
-            .maxScore(1)
-            .build()
-        )
-      )
-      .tagIds(java.util.List.of("test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationSummaryResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ConversationSummaryResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_rating() throws Exception {
-    ConversationSummaryResponseModel value = ConversationSummaryResponseModel.builder()
-      .agentId("test-value")
-      .conversationId("test-value")
-      .startTimeUnixSecs(1)
-      .callDurationSecs(1)
-      .messageCount(1)
-      .status(ConversationSummaryResponseModelStatus.INITIATED)
-      .callSuccessful(EvaluationSuccessResult.SUCCESS)
-      .branchId("test-value")
-      .versionId("test-value")
-      .agentName("test-value")
-      .cost(1)
-      .costFiat(1d)
-      .userMessageCount(1)
-      .agentMessageCount(1)
-      .terminationReason("test-value")
-      .callSuccessScore(1d)
-      .transcriptSummary("test-value")
-      .callSummaryTitle("test-value")
-      .mainLanguage("test-value")
-      .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
-      .toolNames(java.util.List.of("test-value"))
-      .direction(TelephonyDirection.INBOUND)
-      .sentimentAnalysis(
-        ConversationSentimentAnalysis.builder()
-          .overallLabel(ConversationSentimentAnalysisOverallLabel.POSITIVE)
-          .overallSentimentScore(-1d)
-          .overallFrustrationScore(0d)
-          .minUserSentimentScore(-1d)
-          .maxUserFrustrationScore(0d)
-          .numScoredUserTurns(0)
-          .build()
-      )
-      .dataCollectionResults(java.util.Map.of())
-      .evaluationCriteriaResults(
-        java.util.Map.of(
-          "key",
-          EvaluationCriteriaSummaryResult.builder()
-            .result(EvaluationSuccessResult.SUCCESS)
-            .score(1)
-            .maxScore(1)
-            .build()
-        )
-      )
-      .tagIds(java.util.List.of("test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationSummaryResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ConversationSummaryResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_rating() throws Exception {
-    ConversationSummaryResponseModel value = ConversationSummaryResponseModel.builder()
-      .agentId("test-value")
-      .conversationId("test-value")
-      .startTimeUnixSecs(1)
-      .callDurationSecs(1)
-      .messageCount(1)
-      .status(ConversationSummaryResponseModelStatus.INITIATED)
-      .callSuccessful(EvaluationSuccessResult.SUCCESS)
-      .branchId("test-value")
-      .versionId("test-value")
-      .agentName("test-value")
-      .cost(1)
-      .costFiat(1d)
-      .userMessageCount(1)
-      .agentMessageCount(1)
-      .terminationReason("test-value")
-      .callSuccessScore(1d)
-      .transcriptSummary("test-value")
-      .callSummaryTitle("test-value")
-      .mainLanguage("test-value")
-      .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
-      .toolNames(java.util.List.of("test-value"))
-      .direction(TelephonyDirection.INBOUND)
-      .rating((Double) null)
-      .sentimentAnalysis(
-        ConversationSentimentAnalysis.builder()
-          .overallLabel(ConversationSentimentAnalysisOverallLabel.POSITIVE)
-          .overallSentimentScore(-1d)
-          .overallFrustrationScore(0d)
-          .minUserSentimentScore(-1d)
-          .maxUserFrustrationScore(0d)
-          .numScoredUserTurns(0)
-          .build()
-      )
-      .dataCollectionResults(java.util.Map.of())
-      .evaluationCriteriaResults(
-        java.util.Map.of(
-          "key",
-          EvaluationCriteriaSummaryResult.builder()
-            .result(EvaluationSuccessResult.SUCCESS)
-            .score(1)
-            .maxScore(1)
-            .build()
-        )
-      )
-      .tagIds(java.util.List.of("test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationSummaryResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ConversationSummaryResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_sentimentAnalysis() throws Exception {
-    ConversationSummaryResponseModel value = ConversationSummaryResponseModel.builder()
-      .agentId("test-value")
-      .conversationId("test-value")
-      .startTimeUnixSecs(1)
-      .callDurationSecs(1)
-      .messageCount(1)
-      .status(ConversationSummaryResponseModelStatus.INITIATED)
-      .callSuccessful(EvaluationSuccessResult.SUCCESS)
-      .branchId("test-value")
-      .versionId("test-value")
-      .agentName("test-value")
-      .cost(1)
-      .costFiat(1d)
-      .userMessageCount(1)
-      .agentMessageCount(1)
-      .terminationReason("test-value")
-      .callSuccessScore(1d)
-      .transcriptSummary("test-value")
-      .callSummaryTitle("test-value")
-      .mainLanguage("test-value")
-      .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
-      .toolNames(java.util.List.of("test-value"))
-      .direction(TelephonyDirection.INBOUND)
-      .rating(1d)
-      .dataCollectionResults(java.util.Map.of())
-      .evaluationCriteriaResults(
-        java.util.Map.of(
-          "key",
-          EvaluationCriteriaSummaryResult.builder()
-            .result(EvaluationSuccessResult.SUCCESS)
-            .score(1)
-            .maxScore(1)
-            .build()
-        )
-      )
-      .tagIds(java.util.List.of("test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationSummaryResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ConversationSummaryResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_sentimentAnalysis() throws Exception {
-    ConversationSummaryResponseModel value = ConversationSummaryResponseModel.builder()
-      .agentId("test-value")
-      .conversationId("test-value")
-      .startTimeUnixSecs(1)
-      .callDurationSecs(1)
-      .messageCount(1)
-      .status(ConversationSummaryResponseModelStatus.INITIATED)
-      .callSuccessful(EvaluationSuccessResult.SUCCESS)
-      .branchId("test-value")
-      .versionId("test-value")
-      .agentName("test-value")
-      .cost(1)
-      .costFiat(1d)
-      .userMessageCount(1)
-      .agentMessageCount(1)
-      .terminationReason("test-value")
-      .callSuccessScore(1d)
-      .transcriptSummary("test-value")
-      .callSummaryTitle("test-value")
-      .mainLanguage("test-value")
-      .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
-      .toolNames(java.util.List.of("test-value"))
-      .direction(TelephonyDirection.INBOUND)
-      .rating(1d)
-      .sentimentAnalysis((ConversationSentimentAnalysis) null)
-      .dataCollectionResults(java.util.Map.of())
-      .evaluationCriteriaResults(
-        java.util.Map.of(
-          "key",
-          EvaluationCriteriaSummaryResult.builder()
-            .result(EvaluationSuccessResult.SUCCESS)
-            .score(1)
-            .maxScore(1)
-            .build()
-        )
-      )
-      .tagIds(java.util.List.of("test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationSummaryResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ConversationSummaryResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_dataCollectionResults() throws Exception {
-    ConversationSummaryResponseModel value = ConversationSummaryResponseModel.builder()
-      .agentId("test-value")
-      .conversationId("test-value")
-      .startTimeUnixSecs(1)
-      .callDurationSecs(1)
-      .messageCount(1)
-      .status(ConversationSummaryResponseModelStatus.INITIATED)
-      .callSuccessful(EvaluationSuccessResult.SUCCESS)
-      .branchId("test-value")
-      .versionId("test-value")
-      .agentName("test-value")
-      .cost(1)
-      .costFiat(1d)
-      .userMessageCount(1)
-      .agentMessageCount(1)
-      .terminationReason("test-value")
-      .callSuccessScore(1d)
-      .transcriptSummary("test-value")
-      .callSummaryTitle("test-value")
-      .mainLanguage("test-value")
-      .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
-      .toolNames(java.util.List.of("test-value"))
-      .direction(TelephonyDirection.INBOUND)
-      .rating(1d)
-      .sentimentAnalysis(
-        ConversationSentimentAnalysis.builder()
-          .overallLabel(ConversationSentimentAnalysisOverallLabel.POSITIVE)
-          .overallSentimentScore(-1d)
-          .overallFrustrationScore(0d)
-          .minUserSentimentScore(-1d)
-          .maxUserFrustrationScore(0d)
-          .numScoredUserTurns(0)
-          .build()
-      )
-      .evaluationCriteriaResults(
-        java.util.Map.of(
-          "key",
-          EvaluationCriteriaSummaryResult.builder()
-            .result(EvaluationSuccessResult.SUCCESS)
-            .score(1)
-            .maxScore(1)
-            .build()
-        )
-      )
-      .tagIds(java.util.List.of("test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationSummaryResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ConversationSummaryResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_dataCollectionResults() throws Exception {
-    ConversationSummaryResponseModel value = ConversationSummaryResponseModel.builder()
-      .agentId("test-value")
-      .conversationId("test-value")
-      .startTimeUnixSecs(1)
-      .callDurationSecs(1)
-      .messageCount(1)
-      .status(ConversationSummaryResponseModelStatus.INITIATED)
-      .callSuccessful(EvaluationSuccessResult.SUCCESS)
-      .branchId("test-value")
-      .versionId("test-value")
-      .agentName("test-value")
-      .cost(1)
-      .costFiat(1d)
-      .userMessageCount(1)
-      .agentMessageCount(1)
-      .terminationReason("test-value")
-      .callSuccessScore(1d)
-      .transcriptSummary("test-value")
-      .callSummaryTitle("test-value")
-      .mainLanguage("test-value")
-      .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
-      .toolNames(java.util.List.of("test-value"))
-      .direction(TelephonyDirection.INBOUND)
-      .rating(1d)
-      .sentimentAnalysis(
-        ConversationSentimentAnalysis.builder()
-          .overallLabel(ConversationSentimentAnalysisOverallLabel.POSITIVE)
-          .overallSentimentScore(-1d)
-          .overallFrustrationScore(0d)
-          .minUserSentimentScore(-1d)
-          .maxUserFrustrationScore(0d)
-          .numScoredUserTurns(0)
-          .build()
-      )
-      .dataCollectionResults((java.util.Map<String, Object>) null)
-      .evaluationCriteriaResults(
-        java.util.Map.of(
-          "key",
-          EvaluationCriteriaSummaryResult.builder()
-            .result(EvaluationSuccessResult.SUCCESS)
-            .score(1)
-            .maxScore(1)
-            .build()
-        )
-      )
-      .tagIds(java.util.List.of("test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationSummaryResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ConversationSummaryResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_evaluationCriteriaResults() throws Exception {
-    ConversationSummaryResponseModel value = ConversationSummaryResponseModel.builder()
-      .agentId("test-value")
-      .conversationId("test-value")
-      .startTimeUnixSecs(1)
-      .callDurationSecs(1)
-      .messageCount(1)
-      .status(ConversationSummaryResponseModelStatus.INITIATED)
-      .callSuccessful(EvaluationSuccessResult.SUCCESS)
-      .branchId("test-value")
-      .versionId("test-value")
-      .agentName("test-value")
-      .cost(1)
-      .costFiat(1d)
-      .userMessageCount(1)
-      .agentMessageCount(1)
-      .terminationReason("test-value")
-      .callSuccessScore(1d)
-      .transcriptSummary("test-value")
-      .callSummaryTitle("test-value")
-      .mainLanguage("test-value")
-      .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
-      .toolNames(java.util.List.of("test-value"))
-      .direction(TelephonyDirection.INBOUND)
-      .rating(1d)
-      .sentimentAnalysis(
-        ConversationSentimentAnalysis.builder()
-          .overallLabel(ConversationSentimentAnalysisOverallLabel.POSITIVE)
-          .overallSentimentScore(-1d)
-          .overallFrustrationScore(0d)
-          .minUserSentimentScore(-1d)
-          .maxUserFrustrationScore(0d)
-          .numScoredUserTurns(0)
-          .build()
-      )
-      .dataCollectionResults(java.util.Map.of())
-      .tagIds(java.util.List.of("test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationSummaryResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ConversationSummaryResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_evaluationCriteriaResults() throws Exception {
-    ConversationSummaryResponseModel value = ConversationSummaryResponseModel.builder()
-      .agentId("test-value")
-      .conversationId("test-value")
-      .startTimeUnixSecs(1)
-      .callDurationSecs(1)
-      .messageCount(1)
-      .status(ConversationSummaryResponseModelStatus.INITIATED)
-      .callSuccessful(EvaluationSuccessResult.SUCCESS)
-      .branchId("test-value")
-      .versionId("test-value")
-      .agentName("test-value")
-      .cost(1)
-      .costFiat(1d)
-      .userMessageCount(1)
-      .agentMessageCount(1)
-      .terminationReason("test-value")
-      .callSuccessScore(1d)
-      .transcriptSummary("test-value")
-      .callSummaryTitle("test-value")
-      .mainLanguage("test-value")
-      .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
-      .toolNames(java.util.List.of("test-value"))
-      .direction(TelephonyDirection.INBOUND)
-      .rating(1d)
-      .sentimentAnalysis(
-        ConversationSentimentAnalysis.builder()
-          .overallLabel(ConversationSentimentAnalysisOverallLabel.POSITIVE)
-          .overallSentimentScore(-1d)
-          .overallFrustrationScore(0d)
-          .minUserSentimentScore(-1d)
-          .maxUserFrustrationScore(0d)
-          .numScoredUserTurns(0)
-          .build()
-      )
-      .dataCollectionResults(java.util.Map.of())
-      .evaluationCriteriaResults((java.util.Map<String, EvaluationCriteriaSummaryResult>) null)
-      .tagIds(java.util.List.of("test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationSummaryResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ConversationSummaryResponseModel.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_tagIds() throws Exception {
-    ConversationSummaryResponseModel value = ConversationSummaryResponseModel.builder()
-      .agentId("test-value")
-      .conversationId("test-value")
-      .startTimeUnixSecs(1)
-      .callDurationSecs(1)
-      .messageCount(1)
-      .status(ConversationSummaryResponseModelStatus.INITIATED)
-      .callSuccessful(EvaluationSuccessResult.SUCCESS)
-      .branchId("test-value")
-      .versionId("test-value")
-      .agentName("test-value")
-      .cost(1)
-      .costFiat(1d)
-      .userMessageCount(1)
-      .agentMessageCount(1)
-      .terminationReason("test-value")
-      .callSuccessScore(1d)
-      .transcriptSummary("test-value")
-      .callSummaryTitle("test-value")
-      .mainLanguage("test-value")
-      .conversationInitiationSource(ConversationInitiationSource.UNKNOWN)
-      .toolNames(java.util.List.of("test-value"))
-      .direction(TelephonyDirection.INBOUND)
-      .rating(1d)
-      .sentimentAnalysis(
-        ConversationSentimentAnalysis.builder()
-          .overallLabel(ConversationSentimentAnalysisOverallLabel.POSITIVE)
-          .overallSentimentScore(-1d)
-          .overallFrustrationScore(0d)
-          .minUserSentimentScore(-1d)
-          .maxUserFrustrationScore(0d)
-          .numScoredUserTurns(0)
-          .build()
-      )
-      .dataCollectionResults(java.util.Map.of())
-      .evaluationCriteriaResults(
-        java.util.Map.of(
-          "key",
-          EvaluationCriteriaSummaryResult.builder()
-            .result(EvaluationSuccessResult.SUCCESS)
-            .score(1)
-            .maxScore(1)
-            .build()
-        )
-      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationSummaryResponseModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(

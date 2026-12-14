@@ -13,7 +13,6 @@ import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.CreateTicketMessageRequest;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.CreateTicketRequest;
-import com.elevenlabs.api.resources.customersupport.tickets.requests.DeleteTicketsRequest;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.GetTicketsRequest;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.ListTicketsRequest;
 import com.elevenlabs.api.resources.customersupport.tickets.requests.UpdateTicketRequest;
@@ -244,54 +243,5 @@ public class RawTicketsClient {
     RequestOptions requestOptions
   ) {
     return delegate.update(ticketId, updateTicketRequest, requestOptions);
-  }
-
-  /**
-   * Delete ticket
-   *
-   * @param ticketId String
-   * @return response of {@code ElevenlabsApiHttpResponse<Void>}
-   */
-  public ElevenlabsApiHttpResponse<Void> delete(String ticketId) {
-    return this.delete(ticketId, DeleteTicketsRequest.builder().build());
-  }
-
-  /**
-   * Delete ticket
-   *
-   * @param ticketId String
-   * @return response of {@code ElevenlabsApiHttpResponse<Void>}
-   */
-  public ElevenlabsApiHttpResponse<Void> delete(String ticketId, RequestOptions requestOptions) {
-    return this.delete(ticketId, DeleteTicketsRequest.builder().build(), requestOptions);
-  }
-
-  /**
-   * Delete ticket
-   *
-   * @param ticketId String
-   * @param requestParameters {@link DeleteTicketsRequest} Request Parameters Object
-   * @return response of {@code ElevenlabsApiHttpResponse<Void>}
-   */
-  public ElevenlabsApiHttpResponse<Void> delete(
-    String ticketId,
-    DeleteTicketsRequest requestParameters
-  ) {
-    return this.delete(ticketId, requestParameters, null);
-  }
-
-  /**
-   * Delete ticket
-   *
-   * @param ticketId String
-   * @param requestParameters {@link DeleteTicketsRequest} Request Parameters Object
-   * @return response of {@code ElevenlabsApiHttpResponse<Void>}
-   */
-  public ElevenlabsApiHttpResponse<Void> delete(
-    String ticketId,
-    DeleteTicketsRequest requestParameters,
-    RequestOptions requestOptions
-  ) {
-    return delegate.delete(ticketId, requestParameters, requestOptions);
   }
 }

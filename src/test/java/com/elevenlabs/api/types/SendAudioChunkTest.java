@@ -34,10 +34,7 @@ class SendAudioChunkTest {
   @Test
   void roundTrips_branch_of1() throws Exception {
     SendAudioChunk value = SendAudioChunk.of(
-      UpdateKeyterms.builder()
-        .messageType("test-value")
-        .keyterms(java.util.List.of("test-value"))
-        .build()
+      UpdateKeyterms.builder().keyterms(java.util.List.of("test-value")).build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SendAudioChunk roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SendAudioChunk.class);

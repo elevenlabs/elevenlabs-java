@@ -321,7 +321,7 @@ public class AsyncRawProceduresClient {
   }
 
   /**
-   * Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+   * Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
    *
    * @param agentId String Agent ID to get the procedure draft from
    * @param branchId String Branch ID to get the procedure draft from
@@ -337,7 +337,7 @@ public class AsyncRawProceduresClient {
   }
 
   /**
-   * Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+   * Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
    *
    * @param agentId String Agent ID to get the procedure draft from
    * @param branchId String Branch ID to get the procedure draft from
@@ -360,7 +360,7 @@ public class AsyncRawProceduresClient {
   }
 
   /**
-   * Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+   * Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
    *
    * @param agentId String Agent ID to get the procedure draft from
    * @param branchId String Branch ID to get the procedure draft from
@@ -378,7 +378,7 @@ public class AsyncRawProceduresClient {
   }
 
   /**
-   * Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+   * Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
    *
    * @param agentId String Agent ID to get the procedure draft from
    * @param branchId String Branch ID to get the procedure draft from

@@ -47,7 +47,7 @@ class ReceiveSubtitlingStreamMessageTest {
   @Test
   void roundTrips_branch_partialTranscript() throws Exception {
     ReceiveSubtitlingStreamMessage value = ReceiveSubtitlingStreamMessage.partialTranscript(
-      SubtitlingPartialTranscript.builder().text("test-value").build()
+      SubtitlingPartialTranscript.builder().text("test-value").languageCode("test-value").build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveSubtitlingStreamMessage roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -60,7 +60,7 @@ class ReceiveSubtitlingStreamMessageTest {
   @Test
   void roundTrips_branch_finalTranscript() throws Exception {
     ReceiveSubtitlingStreamMessage value = ReceiveSubtitlingStreamMessage.finalTranscript(
-      SubtitlingFinalTranscript.builder().text("test-value").build()
+      SubtitlingFinalTranscript.builder().text("test-value").languageCode("test-value").build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveSubtitlingStreamMessage roundTripped = ObjectMappers.JSON_MAPPER.readValue(

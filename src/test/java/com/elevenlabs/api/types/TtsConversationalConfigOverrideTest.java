@@ -33,6 +33,7 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
@@ -40,6 +41,7 @@ class TtsConversationalConfigOverrideTest {
       .speed(1d)
       .similarityBoost(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -74,6 +76,7 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
@@ -81,6 +84,7 @@ class TtsConversationalConfigOverrideTest {
       .speed(1d)
       .similarityBoost(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -116,6 +120,7 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
@@ -123,6 +128,7 @@ class TtsConversationalConfigOverrideTest {
       .speed(1d)
       .similarityBoost(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -157,6 +163,7 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
@@ -164,6 +171,7 @@ class TtsConversationalConfigOverrideTest {
       .speed(1d)
       .similarityBoost(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -199,6 +207,7 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
@@ -206,6 +215,7 @@ class TtsConversationalConfigOverrideTest {
       .speed(1d)
       .similarityBoost(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -232,6 +242,7 @@ class TtsConversationalConfigOverrideTest {
       .speed(1d)
       .similarityBoost(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -259,6 +270,7 @@ class TtsConversationalConfigOverrideTest {
       .speed(1d)
       .similarityBoost(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -294,12 +306,14 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
       .speed(1d)
       .similarityBoost(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -335,6 +349,7 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
@@ -342,6 +357,7 @@ class TtsConversationalConfigOverrideTest {
       .speed(1d)
       .similarityBoost(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -377,12 +393,14 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
       .stability(1d)
       .similarityBoost(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -418,6 +436,7 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
@@ -425,6 +444,7 @@ class TtsConversationalConfigOverrideTest {
       .speed((Double) null)
       .similarityBoost(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -460,12 +480,14 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
       .stability(1d)
       .speed(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -501,6 +523,7 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
@@ -508,6 +531,7 @@ class TtsConversationalConfigOverrideTest {
       .speed(1d)
       .similarityBoost((Double) null)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -543,12 +567,14 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
       .stability(1d)
       .speed(1d)
       .similarityBoost(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -584,6 +610,7 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
@@ -591,6 +618,94 @@ class TtsConversationalConfigOverrideTest {
       .speed(1d)
       .similarityBoost(1d)
       .cloneStrength((Double) null)
+      .gainDb(1d)
+      .pronunciationDictionaryLocators(
+        java.util.List.of(
+          PydanticPronunciationDictionaryVersionLocator.builder()
+            .pronunciationDictionaryId("test-value")
+            .versionId("test-value")
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TtsConversationalConfigOverride roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TtsConversationalConfigOverride.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_gainDb() throws Exception {
+    TtsConversationalConfigOverride value = TtsConversationalConfigOverride.builder()
+      .modelId(TtsConversationalModel.ELEVEN_TURBO_V_2)
+      .voiceId("test-value")
+      .supportedVoices(
+        java.util.List.of(
+          SupportedVoice.builder()
+            .label("test-value")
+            .voiceId("test-value")
+            .description("test-value")
+            .language("test-value")
+            .modelFamily(TtsModelFamily.TURBO)
+            .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
+            .stability(0d)
+            .speed(0.7d)
+            .similarityBoost(0d)
+            .cloneStrength(0d)
+            .gainDb(-12d)
+            .build()
+        )
+      )
+      .stability(1d)
+      .speed(1d)
+      .similarityBoost(1d)
+      .cloneStrength(1d)
+      .pronunciationDictionaryLocators(
+        java.util.List.of(
+          PydanticPronunciationDictionaryVersionLocator.builder()
+            .pronunciationDictionaryId("test-value")
+            .versionId("test-value")
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TtsConversationalConfigOverride roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TtsConversationalConfigOverride.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_gainDb() throws Exception {
+    TtsConversationalConfigOverride value = TtsConversationalConfigOverride.builder()
+      .modelId(TtsConversationalModel.ELEVEN_TURBO_V_2)
+      .voiceId("test-value")
+      .supportedVoices(
+        java.util.List.of(
+          SupportedVoice.builder()
+            .label("test-value")
+            .voiceId("test-value")
+            .description("test-value")
+            .language("test-value")
+            .modelFamily(TtsModelFamily.TURBO)
+            .optimizeStreamingLatency(TtsOptimizeStreamingLatency._0)
+            .stability(0d)
+            .speed(0.7d)
+            .similarityBoost(0d)
+            .cloneStrength(0d)
+            .gainDb(-12d)
+            .build()
+        )
+      )
+      .stability(1d)
+      .speed(1d)
+      .similarityBoost(1d)
+      .cloneStrength(1d)
+      .gainDb((Double) null)
       .pronunciationDictionaryLocators(
         java.util.List.of(
           PydanticPronunciationDictionaryVersionLocator.builder()
@@ -626,6 +741,7 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
@@ -633,6 +749,7 @@ class TtsConversationalConfigOverrideTest {
       .speed(1d)
       .similarityBoost(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     TtsConversationalConfigOverride roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -660,6 +777,7 @@ class TtsConversationalConfigOverrideTest {
             .speed(0.7d)
             .similarityBoost(0d)
             .cloneStrength(0d)
+            .gainDb(-12d)
             .build()
         )
       )
@@ -667,6 +785,7 @@ class TtsConversationalConfigOverrideTest {
       .speed(1d)
       .similarityBoost(1d)
       .cloneStrength(1d)
+      .gainDb(1d)
       .pronunciationDictionaryLocators(
         (java.util.List<PydanticPronunciationDictionaryVersionLocator>) null
       )

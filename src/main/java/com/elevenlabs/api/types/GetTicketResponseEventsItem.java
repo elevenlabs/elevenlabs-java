@@ -3,7 +3,7 @@
  */
 package com.elevenlabs.api.types;
 
-import com.elevenlabs.api.core.OneOf11;
+import com.elevenlabs.api.core.OneOf12;
 import com.elevenlabs.api.core.OneOfJsonDeserializer;
 import com.elevenlabs.api.core.OneOfJsonSerializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -13,10 +13,11 @@ import java.util.Optional;
 @JsonSerialize(using = OneOfJsonSerializer.class)
 @JsonDeserialize(using = OneOfJsonDeserializer.class)
 public class GetTicketResponseEventsItem
-  extends OneOf11<
+  extends OneOf12<
     TicketMessageEventResponse,
     TicketCreatedEventResponse,
     TicketDeletedEventResponse,
+    TicketArchivedEventResponse,
     TicketAssigneeChangedEventResponse,
     TicketSecondaryAssigneeChangedEventResponse,
     TicketSubscribersChangedEventResponse,
@@ -34,23 +35,25 @@ public class GetTicketResponseEventsItem
     }
     switch (value.asText()) {
       case "assignee_changed":
-        return 3;
+        return 4;
       case "deadline_changed":
-        return 9;
+        return 10;
       case "message":
         return 0;
       case "priority_changed":
-        return 7;
-      case "secondary_assignee_changed":
-        return 4;
-      case "status_changed":
         return 8;
-      case "subject_changed":
-        return 6;
-      case "subscribers_changed":
+      case "secondary_assignee_changed":
         return 5;
+      case "status_changed":
+        return 9;
+      case "subject_changed":
+        return 7;
+      case "subscribers_changed":
+        return 6;
       case "tag_ids_changed":
-        return 10;
+        return 11;
+      case "ticket_archived":
+        return 3;
       case "ticket_created":
         return 1;
       case "ticket_deleted":
@@ -69,7 +72,7 @@ public class GetTicketResponseEventsItem
 
   private GetTicketResponseEventsItem(int index, Object value) {
     super(index, value);
-    this.unknown = index < 0 || index >= 11;
+    this.unknown = index < 0 || index >= 12;
     this.unknownValue = unknown ? value : null;
   }
 
@@ -86,6 +89,7 @@ public class GetTicketResponseEventsItem
       message -> visitor.visitMessage(message),
       ticketCreated -> visitor.visitTicketCreated(ticketCreated),
       ticketDeleted -> visitor.visitTicketDeleted(ticketDeleted),
+      ticketArchived -> visitor.visitTicketArchived(ticketArchived),
       assigneeChanged -> visitor.visitAssigneeChanged(assigneeChanged),
       secondaryAssigneeChanged -> visitor.visitSecondaryAssigneeChanged(secondaryAssigneeChanged),
       subscribersChanged -> visitor.visitSubscribersChanged(subscribersChanged),
@@ -133,112 +137,124 @@ public class GetTicketResponseEventsItem
     return Optional.ofNullable(getValue2());
   }
 
-  public static GetTicketResponseEventsItem assigneeChanged(
-    TicketAssigneeChangedEventResponse value
-  ) {
+  public static GetTicketResponseEventsItem ticketArchived(TicketArchivedEventResponse value) {
     return new GetTicketResponseEventsItem(3, value);
   }
 
-  public boolean isAssigneeChanged() {
+  public boolean isTicketArchived() {
     return getValue3() != null;
   }
 
-  public Optional<TicketAssigneeChangedEventResponse> getAssigneeChanged() {
+  public Optional<TicketArchivedEventResponse> getTicketArchived() {
     return Optional.ofNullable(getValue3());
+  }
+
+  public static GetTicketResponseEventsItem assigneeChanged(
+    TicketAssigneeChangedEventResponse value
+  ) {
+    return new GetTicketResponseEventsItem(4, value);
+  }
+
+  public boolean isAssigneeChanged() {
+    return getValue4() != null;
+  }
+
+  public Optional<TicketAssigneeChangedEventResponse> getAssigneeChanged() {
+    return Optional.ofNullable(getValue4());
   }
 
   public static GetTicketResponseEventsItem secondaryAssigneeChanged(
     TicketSecondaryAssigneeChangedEventResponse value
   ) {
-    return new GetTicketResponseEventsItem(4, value);
+    return new GetTicketResponseEventsItem(5, value);
   }
 
   public boolean isSecondaryAssigneeChanged() {
-    return getValue4() != null;
+    return getValue5() != null;
   }
 
   public Optional<TicketSecondaryAssigneeChangedEventResponse> getSecondaryAssigneeChanged() {
-    return Optional.ofNullable(getValue4());
+    return Optional.ofNullable(getValue5());
   }
 
   public static GetTicketResponseEventsItem subscribersChanged(
     TicketSubscribersChangedEventResponse value
   ) {
-    return new GetTicketResponseEventsItem(5, value);
+    return new GetTicketResponseEventsItem(6, value);
   }
 
   public boolean isSubscribersChanged() {
-    return getValue5() != null;
+    return getValue6() != null;
   }
 
   public Optional<TicketSubscribersChangedEventResponse> getSubscribersChanged() {
-    return Optional.ofNullable(getValue5());
+    return Optional.ofNullable(getValue6());
   }
 
   public static GetTicketResponseEventsItem subjectChanged(
     TicketSubjectChangedEventResponse value
   ) {
-    return new GetTicketResponseEventsItem(6, value);
+    return new GetTicketResponseEventsItem(7, value);
   }
 
   public boolean isSubjectChanged() {
-    return getValue6() != null;
+    return getValue7() != null;
   }
 
   public Optional<TicketSubjectChangedEventResponse> getSubjectChanged() {
-    return Optional.ofNullable(getValue6());
+    return Optional.ofNullable(getValue7());
   }
 
   public static GetTicketResponseEventsItem priorityChanged(
     TicketPriorityChangedEventResponse value
   ) {
-    return new GetTicketResponseEventsItem(7, value);
-  }
-
-  public boolean isPriorityChanged() {
-    return getValue7() != null;
-  }
-
-  public Optional<TicketPriorityChangedEventResponse> getPriorityChanged() {
-    return Optional.ofNullable(getValue7());
-  }
-
-  public static GetTicketResponseEventsItem statusChanged(TicketStatusChangedEventResponse value) {
     return new GetTicketResponseEventsItem(8, value);
   }
 
-  public boolean isStatusChanged() {
+  public boolean isPriorityChanged() {
     return getValue8() != null;
   }
 
-  public Optional<TicketStatusChangedEventResponse> getStatusChanged() {
+  public Optional<TicketPriorityChangedEventResponse> getPriorityChanged() {
     return Optional.ofNullable(getValue8());
+  }
+
+  public static GetTicketResponseEventsItem statusChanged(TicketStatusChangedEventResponse value) {
+    return new GetTicketResponseEventsItem(9, value);
+  }
+
+  public boolean isStatusChanged() {
+    return getValue9() != null;
+  }
+
+  public Optional<TicketStatusChangedEventResponse> getStatusChanged() {
+    return Optional.ofNullable(getValue9());
   }
 
   public static GetTicketResponseEventsItem deadlineChanged(
     TicketDeadlineChangedEventResponse value
   ) {
-    return new GetTicketResponseEventsItem(9, value);
-  }
-
-  public boolean isDeadlineChanged() {
-    return getValue9() != null;
-  }
-
-  public Optional<TicketDeadlineChangedEventResponse> getDeadlineChanged() {
-    return Optional.ofNullable(getValue9());
-  }
-
-  public static GetTicketResponseEventsItem tagIdsChanged(TicketTagIdsChangedEventResponse value) {
     return new GetTicketResponseEventsItem(10, value);
   }
 
-  public boolean isTagIdsChanged() {
+  public boolean isDeadlineChanged() {
     return getValue10() != null;
   }
 
-  public Optional<TicketTagIdsChangedEventResponse> getTagIdsChanged() {
+  public Optional<TicketDeadlineChangedEventResponse> getDeadlineChanged() {
     return Optional.ofNullable(getValue10());
+  }
+
+  public static GetTicketResponseEventsItem tagIdsChanged(TicketTagIdsChangedEventResponse value) {
+    return new GetTicketResponseEventsItem(11, value);
+  }
+
+  public boolean isTagIdsChanged() {
+    return getValue11() != null;
+  }
+
+  public Optional<TicketTagIdsChangedEventResponse> getTagIdsChanged() {
+    return Optional.ofNullable(getValue11());
   }
 
   public boolean _isUnknown() {
@@ -255,6 +271,8 @@ public class GetTicketResponseEventsItem
     T visitTicketCreated(TicketCreatedEventResponse ticketCreated);
 
     T visitTicketDeleted(TicketDeletedEventResponse ticketDeleted);
+
+    T visitTicketArchived(TicketArchivedEventResponse ticketArchived);
 
     T visitAssigneeChanged(TicketAssigneeChangedEventResponse assigneeChanged);
 

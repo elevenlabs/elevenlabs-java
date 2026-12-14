@@ -34,6 +34,12 @@ public final class BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost 
   private final Optional<Integer> seed;
   private final Optional<Boolean> removeBackgroundNoise;
   private final Optional<StreamSpeechToSpeechRequestFileFormat> fileFormat;
+  private final Optional<StreamSpeechToSpeechRequestVoiceChangerMode> voiceChangerMode;
+  private final Optional<Double> pitchShiftSemitones;
+  private final Optional<Double> accentStrength;
+  private final Optional<Double> melodyStrength;
+  private final Optional<Double> cadenceStrength;
+  private final Optional<StreamSpeechToSpeechRequestTargetAccent> targetAccent;
   private final Map<String, Object> additionalProperties;
 
   private BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost(Builder builder) {
@@ -43,6 +49,12 @@ public final class BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost 
     this.seed = builder.seed;
     this.removeBackgroundNoise = builder.removeBackgroundNoise;
     this.fileFormat = builder.fileFormat;
+    this.voiceChangerMode = builder.voiceChangerMode;
+    this.pitchShiftSemitones = builder.pitchShiftSemitones;
+    this.accentStrength = builder.accentStrength;
+    this.melodyStrength = builder.melodyStrength;
+    this.cadenceStrength = builder.cadenceStrength;
+    this.targetAccent = builder.targetAccent;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -112,6 +124,66 @@ public final class BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost 
     return fileFormat;
   }
 
+  /**
+   * @return Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+   */
+  @JsonProperty("voice_changer_mode")
+  public Optional<StreamSpeechToSpeechRequestVoiceChangerMode> getVoiceChangerMode() {
+    return voiceChangerMode;
+  }
+
+  /**
+   * @return Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+   */
+  @JsonProperty("pitch_shift_semitones")
+  public Optional<Double> getPitchShiftSemitones() {
+    return pitchShiftSemitones;
+  }
+
+  /**
+   * @return Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+   */
+  @JsonProperty("accent_strength")
+  public Optional<Double> getAccentStrength() {
+    return accentStrength;
+  }
+
+  /**
+   * @return Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+   */
+  @JsonIgnore
+  public Optional<Double> getMelodyStrength() {
+    return melodyStrength == null ? Optional.empty() : melodyStrength;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("melody_strength")
+  private Optional<Double> _getMelodyStrength() {
+    return melodyStrength;
+  }
+
+  /**
+   * @return Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+   */
+  @JsonProperty("cadence_strength")
+  public Optional<Double> getCadenceStrength() {
+    return cadenceStrength;
+  }
+
+  /**
+   * @return Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+   */
+  @JsonIgnore
+  public Optional<StreamSpeechToSpeechRequestTargetAccent> getTargetAccent() {
+    return targetAccent == null ? Optional.empty() : targetAccent;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("target_accent")
+  private Optional<StreamSpeechToSpeechRequestTargetAccent> _getTargetAccent() {
+    return targetAccent;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -131,7 +203,13 @@ public final class BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost 
       Objects.equals(voiceSettings, that.voiceSettings) &&
       Objects.equals(seed, that.seed) &&
       Objects.equals(removeBackgroundNoise, that.removeBackgroundNoise) &&
-      Objects.equals(fileFormat, that.fileFormat)
+      Objects.equals(fileFormat, that.fileFormat) &&
+      Objects.equals(voiceChangerMode, that.voiceChangerMode) &&
+      Objects.equals(pitchShiftSemitones, that.pitchShiftSemitones) &&
+      Objects.equals(accentStrength, that.accentStrength) &&
+      Objects.equals(melodyStrength, that.melodyStrength) &&
+      Objects.equals(cadenceStrength, that.cadenceStrength) &&
+      Objects.equals(targetAccent, that.targetAccent)
     );
   }
 
@@ -143,7 +221,13 @@ public final class BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost 
       this.voiceSettings,
       this.seed,
       this.removeBackgroundNoise,
-      this.fileFormat
+      this.fileFormat,
+      this.voiceChangerMode,
+      this.pitchShiftSemitones,
+      this.accentStrength,
+      this.melodyStrength,
+      this.cadenceStrength,
+      this.targetAccent
     );
   }
 
@@ -197,6 +281,36 @@ public final class BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost 
     _FinalStage fileFormat(StreamSpeechToSpeechRequestFileFormat fileFormat);
 
     _FinalStage fileFormat(Nullable<StreamSpeechToSpeechRequestFileFormat> fileFormat);
+
+    _FinalStage voiceChangerMode(
+      Optional<StreamSpeechToSpeechRequestVoiceChangerMode> voiceChangerMode
+    );
+
+    _FinalStage voiceChangerMode(StreamSpeechToSpeechRequestVoiceChangerMode voiceChangerMode);
+
+    _FinalStage pitchShiftSemitones(Optional<Double> pitchShiftSemitones);
+
+    _FinalStage pitchShiftSemitones(Double pitchShiftSemitones);
+
+    _FinalStage accentStrength(Optional<Double> accentStrength);
+
+    _FinalStage accentStrength(Double accentStrength);
+
+    _FinalStage melodyStrength(Optional<Double> melodyStrength);
+
+    _FinalStage melodyStrength(Double melodyStrength);
+
+    _FinalStage melodyStrength(Nullable<Double> melodyStrength);
+
+    _FinalStage cadenceStrength(Optional<Double> cadenceStrength);
+
+    _FinalStage cadenceStrength(Double cadenceStrength);
+
+    _FinalStage targetAccent(Optional<StreamSpeechToSpeechRequestTargetAccent> targetAccent);
+
+    _FinalStage targetAccent(StreamSpeechToSpeechRequestTargetAccent targetAccent);
+
+    _FinalStage targetAccent(Nullable<StreamSpeechToSpeechRequestTargetAccent> targetAccent);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
@@ -208,6 +322,13 @@ public final class BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost 
     private Optional<Integer> seed = Optional.empty();
     private Optional<Boolean> removeBackgroundNoise = Optional.empty();
     private Optional<StreamSpeechToSpeechRequestFileFormat> fileFormat = Optional.empty();
+    private Optional<StreamSpeechToSpeechRequestVoiceChangerMode> voiceChangerMode =
+      Optional.empty();
+    private Optional<Double> pitchShiftSemitones = Optional.empty();
+    private Optional<Double> accentStrength = Optional.empty();
+    private Optional<Double> melodyStrength = Optional.empty();
+    private Optional<Double> cadenceStrength = Optional.empty();
+    private Optional<StreamSpeechToSpeechRequestTargetAccent> targetAccent = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -221,6 +342,12 @@ public final class BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost 
       seed(other.getSeed());
       removeBackgroundNoise(other.getRemoveBackgroundNoise());
       fileFormat(other.getFileFormat());
+      voiceChangerMode(other.getVoiceChangerMode());
+      pitchShiftSemitones(other.getPitchShiftSemitones());
+      accentStrength(other.getAccentStrength());
+      melodyStrength(other.getMelodyStrength());
+      cadenceStrength(other.getCadenceStrength());
+      targetAccent(other.getTargetAccent());
       return this;
     }
 
@@ -328,6 +455,116 @@ public final class BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost 
         this.fileFormat = Optional.empty();
       } else {
         this.fileFormat = Optional.of(fileFormat.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "voice_changer_mode", nulls = Nulls.SKIP)
+    public _FinalStage voiceChangerMode(
+      Optional<StreamSpeechToSpeechRequestVoiceChangerMode> voiceChangerMode
+    ) {
+      this.voiceChangerMode = voiceChangerMode;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage voiceChangerMode(
+      StreamSpeechToSpeechRequestVoiceChangerMode voiceChangerMode
+    ) {
+      this.voiceChangerMode = Optional.ofNullable(voiceChangerMode);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "pitch_shift_semitones", nulls = Nulls.SKIP)
+    public _FinalStage pitchShiftSemitones(Optional<Double> pitchShiftSemitones) {
+      this.pitchShiftSemitones = pitchShiftSemitones;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage pitchShiftSemitones(Double pitchShiftSemitones) {
+      this.pitchShiftSemitones = Optional.ofNullable(pitchShiftSemitones);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "accent_strength", nulls = Nulls.SKIP)
+    public _FinalStage accentStrength(Optional<Double> accentStrength) {
+      this.accentStrength = accentStrength;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage accentStrength(Double accentStrength) {
+      this.accentStrength = Optional.ofNullable(accentStrength);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "melody_strength", nulls = Nulls.SKIP)
+    public _FinalStage melodyStrength(Optional<Double> melodyStrength) {
+      this.melodyStrength = melodyStrength;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage melodyStrength(Double melodyStrength) {
+      this.melodyStrength = Optional.ofNullable(melodyStrength);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage melodyStrength(Nullable<Double> melodyStrength) {
+      if (melodyStrength.isNull()) {
+        this.melodyStrength = null;
+      } else if (melodyStrength.isEmpty()) {
+        this.melodyStrength = Optional.empty();
+      } else {
+        this.melodyStrength = Optional.of(melodyStrength.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "cadence_strength", nulls = Nulls.SKIP)
+    public _FinalStage cadenceStrength(Optional<Double> cadenceStrength) {
+      this.cadenceStrength = cadenceStrength;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage cadenceStrength(Double cadenceStrength) {
+      this.cadenceStrength = Optional.ofNullable(cadenceStrength);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "target_accent", nulls = Nulls.SKIP)
+    public _FinalStage targetAccent(
+      Optional<StreamSpeechToSpeechRequestTargetAccent> targetAccent
+    ) {
+      this.targetAccent = targetAccent;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage targetAccent(StreamSpeechToSpeechRequestTargetAccent targetAccent) {
+      this.targetAccent = Optional.ofNullable(targetAccent);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage targetAccent(
+      Nullable<StreamSpeechToSpeechRequestTargetAccent> targetAccent
+    ) {
+      if (targetAccent.isNull()) {
+        this.targetAccent = null;
+      } else if (targetAccent.isEmpty()) {
+        this.targetAccent = Optional.empty();
+      } else {
+        this.targetAccent = Optional.of(targetAccent.get());
       }
       return this;
     }

@@ -23,7 +23,9 @@ class DataCollectionValueSchemaTest {
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(DataCollectionValueSchemaConstantValue.of("test-value"))
       .isOmitted(true)
@@ -43,7 +45,9 @@ class DataCollectionValueSchemaTest {
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(DataCollectionValueSchemaConstantValue.of("test-value"))
       .isOmitted(true)
@@ -63,7 +67,9 @@ class DataCollectionValueSchemaTest {
       .description("test-value")
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(DataCollectionValueSchemaConstantValue.of("test-value"))
       .isOmitted(true)
@@ -84,7 +90,9 @@ class DataCollectionValueSchemaTest {
       .enum_((java.util.List<String>) null)
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(DataCollectionValueSchemaConstantValue.of("test-value"))
       .isOmitted(true)
@@ -104,7 +112,9 @@ class DataCollectionValueSchemaTest {
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(DataCollectionValueSchemaConstantValue.of("test-value"))
       .isOmitted(true)
@@ -124,7 +134,9 @@ class DataCollectionValueSchemaTest {
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(DataCollectionValueSchemaConstantValue.of("test-value"))
       .isOmitted(true)
@@ -165,7 +177,9 @@ class DataCollectionValueSchemaTest {
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .constantValue(DataCollectionValueSchemaConstantValue.of("test-value"))
       .isOmitted(true)
       .build();
@@ -185,7 +199,9 @@ class DataCollectionValueSchemaTest {
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .isOmitted(true)
       .build();
@@ -205,7 +221,9 @@ class DataCollectionValueSchemaTest {
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue((DataCollectionValueSchemaConstantValue) null)
       .isOmitted(true)
@@ -226,7 +244,9 @@ class DataCollectionValueSchemaTest {
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
-      .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
+      .allowedValues(
+        AllowedValues.builder().dynamicVariable("test-value").skipIfMissing(true).build()
+      )
       .allowedValuesDynamicVariable("test-value")
       .constantValue(DataCollectionValueSchemaConstantValue.of("test-value"))
       .build();

@@ -70,6 +70,13 @@ public class SupportedVoiceValidator extends AbstractModelValidator<SupportedVoi
           .optional()
           .validate(supportedVoice.getCloneStrength().orElse(null))
       )
+      .add(
+        new NumericValidator<Double>("gainDb")
+          .min(-12D)
+          .max(12D)
+          .optional()
+          .validate(supportedVoice.getGainDb().orElse(null))
+      )
       .aggregate();
   }
 }

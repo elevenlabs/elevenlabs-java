@@ -38,6 +38,7 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
   private final Optional<Double> speed;
   private final Optional<Double> similarityBoost;
   private final Optional<Double> cloneStrength;
+  private final Optional<Double> gainDb;
   private final Optional<
     List<
       ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem
@@ -53,6 +54,7 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
     this.speed = builder.speed;
     this.similarityBoost = builder.similarityBoost;
     this.cloneStrength = builder.cloneStrength;
+    this.gainDb = builder.gainDb;
     this.pronunciationDictionaryLocators = builder.pronunciationDictionaryLocators;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -118,6 +120,14 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
   }
 
   /**
+   * @return The gain in dB for generated speech
+   */
+  @JsonProperty("gain_db")
+  public Optional<Double> getGainDb() {
+    return gainDb;
+  }
+
+  /**
    * @return The pronunciation dictionary locators
    */
   @JsonProperty("pronunciation_dictionary_locators")
@@ -150,6 +160,7 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
       Objects.equals(speed, that.speed) &&
       Objects.equals(similarityBoost, that.similarityBoost) &&
       Objects.equals(cloneStrength, that.cloneStrength) &&
+      Objects.equals(gainDb, that.gainDb) &&
       Objects.equals(pronunciationDictionaryLocators, that.pronunciationDictionaryLocators)
     );
   }
@@ -164,6 +175,7 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
       this.speed,
       this.similarityBoost,
       this.cloneStrength,
+      this.gainDb,
       this.pronunciationDictionaryLocators
     );
   }
@@ -190,6 +202,7 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
     private Optional<Double> speed = Optional.empty();
     private Optional<Double> similarityBoost = Optional.empty();
     private Optional<Double> cloneStrength = Optional.empty();
+    private Optional<Double> gainDb = Optional.empty();
     private Optional<
       List<
         ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem
@@ -209,6 +222,7 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
       speed(other.getSpeed());
       similarityBoost(other.getSimilarityBoost());
       cloneStrength(other.getCloneStrength());
+      gainDb(other.getGainDb());
       pronunciationDictionaryLocators(other.getPronunciationDictionaryLocators());
       return this;
     }
@@ -299,6 +313,17 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
 
     public Builder cloneStrength(Double cloneStrength) {
       this.cloneStrength = Optional.ofNullable(cloneStrength);
+      return this;
+    }
+
+    @JsonSetter(value = "gain_db", nulls = Nulls.SKIP)
+    public Builder gainDb(Optional<Double> gainDb) {
+      this.gainDb = gainDb;
+      return this;
+    }
+
+    public Builder gainDb(Double gainDb) {
+      this.gainDb = Optional.ofNullable(gainDb);
       return this;
     }
 

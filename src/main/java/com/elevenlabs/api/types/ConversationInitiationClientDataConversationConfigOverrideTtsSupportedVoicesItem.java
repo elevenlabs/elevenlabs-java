@@ -38,6 +38,7 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
   private final Optional<Double> speed;
   private final Optional<Double> similarityBoost;
   private final Optional<Double> cloneStrength;
+  private final Optional<Double> gainDb;
   private final Map<String, Object> additionalProperties;
 
   private ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem(
@@ -53,6 +54,7 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
     this.speed = builder.speed;
     this.similarityBoost = builder.similarityBoost;
     this.cloneStrength = builder.cloneStrength;
+    this.gainDb = builder.gainDb;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -110,6 +112,11 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
     return cloneStrength;
   }
 
+  @JsonProperty("gain_db")
+  public Optional<Double> getGainDb() {
+    return gainDb;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -134,7 +141,8 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
       Objects.equals(stability, that.stability) &&
       Objects.equals(speed, that.speed) &&
       Objects.equals(similarityBoost, that.similarityBoost) &&
-      Objects.equals(cloneStrength, that.cloneStrength)
+      Objects.equals(cloneStrength, that.cloneStrength) &&
+      Objects.equals(gainDb, that.gainDb)
     );
   }
 
@@ -150,7 +158,8 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
       this.stability,
       this.speed,
       this.similarityBoost,
-      this.cloneStrength
+      this.cloneStrength,
+      this.gainDb
     );
   }
 
@@ -225,6 +234,10 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
     _FinalStage cloneStrength(Optional<Double> cloneStrength);
 
     _FinalStage cloneStrength(Double cloneStrength);
+
+    _FinalStage gainDb(Optional<Double> gainDb);
+
+    _FinalStage gainDb(Double gainDb);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
@@ -244,6 +257,7 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
     private Optional<Double> speed = Optional.empty();
     private Optional<Double> similarityBoost = Optional.empty();
     private Optional<Double> cloneStrength = Optional.empty();
+    private Optional<Double> gainDb = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -263,6 +277,7 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
       speed(other.getSpeed());
       similarityBoost(other.getSimilarityBoost());
       cloneStrength(other.getCloneStrength());
+      gainDb(other.getGainDb());
       return this;
     }
 
@@ -393,6 +408,19 @@ public final class ConversationInitiationClientDataConversationConfigOverrideTts
     @java.lang.Override
     public _FinalStage cloneStrength(Double cloneStrength) {
       this.cloneStrength = Optional.ofNullable(cloneStrength);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "gain_db", nulls = Nulls.SKIP)
+    public _FinalStage gainDb(Optional<Double> gainDb) {
+      this.gainDb = gainDb;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage gainDb(Double gainDb) {
+      this.gainDb = Optional.ofNullable(gainDb);
       return this;
     }
 

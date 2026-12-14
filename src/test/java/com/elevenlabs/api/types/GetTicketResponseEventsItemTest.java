@@ -84,6 +84,28 @@ class GetTicketResponseEventsItemTest {
   }
 
   @Test
+  void roundTrips_branch_ticketArchived() throws Exception {
+    GetTicketResponseEventsItem value = GetTicketResponseEventsItem.ticketArchived(
+      TicketArchivedEventResponse.builder()
+        .id("test-value")
+        .visibility(TicketEventVisibility.PUBLIC)
+        .author(
+          TicketArchivedEventResponseAuthor.requester(
+            TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+          )
+        )
+        .createdAtUnixSecs(1)
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    GetTicketResponseEventsItem roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      GetTicketResponseEventsItem.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
   void roundTrips_branch_assigneeChanged() throws Exception {
     GetTicketResponseEventsItem value = GetTicketResponseEventsItem.assigneeChanged(
       TicketAssigneeChangedEventResponse.builder()

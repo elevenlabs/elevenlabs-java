@@ -10,10 +10,12 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonDeserialize(builder = TranslateFinalTranscript.Builder.class)
@@ -21,16 +23,26 @@ import org.jetbrains.annotations.NotNull;
 public final class TranslateFinalTranscript {
 
   private final String text;
+  private final Optional<String> languageCode;
   private final Map<String, Object> additionalProperties;
 
   private TranslateFinalTranscript(Builder builder) {
     this.text = builder.text;
+    this.languageCode = builder.languageCode;
     this.additionalProperties = builder.additionalProperties;
   }
 
   @JsonProperty("text")
   public String getText() {
     return text;
+  }
+
+  /**
+   * @return The detected language of the segment's speech, as an ISO 639 code (for example <code>en</code>, <code>zh</code> or <code>yue</code>), detected the same way as the realtime speech-to-text <code>language_code</code>. Null when the language could not be determined.
+   */
+  @JsonProperty("language_code")
+  public Optional<String> getLanguageCode() {
+    return languageCode;
   }
 
   @JsonProperty("message_type")
@@ -48,12 +60,12 @@ public final class TranslateFinalTranscript {
     if (this == other) return true;
     if (!(other instanceof TranslateFinalTranscript)) return false;
     TranslateFinalTranscript that = (TranslateFinalTranscript) other;
-    return Objects.equals(text, that.text);
+    return Objects.equals(text, that.text) && Objects.equals(languageCode, that.languageCode);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.text);
+    return Objects.hash(this.text, this.languageCode);
   }
 
   @java.lang.Override
@@ -77,12 +89,17 @@ public final class TranslateFinalTranscript {
     _FinalStage additionalProperty(String key, Object value);
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+    _FinalStage languageCode(Optional<String> languageCode);
+
+    _FinalStage languageCode(String languageCode);
   }
 
   @JsonIgnoreProperties(value = { "message_type" }, ignoreUnknown = true)
   public static final class Builder implements TextStage, _FinalStage {
 
     private String text;
+    private Optional<String> languageCode = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -91,6 +108,7 @@ public final class TranslateFinalTranscript {
 
     public Builder from(TranslateFinalTranscript other) {
       text(other.getText());
+      languageCode(other.getLanguageCode());
       return this;
     }
 
@@ -98,6 +116,19 @@ public final class TranslateFinalTranscript {
     @JsonSetter("text")
     public _FinalStage text(@NotNull String text) {
       this.text = Objects.requireNonNull(text, "text must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "language_code", nulls = Nulls.SKIP)
+    public _FinalStage languageCode(Optional<String> languageCode) {
+      this.languageCode = languageCode;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage languageCode(String languageCode) {
+      this.languageCode = Optional.ofNullable(languageCode);
       return this;
     }
 

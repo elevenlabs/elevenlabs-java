@@ -38,6 +38,7 @@ public class SpeechEngineResponse {
   private final PrivacyConfigOutput privacy;
   private final AgentCallLimits callLimits;
   private final SpeechEngineAuthConfig auth;
+  private final Optional<SpeechEngineUpstreamAuthConfig> upstreamAuth;
   private final String language;
   private final double cascadeTimeoutSeconds;
   private final List<String> tags;
@@ -58,6 +59,7 @@ public class SpeechEngineResponse {
     this.privacy = builder.privacy;
     this.callLimits = builder.callLimits;
     this.auth = builder.auth;
+    this.upstreamAuth = builder.upstreamAuth;
     this.language = builder.language;
     this.cascadeTimeoutSeconds = builder.cascadeTimeoutSeconds;
     this.tags = builder.tags;
@@ -129,6 +131,14 @@ public class SpeechEngineResponse {
   }
 
   /**
+   * @return Public ML-DSA-44 verification keys (RFC 9964 AKP JWKs) for authenticating inbound Speech Engine WebSocket connections from ElevenLabs via the `<code>X-ElevenLabs-Speech-Engine-Signature</code>` ML-DSA-44 JWT header.
+   */
+  @JsonProperty("upstream_auth")
+  public Optional<SpeechEngineUpstreamAuthConfig> getUpstreamAuth() {
+    return upstreamAuth;
+  }
+
+  /**
    * @return ISO language code used by the speech engine (e.g. 'en')
    */
   @JsonProperty("language")
@@ -192,6 +202,7 @@ public class SpeechEngineResponse {
       Objects.equals(privacy, that.privacy) &&
       Objects.equals(callLimits, that.callLimits) &&
       Objects.equals(auth, that.auth) &&
+      Objects.equals(upstreamAuth, that.upstreamAuth) &&
       Objects.equals(language, that.language) &&
       Objects.equals(cascadeTimeoutSeconds, that.cascadeTimeoutSeconds) &&
       Objects.equals(tags, that.tags) &&
@@ -215,6 +226,7 @@ public class SpeechEngineResponse {
       this.privacy,
       this.callLimits,
       this.auth,
+      this.upstreamAuth,
       this.language,
       this.cascadeTimeoutSeconds,
       this.tags,
@@ -320,6 +332,10 @@ public class SpeechEngineResponse {
 
     _FinalStage addAllTags(List<String> tags);
 
+    _FinalStage upstreamAuth(Optional<SpeechEngineUpstreamAuthConfig> upstreamAuth);
+
+    _FinalStage upstreamAuth(SpeechEngineUpstreamAuthConfig upstreamAuth);
+
     _FinalStage accessInfo(Optional<ResourceAccessInfo> accessInfo);
 
     _FinalStage accessInfo(ResourceAccessInfo accessInfo);
@@ -356,6 +372,7 @@ public class SpeechEngineResponse {
     private PrivacyConfigOutput privacy;
     private AgentCallLimits callLimits;
     private SpeechEngineAuthConfig auth;
+    private Optional<SpeechEngineUpstreamAuthConfig> upstreamAuth = Optional.empty();
     private String language;
     private double cascadeTimeoutSeconds;
     private List<String> tags = new ArrayList<>();
@@ -380,6 +397,7 @@ public class SpeechEngineResponse {
       privacy(other.getPrivacy());
       callLimits(other.getCallLimits());
       auth(other.getAuth());
+      upstreamAuth(other.getUpstreamAuth());
       language(other.getLanguage());
       cascadeTimeoutSeconds(other.getCascadeTimeoutSeconds());
       tags(other.getTags());
@@ -520,6 +538,19 @@ public class SpeechEngineResponse {
       if (tags != null) {
         this.tags.addAll(tags);
       }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "upstream_auth", nulls = Nulls.SKIP)
+    public _FinalStage upstreamAuth(Optional<SpeechEngineUpstreamAuthConfig> upstreamAuth) {
+      this.upstreamAuth = upstreamAuth;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage upstreamAuth(SpeechEngineUpstreamAuthConfig upstreamAuth) {
+      this.upstreamAuth = Optional.ofNullable(upstreamAuth);
       return this;
     }
 

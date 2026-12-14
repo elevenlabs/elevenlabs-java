@@ -30,6 +30,7 @@ class RagConfigInputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, RagConfigInput.class);
@@ -50,6 +51,7 @@ class RagConfigInputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, RagConfigInput.class);
@@ -70,6 +72,7 @@ class RagConfigInputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, RagConfigInput.class);
@@ -90,6 +93,7 @@ class RagConfigInputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, RagConfigInput.class);
@@ -110,6 +114,7 @@ class RagConfigInputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, RagConfigInput.class);
@@ -130,6 +135,7 @@ class RagConfigInputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, RagConfigInput.class);
@@ -150,6 +156,7 @@ class RagConfigInputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, RagConfigInput.class);
@@ -171,6 +178,7 @@ class RagConfigInputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, RagConfigInput.class);
@@ -191,6 +199,7 @@ class RagConfigInputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, RagConfigInput.class);
@@ -212,6 +221,7 @@ class RagConfigInputTest {
           .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
           .build()
       )
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, RagConfigInput.class);
@@ -228,6 +238,7 @@ class RagConfigInputTest {
       .maxRetrievedRagChunksCount(20)
       .numCandidates(10000)
       .queryRewritePromptOverride("test-value")
+      .includeSourceUrls(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, RagConfigInput.class);
@@ -245,6 +256,28 @@ class RagConfigInputTest {
       .numCandidates(10000)
       .queryRewritePromptOverride("test-value")
       .knowledgeBaseToolInfo((KnowledgeBaseToolInfo) null)
+      .includeSourceUrls(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    RagConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, RagConfigInput.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_includeSourceUrls() throws Exception {
+    RagConfigInput value = RagConfigInput.builder()
+      .enabled(true)
+      .embeddingModel(EmbeddingModelEnum.E_5_MISTRAL_7_B_INSTRUCT)
+      .maxVectorDistance(1d)
+      .maxDocumentsLength(1)
+      .maxRetrievedRagChunksCount(20)
+      .numCandidates(10000)
+      .queryRewritePromptOverride("test-value")
+      .knowledgeBaseToolInfo(
+        KnowledgeBaseToolInfo.builder()
+          .enabledStrategies(java.util.List.of(SearchStrategy.CAT))
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     RagConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, RagConfigInput.class);

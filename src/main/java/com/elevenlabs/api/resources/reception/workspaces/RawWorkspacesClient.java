@@ -12,12 +12,14 @@ import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.reception.workspaces.requests.CompleteOnboardingWorkspacesRequest;
+import com.elevenlabs.api.resources.reception.workspaces.requests.DeleteWorkspacesRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.ListWorkspacesRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.ReceptionProvisionResellerWorkspaceRequest;
 import com.elevenlabs.api.resources.reception.workspaces.requests.UpdateResellerWorkspaceRequest;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.ProvisionResellerWorkspaceResponse;
 import com.elevenlabs.api.types.ResellerWorkspaceOnboardingResponse;
+import com.elevenlabs.api.types.ResellerWorkspaceSoftDeleteResponse;
 import com.elevenlabs.api.types.ResellerWorkspaceSummary;
 import com.elevenlabs.api.types.ResellerWorkspacesResponse;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -164,6 +166,58 @@ public class RawWorkspacesClient {
     RequestOptions requestOptions
   ) {
     return delegate.update(workspaceId, updateResellerWorkspaceRequest, requestOptions);
+  }
+
+  /**
+   * Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+   *
+   * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+   * @return response of {@code ElevenlabsApiHttpResponse<ResellerWorkspaceSoftDeleteResponse>}
+   */
+  public ElevenlabsApiHttpResponse<ResellerWorkspaceSoftDeleteResponse> delete(String workspaceId) {
+    return this.delete(workspaceId, DeleteWorkspacesRequest.builder().build());
+  }
+
+  /**
+   * Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+   *
+   * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+   * @return response of {@code ElevenlabsApiHttpResponse<ResellerWorkspaceSoftDeleteResponse>}
+   */
+  public ElevenlabsApiHttpResponse<ResellerWorkspaceSoftDeleteResponse> delete(
+    String workspaceId,
+    RequestOptions requestOptions
+  ) {
+    return this.delete(workspaceId, DeleteWorkspacesRequest.builder().build(), requestOptions);
+  }
+
+  /**
+   * Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+   *
+   * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+   * @param requestParameters {@link DeleteWorkspacesRequest} Request Parameters Object
+   * @return response of {@code ElevenlabsApiHttpResponse<ResellerWorkspaceSoftDeleteResponse>}
+   */
+  public ElevenlabsApiHttpResponse<ResellerWorkspaceSoftDeleteResponse> delete(
+    String workspaceId,
+    DeleteWorkspacesRequest requestParameters
+  ) {
+    return this.delete(workspaceId, requestParameters, null);
+  }
+
+  /**
+   * Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+   *
+   * @param workspaceId String ID of the customer workspace. Returned when you provision one; list them with <code>GET /v1/reception/reseller/workspaces</code>.
+   * @param requestParameters {@link DeleteWorkspacesRequest} Request Parameters Object
+   * @return response of {@code ElevenlabsApiHttpResponse<ResellerWorkspaceSoftDeleteResponse>}
+   */
+  public ElevenlabsApiHttpResponse<ResellerWorkspaceSoftDeleteResponse> delete(
+    String workspaceId,
+    DeleteWorkspacesRequest requestParameters,
+    RequestOptions requestOptions
+  ) {
+    return delegate.delete(workspaceId, requestParameters, requestOptions);
   }
 
   /**

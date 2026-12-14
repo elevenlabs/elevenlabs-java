@@ -27,6 +27,15 @@ class ResellerTierEconomicsTest {
       .maxTeamMembers(1)
       .assistantDailyMessages(1)
       .annualPriceUsd(1d)
+      .channelPools(
+        java.util.List.of(
+          ChannelPool.builder()
+            .includedUnits(0d)
+            .channels(java.util.List.of(UsageChannel.PHONE))
+            .overagePricePerUnitUsd(0d)
+            .build()
+        )
+      )
       .overagePricePerMinuteUsd(1d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -49,6 +58,37 @@ class ResellerTierEconomicsTest {
       .maxTeamMembers(1)
       .assistantDailyMessages(1)
       .annualPriceUsd((Double) null)
+      .channelPools(
+        java.util.List.of(
+          ChannelPool.builder()
+            .includedUnits(0d)
+            .channels(java.util.List.of(UsageChannel.PHONE))
+            .overagePricePerUnitUsd(0d)
+            .build()
+        )
+      )
+      .overagePricePerMinuteUsd(1d)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerTierEconomics roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerTierEconomics.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_channelPools() throws Exception {
+    ResellerTierEconomics value = ResellerTierEconomics.builder()
+      .monthlyPriceUsd(1d)
+      .includedMinutesPerMonth(1d)
+      .maxPhoneNumbers(1)
+      .concurrentCalls(1)
+      .maxActiveLocations(1)
+      .maxCustomerFacingAgents(1)
+      .maxTeamMembers(1)
+      .assistantDailyMessages(1)
+      .annualPriceUsd(1d)
       .overagePricePerMinuteUsd(1d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -71,6 +111,15 @@ class ResellerTierEconomicsTest {
       .maxTeamMembers(1)
       .assistantDailyMessages(1)
       .annualPriceUsd(1d)
+      .channelPools(
+        java.util.List.of(
+          ChannelPool.builder()
+            .includedUnits(0d)
+            .channels(java.util.List.of(UsageChannel.PHONE))
+            .overagePricePerUnitUsd(0d)
+            .build()
+        )
+      )
       .overagePricePerMinuteUsd((Double) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

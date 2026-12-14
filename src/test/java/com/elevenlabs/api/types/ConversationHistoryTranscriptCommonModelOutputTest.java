@@ -83,6 +83,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -206,6 +207,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -336,6 +338,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -467,6 +470,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -589,6 +593,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -699,6 +704,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -817,6 +823,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -947,6 +954,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -1077,6 +1085,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -1208,6 +1217,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -1338,6 +1348,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -1469,6 +1480,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -1722,6 +1734,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .llmUsage(
@@ -1836,6 +1849,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -1962,6 +1976,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -2089,6 +2104,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -2219,6 +2235,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -2349,6 +2366,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -2479,6 +2497,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -2609,6 +2628,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -2740,6 +2760,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -2866,6 +2887,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -2996,6 +3018,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -3126,6 +3149,7 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
             .convaiTtsModel("test-value")
             .convaiTtsCascade("test-value")
             .voiceId("test-value")
+            .language("test-value")
             .build()
         )
         .ragRetrievalInfo(
@@ -3179,1036 +3203,6 @@ class ConversationHistoryTranscriptCommonModelOutputTest {
               .build()
           )
         )
-        .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationHistoryTranscriptCommonModelOutput roundTripped =
-      ObjectMappers.JSON_MAPPER.readValue(
-        json,
-        ConversationHistoryTranscriptCommonModelOutput.class
-      );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_usedStaticKbDocumentIds() throws Exception {
-    ConversationHistoryTranscriptCommonModelOutput value =
-      ConversationHistoryTranscriptCommonModelOutput.builder()
-        .role(ConversationHistoryTranscriptCommonModelOutputRole.USER)
-        .timeInCallSecs(1)
-        .agentMetadata(
-          AgentMetadata.builder()
-            .agentId("test-value")
-            .branchId("test-value")
-            .workflowNodeId("test-value")
-            .versionId("test-value")
-            .build()
-        )
-        .message("test-value")
-        .multivoiceMessage(
-          ConversationHistoryMultivoiceMessageModel.builder()
-            .parts(
-              java.util.List.of(
-                ConversationHistoryMultivoiceMessagePartModel.builder().text("test-value").build()
-              )
-            )
-            .build()
-        )
-        .toolCalls(
-          java.util.List.of(
-            ConversationHistoryTranscriptToolCallCommonModelOutput.builder()
-              .requestId("test-value")
-              .toolName("test-value")
-              .paramsAsJson("test-value")
-              .toolHasBeenCalled(true)
-              .type(ToolType.SYSTEM)
-              .toolId("test-value")
-              .toolDetails(
-                ConversationHistoryTranscriptToolCallCommonModelOutputToolDetails.webhook(
-                  ConversationHistoryTranscriptToolCallWebhookDetails.builder()
-                    .method("test-value")
-                    .url("test-value")
-                    .type(ConversationHistoryTranscriptToolCallWebhookDetailsType.WEBHOOK)
-                    .build()
-                )
-              )
-              .build()
-          )
-        )
-        .toolResults(
-          java.util.List.of(
-            ConversationHistoryTranscriptCommonModelOutputToolResultsItem.of(
-              ConversationHistoryTranscriptOtherToolsResultCommonModel.builder()
-                .requestId("test-value")
-                .toolName("test-value")
-                .resultValue("test-value")
-                .isError(true)
-                .toolHasBeenCalled(true)
-                .build()
-            )
-          )
-        )
-        .feedback(UserFeedback.builder().score(UserFeedbackScore.LIKE).timeInCallSecs(1).build())
-        .llmOverride("test-value")
-        .producingLlm("test-value")
-        .conversationTurnMetrics(
-          ConversationTurnMetrics.builder()
-            .metrics(java.util.Map.of("key", MetricRecord.builder().elapsedTime(1d).build()))
-            .convaiAsrProvider("test-value")
-            .convaiTtsModel("test-value")
-            .convaiTtsCascade("test-value")
-            .voiceId("test-value")
-            .build()
-        )
-        .ragRetrievalInfo(
-          RagRetrievalInfo.builder()
-            .embeddingModel(EmbeddingModelEnum.E_5_MISTRAL_7_B_INSTRUCT)
-            .retrievalQuery("test-value")
-            .ragLatencySecs(1d)
-            .chunks(
-              java.util.List.of(
-                RagChunkMetadata.builder()
-                  .documentId("test-value")
-                  .chunkId("test-value")
-                  .vectorDistance(1d)
-                  .build()
-              )
-            )
-            .usedChunkIds(java.util.List.of("test-value"))
-            .build()
-        )
-        .llmUsage(
-          LlmUsageOutput.builder()
-            .modelUsage(java.util.Map.of("key", LlmInputOutputTokensUsage.builder().build()))
-            .build()
-        )
-        .interrupted(true)
-        .ignoredAsBackchannel(true)
-        .platformEvent(TranscriptPlatformEvent.USER_TURN_TIMEOUT)
-        .originalMessage("test-value")
-        .reasoning(
-          java.util.List.of(
-            ConversationReasoningModel.builder().summary("test-value").providerRedact(true).build()
-          )
-        )
-        .sourceMedium(ChatSourceMedium.AUDIO)
-        .sourceEventId(1)
-        .userIdentifier("test-value")
-        .id("test-value")
-        .createdAtUnixMs(1)
-        .triggeredGuardrails(
-          java.util.List.of(
-            TriggeredGuardrailCommonModel.builder()
-              .guardrailType(GuardrailType.CUSTOM)
-              .guardrailName("test-value")
-              .executionMode(GuardrailExecutionMode.STREAMING)
-              .guardrailDetails(
-                TriggeredGuardrailCommonModelGuardrailDetails.of(
-                  GuardrailLlmVerdict.builder().rationale("test-value").build()
-                )
-              )
-              .build()
-          )
-        )
-        .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationHistoryTranscriptCommonModelOutput roundTripped =
-      ObjectMappers.JSON_MAPPER.readValue(
-        json,
-        ConversationHistoryTranscriptCommonModelOutput.class
-      );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_userIdentifier() throws Exception {
-    ConversationHistoryTranscriptCommonModelOutput value =
-      ConversationHistoryTranscriptCommonModelOutput.builder()
-        .role(ConversationHistoryTranscriptCommonModelOutputRole.USER)
-        .timeInCallSecs(1)
-        .agentMetadata(
-          AgentMetadata.builder()
-            .agentId("test-value")
-            .branchId("test-value")
-            .workflowNodeId("test-value")
-            .versionId("test-value")
-            .build()
-        )
-        .message("test-value")
-        .multivoiceMessage(
-          ConversationHistoryMultivoiceMessageModel.builder()
-            .parts(
-              java.util.List.of(
-                ConversationHistoryMultivoiceMessagePartModel.builder().text("test-value").build()
-              )
-            )
-            .build()
-        )
-        .toolCalls(
-          java.util.List.of(
-            ConversationHistoryTranscriptToolCallCommonModelOutput.builder()
-              .requestId("test-value")
-              .toolName("test-value")
-              .paramsAsJson("test-value")
-              .toolHasBeenCalled(true)
-              .type(ToolType.SYSTEM)
-              .toolId("test-value")
-              .toolDetails(
-                ConversationHistoryTranscriptToolCallCommonModelOutputToolDetails.webhook(
-                  ConversationHistoryTranscriptToolCallWebhookDetails.builder()
-                    .method("test-value")
-                    .url("test-value")
-                    .type(ConversationHistoryTranscriptToolCallWebhookDetailsType.WEBHOOK)
-                    .build()
-                )
-              )
-              .build()
-          )
-        )
-        .toolResults(
-          java.util.List.of(
-            ConversationHistoryTranscriptCommonModelOutputToolResultsItem.of(
-              ConversationHistoryTranscriptOtherToolsResultCommonModel.builder()
-                .requestId("test-value")
-                .toolName("test-value")
-                .resultValue("test-value")
-                .isError(true)
-                .toolHasBeenCalled(true)
-                .build()
-            )
-          )
-        )
-        .feedback(UserFeedback.builder().score(UserFeedbackScore.LIKE).timeInCallSecs(1).build())
-        .llmOverride("test-value")
-        .producingLlm("test-value")
-        .conversationTurnMetrics(
-          ConversationTurnMetrics.builder()
-            .metrics(java.util.Map.of("key", MetricRecord.builder().elapsedTime(1d).build()))
-            .convaiAsrProvider("test-value")
-            .convaiTtsModel("test-value")
-            .convaiTtsCascade("test-value")
-            .voiceId("test-value")
-            .build()
-        )
-        .ragRetrievalInfo(
-          RagRetrievalInfo.builder()
-            .embeddingModel(EmbeddingModelEnum.E_5_MISTRAL_7_B_INSTRUCT)
-            .retrievalQuery("test-value")
-            .ragLatencySecs(1d)
-            .chunks(
-              java.util.List.of(
-                RagChunkMetadata.builder()
-                  .documentId("test-value")
-                  .chunkId("test-value")
-                  .vectorDistance(1d)
-                  .build()
-              )
-            )
-            .usedChunkIds(java.util.List.of("test-value"))
-            .build()
-        )
-        .llmUsage(
-          LlmUsageOutput.builder()
-            .modelUsage(java.util.Map.of("key", LlmInputOutputTokensUsage.builder().build()))
-            .build()
-        )
-        .interrupted(true)
-        .ignoredAsBackchannel(true)
-        .platformEvent(TranscriptPlatformEvent.USER_TURN_TIMEOUT)
-        .originalMessage("test-value")
-        .reasoning(
-          java.util.List.of(
-            ConversationReasoningModel.builder().summary("test-value").providerRedact(true).build()
-          )
-        )
-        .sourceMedium(ChatSourceMedium.AUDIO)
-        .sourceEventId(1)
-        .usedStaticKbDocumentIds(java.util.List.of("test-value"))
-        .id("test-value")
-        .createdAtUnixMs(1)
-        .triggeredGuardrails(
-          java.util.List.of(
-            TriggeredGuardrailCommonModel.builder()
-              .guardrailType(GuardrailType.CUSTOM)
-              .guardrailName("test-value")
-              .executionMode(GuardrailExecutionMode.STREAMING)
-              .guardrailDetails(
-                TriggeredGuardrailCommonModelGuardrailDetails.of(
-                  GuardrailLlmVerdict.builder().rationale("test-value").build()
-                )
-              )
-              .build()
-          )
-        )
-        .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationHistoryTranscriptCommonModelOutput roundTripped =
-      ObjectMappers.JSON_MAPPER.readValue(
-        json,
-        ConversationHistoryTranscriptCommonModelOutput.class
-      );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_userIdentifier() throws Exception {
-    ConversationHistoryTranscriptCommonModelOutput value =
-      ConversationHistoryTranscriptCommonModelOutput.builder()
-        .role(ConversationHistoryTranscriptCommonModelOutputRole.USER)
-        .timeInCallSecs(1)
-        .agentMetadata(
-          AgentMetadata.builder()
-            .agentId("test-value")
-            .branchId("test-value")
-            .workflowNodeId("test-value")
-            .versionId("test-value")
-            .build()
-        )
-        .message("test-value")
-        .multivoiceMessage(
-          ConversationHistoryMultivoiceMessageModel.builder()
-            .parts(
-              java.util.List.of(
-                ConversationHistoryMultivoiceMessagePartModel.builder().text("test-value").build()
-              )
-            )
-            .build()
-        )
-        .toolCalls(
-          java.util.List.of(
-            ConversationHistoryTranscriptToolCallCommonModelOutput.builder()
-              .requestId("test-value")
-              .toolName("test-value")
-              .paramsAsJson("test-value")
-              .toolHasBeenCalled(true)
-              .type(ToolType.SYSTEM)
-              .toolId("test-value")
-              .toolDetails(
-                ConversationHistoryTranscriptToolCallCommonModelOutputToolDetails.webhook(
-                  ConversationHistoryTranscriptToolCallWebhookDetails.builder()
-                    .method("test-value")
-                    .url("test-value")
-                    .type(ConversationHistoryTranscriptToolCallWebhookDetailsType.WEBHOOK)
-                    .build()
-                )
-              )
-              .build()
-          )
-        )
-        .toolResults(
-          java.util.List.of(
-            ConversationHistoryTranscriptCommonModelOutputToolResultsItem.of(
-              ConversationHistoryTranscriptOtherToolsResultCommonModel.builder()
-                .requestId("test-value")
-                .toolName("test-value")
-                .resultValue("test-value")
-                .isError(true)
-                .toolHasBeenCalled(true)
-                .build()
-            )
-          )
-        )
-        .feedback(UserFeedback.builder().score(UserFeedbackScore.LIKE).timeInCallSecs(1).build())
-        .llmOverride("test-value")
-        .producingLlm("test-value")
-        .conversationTurnMetrics(
-          ConversationTurnMetrics.builder()
-            .metrics(java.util.Map.of("key", MetricRecord.builder().elapsedTime(1d).build()))
-            .convaiAsrProvider("test-value")
-            .convaiTtsModel("test-value")
-            .convaiTtsCascade("test-value")
-            .voiceId("test-value")
-            .build()
-        )
-        .ragRetrievalInfo(
-          RagRetrievalInfo.builder()
-            .embeddingModel(EmbeddingModelEnum.E_5_MISTRAL_7_B_INSTRUCT)
-            .retrievalQuery("test-value")
-            .ragLatencySecs(1d)
-            .chunks(
-              java.util.List.of(
-                RagChunkMetadata.builder()
-                  .documentId("test-value")
-                  .chunkId("test-value")
-                  .vectorDistance(1d)
-                  .build()
-              )
-            )
-            .usedChunkIds(java.util.List.of("test-value"))
-            .build()
-        )
-        .llmUsage(
-          LlmUsageOutput.builder()
-            .modelUsage(java.util.Map.of("key", LlmInputOutputTokensUsage.builder().build()))
-            .build()
-        )
-        .interrupted(true)
-        .ignoredAsBackchannel(true)
-        .platformEvent(TranscriptPlatformEvent.USER_TURN_TIMEOUT)
-        .originalMessage("test-value")
-        .reasoning(
-          java.util.List.of(
-            ConversationReasoningModel.builder().summary("test-value").providerRedact(true).build()
-          )
-        )
-        .sourceMedium(ChatSourceMedium.AUDIO)
-        .sourceEventId(1)
-        .usedStaticKbDocumentIds(java.util.List.of("test-value"))
-        .userIdentifier((String) null)
-        .id("test-value")
-        .createdAtUnixMs(1)
-        .triggeredGuardrails(
-          java.util.List.of(
-            TriggeredGuardrailCommonModel.builder()
-              .guardrailType(GuardrailType.CUSTOM)
-              .guardrailName("test-value")
-              .executionMode(GuardrailExecutionMode.STREAMING)
-              .guardrailDetails(
-                TriggeredGuardrailCommonModelGuardrailDetails.of(
-                  GuardrailLlmVerdict.builder().rationale("test-value").build()
-                )
-              )
-              .build()
-          )
-        )
-        .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationHistoryTranscriptCommonModelOutput roundTripped =
-      ObjectMappers.JSON_MAPPER.readValue(
-        json,
-        ConversationHistoryTranscriptCommonModelOutput.class
-      );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_id() throws Exception {
-    ConversationHistoryTranscriptCommonModelOutput value =
-      ConversationHistoryTranscriptCommonModelOutput.builder()
-        .role(ConversationHistoryTranscriptCommonModelOutputRole.USER)
-        .timeInCallSecs(1)
-        .agentMetadata(
-          AgentMetadata.builder()
-            .agentId("test-value")
-            .branchId("test-value")
-            .workflowNodeId("test-value")
-            .versionId("test-value")
-            .build()
-        )
-        .message("test-value")
-        .multivoiceMessage(
-          ConversationHistoryMultivoiceMessageModel.builder()
-            .parts(
-              java.util.List.of(
-                ConversationHistoryMultivoiceMessagePartModel.builder().text("test-value").build()
-              )
-            )
-            .build()
-        )
-        .toolCalls(
-          java.util.List.of(
-            ConversationHistoryTranscriptToolCallCommonModelOutput.builder()
-              .requestId("test-value")
-              .toolName("test-value")
-              .paramsAsJson("test-value")
-              .toolHasBeenCalled(true)
-              .type(ToolType.SYSTEM)
-              .toolId("test-value")
-              .toolDetails(
-                ConversationHistoryTranscriptToolCallCommonModelOutputToolDetails.webhook(
-                  ConversationHistoryTranscriptToolCallWebhookDetails.builder()
-                    .method("test-value")
-                    .url("test-value")
-                    .type(ConversationHistoryTranscriptToolCallWebhookDetailsType.WEBHOOK)
-                    .build()
-                )
-              )
-              .build()
-          )
-        )
-        .toolResults(
-          java.util.List.of(
-            ConversationHistoryTranscriptCommonModelOutputToolResultsItem.of(
-              ConversationHistoryTranscriptOtherToolsResultCommonModel.builder()
-                .requestId("test-value")
-                .toolName("test-value")
-                .resultValue("test-value")
-                .isError(true)
-                .toolHasBeenCalled(true)
-                .build()
-            )
-          )
-        )
-        .feedback(UserFeedback.builder().score(UserFeedbackScore.LIKE).timeInCallSecs(1).build())
-        .llmOverride("test-value")
-        .producingLlm("test-value")
-        .conversationTurnMetrics(
-          ConversationTurnMetrics.builder()
-            .metrics(java.util.Map.of("key", MetricRecord.builder().elapsedTime(1d).build()))
-            .convaiAsrProvider("test-value")
-            .convaiTtsModel("test-value")
-            .convaiTtsCascade("test-value")
-            .voiceId("test-value")
-            .build()
-        )
-        .ragRetrievalInfo(
-          RagRetrievalInfo.builder()
-            .embeddingModel(EmbeddingModelEnum.E_5_MISTRAL_7_B_INSTRUCT)
-            .retrievalQuery("test-value")
-            .ragLatencySecs(1d)
-            .chunks(
-              java.util.List.of(
-                RagChunkMetadata.builder()
-                  .documentId("test-value")
-                  .chunkId("test-value")
-                  .vectorDistance(1d)
-                  .build()
-              )
-            )
-            .usedChunkIds(java.util.List.of("test-value"))
-            .build()
-        )
-        .llmUsage(
-          LlmUsageOutput.builder()
-            .modelUsage(java.util.Map.of("key", LlmInputOutputTokensUsage.builder().build()))
-            .build()
-        )
-        .interrupted(true)
-        .ignoredAsBackchannel(true)
-        .platformEvent(TranscriptPlatformEvent.USER_TURN_TIMEOUT)
-        .originalMessage("test-value")
-        .reasoning(
-          java.util.List.of(
-            ConversationReasoningModel.builder().summary("test-value").providerRedact(true).build()
-          )
-        )
-        .sourceMedium(ChatSourceMedium.AUDIO)
-        .sourceEventId(1)
-        .usedStaticKbDocumentIds(java.util.List.of("test-value"))
-        .userIdentifier("test-value")
-        .createdAtUnixMs(1)
-        .triggeredGuardrails(
-          java.util.List.of(
-            TriggeredGuardrailCommonModel.builder()
-              .guardrailType(GuardrailType.CUSTOM)
-              .guardrailName("test-value")
-              .executionMode(GuardrailExecutionMode.STREAMING)
-              .guardrailDetails(
-                TriggeredGuardrailCommonModelGuardrailDetails.of(
-                  GuardrailLlmVerdict.builder().rationale("test-value").build()
-                )
-              )
-              .build()
-          )
-        )
-        .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationHistoryTranscriptCommonModelOutput roundTripped =
-      ObjectMappers.JSON_MAPPER.readValue(
-        json,
-        ConversationHistoryTranscriptCommonModelOutput.class
-      );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_id() throws Exception {
-    ConversationHistoryTranscriptCommonModelOutput value =
-      ConversationHistoryTranscriptCommonModelOutput.builder()
-        .role(ConversationHistoryTranscriptCommonModelOutputRole.USER)
-        .timeInCallSecs(1)
-        .agentMetadata(
-          AgentMetadata.builder()
-            .agentId("test-value")
-            .branchId("test-value")
-            .workflowNodeId("test-value")
-            .versionId("test-value")
-            .build()
-        )
-        .message("test-value")
-        .multivoiceMessage(
-          ConversationHistoryMultivoiceMessageModel.builder()
-            .parts(
-              java.util.List.of(
-                ConversationHistoryMultivoiceMessagePartModel.builder().text("test-value").build()
-              )
-            )
-            .build()
-        )
-        .toolCalls(
-          java.util.List.of(
-            ConversationHistoryTranscriptToolCallCommonModelOutput.builder()
-              .requestId("test-value")
-              .toolName("test-value")
-              .paramsAsJson("test-value")
-              .toolHasBeenCalled(true)
-              .type(ToolType.SYSTEM)
-              .toolId("test-value")
-              .toolDetails(
-                ConversationHistoryTranscriptToolCallCommonModelOutputToolDetails.webhook(
-                  ConversationHistoryTranscriptToolCallWebhookDetails.builder()
-                    .method("test-value")
-                    .url("test-value")
-                    .type(ConversationHistoryTranscriptToolCallWebhookDetailsType.WEBHOOK)
-                    .build()
-                )
-              )
-              .build()
-          )
-        )
-        .toolResults(
-          java.util.List.of(
-            ConversationHistoryTranscriptCommonModelOutputToolResultsItem.of(
-              ConversationHistoryTranscriptOtherToolsResultCommonModel.builder()
-                .requestId("test-value")
-                .toolName("test-value")
-                .resultValue("test-value")
-                .isError(true)
-                .toolHasBeenCalled(true)
-                .build()
-            )
-          )
-        )
-        .feedback(UserFeedback.builder().score(UserFeedbackScore.LIKE).timeInCallSecs(1).build())
-        .llmOverride("test-value")
-        .producingLlm("test-value")
-        .conversationTurnMetrics(
-          ConversationTurnMetrics.builder()
-            .metrics(java.util.Map.of("key", MetricRecord.builder().elapsedTime(1d).build()))
-            .convaiAsrProvider("test-value")
-            .convaiTtsModel("test-value")
-            .convaiTtsCascade("test-value")
-            .voiceId("test-value")
-            .build()
-        )
-        .ragRetrievalInfo(
-          RagRetrievalInfo.builder()
-            .embeddingModel(EmbeddingModelEnum.E_5_MISTRAL_7_B_INSTRUCT)
-            .retrievalQuery("test-value")
-            .ragLatencySecs(1d)
-            .chunks(
-              java.util.List.of(
-                RagChunkMetadata.builder()
-                  .documentId("test-value")
-                  .chunkId("test-value")
-                  .vectorDistance(1d)
-                  .build()
-              )
-            )
-            .usedChunkIds(java.util.List.of("test-value"))
-            .build()
-        )
-        .llmUsage(
-          LlmUsageOutput.builder()
-            .modelUsage(java.util.Map.of("key", LlmInputOutputTokensUsage.builder().build()))
-            .build()
-        )
-        .interrupted(true)
-        .ignoredAsBackchannel(true)
-        .platformEvent(TranscriptPlatformEvent.USER_TURN_TIMEOUT)
-        .originalMessage("test-value")
-        .reasoning(
-          java.util.List.of(
-            ConversationReasoningModel.builder().summary("test-value").providerRedact(true).build()
-          )
-        )
-        .sourceMedium(ChatSourceMedium.AUDIO)
-        .sourceEventId(1)
-        .usedStaticKbDocumentIds(java.util.List.of("test-value"))
-        .userIdentifier("test-value")
-        .id((String) null)
-        .createdAtUnixMs(1)
-        .triggeredGuardrails(
-          java.util.List.of(
-            TriggeredGuardrailCommonModel.builder()
-              .guardrailType(GuardrailType.CUSTOM)
-              .guardrailName("test-value")
-              .executionMode(GuardrailExecutionMode.STREAMING)
-              .guardrailDetails(
-                TriggeredGuardrailCommonModelGuardrailDetails.of(
-                  GuardrailLlmVerdict.builder().rationale("test-value").build()
-                )
-              )
-              .build()
-          )
-        )
-        .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationHistoryTranscriptCommonModelOutput roundTripped =
-      ObjectMappers.JSON_MAPPER.readValue(
-        json,
-        ConversationHistoryTranscriptCommonModelOutput.class
-      );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_createdAtUnixMs() throws Exception {
-    ConversationHistoryTranscriptCommonModelOutput value =
-      ConversationHistoryTranscriptCommonModelOutput.builder()
-        .role(ConversationHistoryTranscriptCommonModelOutputRole.USER)
-        .timeInCallSecs(1)
-        .agentMetadata(
-          AgentMetadata.builder()
-            .agentId("test-value")
-            .branchId("test-value")
-            .workflowNodeId("test-value")
-            .versionId("test-value")
-            .build()
-        )
-        .message("test-value")
-        .multivoiceMessage(
-          ConversationHistoryMultivoiceMessageModel.builder()
-            .parts(
-              java.util.List.of(
-                ConversationHistoryMultivoiceMessagePartModel.builder().text("test-value").build()
-              )
-            )
-            .build()
-        )
-        .toolCalls(
-          java.util.List.of(
-            ConversationHistoryTranscriptToolCallCommonModelOutput.builder()
-              .requestId("test-value")
-              .toolName("test-value")
-              .paramsAsJson("test-value")
-              .toolHasBeenCalled(true)
-              .type(ToolType.SYSTEM)
-              .toolId("test-value")
-              .toolDetails(
-                ConversationHistoryTranscriptToolCallCommonModelOutputToolDetails.webhook(
-                  ConversationHistoryTranscriptToolCallWebhookDetails.builder()
-                    .method("test-value")
-                    .url("test-value")
-                    .type(ConversationHistoryTranscriptToolCallWebhookDetailsType.WEBHOOK)
-                    .build()
-                )
-              )
-              .build()
-          )
-        )
-        .toolResults(
-          java.util.List.of(
-            ConversationHistoryTranscriptCommonModelOutputToolResultsItem.of(
-              ConversationHistoryTranscriptOtherToolsResultCommonModel.builder()
-                .requestId("test-value")
-                .toolName("test-value")
-                .resultValue("test-value")
-                .isError(true)
-                .toolHasBeenCalled(true)
-                .build()
-            )
-          )
-        )
-        .feedback(UserFeedback.builder().score(UserFeedbackScore.LIKE).timeInCallSecs(1).build())
-        .llmOverride("test-value")
-        .producingLlm("test-value")
-        .conversationTurnMetrics(
-          ConversationTurnMetrics.builder()
-            .metrics(java.util.Map.of("key", MetricRecord.builder().elapsedTime(1d).build()))
-            .convaiAsrProvider("test-value")
-            .convaiTtsModel("test-value")
-            .convaiTtsCascade("test-value")
-            .voiceId("test-value")
-            .build()
-        )
-        .ragRetrievalInfo(
-          RagRetrievalInfo.builder()
-            .embeddingModel(EmbeddingModelEnum.E_5_MISTRAL_7_B_INSTRUCT)
-            .retrievalQuery("test-value")
-            .ragLatencySecs(1d)
-            .chunks(
-              java.util.List.of(
-                RagChunkMetadata.builder()
-                  .documentId("test-value")
-                  .chunkId("test-value")
-                  .vectorDistance(1d)
-                  .build()
-              )
-            )
-            .usedChunkIds(java.util.List.of("test-value"))
-            .build()
-        )
-        .llmUsage(
-          LlmUsageOutput.builder()
-            .modelUsage(java.util.Map.of("key", LlmInputOutputTokensUsage.builder().build()))
-            .build()
-        )
-        .interrupted(true)
-        .ignoredAsBackchannel(true)
-        .platformEvent(TranscriptPlatformEvent.USER_TURN_TIMEOUT)
-        .originalMessage("test-value")
-        .reasoning(
-          java.util.List.of(
-            ConversationReasoningModel.builder().summary("test-value").providerRedact(true).build()
-          )
-        )
-        .sourceMedium(ChatSourceMedium.AUDIO)
-        .sourceEventId(1)
-        .usedStaticKbDocumentIds(java.util.List.of("test-value"))
-        .userIdentifier("test-value")
-        .id("test-value")
-        .triggeredGuardrails(
-          java.util.List.of(
-            TriggeredGuardrailCommonModel.builder()
-              .guardrailType(GuardrailType.CUSTOM)
-              .guardrailName("test-value")
-              .executionMode(GuardrailExecutionMode.STREAMING)
-              .guardrailDetails(
-                TriggeredGuardrailCommonModelGuardrailDetails.of(
-                  GuardrailLlmVerdict.builder().rationale("test-value").build()
-                )
-              )
-              .build()
-          )
-        )
-        .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationHistoryTranscriptCommonModelOutput roundTripped =
-      ObjectMappers.JSON_MAPPER.readValue(
-        json,
-        ConversationHistoryTranscriptCommonModelOutput.class
-      );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_createdAtUnixMs() throws Exception {
-    ConversationHistoryTranscriptCommonModelOutput value =
-      ConversationHistoryTranscriptCommonModelOutput.builder()
-        .role(ConversationHistoryTranscriptCommonModelOutputRole.USER)
-        .timeInCallSecs(1)
-        .agentMetadata(
-          AgentMetadata.builder()
-            .agentId("test-value")
-            .branchId("test-value")
-            .workflowNodeId("test-value")
-            .versionId("test-value")
-            .build()
-        )
-        .message("test-value")
-        .multivoiceMessage(
-          ConversationHistoryMultivoiceMessageModel.builder()
-            .parts(
-              java.util.List.of(
-                ConversationHistoryMultivoiceMessagePartModel.builder().text("test-value").build()
-              )
-            )
-            .build()
-        )
-        .toolCalls(
-          java.util.List.of(
-            ConversationHistoryTranscriptToolCallCommonModelOutput.builder()
-              .requestId("test-value")
-              .toolName("test-value")
-              .paramsAsJson("test-value")
-              .toolHasBeenCalled(true)
-              .type(ToolType.SYSTEM)
-              .toolId("test-value")
-              .toolDetails(
-                ConversationHistoryTranscriptToolCallCommonModelOutputToolDetails.webhook(
-                  ConversationHistoryTranscriptToolCallWebhookDetails.builder()
-                    .method("test-value")
-                    .url("test-value")
-                    .type(ConversationHistoryTranscriptToolCallWebhookDetailsType.WEBHOOK)
-                    .build()
-                )
-              )
-              .build()
-          )
-        )
-        .toolResults(
-          java.util.List.of(
-            ConversationHistoryTranscriptCommonModelOutputToolResultsItem.of(
-              ConversationHistoryTranscriptOtherToolsResultCommonModel.builder()
-                .requestId("test-value")
-                .toolName("test-value")
-                .resultValue("test-value")
-                .isError(true)
-                .toolHasBeenCalled(true)
-                .build()
-            )
-          )
-        )
-        .feedback(UserFeedback.builder().score(UserFeedbackScore.LIKE).timeInCallSecs(1).build())
-        .llmOverride("test-value")
-        .producingLlm("test-value")
-        .conversationTurnMetrics(
-          ConversationTurnMetrics.builder()
-            .metrics(java.util.Map.of("key", MetricRecord.builder().elapsedTime(1d).build()))
-            .convaiAsrProvider("test-value")
-            .convaiTtsModel("test-value")
-            .convaiTtsCascade("test-value")
-            .voiceId("test-value")
-            .build()
-        )
-        .ragRetrievalInfo(
-          RagRetrievalInfo.builder()
-            .embeddingModel(EmbeddingModelEnum.E_5_MISTRAL_7_B_INSTRUCT)
-            .retrievalQuery("test-value")
-            .ragLatencySecs(1d)
-            .chunks(
-              java.util.List.of(
-                RagChunkMetadata.builder()
-                  .documentId("test-value")
-                  .chunkId("test-value")
-                  .vectorDistance(1d)
-                  .build()
-              )
-            )
-            .usedChunkIds(java.util.List.of("test-value"))
-            .build()
-        )
-        .llmUsage(
-          LlmUsageOutput.builder()
-            .modelUsage(java.util.Map.of("key", LlmInputOutputTokensUsage.builder().build()))
-            .build()
-        )
-        .interrupted(true)
-        .ignoredAsBackchannel(true)
-        .platformEvent(TranscriptPlatformEvent.USER_TURN_TIMEOUT)
-        .originalMessage("test-value")
-        .reasoning(
-          java.util.List.of(
-            ConversationReasoningModel.builder().summary("test-value").providerRedact(true).build()
-          )
-        )
-        .sourceMedium(ChatSourceMedium.AUDIO)
-        .sourceEventId(1)
-        .usedStaticKbDocumentIds(java.util.List.of("test-value"))
-        .userIdentifier("test-value")
-        .id("test-value")
-        .createdAtUnixMs((Integer) null)
-        .triggeredGuardrails(
-          java.util.List.of(
-            TriggeredGuardrailCommonModel.builder()
-              .guardrailType(GuardrailType.CUSTOM)
-              .guardrailName("test-value")
-              .executionMode(GuardrailExecutionMode.STREAMING)
-              .guardrailDetails(
-                TriggeredGuardrailCommonModelGuardrailDetails.of(
-                  GuardrailLlmVerdict.builder().rationale("test-value").build()
-                )
-              )
-              .build()
-          )
-        )
-        .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ConversationHistoryTranscriptCommonModelOutput roundTripped =
-      ObjectMappers.JSON_MAPPER.readValue(
-        json,
-        ConversationHistoryTranscriptCommonModelOutput.class
-      );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_triggeredGuardrails() throws Exception {
-    ConversationHistoryTranscriptCommonModelOutput value =
-      ConversationHistoryTranscriptCommonModelOutput.builder()
-        .role(ConversationHistoryTranscriptCommonModelOutputRole.USER)
-        .timeInCallSecs(1)
-        .agentMetadata(
-          AgentMetadata.builder()
-            .agentId("test-value")
-            .branchId("test-value")
-            .workflowNodeId("test-value")
-            .versionId("test-value")
-            .build()
-        )
-        .message("test-value")
-        .multivoiceMessage(
-          ConversationHistoryMultivoiceMessageModel.builder()
-            .parts(
-              java.util.List.of(
-                ConversationHistoryMultivoiceMessagePartModel.builder().text("test-value").build()
-              )
-            )
-            .build()
-        )
-        .toolCalls(
-          java.util.List.of(
-            ConversationHistoryTranscriptToolCallCommonModelOutput.builder()
-              .requestId("test-value")
-              .toolName("test-value")
-              .paramsAsJson("test-value")
-              .toolHasBeenCalled(true)
-              .type(ToolType.SYSTEM)
-              .toolId("test-value")
-              .toolDetails(
-                ConversationHistoryTranscriptToolCallCommonModelOutputToolDetails.webhook(
-                  ConversationHistoryTranscriptToolCallWebhookDetails.builder()
-                    .method("test-value")
-                    .url("test-value")
-                    .type(ConversationHistoryTranscriptToolCallWebhookDetailsType.WEBHOOK)
-                    .build()
-                )
-              )
-              .build()
-          )
-        )
-        .toolResults(
-          java.util.List.of(
-            ConversationHistoryTranscriptCommonModelOutputToolResultsItem.of(
-              ConversationHistoryTranscriptOtherToolsResultCommonModel.builder()
-                .requestId("test-value")
-                .toolName("test-value")
-                .resultValue("test-value")
-                .isError(true)
-                .toolHasBeenCalled(true)
-                .build()
-            )
-          )
-        )
-        .feedback(UserFeedback.builder().score(UserFeedbackScore.LIKE).timeInCallSecs(1).build())
-        .llmOverride("test-value")
-        .producingLlm("test-value")
-        .conversationTurnMetrics(
-          ConversationTurnMetrics.builder()
-            .metrics(java.util.Map.of("key", MetricRecord.builder().elapsedTime(1d).build()))
-            .convaiAsrProvider("test-value")
-            .convaiTtsModel("test-value")
-            .convaiTtsCascade("test-value")
-            .voiceId("test-value")
-            .build()
-        )
-        .ragRetrievalInfo(
-          RagRetrievalInfo.builder()
-            .embeddingModel(EmbeddingModelEnum.E_5_MISTRAL_7_B_INSTRUCT)
-            .retrievalQuery("test-value")
-            .ragLatencySecs(1d)
-            .chunks(
-              java.util.List.of(
-                RagChunkMetadata.builder()
-                  .documentId("test-value")
-                  .chunkId("test-value")
-                  .vectorDistance(1d)
-                  .build()
-              )
-            )
-            .usedChunkIds(java.util.List.of("test-value"))
-            .build()
-        )
-        .llmUsage(
-          LlmUsageOutput.builder()
-            .modelUsage(java.util.Map.of("key", LlmInputOutputTokensUsage.builder().build()))
-            .build()
-        )
-        .interrupted(true)
-        .ignoredAsBackchannel(true)
-        .platformEvent(TranscriptPlatformEvent.USER_TURN_TIMEOUT)
-        .originalMessage("test-value")
-        .reasoning(
-          java.util.List.of(
-            ConversationReasoningModel.builder().summary("test-value").providerRedact(true).build()
-          )
-        )
-        .sourceMedium(ChatSourceMedium.AUDIO)
-        .sourceEventId(1)
-        .usedStaticKbDocumentIds(java.util.List.of("test-value"))
-        .userIdentifier("test-value")
-        .id("test-value")
-        .createdAtUnixMs(1)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ConversationHistoryTranscriptCommonModelOutput roundTripped =

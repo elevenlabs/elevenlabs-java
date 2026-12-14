@@ -83,6 +83,13 @@ public class TtsConversationalConfigInputValidator
           .validate(ttsConversationalConfigInput.getCloneStrength().orElse(null))
       )
       .add(
+        new NumericValidator<Double>("gainDb")
+          .min(-12D)
+          .max(12D)
+          .optional()
+          .validate(ttsConversationalConfigInput.getGainDb().orElse(null))
+      )
+      .add(
         new EffectsSpecInputValidator("audioEffects")
           .optional()
           .validate(ttsConversationalConfigInput.getAudioEffects().orElse(null))

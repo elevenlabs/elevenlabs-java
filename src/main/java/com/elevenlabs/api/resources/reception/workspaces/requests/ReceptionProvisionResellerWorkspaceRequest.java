@@ -33,6 +33,7 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
   private final Optional<ReceptionVertical> vertical;
   private final Optional<String> businessCountry;
   private final Optional<String> language;
+  private final Optional<String> templateId;
   private final Optional<Boolean> chargeCustomer;
   private final Optional<ProvisionResellerWorkspaceSubscription> subscription;
   private final Optional<String> phoneNumber;
@@ -47,6 +48,7 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
     this.vertical = builder.vertical;
     this.businessCountry = builder.businessCountry;
     this.language = builder.language;
+    this.templateId = builder.templateId;
     this.chargeCustomer = builder.chargeCustomer;
     this.subscription = builder.subscription;
     this.phoneNumber = builder.phoneNumber;
@@ -102,6 +104,20 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
   @JsonProperty("language")
   private Optional<String> _getLanguage() {
     return language;
+  }
+
+  /**
+   * @return The template the receptionist starts from, used with <code>complete_onboarding</code>. It must be one businesses can choose, for the business's vertical or <code>other</code>. Without it, the receptionist starts from your default for the vertical.
+   */
+  @JsonIgnore
+  public Optional<String> getTemplateId() {
+    return templateId == null ? Optional.empty() : templateId;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("template_id")
+  private Optional<String> _getTemplateId() {
+    return templateId;
   }
 
   /**
@@ -194,6 +210,7 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
       Objects.equals(vertical, that.vertical) &&
       Objects.equals(businessCountry, that.businessCountry) &&
       Objects.equals(language, that.language) &&
+      Objects.equals(templateId, that.templateId) &&
       Objects.equals(chargeCustomer, that.chargeCustomer) &&
       Objects.equals(subscription, that.subscription) &&
       Objects.equals(phoneNumber, that.phoneNumber) &&
@@ -211,6 +228,7 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
       this.vertical,
       this.businessCountry,
       this.language,
+      this.templateId,
       this.chargeCustomer,
       this.subscription,
       this.phoneNumber,
@@ -261,6 +279,12 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
 
     _FinalStage language(Nullable<String> language);
 
+    _FinalStage templateId(Optional<String> templateId);
+
+    _FinalStage templateId(String templateId);
+
+    _FinalStage templateId(Nullable<String> templateId);
+
     _FinalStage chargeCustomer(Optional<Boolean> chargeCustomer);
 
     _FinalStage chargeCustomer(Boolean chargeCustomer);
@@ -303,6 +327,7 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
     private Optional<ReceptionVertical> vertical = Optional.empty();
     private Optional<String> businessCountry = Optional.empty();
     private Optional<String> language = Optional.empty();
+    private Optional<String> templateId = Optional.empty();
     private Optional<Boolean> chargeCustomer = Optional.empty();
     private Optional<ProvisionResellerWorkspaceSubscription> subscription = Optional.empty();
     private Optional<String> phoneNumber = Optional.empty();
@@ -321,6 +346,7 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
       vertical(other.getVertical());
       businessCountry(other.getBusinessCountry());
       language(other.getLanguage());
+      templateId(other.getTemplateId());
       chargeCustomer(other.getChargeCustomer());
       subscription(other.getSubscription());
       phoneNumber(other.getPhoneNumber());
@@ -409,6 +435,31 @@ public final class ReceptionProvisionResellerWorkspaceRequest {
         this.language = Optional.empty();
       } else {
         this.language = Optional.of(language.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "template_id", nulls = Nulls.SKIP)
+    public _FinalStage templateId(Optional<String> templateId) {
+      this.templateId = templateId;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage templateId(String templateId) {
+      this.templateId = Optional.ofNullable(templateId);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage templateId(Nullable<String> templateId) {
+      if (templateId.isNull()) {
+        this.templateId = null;
+      } else if (templateId.isEmpty()) {
+        this.templateId = Optional.empty();
+      } else {
+        this.templateId = Optional.of(templateId.get());
       }
       return this;
     }

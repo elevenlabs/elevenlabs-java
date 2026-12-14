@@ -74,6 +74,12 @@ public class BodyComposeMusicWithADetailedResponseV1MusicDetailedPostValidator
           .optional()
           .validate(requestParameters.getFinetuneId().orElse(null))
       )
+      .add(
+        new NumericValidator<Double>("finetuneStrength")
+          .max(1D)
+          .optional()
+          .validate(requestParameters.getFinetuneStrength().orElse(null))
+      )
       .aggregate();
   }
 }

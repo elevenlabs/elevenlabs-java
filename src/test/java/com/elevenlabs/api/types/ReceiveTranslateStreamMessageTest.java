@@ -47,7 +47,7 @@ class ReceiveTranslateStreamMessageTest {
   @Test
   void roundTrips_branch_partialTranscript() throws Exception {
     ReceiveTranslateStreamMessage value = ReceiveTranslateStreamMessage.partialTranscript(
-      TranslatePartialTranscript.builder().text("test-value").build()
+      TranslatePartialTranscript.builder().text("test-value").languageCode("test-value").build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranslateStreamMessage roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -60,7 +60,7 @@ class ReceiveTranslateStreamMessageTest {
   @Test
   void roundTrips_branch_finalTranscript() throws Exception {
     ReceiveTranslateStreamMessage value = ReceiveTranslateStreamMessage.finalTranscript(
-      TranslateFinalTranscript.builder().text("test-value").build()
+      TranslateFinalTranscript.builder().text("test-value").languageCode("test-value").build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ReceiveTranslateStreamMessage roundTripped = ObjectMappers.JSON_MAPPER.readValue(
