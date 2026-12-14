@@ -131,15 +131,22 @@ public final class Workflow extends WorkflowChain {
   }
 
   private void bindTools(final Map<String, ? extends Tool> byId) {
-    for (String id : graph.nodeOrder()) {
+    for (final String nodeId : graph.nodeOrder()) {
       graph.setNode(
-        id,
-        WorkflowGraph.mapNodeToolIds(graph.getNode(id), toolId -> {
+        nodeId,
+        WorkflowGraph.mapNodeToolIds(graph.getNode(nodeId), toolId -> {
           Tool tool = byId.get(toolId);
           if (tool == null) {
             return toolId;
           }
           String key = WorkflowGraph.toolPlaceholder(tool.getName());
+          Tool known = graph.toolRefs.get(key);
+          // Placeholders are keyed by name, so two different tools sharing one would merge. The later one keeps its
+          // id, and the clash is reported for as long as both are still used.
+          if (known != null && known != tool) {
+            graph.toolClashes.add(new WorkflowGraph.ToolClash(nodeId, key, toolId, tool));
+            return toolId;
+          }
           graph.toolRefs.put(key, tool);
           return key;
         })
@@ -434,6 +441,7 @@ public final class Workflow extends WorkflowChain {
         issues.add(issue);
       }
     }
+    issues.addAll(toolClashes());
     issues.addAll(unresolvedTools(toolIds));
     List<WorkflowIssue> errors = new ArrayList<>();
     for (WorkflowIssue issue : issues) {
@@ -504,8 +512,26 @@ public final class Workflow extends WorkflowChain {
       Tool tool = graph.toolRefs.get(toolId);
       return tool == null ? toolId : toolIds.get(tool.getName());
     };
+    // A loaded id whose own tool has since taken the name's placeholder resolves like that tool, so one tool isn't
+    // sent under two ids. Only while a node uses the placeholder: toolRefs keeps tools that removed or edited nodes
+    // left behind.
+    Set<String> placeholdersUsed = new HashSet<>();
     for (String id : graph.nodeOrder()) {
-      ObjectNode out = graph.toolRefs.isEmpty() ? graph.getNode(id).deepCopy() : WorkflowGraph.mapNodeToolIds(graph.getNode(id), resolve);
+      placeholdersUsed.addAll(WorkflowGraph.nodeToolIds(graph.getNode(id)));
+    }
+    Map<String, Map<String, String>> sameTool = new HashMap<>();
+    for (WorkflowGraph.ToolClash clash : graph.toolClashes) {
+      if (placeholdersUsed.contains(clash.placeholder) && graph.toolRefs.get(clash.placeholder) == clash.tool) {
+        sameTool.computeIfAbsent(clash.nodeId, key -> new HashMap<>()).put(clash.toolId, clash.tool.getName());
+      }
+    }
+    for (String id : graph.nodeOrder()) {
+      final Map<String, String> names = sameTool.containsKey(id) ? sameTool.get(id) : Collections.<String, String>emptyMap();
+      Function<String, String> resolveNode = toolId -> {
+        String name = names.get(toolId);
+        return name != null && toolIds.get(name) != null ? toolIds.get(name) : resolve.apply(toolId);
+      };
+      ObjectNode out = graph.toolRefs.isEmpty() ? graph.getNode(id).deepCopy() : WorkflowGraph.mapNodeToolIds(graph.getNode(id), resolveNode);
       out.set("position", positions.get(id).deepCopy());
       List<GraphEdge> loaded = graph.loadedOrder.containsKey(id) ? graph.loadedOrder.get(id) : new ArrayList<>();
       List<GraphEdge> current = outgoing.containsKey(id) ? outgoing.get(id) : new ArrayList<>();
@@ -523,6 +549,31 @@ public final class Workflow extends WorkflowChain {
       workflow.put("prevent_subagent_loops", graph.preventSubagentLoops.booleanValue());
     }
     return workflow;
+  }
+
+  /** Loaded tools that share a name with a different tool, where the nodes involved still use both. */
+  private List<WorkflowIssue> toolClashes() {
+    Set<String> used = new HashSet<>();
+    for (String nodeId : graph.nodeOrder()) {
+      used.addAll(WorkflowGraph.nodeToolIds(graph.getNode(nodeId)));
+    }
+    List<WorkflowIssue> issues = new ArrayList<>();
+    for (WorkflowGraph.ToolClash clash : graph.toolClashes) {
+      ObjectNode node = graph.getNode(clash.nodeId);
+      // The placeholder may since have been freed and taken by another tool; the clashing id's own tool is no clash.
+      boolean taken = used.contains(clash.placeholder) && graph.toolRefs.get(clash.placeholder) != clash.tool;
+      if (taken && node != null && WorkflowGraph.nodeToolIds(node).contains(clash.toolId)) {
+        issues.add(
+          new WorkflowIssue(
+            "duplicate_tool_name",
+            WorkflowSeverity.ERROR,
+            "Node \"" + clash.nodeId + "\" uses a different tool also named \"" + WorkflowGraph.displayTool(clash.placeholder) + "\"",
+            clash.nodeId
+          )
+        );
+      }
+    }
+    return issues;
   }
 
   /** A {@code unresolved_tool} error for each {@link Tool} object a node uses that has no id in {@code toolIds}. */
