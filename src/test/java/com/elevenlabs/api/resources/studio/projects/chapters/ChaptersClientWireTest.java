@@ -70,6 +70,66 @@ class ChaptersClientWireTest {
   }
 
   @Test
+  void convert_sendsExpectedRequest() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(200)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            ConvertChapterResponseModel.builder().status("test-value").build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    ConvertChapterResponseModel result = client.convert(
+      "test-value",
+      "test-value",
+      ConvertChaptersRequest.builder().build()
+    );
+    assertEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        ConvertChapterResponseModel.builder().status("test-value").build()
+      ),
+      ObjectMappers.JSON_MAPPER.writeValueAsString(result)
+    );
+
+    RecordedRequest recordedRequest = server.takeRequest();
+    assertEquals("POST", recordedRequest.getMethod());
+    assertEquals(
+      true,
+      recordedRequest
+        .getPath()
+        .contains("/v1/studio/projects/test-value/chapters/test-value/convert")
+    );
+  }
+
+  @Test
+  void convert_throwsOnErrorResponse() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(422)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            HttpValidationError.builder()
+              .detail(
+                java.util.List.of(
+                  ValidationError.builder().msg("test-value").type("test-value").build()
+                )
+              )
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
+      client.convert("test-value", "test-value", ConvertChaptersRequest.builder().build())
+    );
+    assertEquals(422, thrown.statusCode());
+  }
+
+  @Test
   void list_sendsExpectedRequest() throws Exception {
     server.enqueue(
       new MockResponse()
@@ -489,66 +549,6 @@ class ChaptersClientWireTest {
 
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
       client.delete("test-value", "test-value", DeleteChaptersRequest.builder().build())
-    );
-    assertEquals(422, thrown.statusCode());
-  }
-
-  @Test
-  void convert_sendsExpectedRequest() throws Exception {
-    server.enqueue(
-      new MockResponse()
-        .setResponseCode(200)
-        .setBody(
-          ObjectMappers.JSON_MAPPER.writeValueAsString(
-            ConvertChapterResponseModel.builder().status("test-value").build()
-          )
-        )
-        .addHeader("Content-Type", "application/json")
-    );
-
-    ConvertChapterResponseModel result = client.convert(
-      "test-value",
-      "test-value",
-      ConvertChaptersRequest.builder().build()
-    );
-    assertEquals(
-      ObjectMappers.JSON_MAPPER.writeValueAsString(
-        ConvertChapterResponseModel.builder().status("test-value").build()
-      ),
-      ObjectMappers.JSON_MAPPER.writeValueAsString(result)
-    );
-
-    RecordedRequest recordedRequest = server.takeRequest();
-    assertEquals("POST", recordedRequest.getMethod());
-    assertEquals(
-      true,
-      recordedRequest
-        .getPath()
-        .contains("/v1/studio/projects/test-value/chapters/test-value/convert")
-    );
-  }
-
-  @Test
-  void convert_throwsOnErrorResponse() throws Exception {
-    server.enqueue(
-      new MockResponse()
-        .setResponseCode(422)
-        .setBody(
-          ObjectMappers.JSON_MAPPER.writeValueAsString(
-            HttpValidationError.builder()
-              .detail(
-                java.util.List.of(
-                  ValidationError.builder().msg("test-value").type("test-value").build()
-                )
-              )
-              .build()
-          )
-        )
-        .addHeader("Content-Type", "application/json")
-    );
-
-    UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
-      client.convert("test-value", "test-value", ConvertChaptersRequest.builder().build())
     );
     assertEquals(422, thrown.statusCode());
   }

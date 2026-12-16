@@ -24,6 +24,10 @@ public final class CampaignConversationType {
     Value.REDIRECT,
     "redirect"
   );
+  public static final CampaignConversationType INBOUND = new CampaignConversationType(
+    Value.INBOUND,
+    "inbound"
+  );
 
   private final Value value;
 
@@ -68,6 +72,8 @@ public final class CampaignConversationType {
         return visitor.visitCallback();
       case REDIRECT:
         return visitor.visitRedirect();
+      case INBOUND:
+        return visitor.visitInbound();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -88,6 +94,8 @@ public final class CampaignConversationType {
         return CALLBACK;
       case "redirect":
         return REDIRECT;
+      case "inbound":
+        return INBOUND;
       default:
         return new CampaignConversationType(Value.UNKNOWN, value);
     }
@@ -98,6 +106,7 @@ public final class CampaignConversationType {
     RETRY,
     CALLBACK,
     REDIRECT,
+    INBOUND,
     UNKNOWN,
   }
 
@@ -106,6 +115,7 @@ public final class CampaignConversationType {
     T visitRetry();
     T visitCallback();
     T visitRedirect();
+    T visitInbound();
     T visitUnknown(String unknownType);
   }
 }

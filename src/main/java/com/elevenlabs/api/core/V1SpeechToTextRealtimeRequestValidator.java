@@ -45,6 +45,20 @@ public class V1SpeechToTextRealtimeRequestValidator
           .validate(requestParameters.getNumChannels().orElse(null))
       )
       .add(
+        new NumericValidator<Double>("endOfTurnThreshold")
+          .min(0.7D)
+          .max(0.95D)
+          .optional()
+          .validate(requestParameters.getEndOfTurnThreshold().orElse(null))
+      )
+      .add(
+        new NumericValidator<Double>("eagerEndOfTurnThreshold")
+          .min(0.3D)
+          .max(0.95D)
+          .optional()
+          .validate(requestParameters.getEagerEndOfTurnThreshold().orElse(null))
+      )
+      .add(
         new NumericValidator<Integer>("keepaliveIntervalMs")
           .min(500)
           .max(10000)

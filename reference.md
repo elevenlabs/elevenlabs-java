@@ -22895,300 +22895,82 @@ client.studio().projects().content().update(
 </dl>
 </details>
 
-## Studio Projects Snapshots
-
-<details><summary><code>client.studio.projects.snapshots.list(projectId, requestParameters) -> ProjectSnapshotsResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieves a list of snapshots for a Studio project.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.studio().projects().snapshots().list(
-    projectId,
-    requestParameters
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**projectId:** `String` — The ID of the Studio project.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestParameters:** `ListSnapshotsRequest` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.studio.projects.snapshots.get(projectId, projectSnapshotId, requestParameters) -> ProjectSnapshotExtendedResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns the project snapshot.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.studio().projects().snapshots().get(
-    projectId,
-    projectSnapshotId,
-    requestParameters
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**projectId:** `String` — The ID of the Studio project.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**projectSnapshotId:** `String` — The ID of the Studio project snapshot.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestParameters:** `GetSnapshotsRequest` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.studio.projects.snapshots.stream(projectId, projectSnapshotId, bodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProjectSnapshotIdStreamPost) -> InputStream</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Stream the audio from a Studio project snapshot.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.studio().projects().snapshots().stream(
-    projectId,
-    projectSnapshotId,
-    bodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProjectSnapshotIdStreamPost
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**projectId:** `String` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**projectSnapshotId:** `String` — The ID of the Studio project snapshot.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**bodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProjectSnapshotIdStreamPost:** `BodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProjectSnapshotIdStreamPost` — _optional_ Request Body
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.studio.projects.snapshots.streamArchive(projectId, projectSnapshotId, requestParameters) -> InputStream</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns a compressed archive of the Studio project's audio.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.studio().projects().snapshots().streamArchive(
-    projectId,
-    projectSnapshotId,
-    requestParameters
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**projectId:** `String` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**projectSnapshotId:** `String` — The ID of the Studio project snapshot.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestParameters:** `StreamArchiveSnapshotsRequest` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
 ## Studio Projects Chapters
+
+<details><summary><code>client.studio.projects.chapters.convert(projectId, chapterId, requestParameters) -> ConvertChapterResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts conversion of a specific chapter.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.studio().projects().chapters().convert(
+    projectId,
+    chapterId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**projectId:** `String` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**chapterId:** `String` — The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `ConvertChaptersRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
 
 <details><summary><code>client.studio.projects.chapters.list(projectId, requestParameters) -> GetChaptersResponse</code></summary>
 <dl>
@@ -23547,81 +23329,6 @@ client.studio().projects().chapters().delete(
 </dl>
 </details>
 
-<details><summary><code>client.studio.projects.chapters.convert(projectId, chapterId, requestParameters) -> ConvertChapterResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Starts conversion of a specific chapter.
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.studio().projects().chapters().convert(
-    projectId,
-    chapterId,
-    requestParameters
-);
-```
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**projectId:** `String` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**chapterId:** `String` — The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestParameters:** `ConvertChaptersRequest` — _optional_ Request Parameters Object
-
-</dd>
-</dl>
-</dd>
-</dl>
-
-</dd>
-</dl>
-</details>
-
 ## Studio Projects Chapters Snapshots
 
 <details><summary><code>client.studio.projects.chapters.snapshots.list(projectId, chapterId, requestParameters) -> ChapterSnapshotsResponse</code></summary>
@@ -23688,7 +23395,7 @@ client.studio().projects().chapters().snapshots().list(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.studio.projects.chapters.snapshots.requests.ListSnapshotsRequest` — _optional_ Request Parameters Object
+**requestParameters:** `ListSnapshotsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -23772,7 +23479,7 @@ client.studio().projects().chapters().snapshots().get(
 <dl>
 <dd>
 
-**requestParameters:** `com.elevenlabs.api.resources.studio.projects.chapters.snapshots.requests.GetSnapshotsRequest` — _optional_ Request Parameters Object
+**requestParameters:** `GetSnapshotsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>
@@ -23857,6 +23564,299 @@ client.studio().projects().chapters().snapshots().stream(
 <dd>
 
 **bodyStreamChapterAudioV1StudioProjectsProjectIdChaptersChapterIdSnapshotsChapterSnapshotIdStreamPost:** `BodyStreamChapterAudioV1StudioProjectsProjectIdChaptersChapterIdSnapshotsChapterSnapshotIdStreamPost` — _optional_ Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## Studio Projects Snapshots
+
+<details><summary><code>client.studio.projects.snapshots.list(projectId, requestParameters) -> ProjectSnapshotsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves a list of snapshots for a Studio project.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.studio().projects().snapshots().list(
+    projectId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**projectId:** `String` — The ID of the Studio project.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `com.elevenlabs.api.resources.studio.projects.snapshots.requests.ListSnapshotsRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.studio.projects.snapshots.get(projectId, projectSnapshotId, requestParameters) -> ProjectSnapshotExtendedResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the project snapshot.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.studio().projects().snapshots().get(
+    projectId,
+    projectSnapshotId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**projectId:** `String` — The ID of the Studio project.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**projectSnapshotId:** `String` — The ID of the Studio project snapshot.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `com.elevenlabs.api.resources.studio.projects.snapshots.requests.GetSnapshotsRequest` — _optional_ Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.studio.projects.snapshots.stream(projectId, projectSnapshotId, bodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProjectSnapshotIdStreamPost) -> InputStream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream the audio from a Studio project snapshot.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.studio().projects().snapshots().stream(
+    projectId,
+    projectSnapshotId,
+    bodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProjectSnapshotIdStreamPost
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**projectId:** `String` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**projectSnapshotId:** `String` — The ID of the Studio project snapshot.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**bodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProjectSnapshotIdStreamPost:** `BodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProjectSnapshotIdStreamPost` — _optional_ Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.studio.projects.snapshots.streamArchive(projectId, projectSnapshotId, requestParameters) -> InputStream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a compressed archive of the Studio project's audio.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.studio().projects().snapshots().streamArchive(
+    projectId,
+    projectSnapshotId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**projectId:** `String` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**projectSnapshotId:** `String` — The ID of the Studio project snapshot.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `StreamArchiveSnapshotsRequest` — _optional_ Request Parameters Object
 
 </dd>
 </dl>

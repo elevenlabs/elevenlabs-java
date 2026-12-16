@@ -106,7 +106,7 @@ public final class BuiltInToolsOutput {
   }
 
   /**
-   * @return The voicemail detection tool
+   * @return The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.
    */
   @JsonProperty("voicemail_detection")
   public Optional<SystemToolConfigOutput> getVoicemailDetection() {

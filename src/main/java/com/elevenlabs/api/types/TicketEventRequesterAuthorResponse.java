@@ -14,7 +14,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import org.jetbrains.annotations.NotNull;
 
 @JsonDeserialize(builder = TicketEventRequesterAuthorResponse.Builder.class)
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
@@ -36,6 +35,7 @@ public final class TicketEventRequesterAuthorResponse {
     this.additionalProperties = builder.additionalProperties;
   }
 
+  @JsonInclude(JsonInclude.Include.ALWAYS)
   @JsonProperty("id")
   public String getId() {
     return id;
@@ -99,34 +99,12 @@ public final class TicketEventRequesterAuthorResponse {
     return ModelConverter.modelToJson(this);
   }
 
-  public static IdStage builder() {
+  public static Builder builder() {
     return new Builder();
   }
 
-  public interface IdStage {
-    _FinalStage id(@NotNull String id);
-
-    Builder from(TicketEventRequesterAuthorResponse other);
-  }
-
-  public interface _FinalStage {
-    TicketEventRequesterAuthorResponse build();
-
-    _FinalStage additionalProperty(String key, Object value);
-
-    _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-    _FinalStage firstName(String firstName);
-
-    _FinalStage lastName(String lastName);
-
-    _FinalStage fullName(String fullName);
-
-    _FinalStage email(String email);
-  }
-
   @JsonIgnoreProperties(value = { "type" }, ignoreUnknown = true)
-  public static final class Builder implements IdStage, _FinalStage {
+  public static final class Builder {
 
     private String id;
     private String firstName;
@@ -148,53 +126,45 @@ public final class TicketEventRequesterAuthorResponse {
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter("id")
-    public _FinalStage id(@NotNull String id) {
-      this.id = Objects.requireNonNull(id, "id must not be null");
+    public Builder id(String id) {
+      this.id = id;
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter("first_name")
-    public _FinalStage firstName(String firstName) {
+    public Builder firstName(String firstName) {
       this.firstName = firstName;
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter("last_name")
-    public _FinalStage lastName(String lastName) {
+    public Builder lastName(String lastName) {
       this.lastName = lastName;
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter("full_name")
-    public _FinalStage fullName(String fullName) {
+    public Builder fullName(String fullName) {
       this.fullName = fullName;
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter("email")
-    public _FinalStage email(String email) {
+    public Builder email(String email) {
       this.email = email;
       return this;
     }
 
-    @java.lang.Override
     public TicketEventRequesterAuthorResponse build() {
       return new TicketEventRequesterAuthorResponse(this);
     }
 
-    @java.lang.Override
     public Builder additionalProperty(String key, Object value) {
       this.additionalProperties.put(key, value);
       return this;
     }
 
-    @java.lang.Override
     public Builder additionalProperties(Map<String, Object> additionalProperties) {
       this.additionalProperties.putAll(additionalProperties);
       return this;

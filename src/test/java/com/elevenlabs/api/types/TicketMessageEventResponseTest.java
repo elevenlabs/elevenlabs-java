@@ -22,7 +22,7 @@ class TicketMessageEventResponseTest {
       .visibility(TicketEventVisibility.PUBLIC)
       .author(
         TicketMessageEventResponseAuthor.requester(
-          TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+          TicketEventRequesterAuthorResponse.builder().build()
         )
       )
       .createdAtUnixSecs(1)

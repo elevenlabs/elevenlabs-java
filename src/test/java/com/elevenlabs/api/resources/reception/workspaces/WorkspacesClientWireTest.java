@@ -178,6 +178,7 @@ class WorkspacesClientWireTest {
               .receptionistCount(1)
               .callsLast30Days(1)
               .createdAtUnix(1)
+              .metadata(java.util.Map.of("key", "test-value"))
               .billingTier("test-value")
               .subscription(
                 ResellerWorkspaceSubscription.builder()
@@ -190,7 +191,6 @@ class WorkspacesClientWireTest {
               .hasPaymentIssue(true)
               .ownerEmail("test-value")
               .onboardingCompletedAtUnix(1)
-              .metadata(java.util.Map.of("key", "test-value"))
               .memberResults(
                 java.util.List.of(
                   TeamInviteResult.builder()
@@ -229,6 +229,7 @@ class WorkspacesClientWireTest {
           .receptionistCount(1)
           .callsLast30Days(1)
           .createdAtUnix(1)
+          .metadata(java.util.Map.of("key", "test-value"))
           .billingTier("test-value")
           .subscription(
             ResellerWorkspaceSubscription.builder()
@@ -241,7 +242,6 @@ class WorkspacesClientWireTest {
           .hasPaymentIssue(true)
           .ownerEmail("test-value")
           .onboardingCompletedAtUnix(1)
-          .metadata(java.util.Map.of("key", "test-value"))
           .memberResults(
             java.util.List.of(
               TeamInviteResult.builder()
@@ -335,6 +335,7 @@ class WorkspacesClientWireTest {
               .receptionistCount(1)
               .callsLast30Days(1)
               .createdAtUnix(1)
+              .metadata(java.util.Map.of("key", "test-value"))
               .billingTier("test-value")
               .subscription(
                 ResellerWorkspaceSubscription.builder()
@@ -347,7 +348,6 @@ class WorkspacesClientWireTest {
               .hasPaymentIssue(true)
               .ownerEmail("test-value")
               .onboardingCompletedAtUnix(1)
-              .metadata(java.util.Map.of("key", "test-value"))
               .build()
           )
         )
@@ -368,6 +368,7 @@ class WorkspacesClientWireTest {
           .receptionistCount(1)
           .callsLast30Days(1)
           .createdAtUnix(1)
+          .metadata(java.util.Map.of("key", "test-value"))
           .billingTier("test-value")
           .subscription(
             ResellerWorkspaceSubscription.builder()
@@ -380,7 +381,6 @@ class WorkspacesClientWireTest {
           .hasPaymentIssue(true)
           .ownerEmail("test-value")
           .onboardingCompletedAtUnix(1)
-          .metadata(java.util.Map.of("key", "test-value"))
           .build()
       ),
       ObjectMappers.JSON_MAPPER.writeValueAsString(result)

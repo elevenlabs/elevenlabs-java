@@ -8,8 +8,8 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
- * Concrete oneOf implementation for union types with 27 possible types.
- * Represents a value that can be exactly one of 27 different types at runtime.
+ * Concrete oneOf implementation for union types with 29 possible types.
+ * Represents a value that can be exactly one of 29 different types at runtime.
  * Provides type-safe pattern matching through switchCase() and match() methods.
  *
  * * @param <Type0> The type of the first possible value
@@ -39,8 +39,10 @@ import java.util.function.Function;
  * * @param <Type24> The type of the 25th possible value
  * * @param <Type25> The type of the 26th possible value
  * * @param <Type26> The type of the 27th possible value
+ * * @param <Type27> The type of the 28th possible value
+ * * @param <Type28> The type of the 29th possible value
  * */
-public class OneOf27<
+public class OneOf29<
   Type0,
   Type1,
   Type2,
@@ -67,7 +69,9 @@ public class OneOf27<
   Type23,
   Type24,
   Type25,
-  Type26
+  Type26,
+  Type27,
+  Type28
 >
   extends OneOf {
 
@@ -99,16 +103,18 @@ public class OneOf27<
   private final Type24 value24;
   private final Type25 value25;
   private final Type26 value26;
+  private final Type27 value27;
+  private final Type28 value28;
 
   /**
    * Protected constructor for creating a oneOf instance.
    * Called by generated factory methods to construct instances with the appropriate type index.
    *
-   * @param index The type index (0-26) indicating which type this instance holds
+   * @param index The type index (0-28) indicating which type this instance holds
    * @param value The actual value (will be cast to the appropriate type)
    */
   @SuppressWarnings("unchecked")
-  protected OneOf27(int index, Object value) {
+  protected OneOf29(int index, Object value) {
     this.index = index;
     this.value0 = index == 0 ? (Type0) value : null;
     this.value1 = index == 1 ? (Type1) value : null;
@@ -137,6 +143,8 @@ public class OneOf27<
     this.value24 = index == 24 ? (Type24) value : null;
     this.value25 = index == 25 ? (Type25) value : null;
     this.value26 = index == 26 ? (Type26) value : null;
+    this.value27 = index == 27 ? (Type27) value : null;
+    this.value28 = index == 28 ? (Type28) value : null;
   }
 
   /**
@@ -170,6 +178,8 @@ public class OneOf27<
    *	 * @param case24 Handler for Type24
    *	 * @param case25 Handler for Type25
    *	 * @param case26 Handler for Type26
+   *	 * @param case27 Handler for Type27
+   *	 * @param case28 Handler for Type28
    *	 */
   public void switchCase(
     Consumer<Type0> case0,
@@ -198,7 +208,9 @@ public class OneOf27<
     Consumer<Type23> case23,
     Consumer<Type24> case24,
     Consumer<Type25> case25,
-    Consumer<Type26> case26
+    Consumer<Type26> case26,
+    Consumer<Type27> case27,
+    Consumer<Type28> case28
   ) {
     switch (index) {
       case 0:
@@ -282,6 +294,12 @@ public class OneOf27<
       case 26:
         case26.accept(value26);
         break;
+      case 27:
+        case27.accept(value27);
+        break;
+      case 28:
+        case28.accept(value28);
+        break;
       default:
         throw new IllegalStateException("Unknown index: " + index);
     }
@@ -319,6 +337,8 @@ public class OneOf27<
    *	 * @param case24 Handler for Type24 that returns TResult
    *	 * @param case25 Handler for Type25 that returns TResult
    *	 * @param case26 Handler for Type26 that returns TResult
+   *	 * @param case27 Handler for Type27 that returns TResult
+   *	 * @param case28 Handler for Type28 that returns TResult
    *	 * @return The result from the matching handler
    */
   public <TResult> TResult match(
@@ -348,7 +368,9 @@ public class OneOf27<
     Function<Type23, TResult> case23,
     Function<Type24, TResult> case24,
     Function<Type25, TResult> case25,
-    Function<Type26, TResult> case26
+    Function<Type26, TResult> case26,
+    Function<Type27, TResult> case27,
+    Function<Type28, TResult> case28
   ) {
     switch (index) {
       case 0:
@@ -405,6 +427,10 @@ public class OneOf27<
         return case25.apply(value25);
       case 26:
         return case26.apply(value26);
+      case 27:
+        return case27.apply(value27);
+      case 28:
+        return case28.apply(value28);
       default:
         throw new IllegalStateException("Unknown index: " + index);
     }
@@ -654,6 +680,24 @@ public class OneOf27<
   }
 
   /**
+   * Gets the value as Type27, or null if this instance holds a different type.
+   *
+   * @return The value if this is Type27, otherwise null
+   */
+  protected Type27 getValue27() {
+    return value27;
+  }
+
+  /**
+   * Gets the value as Type28, or null if this instance holds a different type.
+   *
+   * @return The value if this is Type28, otherwise null
+   */
+  protected Type28 getValue28() {
+    return value28;
+  }
+
+  /**
    * Gets the actual value regardless of which type it is.
    *
    * @return The underlying value as Object
@@ -715,6 +759,10 @@ public class OneOf27<
         return value25;
       case 26:
         return value26;
+      case 27:
+        return value27;
+      case 28:
+        return value28;
       default:
         throw new IllegalStateException("Unknown index: " + index);
     }
@@ -737,36 +785,67 @@ public class OneOf27<
     if (other == null || getClass() != other.getClass()) {
       return false;
     }
-    OneOf27<?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?> that =
-      (OneOf27<
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?,
-          ?
-        >) other;
+    OneOf29<
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?
+    > that = (OneOf29<
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?
+      >) other;
     return index == that.index && Objects.equals(getValue(), that.getValue());
   }
 
@@ -873,6 +952,12 @@ public class OneOf27<
       ", " +
       "value26=" +
       (value26 != null ? value26.toString() : "null") +
+      ", " +
+      "value27=" +
+      (value27 != null ? value27.toString() : "null") +
+      ", " +
+      "value28=" +
+      (value28 != null ? value28.toString() : "null") +
       '}'
     );
   }

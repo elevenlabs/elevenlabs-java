@@ -47,6 +47,73 @@ public class RawChaptersClient {
   }
 
   /**
+   * Starts conversion of a specific chapter.
+   *
+   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+   * @return response of {@code ElevenlabsApiHttpResponse<ConvertChapterResponseModel>}
+   */
+  public ElevenlabsApiHttpResponse<ConvertChapterResponseModel> convert(
+    String projectId,
+    String chapterId
+  ) {
+    return this.convert(projectId, chapterId, ConvertChaptersRequest.builder().build());
+  }
+
+  /**
+   * Starts conversion of a specific chapter.
+   *
+   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+   * @return response of {@code ElevenlabsApiHttpResponse<ConvertChapterResponseModel>}
+   */
+  public ElevenlabsApiHttpResponse<ConvertChapterResponseModel> convert(
+    String projectId,
+    String chapterId,
+    RequestOptions requestOptions
+  ) {
+    return this.convert(
+        projectId,
+        chapterId,
+        ConvertChaptersRequest.builder().build(),
+        requestOptions
+      );
+  }
+
+  /**
+   * Starts conversion of a specific chapter.
+   *
+   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+   * @param requestParameters {@link ConvertChaptersRequest} Request Parameters Object
+   * @return response of {@code ElevenlabsApiHttpResponse<ConvertChapterResponseModel>}
+   */
+  public ElevenlabsApiHttpResponse<ConvertChapterResponseModel> convert(
+    String projectId,
+    String chapterId,
+    ConvertChaptersRequest requestParameters
+  ) {
+    return this.convert(projectId, chapterId, requestParameters, null);
+  }
+
+  /**
+   * Starts conversion of a specific chapter.
+   *
+   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+   * @param requestParameters {@link ConvertChaptersRequest} Request Parameters Object
+   * @return response of {@code ElevenlabsApiHttpResponse<ConvertChapterResponseModel>}
+   */
+  public ElevenlabsApiHttpResponse<ConvertChapterResponseModel> convert(
+    String projectId,
+    String chapterId,
+    ConvertChaptersRequest requestParameters,
+    RequestOptions requestOptions
+  ) {
+    return delegate.convert(projectId, chapterId, requestParameters, requestOptions);
+  }
+
+  /**
    * Returns a list of a Studio project's chapters.
    *
    * @param projectId String The ID of the Studio project.
@@ -339,72 +406,5 @@ public class RawChaptersClient {
     RequestOptions requestOptions
   ) {
     return delegate.delete(projectId, chapterId, requestParameters, requestOptions);
-  }
-
-  /**
-   * Starts conversion of a specific chapter.
-   *
-   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-   * @return response of {@code ElevenlabsApiHttpResponse<ConvertChapterResponseModel>}
-   */
-  public ElevenlabsApiHttpResponse<ConvertChapterResponseModel> convert(
-    String projectId,
-    String chapterId
-  ) {
-    return this.convert(projectId, chapterId, ConvertChaptersRequest.builder().build());
-  }
-
-  /**
-   * Starts conversion of a specific chapter.
-   *
-   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-   * @return response of {@code ElevenlabsApiHttpResponse<ConvertChapterResponseModel>}
-   */
-  public ElevenlabsApiHttpResponse<ConvertChapterResponseModel> convert(
-    String projectId,
-    String chapterId,
-    RequestOptions requestOptions
-  ) {
-    return this.convert(
-        projectId,
-        chapterId,
-        ConvertChaptersRequest.builder().build(),
-        requestOptions
-      );
-  }
-
-  /**
-   * Starts conversion of a specific chapter.
-   *
-   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-   * @param requestParameters {@link ConvertChaptersRequest} Request Parameters Object
-   * @return response of {@code ElevenlabsApiHttpResponse<ConvertChapterResponseModel>}
-   */
-  public ElevenlabsApiHttpResponse<ConvertChapterResponseModel> convert(
-    String projectId,
-    String chapterId,
-    ConvertChaptersRequest requestParameters
-  ) {
-    return this.convert(projectId, chapterId, requestParameters, null);
-  }
-
-  /**
-   * Starts conversion of a specific chapter.
-   *
-   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-   * @param requestParameters {@link ConvertChaptersRequest} Request Parameters Object
-   * @return response of {@code ElevenlabsApiHttpResponse<ConvertChapterResponseModel>}
-   */
-  public ElevenlabsApiHttpResponse<ConvertChapterResponseModel> convert(
-    String projectId,
-    String chapterId,
-    ConvertChaptersRequest requestParameters,
-    RequestOptions requestOptions
-  ) {
-    return delegate.convert(projectId, chapterId, requestParameters, requestOptions);
   }
 }

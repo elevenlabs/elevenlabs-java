@@ -37,6 +37,8 @@ public final class V1SpeechToTextRealtimeRequest {
   private final Optional<String> languageCode;
   private final Optional<List<String>> secondaryLanguages;
   private final Optional<SpeechToTextRealtimeCommitStrategy> commitStrategy;
+  private final Optional<Double> endOfTurnThreshold;
+  private final Optional<Double> eagerEndOfTurnThreshold;
   private final Optional<Double> vadThreshold;
   private final Optional<Double> vadSilenceThresholdSecs;
   private final Optional<Integer> minSpeechDurationMs;
@@ -66,6 +68,8 @@ public final class V1SpeechToTextRealtimeRequest {
     this.languageCode = builder.languageCode;
     this.secondaryLanguages = builder.secondaryLanguages;
     this.commitStrategy = builder.commitStrategy;
+    this.endOfTurnThreshold = builder.endOfTurnThreshold;
+    this.eagerEndOfTurnThreshold = builder.eagerEndOfTurnThreshold;
     this.vadThreshold = builder.vadThreshold;
     this.vadSilenceThresholdSecs = builder.vadSilenceThresholdSecs;
     this.minSpeechDurationMs = builder.minSpeechDurationMs;
@@ -125,6 +129,16 @@ public final class V1SpeechToTextRealtimeRequest {
   @JsonIgnore
   public Optional<SpeechToTextRealtimeCommitStrategy> getCommitStrategy() {
     return commitStrategy;
+  }
+
+  @JsonIgnore
+  public Optional<Double> getEndOfTurnThreshold() {
+    return endOfTurnThreshold;
+  }
+
+  @JsonIgnore
+  public Optional<Double> getEagerEndOfTurnThreshold() {
+    return eagerEndOfTurnThreshold;
   }
 
   @JsonIgnore
@@ -236,6 +250,8 @@ public final class V1SpeechToTextRealtimeRequest {
       Objects.equals(languageCode, that.languageCode) &&
       Objects.equals(secondaryLanguages, that.secondaryLanguages) &&
       Objects.equals(commitStrategy, that.commitStrategy) &&
+      Objects.equals(endOfTurnThreshold, that.endOfTurnThreshold) &&
+      Objects.equals(eagerEndOfTurnThreshold, that.eagerEndOfTurnThreshold) &&
       Objects.equals(vadThreshold, that.vadThreshold) &&
       Objects.equals(vadSilenceThresholdSecs, that.vadSilenceThresholdSecs) &&
       Objects.equals(minSpeechDurationMs, that.minSpeechDurationMs) &&
@@ -268,6 +284,8 @@ public final class V1SpeechToTextRealtimeRequest {
       this.languageCode,
       this.secondaryLanguages,
       this.commitStrategy,
+      this.endOfTurnThreshold,
+      this.eagerEndOfTurnThreshold,
       this.vadThreshold,
       this.vadSilenceThresholdSecs,
       this.minSpeechDurationMs,
@@ -338,6 +356,14 @@ public final class V1SpeechToTextRealtimeRequest {
     _FinalStage commitStrategy(Optional<SpeechToTextRealtimeCommitStrategy> commitStrategy);
 
     _FinalStage commitStrategy(SpeechToTextRealtimeCommitStrategy commitStrategy);
+
+    _FinalStage endOfTurnThreshold(Optional<Double> endOfTurnThreshold);
+
+    _FinalStage endOfTurnThreshold(Double endOfTurnThreshold);
+
+    _FinalStage eagerEndOfTurnThreshold(Optional<Double> eagerEndOfTurnThreshold);
+
+    _FinalStage eagerEndOfTurnThreshold(Double eagerEndOfTurnThreshold);
 
     _FinalStage vadThreshold(Optional<Double> vadThreshold);
 
@@ -429,6 +455,8 @@ public final class V1SpeechToTextRealtimeRequest {
     private Optional<String> languageCode = Optional.empty();
     private Optional<List<String>> secondaryLanguages = Optional.empty();
     private Optional<SpeechToTextRealtimeCommitStrategy> commitStrategy = Optional.empty();
+    private Optional<Double> endOfTurnThreshold = Optional.empty();
+    private Optional<Double> eagerEndOfTurnThreshold = Optional.empty();
     private Optional<Double> vadThreshold = Optional.empty();
     private Optional<Double> vadSilenceThresholdSecs = Optional.empty();
     private Optional<Integer> minSpeechDurationMs = Optional.empty();
@@ -465,6 +493,8 @@ public final class V1SpeechToTextRealtimeRequest {
       languageCode(other.getLanguageCode());
       secondaryLanguages(other.getSecondaryLanguages());
       commitStrategy(other.getCommitStrategy());
+      endOfTurnThreshold(other.getEndOfTurnThreshold());
+      eagerEndOfTurnThreshold(other.getEagerEndOfTurnThreshold());
       vadThreshold(other.getVadThreshold());
       vadSilenceThresholdSecs(other.getVadSilenceThresholdSecs());
       minSpeechDurationMs(other.getMinSpeechDurationMs());
@@ -581,6 +611,32 @@ public final class V1SpeechToTextRealtimeRequest {
     @java.lang.Override
     public _FinalStage commitStrategy(SpeechToTextRealtimeCommitStrategy commitStrategy) {
       this.commitStrategy = Optional.ofNullable(commitStrategy);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "end_of_turn_threshold", nulls = Nulls.SKIP)
+    public _FinalStage endOfTurnThreshold(Optional<Double> endOfTurnThreshold) {
+      this.endOfTurnThreshold = endOfTurnThreshold;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage endOfTurnThreshold(Double endOfTurnThreshold) {
+      this.endOfTurnThreshold = Optional.ofNullable(endOfTurnThreshold);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "eager_end_of_turn_threshold", nulls = Nulls.SKIP)
+    public _FinalStage eagerEndOfTurnThreshold(Optional<Double> eagerEndOfTurnThreshold) {
+      this.eagerEndOfTurnThreshold = eagerEndOfTurnThreshold;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage eagerEndOfTurnThreshold(Double eagerEndOfTurnThreshold) {
+      this.eagerEndOfTurnThreshold = Optional.ofNullable(eagerEndOfTurnThreshold);
       return this;
     }
 

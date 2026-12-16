@@ -35,6 +35,8 @@ public final class SpeechToTextConnectOptions {
   private final Optional<String> languageCode;
   private final Optional<List<String>> secondaryLanguages;
   private final Optional<SpeechToTextRealtimeCommitStrategy> commitStrategy;
+  private final Optional<Double> endOfTurnThreshold;
+  private final Optional<Double> eagerEndOfTurnThreshold;
   private final Optional<Double> vadThreshold;
   private final Optional<Double> vadSilenceThresholdSecs;
   private final Optional<Integer> minSpeechDurationMs;
@@ -64,6 +66,8 @@ public final class SpeechToTextConnectOptions {
     this.languageCode = builder.languageCode;
     this.secondaryLanguages = builder.secondaryLanguages;
     this.commitStrategy = builder.commitStrategy;
+    this.endOfTurnThreshold = builder.endOfTurnThreshold;
+    this.eagerEndOfTurnThreshold = builder.eagerEndOfTurnThreshold;
     this.vadThreshold = builder.vadThreshold;
     this.vadSilenceThresholdSecs = builder.vadSilenceThresholdSecs;
     this.minSpeechDurationMs = builder.minSpeechDurationMs;
@@ -123,6 +127,16 @@ public final class SpeechToTextConnectOptions {
   @JsonProperty("commit_strategy")
   public Optional<SpeechToTextRealtimeCommitStrategy> getCommitStrategy() {
     return commitStrategy;
+  }
+
+  @JsonProperty("end_of_turn_threshold")
+  public Optional<Double> getEndOfTurnThreshold() {
+    return endOfTurnThreshold;
+  }
+
+  @JsonProperty("eager_end_of_turn_threshold")
+  public Optional<Double> getEagerEndOfTurnThreshold() {
+    return eagerEndOfTurnThreshold;
   }
 
   @JsonProperty("vad_threshold")
@@ -234,6 +248,8 @@ public final class SpeechToTextConnectOptions {
       Objects.equals(languageCode, that.languageCode) &&
       Objects.equals(secondaryLanguages, that.secondaryLanguages) &&
       Objects.equals(commitStrategy, that.commitStrategy) &&
+      Objects.equals(endOfTurnThreshold, that.endOfTurnThreshold) &&
+      Objects.equals(eagerEndOfTurnThreshold, that.eagerEndOfTurnThreshold) &&
       Objects.equals(vadThreshold, that.vadThreshold) &&
       Objects.equals(vadSilenceThresholdSecs, that.vadSilenceThresholdSecs) &&
       Objects.equals(minSpeechDurationMs, that.minSpeechDurationMs) &&
@@ -266,6 +282,8 @@ public final class SpeechToTextConnectOptions {
       this.languageCode,
       this.secondaryLanguages,
       this.commitStrategy,
+      this.endOfTurnThreshold,
+      this.eagerEndOfTurnThreshold,
       this.vadThreshold,
       this.vadSilenceThresholdSecs,
       this.minSpeechDurationMs,
@@ -307,6 +325,8 @@ public final class SpeechToTextConnectOptions {
     private Optional<String> languageCode = Optional.empty();
     private Optional<List<String>> secondaryLanguages = Optional.empty();
     private Optional<SpeechToTextRealtimeCommitStrategy> commitStrategy = Optional.empty();
+    private Optional<Double> endOfTurnThreshold = Optional.empty();
+    private Optional<Double> eagerEndOfTurnThreshold = Optional.empty();
     private Optional<Double> vadThreshold = Optional.empty();
     private Optional<Double> vadSilenceThresholdSecs = Optional.empty();
     private Optional<Integer> minSpeechDurationMs = Optional.empty();
@@ -343,6 +363,8 @@ public final class SpeechToTextConnectOptions {
       languageCode(other.getLanguageCode());
       secondaryLanguages(other.getSecondaryLanguages());
       commitStrategy(other.getCommitStrategy());
+      endOfTurnThreshold(other.getEndOfTurnThreshold());
+      eagerEndOfTurnThreshold(other.getEagerEndOfTurnThreshold());
       vadThreshold(other.getVadThreshold());
       vadSilenceThresholdSecs(other.getVadSilenceThresholdSecs());
       minSpeechDurationMs(other.getMinSpeechDurationMs());
@@ -449,6 +471,28 @@ public final class SpeechToTextConnectOptions {
 
     public Builder commitStrategy(SpeechToTextRealtimeCommitStrategy commitStrategy) {
       this.commitStrategy = Optional.ofNullable(commitStrategy);
+      return this;
+    }
+
+    @JsonSetter(value = "end_of_turn_threshold", nulls = Nulls.SKIP)
+    public Builder endOfTurnThreshold(Optional<Double> endOfTurnThreshold) {
+      this.endOfTurnThreshold = endOfTurnThreshold;
+      return this;
+    }
+
+    public Builder endOfTurnThreshold(Double endOfTurnThreshold) {
+      this.endOfTurnThreshold = Optional.ofNullable(endOfTurnThreshold);
+      return this;
+    }
+
+    @JsonSetter(value = "eager_end_of_turn_threshold", nulls = Nulls.SKIP)
+    public Builder eagerEndOfTurnThreshold(Optional<Double> eagerEndOfTurnThreshold) {
+      this.eagerEndOfTurnThreshold = eagerEndOfTurnThreshold;
+      return this;
+    }
+
+    public Builder eagerEndOfTurnThreshold(Double eagerEndOfTurnThreshold) {
+      this.eagerEndOfTurnThreshold = Optional.ofNullable(eagerEndOfTurnThreshold);
       return this;
     }
 

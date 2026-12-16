@@ -65,6 +65,7 @@ public final class CreateTicketRequest {
     this.additionalProperties = builder.additionalProperties;
   }
 
+  @JsonInclude(JsonInclude.Include.ALWAYS)
   @JsonProperty("requester")
   public CreateTicketRequestRequester getRequester() {
     return requester;
@@ -184,18 +185,14 @@ public final class CreateTicketRequest {
     return ModelConverter.modelToJson(this);
   }
 
-  public static RequesterStage builder() {
+  public static AuthorStage builder() {
     return new Builder();
-  }
-
-  public interface RequesterStage {
-    AuthorStage requester(@NotNull CreateTicketRequestRequester requester);
-
-    Builder from(CreateTicketRequest other);
   }
 
   public interface AuthorStage {
     SubjectStage author(@NotNull CreateTicketRequestAuthor author);
+
+    Builder from(CreateTicketRequest other);
   }
 
   public interface SubjectStage {
@@ -208,6 +205,8 @@ public final class CreateTicketRequest {
     _FinalStage additionalProperty(String key, Object value);
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+    _FinalStage requester(CreateTicketRequestRequester requester);
 
     _FinalStage description(Optional<String> description);
 
@@ -247,8 +246,7 @@ public final class CreateTicketRequest {
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
-  public static final class Builder
-    implements RequesterStage, AuthorStage, SubjectStage, _FinalStage {
+  public static final class Builder implements AuthorStage, SubjectStage, _FinalStage {
 
     private CreateTicketRequestRequester requester;
     private CreateTicketRequestAuthor author;
@@ -281,13 +279,6 @@ public final class CreateTicketRequest {
     }
 
     @java.lang.Override
-    @JsonSetter("requester")
-    public AuthorStage requester(@NotNull CreateTicketRequestRequester requester) {
-      this.requester = Objects.requireNonNull(requester, "requester must not be null");
-      return this;
-    }
-
-    @java.lang.Override
     @JsonSetter("author")
     public SubjectStage author(@NotNull CreateTicketRequestAuthor author) {
       this.author = Objects.requireNonNull(author, "author must not be null");
@@ -298,6 +289,13 @@ public final class CreateTicketRequest {
     @JsonSetter("subject")
     public _FinalStage subject(@NotNull String subject) {
       this.subject = Objects.requireNonNull(subject, "subject must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("requester")
+    public _FinalStage requester(CreateTicketRequestRequester requester) {
+      this.requester = requester;
       return this;
     }
 

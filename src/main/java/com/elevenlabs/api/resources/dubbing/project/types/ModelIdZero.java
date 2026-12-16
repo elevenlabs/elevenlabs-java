@@ -10,6 +10,10 @@ public final class ModelIdZero {
 
   public static final ModelIdZero DUBBING_V_1 = new ModelIdZero(Value.DUBBING_V_1, "dubbing_v1");
   public static final ModelIdZero DUBBING_V_2 = new ModelIdZero(Value.DUBBING_V_2, "dubbing_v2");
+  public static final ModelIdZero DUBBING_V_2_5 = new ModelIdZero(
+    Value.DUBBING_V_2_5,
+    "dubbing_v2.5"
+  );
 
   private final Value value;
 
@@ -49,6 +53,8 @@ public final class ModelIdZero {
         return visitor.visitDubbingV1();
       case DUBBING_V_2:
         return visitor.visitDubbingV2();
+      case DUBBING_V_2_5:
+        return visitor.visitDubbingV2_5();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -65,6 +71,8 @@ public final class ModelIdZero {
         return DUBBING_V_1;
       case "dubbing_v2":
         return DUBBING_V_2;
+      case "dubbing_v2.5":
+        return DUBBING_V_2_5;
       default:
         return new ModelIdZero(Value.UNKNOWN, value);
     }
@@ -73,12 +81,14 @@ public final class ModelIdZero {
   public enum Value {
     DUBBING_V_1,
     DUBBING_V_2,
+    DUBBING_V_2_5,
     UNKNOWN,
   }
 
   public interface Visitor<T> {
     T visitDubbingV1();
     T visitDubbingV2();
+    T visitDubbingV2_5();
     T visitUnknown(String unknownType);
   }
 }

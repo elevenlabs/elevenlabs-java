@@ -23,6 +23,7 @@ class ResellerWorkspaceSummaryTest {
       .receptionistCount(1)
       .callsLast30Days(1)
       .createdAtUnix(1)
+      .metadata(java.util.Map.of("key", "test-value"))
       .billingTier("test-value")
       .subscription(
         ResellerWorkspaceSubscription.builder()
@@ -40,331 +41,6 @@ class ResellerWorkspaceSummaryTest {
       .hasPaymentIssue(true)
       .ownerEmail("test-value")
       .onboardingCompletedAtUnix(1)
-      .metadata(java.util.Map.of("key", "test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ResellerWorkspaceSummary.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_billingTier() throws Exception {
-    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
-      .workspaceId("test-value")
-      .businessName("test-value")
-      .receptionistCount(1)
-      .callsLast30Days(1)
-      .createdAtUnix(1)
-      .billingTier((String) null)
-      .subscription(
-        ResellerWorkspaceSubscription.builder()
-          .tierId("test-value")
-          .billingPeriodEndUnix(1)
-          .subscriptionPriceUsd(1d)
-          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
-          .cancelAtUnix(1)
-          .pendingDowngradeTier("test-value")
-          .pendingDowngradeAtUnix(1)
-          .build()
-      )
-      .chargeCustomer(true)
-      .canDelete(true)
-      .hasPaymentIssue(true)
-      .ownerEmail("test-value")
-      .onboardingCompletedAtUnix(1)
-      .metadata(java.util.Map.of("key", "test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ResellerWorkspaceSummary.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_subscription() throws Exception {
-    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
-      .workspaceId("test-value")
-      .businessName("test-value")
-      .receptionistCount(1)
-      .callsLast30Days(1)
-      .createdAtUnix(1)
-      .billingTier("test-value")
-      .chargeCustomer(true)
-      .canDelete(true)
-      .hasPaymentIssue(true)
-      .ownerEmail("test-value")
-      .onboardingCompletedAtUnix(1)
-      .metadata(java.util.Map.of("key", "test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ResellerWorkspaceSummary.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_subscription() throws Exception {
-    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
-      .workspaceId("test-value")
-      .businessName("test-value")
-      .receptionistCount(1)
-      .callsLast30Days(1)
-      .createdAtUnix(1)
-      .billingTier("test-value")
-      .subscription((ResellerWorkspaceSubscription) null)
-      .chargeCustomer(true)
-      .canDelete(true)
-      .hasPaymentIssue(true)
-      .ownerEmail("test-value")
-      .onboardingCompletedAtUnix(1)
-      .metadata(java.util.Map.of("key", "test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ResellerWorkspaceSummary.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_chargeCustomer() throws Exception {
-    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
-      .workspaceId("test-value")
-      .businessName("test-value")
-      .receptionistCount(1)
-      .callsLast30Days(1)
-      .createdAtUnix(1)
-      .billingTier("test-value")
-      .subscription(
-        ResellerWorkspaceSubscription.builder()
-          .tierId("test-value")
-          .billingPeriodEndUnix(1)
-          .subscriptionPriceUsd(1d)
-          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
-          .cancelAtUnix(1)
-          .pendingDowngradeTier("test-value")
-          .pendingDowngradeAtUnix(1)
-          .build()
-      )
-      .canDelete(true)
-      .hasPaymentIssue(true)
-      .ownerEmail("test-value")
-      .onboardingCompletedAtUnix(1)
-      .metadata(java.util.Map.of("key", "test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ResellerWorkspaceSummary.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_canDelete() throws Exception {
-    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
-      .workspaceId("test-value")
-      .businessName("test-value")
-      .receptionistCount(1)
-      .callsLast30Days(1)
-      .createdAtUnix(1)
-      .billingTier("test-value")
-      .subscription(
-        ResellerWorkspaceSubscription.builder()
-          .tierId("test-value")
-          .billingPeriodEndUnix(1)
-          .subscriptionPriceUsd(1d)
-          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
-          .cancelAtUnix(1)
-          .pendingDowngradeTier("test-value")
-          .pendingDowngradeAtUnix(1)
-          .build()
-      )
-      .chargeCustomer(true)
-      .hasPaymentIssue(true)
-      .ownerEmail("test-value")
-      .onboardingCompletedAtUnix(1)
-      .metadata(java.util.Map.of("key", "test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ResellerWorkspaceSummary.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_hasPaymentIssue() throws Exception {
-    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
-      .workspaceId("test-value")
-      .businessName("test-value")
-      .receptionistCount(1)
-      .callsLast30Days(1)
-      .createdAtUnix(1)
-      .billingTier("test-value")
-      .subscription(
-        ResellerWorkspaceSubscription.builder()
-          .tierId("test-value")
-          .billingPeriodEndUnix(1)
-          .subscriptionPriceUsd(1d)
-          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
-          .cancelAtUnix(1)
-          .pendingDowngradeTier("test-value")
-          .pendingDowngradeAtUnix(1)
-          .build()
-      )
-      .chargeCustomer(true)
-      .canDelete(true)
-      .ownerEmail("test-value")
-      .onboardingCompletedAtUnix(1)
-      .metadata(java.util.Map.of("key", "test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ResellerWorkspaceSummary.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_ownerEmail() throws Exception {
-    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
-      .workspaceId("test-value")
-      .businessName("test-value")
-      .receptionistCount(1)
-      .callsLast30Days(1)
-      .createdAtUnix(1)
-      .billingTier("test-value")
-      .subscription(
-        ResellerWorkspaceSubscription.builder()
-          .tierId("test-value")
-          .billingPeriodEndUnix(1)
-          .subscriptionPriceUsd(1d)
-          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
-          .cancelAtUnix(1)
-          .pendingDowngradeTier("test-value")
-          .pendingDowngradeAtUnix(1)
-          .build()
-      )
-      .chargeCustomer(true)
-      .canDelete(true)
-      .hasPaymentIssue(true)
-      .onboardingCompletedAtUnix(1)
-      .metadata(java.util.Map.of("key", "test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ResellerWorkspaceSummary.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_ownerEmail() throws Exception {
-    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
-      .workspaceId("test-value")
-      .businessName("test-value")
-      .receptionistCount(1)
-      .callsLast30Days(1)
-      .createdAtUnix(1)
-      .billingTier("test-value")
-      .subscription(
-        ResellerWorkspaceSubscription.builder()
-          .tierId("test-value")
-          .billingPeriodEndUnix(1)
-          .subscriptionPriceUsd(1d)
-          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
-          .cancelAtUnix(1)
-          .pendingDowngradeTier("test-value")
-          .pendingDowngradeAtUnix(1)
-          .build()
-      )
-      .chargeCustomer(true)
-      .canDelete(true)
-      .hasPaymentIssue(true)
-      .ownerEmail((String) null)
-      .onboardingCompletedAtUnix(1)
-      .metadata(java.util.Map.of("key", "test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ResellerWorkspaceSummary.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_onboardingCompletedAtUnix() throws Exception {
-    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
-      .workspaceId("test-value")
-      .businessName("test-value")
-      .receptionistCount(1)
-      .callsLast30Days(1)
-      .createdAtUnix(1)
-      .billingTier("test-value")
-      .subscription(
-        ResellerWorkspaceSubscription.builder()
-          .tierId("test-value")
-          .billingPeriodEndUnix(1)
-          .subscriptionPriceUsd(1d)
-          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
-          .cancelAtUnix(1)
-          .pendingDowngradeTier("test-value")
-          .pendingDowngradeAtUnix(1)
-          .build()
-      )
-      .chargeCustomer(true)
-      .canDelete(true)
-      .hasPaymentIssue(true)
-      .ownerEmail("test-value")
-      .metadata(java.util.Map.of("key", "test-value"))
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      ResellerWorkspaceSummary.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_onboardingCompletedAtUnix() throws Exception {
-    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
-      .workspaceId("test-value")
-      .businessName("test-value")
-      .receptionistCount(1)
-      .callsLast30Days(1)
-      .createdAtUnix(1)
-      .billingTier("test-value")
-      .subscription(
-        ResellerWorkspaceSubscription.builder()
-          .tierId("test-value")
-          .billingPeriodEndUnix(1)
-          .subscriptionPriceUsd(1d)
-          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
-          .cancelAtUnix(1)
-          .pendingDowngradeTier("test-value")
-          .pendingDowngradeAtUnix(1)
-          .build()
-      )
-      .chargeCustomer(true)
-      .canDelete(true)
-      .hasPaymentIssue(true)
-      .ownerEmail("test-value")
-      .onboardingCompletedAtUnix((Integer) null)
-      .metadata(java.util.Map.of("key", "test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -399,6 +75,330 @@ class ResellerWorkspaceSummaryTest {
       .hasPaymentIssue(true)
       .ownerEmail("test-value")
       .onboardingCompletedAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerWorkspaceSummary.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_billingTier() throws Exception {
+    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
+      .workspaceId("test-value")
+      .businessName("test-value")
+      .receptionistCount(1)
+      .callsLast30Days(1)
+      .createdAtUnix(1)
+      .metadata(java.util.Map.of("key", "test-value"))
+      .billingTier((String) null)
+      .subscription(
+        ResellerWorkspaceSubscription.builder()
+          .tierId("test-value")
+          .billingPeriodEndUnix(1)
+          .subscriptionPriceUsd(1d)
+          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+          .cancelAtUnix(1)
+          .pendingDowngradeTier("test-value")
+          .pendingDowngradeAtUnix(1)
+          .build()
+      )
+      .chargeCustomer(true)
+      .canDelete(true)
+      .hasPaymentIssue(true)
+      .ownerEmail("test-value")
+      .onboardingCompletedAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerWorkspaceSummary.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_subscription() throws Exception {
+    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
+      .workspaceId("test-value")
+      .businessName("test-value")
+      .receptionistCount(1)
+      .callsLast30Days(1)
+      .createdAtUnix(1)
+      .metadata(java.util.Map.of("key", "test-value"))
+      .billingTier("test-value")
+      .chargeCustomer(true)
+      .canDelete(true)
+      .hasPaymentIssue(true)
+      .ownerEmail("test-value")
+      .onboardingCompletedAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerWorkspaceSummary.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_subscription() throws Exception {
+    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
+      .workspaceId("test-value")
+      .businessName("test-value")
+      .receptionistCount(1)
+      .callsLast30Days(1)
+      .createdAtUnix(1)
+      .metadata(java.util.Map.of("key", "test-value"))
+      .billingTier("test-value")
+      .subscription((ResellerWorkspaceSubscription) null)
+      .chargeCustomer(true)
+      .canDelete(true)
+      .hasPaymentIssue(true)
+      .ownerEmail("test-value")
+      .onboardingCompletedAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerWorkspaceSummary.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_chargeCustomer() throws Exception {
+    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
+      .workspaceId("test-value")
+      .businessName("test-value")
+      .receptionistCount(1)
+      .callsLast30Days(1)
+      .createdAtUnix(1)
+      .metadata(java.util.Map.of("key", "test-value"))
+      .billingTier("test-value")
+      .subscription(
+        ResellerWorkspaceSubscription.builder()
+          .tierId("test-value")
+          .billingPeriodEndUnix(1)
+          .subscriptionPriceUsd(1d)
+          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+          .cancelAtUnix(1)
+          .pendingDowngradeTier("test-value")
+          .pendingDowngradeAtUnix(1)
+          .build()
+      )
+      .canDelete(true)
+      .hasPaymentIssue(true)
+      .ownerEmail("test-value")
+      .onboardingCompletedAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerWorkspaceSummary.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_canDelete() throws Exception {
+    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
+      .workspaceId("test-value")
+      .businessName("test-value")
+      .receptionistCount(1)
+      .callsLast30Days(1)
+      .createdAtUnix(1)
+      .metadata(java.util.Map.of("key", "test-value"))
+      .billingTier("test-value")
+      .subscription(
+        ResellerWorkspaceSubscription.builder()
+          .tierId("test-value")
+          .billingPeriodEndUnix(1)
+          .subscriptionPriceUsd(1d)
+          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+          .cancelAtUnix(1)
+          .pendingDowngradeTier("test-value")
+          .pendingDowngradeAtUnix(1)
+          .build()
+      )
+      .chargeCustomer(true)
+      .hasPaymentIssue(true)
+      .ownerEmail("test-value")
+      .onboardingCompletedAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerWorkspaceSummary.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_hasPaymentIssue() throws Exception {
+    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
+      .workspaceId("test-value")
+      .businessName("test-value")
+      .receptionistCount(1)
+      .callsLast30Days(1)
+      .createdAtUnix(1)
+      .metadata(java.util.Map.of("key", "test-value"))
+      .billingTier("test-value")
+      .subscription(
+        ResellerWorkspaceSubscription.builder()
+          .tierId("test-value")
+          .billingPeriodEndUnix(1)
+          .subscriptionPriceUsd(1d)
+          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+          .cancelAtUnix(1)
+          .pendingDowngradeTier("test-value")
+          .pendingDowngradeAtUnix(1)
+          .build()
+      )
+      .chargeCustomer(true)
+      .canDelete(true)
+      .ownerEmail("test-value")
+      .onboardingCompletedAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerWorkspaceSummary.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_ownerEmail() throws Exception {
+    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
+      .workspaceId("test-value")
+      .businessName("test-value")
+      .receptionistCount(1)
+      .callsLast30Days(1)
+      .createdAtUnix(1)
+      .metadata(java.util.Map.of("key", "test-value"))
+      .billingTier("test-value")
+      .subscription(
+        ResellerWorkspaceSubscription.builder()
+          .tierId("test-value")
+          .billingPeriodEndUnix(1)
+          .subscriptionPriceUsd(1d)
+          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+          .cancelAtUnix(1)
+          .pendingDowngradeTier("test-value")
+          .pendingDowngradeAtUnix(1)
+          .build()
+      )
+      .chargeCustomer(true)
+      .canDelete(true)
+      .hasPaymentIssue(true)
+      .onboardingCompletedAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerWorkspaceSummary.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_ownerEmail() throws Exception {
+    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
+      .workspaceId("test-value")
+      .businessName("test-value")
+      .receptionistCount(1)
+      .callsLast30Days(1)
+      .createdAtUnix(1)
+      .metadata(java.util.Map.of("key", "test-value"))
+      .billingTier("test-value")
+      .subscription(
+        ResellerWorkspaceSubscription.builder()
+          .tierId("test-value")
+          .billingPeriodEndUnix(1)
+          .subscriptionPriceUsd(1d)
+          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+          .cancelAtUnix(1)
+          .pendingDowngradeTier("test-value")
+          .pendingDowngradeAtUnix(1)
+          .build()
+      )
+      .chargeCustomer(true)
+      .canDelete(true)
+      .hasPaymentIssue(true)
+      .ownerEmail((String) null)
+      .onboardingCompletedAtUnix(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerWorkspaceSummary.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_onboardingCompletedAtUnix() throws Exception {
+    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
+      .workspaceId("test-value")
+      .businessName("test-value")
+      .receptionistCount(1)
+      .callsLast30Days(1)
+      .createdAtUnix(1)
+      .metadata(java.util.Map.of("key", "test-value"))
+      .billingTier("test-value")
+      .subscription(
+        ResellerWorkspaceSubscription.builder()
+          .tierId("test-value")
+          .billingPeriodEndUnix(1)
+          .subscriptionPriceUsd(1d)
+          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+          .cancelAtUnix(1)
+          .pendingDowngradeTier("test-value")
+          .pendingDowngradeAtUnix(1)
+          .build()
+      )
+      .chargeCustomer(true)
+      .canDelete(true)
+      .hasPaymentIssue(true)
+      .ownerEmail("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerWorkspaceSummary.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_onboardingCompletedAtUnix() throws Exception {
+    ResellerWorkspaceSummary value = ResellerWorkspaceSummary.builder()
+      .workspaceId("test-value")
+      .businessName("test-value")
+      .receptionistCount(1)
+      .callsLast30Days(1)
+      .createdAtUnix(1)
+      .metadata(java.util.Map.of("key", "test-value"))
+      .billingTier("test-value")
+      .subscription(
+        ResellerWorkspaceSubscription.builder()
+          .tierId("test-value")
+          .billingPeriodEndUnix(1)
+          .subscriptionPriceUsd(1d)
+          .billingPeriod(ResellerWorkspaceSubscriptionBillingPeriod.MONTHLY_PERIOD)
+          .cancelAtUnix(1)
+          .pendingDowngradeTier("test-value")
+          .pendingDowngradeAtUnix(1)
+          .build()
+      )
+      .chargeCustomer(true)
+      .canDelete(true)
+      .hasPaymentIssue(true)
+      .ownerEmail("test-value")
+      .onboardingCompletedAtUnix((Integer) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     ResellerWorkspaceSummary roundTripped = ObjectMappers.JSON_MAPPER.readValue(

@@ -14,6 +14,7 @@ import com.elevenlabs.api.resources.texttovoice.requests.BodyCreateANewVoiceFrom
 import com.elevenlabs.api.resources.texttovoice.requests.VoiceDesignRequestModel;
 import com.elevenlabs.api.resources.texttovoice.requests.VoiceRemixRequestModel;
 import com.elevenlabs.api.resources.texttovoice.types.VoiceDesignRequestModelModelId;
+import com.elevenlabs.api.resources.texttovoice.types.VoiceRemixRequestModelModelId;
 import com.elevenlabs.api.types.AllowedOutputFormats;
 import com.elevenlabs.api.types.Category;
 import com.elevenlabs.api.types.FineTuningResponse;
@@ -376,6 +377,7 @@ class TextToVoiceClientWireTest {
         .remixingSessionId("test-value")
         .remixingSessionIterationId("test-value")
         .promptStrength(0d)
+        .modelId(VoiceRemixRequestModelModelId.ELEVEN_TTV_V_3)
         .build()
     );
     assertEquals(
@@ -436,6 +438,7 @@ class TextToVoiceClientWireTest {
           .remixingSessionId("test-value")
           .remixingSessionIterationId("test-value")
           .promptStrength(0d)
+          .modelId(VoiceRemixRequestModelModelId.ELEVEN_TTV_V_3)
           .build()
       )
     );

@@ -19,6 +19,7 @@ class VoicemailDetectionToolConfigTest {
   void roundTrips_fully_populated() throws Exception {
     VoicemailDetectionToolConfig value = VoicemailDetectionToolConfig.builder()
       .voicemailMessage("test-value")
+      .followUpToolId("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     VoicemailDetectionToolConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -30,7 +31,9 @@ class VoicemailDetectionToolConfigTest {
 
   @Test
   void roundTrips_omit_voicemailMessage() throws Exception {
-    VoicemailDetectionToolConfig value = VoicemailDetectionToolConfig.builder().build();
+    VoicemailDetectionToolConfig value = VoicemailDetectionToolConfig.builder()
+      .followUpToolId("test-value")
+      .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     VoicemailDetectionToolConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
       json,
@@ -43,6 +46,34 @@ class VoicemailDetectionToolConfigTest {
   void roundTrips_null_voicemailMessage() throws Exception {
     VoicemailDetectionToolConfig value = VoicemailDetectionToolConfig.builder()
       .voicemailMessage((String) null)
+      .followUpToolId("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    VoicemailDetectionToolConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      VoicemailDetectionToolConfig.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_followUpToolId() throws Exception {
+    VoicemailDetectionToolConfig value = VoicemailDetectionToolConfig.builder()
+      .voicemailMessage("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    VoicemailDetectionToolConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      VoicemailDetectionToolConfig.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_followUpToolId() throws Exception {
+    VoicemailDetectionToolConfig value = VoicemailDetectionToolConfig.builder()
+      .voicemailMessage("test-value")
+      .followUpToolId((String) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     VoicemailDetectionToolConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(

@@ -85,13 +85,31 @@ public class ElevenLabsClient extends ElevenlabsApiClient {
    */
   private static OkHttpClient sdkHttpClient(ApiConfig config) {
     OkHttpClient custom = config.getHttpClient();
+    int customCount = custom != null ? custom.interceptors().size() : 0;
     OkHttpClient.Builder builder = (custom != null ? custom.newBuilder() : new OkHttpClient.Builder())
       .addInterceptor(new DefaultHeadersInterceptor(config))
       .addInterceptor(new RetryInterceptor(config.getRetryConfig()))
       .addInterceptor(new LoggingInterceptor(Logger.from(config.getLogConfig())));
+    placeCustomInterceptorsAfterSdkHeaders(builder, customCount);
     if (custom == null) {
       builder.readTimeout(config.getTimeout(), TimeUnit.MILLISECONDS);
     }
     return builder.build();
+  }
+
+  private static void placeCustomInterceptorsAfterSdkHeaders(OkHttpClient.Builder builder, int customCount) {
+    if (customCount == 0) {
+      return;
+    }
+    java.util.List<okhttp3.Interceptor> interceptors = builder.interceptors();
+    java.util.List<okhttp3.Interceptor> custom = new java.util.ArrayList<>(interceptors.subList(0, customCount));
+    interceptors.subList(0, customCount).clear();
+    int insertAt = 0;
+    for (int i = 0; i < interceptors.size(); i++) {
+      if (interceptors.get(i) instanceof DefaultHeadersInterceptor) {
+        insertAt = i + 1;
+      }
+    }
+    interceptors.addAll(insertAt, custom);
   }
 }

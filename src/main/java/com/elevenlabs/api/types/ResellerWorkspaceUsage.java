@@ -17,6 +17,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonDeserialize(builder = ResellerWorkspaceUsage.Builder.class)
@@ -27,6 +28,7 @@ public final class ResellerWorkspaceUsage {
   private final List<ResellerLlmTokenUsage> llmTokens;
   private final String workspaceId;
   private final String businessName;
+  private final Optional<Map<String, String>> metadata;
   private final List<String> phoneNumbers;
   private final List<ResellerReceptionistUsage> receptionists;
   private final Map<String, Object> additionalProperties;
@@ -36,6 +38,7 @@ public final class ResellerWorkspaceUsage {
     this.llmTokens = builder.llmTokens;
     this.workspaceId = builder.workspaceId;
     this.businessName = builder.businessName;
+    this.metadata = builder.metadata;
     this.phoneNumbers = builder.phoneNumbers;
     this.receptionists = builder.receptionists;
     this.additionalProperties = builder.additionalProperties;
@@ -59,6 +62,14 @@ public final class ResellerWorkspaceUsage {
   @JsonProperty("business_name")
   public String getBusinessName() {
     return businessName;
+  }
+
+  /**
+   * @return Your own key-value pairs for the workspace.
+   */
+  @JsonProperty("metadata")
+  public Optional<Map<String, String>> getMetadata() {
+    return metadata;
   }
 
   /**
@@ -92,6 +103,7 @@ public final class ResellerWorkspaceUsage {
       Objects.equals(llmTokens, that.llmTokens) &&
       Objects.equals(workspaceId, that.workspaceId) &&
       Objects.equals(businessName, that.businessName) &&
+      Objects.equals(metadata, that.metadata) &&
       Objects.equals(phoneNumbers, that.phoneNumbers) &&
       Objects.equals(receptionists, that.receptionists)
     );
@@ -104,6 +116,7 @@ public final class ResellerWorkspaceUsage {
       this.llmTokens,
       this.workspaceId,
       this.businessName,
+      this.metadata,
       this.phoneNumbers,
       this.receptionists
     );
@@ -147,6 +160,10 @@ public final class ResellerWorkspaceUsage {
 
     _FinalStage addAllLlmTokens(List<ResellerLlmTokenUsage> llmTokens);
 
+    _FinalStage metadata(Optional<Map<String, String>> metadata);
+
+    _FinalStage metadata(Map<String, String> metadata);
+
     _FinalStage phoneNumbers(List<String> phoneNumbers);
 
     _FinalStage addPhoneNumbers(String phoneNumbers);
@@ -167,6 +184,7 @@ public final class ResellerWorkspaceUsage {
     private List<ResellerLlmTokenUsage> llmTokens = new ArrayList<>();
     private String workspaceId;
     private String businessName;
+    private Optional<Map<String, String>> metadata = Optional.empty();
     private List<String> phoneNumbers = new ArrayList<>();
     private List<ResellerReceptionistUsage> receptionists = new ArrayList<>();
 
@@ -180,6 +198,7 @@ public final class ResellerWorkspaceUsage {
       llmTokens(other.getLlmTokens());
       workspaceId(other.getWorkspaceId());
       businessName(other.getBusinessName());
+      metadata(other.getMetadata());
       phoneNumbers(other.getPhoneNumbers());
       receptionists(other.getReceptionists());
       return this;
@@ -244,6 +263,19 @@ public final class ResellerWorkspaceUsage {
       if (llmTokens != null) {
         this.llmTokens.addAll(llmTokens);
       }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "metadata", nulls = Nulls.SKIP)
+    public _FinalStage metadata(Optional<Map<String, String>> metadata) {
+      this.metadata = metadata;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage metadata(Map<String, String> metadata) {
+      this.metadata = Optional.ofNullable(metadata);
       return this;
     }
 

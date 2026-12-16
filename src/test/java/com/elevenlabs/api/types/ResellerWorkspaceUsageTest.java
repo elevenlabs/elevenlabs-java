@@ -29,6 +29,58 @@ class ResellerWorkspaceUsageTest {
         java.util.List.of(
           ResellerLlmTokenUsage.builder()
             .chargeType(LlmChargeType.LLM_INPUT_TOKENS)
+            .model(Llm.GPT_4_O_MINI)
+            .quantity(1d)
+            .build()
+        )
+      )
+      .metadata(java.util.Map.of("key", "test-value"))
+      .phoneNumbers(java.util.List.of("test-value"))
+      .receptionists(
+        java.util.List.of(
+          ResellerReceptionistUsage.builder()
+            .channels(
+              java.util.List.of(
+                ResellerChannelUsage.builder().channel(UsageChannel.PHONE).quantity(1d).build()
+              )
+            )
+            .llmTokens(
+              java.util.List.of(
+                ResellerLlmTokenUsage.builder()
+                  .chargeType(LlmChargeType.LLM_INPUT_TOKENS)
+                  .model(Llm.GPT_4_O_MINI)
+                  .quantity(1d)
+                  .build()
+              )
+            )
+            .agentId("test-value")
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ResellerWorkspaceUsage roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ResellerWorkspaceUsage.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_metadata() throws Exception {
+    ResellerWorkspaceUsage value = ResellerWorkspaceUsage.builder()
+      .workspaceId("test-value")
+      .businessName("test-value")
+      .channels(
+        java.util.List.of(
+          ResellerChannelUsage.builder().channel(UsageChannel.PHONE).quantity(1d).build()
+        )
+      )
+      .llmTokens(
+        java.util.List.of(
+          ResellerLlmTokenUsage.builder()
+            .chargeType(LlmChargeType.LLM_INPUT_TOKENS)
+            .model(Llm.GPT_4_O_MINI)
             .quantity(1d)
             .build()
         )
@@ -46,6 +98,7 @@ class ResellerWorkspaceUsageTest {
               java.util.List.of(
                 ResellerLlmTokenUsage.builder()
                   .chargeType(LlmChargeType.LLM_INPUT_TOKENS)
+                  .model(Llm.GPT_4_O_MINI)
                   .quantity(1d)
                   .build()
               )

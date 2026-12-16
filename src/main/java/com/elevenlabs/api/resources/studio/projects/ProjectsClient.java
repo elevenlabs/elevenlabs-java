@@ -59,8 +59,8 @@ public class ProjectsClient {
 
   private final PronunciationDictionariesClient pronunciationDictionariesClient;
   private final ContentClient contentClient;
-  private final SnapshotsClient snapshotsClient;
   private final ChaptersClient chaptersClient;
+  private final SnapshotsClient snapshotsClient;
 
   private RequestConfig listConfig;
   private RequestConfig createConfig;
@@ -94,8 +94,8 @@ public class ProjectsClient {
       clientOptions
     );
     this.contentClient = new ContentClient(httpClient, config, clientOptions);
-    this.snapshotsClient = new SnapshotsClient(httpClient, config, clientOptions);
     this.chaptersClient = new ChaptersClient(httpClient, config, clientOptions);
+    this.snapshotsClient = new SnapshotsClient(httpClient, config, clientOptions);
   }
 
   /**
@@ -149,14 +149,14 @@ public class ProjectsClient {
     return this.contentClient;
   }
 
-  /** Returns the nested SnapshotsClient. */
-  public SnapshotsClient snapshots() {
-    return this.snapshotsClient;
-  }
-
   /** Returns the nested ChaptersClient. */
   public ChaptersClient chapters() {
     return this.chaptersClient;
+  }
+
+  /** Returns the nested SnapshotsClient. */
+  public SnapshotsClient snapshots() {
+    return this.snapshotsClient;
   }
 
   /**

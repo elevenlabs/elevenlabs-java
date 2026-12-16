@@ -352,6 +352,31 @@ public class MusicClient {
       );
     }
     if (
+      requestParameters.getBodyVideoToMusicV1MusicVideoToMusicPost().getFinetuneId().orElse(null) !=
+      null
+    ) {
+      multipartBodyBuilder.addFormDataPart(
+        "finetune_id",
+        requestParameters.getBodyVideoToMusicV1MusicVideoToMusicPost().getFinetuneId().orElse(null)
+      );
+    }
+    if (
+      requestParameters
+        .getBodyVideoToMusicV1MusicVideoToMusicPost()
+        .getFinetuneStrength()
+        .orElse(null) !=
+      null
+    ) {
+      multipartBodyBuilder.addFormDataPart(
+        "finetune_strength",
+        requestParameters
+          .getBodyVideoToMusicV1MusicVideoToMusicPost()
+          .getFinetuneStrength()
+          .orElse(null)
+          .toString()
+      );
+    }
+    if (
       requestParameters
         .getBodyVideoToMusicV1MusicVideoToMusicPost()
         .getSignWithC2Pa()

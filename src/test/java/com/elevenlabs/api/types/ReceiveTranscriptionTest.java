@@ -68,6 +68,41 @@ class ReceiveTranscriptionTest {
   @Test
   void roundTrips_branch_of2() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
+      EagerEndOfTurn.builder()
+        .text("test-value")
+        .turnProbability(1d)
+        .messageType(EagerEndOfTurnMessageType.EAGER_END_OF_TURN)
+        .channelIndex(1)
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceiveTranscription.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_of3() throws Exception {
+    ReceiveTranscription value = ReceiveTranscription.of(
+      TurnResumed.builder()
+        .text("test-value")
+        .messageType(TurnResumedMessageType.TURN_RESUMED)
+        .channelIndex(1)
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceiveTranscription roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceiveTranscription.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_of4() throws Exception {
+    ReceiveTranscription value = ReceiveTranscription.of(
       CommittedTranscript.builder()
         .text("test-value")
         .messageType(CommittedTranscriptMessageType.COMMITTED_TRANSCRIPT)
@@ -84,7 +119,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of3() throws Exception {
+  void roundTrips_branch_of5() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       DiarizedTranscript.builder()
         .segmentIndex(1)
@@ -111,7 +146,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of4() throws Exception {
+  void roundTrips_branch_of6() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       SpeakersMerged.builder()
         .fromSpeakerId("test-value")
@@ -129,7 +164,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of5() throws Exception {
+  void roundTrips_branch_of7() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       SpeakerNames.builder()
         .messageType(SpeakerNamesMessageType.SPEAKER_NAMES)
@@ -146,7 +181,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of6() throws Exception {
+  void roundTrips_branch_of8() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       CommittedTranscriptWithTimestamps.builder()
         .text("test-value")
@@ -175,7 +210,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of7() throws Exception {
+  void roundTrips_branch_of9() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       CommittedTranscriptEntities.builder()
         .text("test-value")
@@ -202,7 +237,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of8() throws Exception {
+  void roundTrips_branch_of10() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       RedactedTranscript.builder()
         .text("test-value")
@@ -220,7 +255,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_wire_branch_of9() throws Exception {
+  void roundTrips_wire_branch_of11() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       EditedTranscript.builder()
         .text("test-value")
@@ -241,7 +276,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of10() throws Exception {
+  void roundTrips_branch_of12() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeWarning.builder()
         .warning("test-value")
@@ -258,7 +293,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of11() throws Exception {
+  void roundTrips_branch_of13() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       KeytermsUpdated.builder()
         .keytermCount(1)
@@ -275,7 +310,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of12() throws Exception {
+  void roundTrips_branch_of14() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       KeytermsUpdateRejected.builder()
         .reason(KeytermsUpdateRejectedReason.TOO_MANY_TERMS)
@@ -293,7 +328,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of13() throws Exception {
+  void roundTrips_branch_of15() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeError.builder().error("test-value").channelIndex(1).build()
     );
@@ -306,7 +341,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of14() throws Exception {
+  void roundTrips_branch_of16() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeAuthError.builder().error("test-value").channelIndex(1).build()
     );
@@ -319,7 +354,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of15() throws Exception {
+  void roundTrips_branch_of17() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeQuotaExceededError.builder().error("test-value").channelIndex(1).build()
     );
@@ -332,7 +367,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of16() throws Exception {
+  void roundTrips_branch_of18() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeThrottledError.builder().error("test-value").channelIndex(1).build()
     );
@@ -345,7 +380,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of17() throws Exception {
+  void roundTrips_branch_of19() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeUnacceptedTermsError.builder().error("test-value").channelIndex(1).build()
     );
@@ -358,7 +393,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of18() throws Exception {
+  void roundTrips_branch_of20() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeRateLimitedError.builder().error("test-value").channelIndex(1).build()
     );
@@ -371,7 +406,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of19() throws Exception {
+  void roundTrips_branch_of21() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeQueueOverflowError.builder().error("test-value").channelIndex(1).build()
     );
@@ -384,7 +419,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of20() throws Exception {
+  void roundTrips_branch_of22() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeResourceExhaustedError.builder().error("test-value").channelIndex(1).build()
     );
@@ -397,7 +432,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of21() throws Exception {
+  void roundTrips_branch_of23() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeSessionTimeLimitExceededError.builder().error("test-value").channelIndex(1).build()
     );
@@ -410,7 +445,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of22() throws Exception {
+  void roundTrips_branch_of24() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeInputError.builder().error("test-value").channelIndex(1).build()
     );
@@ -423,7 +458,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of23() throws Exception {
+  void roundTrips_branch_of25() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeInvalidRequestError.builder().error("test-value").channelIndex(1).build()
     );
@@ -436,7 +471,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of24() throws Exception {
+  void roundTrips_branch_of26() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeChunkSizeExceededError.builder().error("test-value").channelIndex(1).build()
     );
@@ -449,7 +484,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of25() throws Exception {
+  void roundTrips_branch_of27() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeInsufficientAudioActivityError.builder().error("test-value").channelIndex(1).build()
     );
@@ -462,7 +497,7 @@ class ReceiveTranscriptionTest {
   }
 
   @Test
-  void roundTrips_branch_of26() throws Exception {
+  void roundTrips_branch_of28() throws Exception {
     ReceiveTranscription value = ReceiveTranscription.of(
       ScribeTranscriberError.builder().error("test-value").channelIndex(1).build()
     );

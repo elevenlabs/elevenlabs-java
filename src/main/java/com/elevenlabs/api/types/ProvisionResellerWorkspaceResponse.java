@@ -28,6 +28,7 @@ public final class ProvisionResellerWorkspaceResponse {
 
   private final String workspaceId;
   private final String businessName;
+  private final Optional<Map<String, String>> metadata;
   private final String billingTier;
   private final int receptionistCount;
   private final int callsLast30Days;
@@ -38,13 +39,13 @@ public final class ProvisionResellerWorkspaceResponse {
   private final Optional<Boolean> hasPaymentIssue;
   private final Optional<String> ownerEmail;
   private final Optional<Integer> onboardingCompletedAtUnix;
-  private final Optional<Map<String, String>> metadata;
   private final Optional<List<TeamInviteResult>> memberResults;
   private final Map<String, Object> additionalProperties;
 
   private ProvisionResellerWorkspaceResponse(Builder builder) {
     this.workspaceId = builder.workspaceId;
     this.businessName = builder.businessName;
+    this.metadata = builder.metadata;
     this.billingTier = builder.billingTier;
     this.receptionistCount = builder.receptionistCount;
     this.callsLast30Days = builder.callsLast30Days;
@@ -55,7 +56,6 @@ public final class ProvisionResellerWorkspaceResponse {
     this.hasPaymentIssue = builder.hasPaymentIssue;
     this.ownerEmail = builder.ownerEmail;
     this.onboardingCompletedAtUnix = builder.onboardingCompletedAtUnix;
-    this.metadata = builder.metadata;
     this.memberResults = builder.memberResults;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -68,6 +68,14 @@ public final class ProvisionResellerWorkspaceResponse {
   @JsonProperty("business_name")
   public String getBusinessName() {
     return businessName;
+  }
+
+  /**
+   * @return Your own key-value pairs for the workspace.
+   */
+  @JsonProperty("metadata")
+  public Optional<Map<String, String>> getMetadata() {
+    return metadata;
   }
 
   @JsonInclude(JsonInclude.Include.ALWAYS)
@@ -151,14 +159,6 @@ public final class ProvisionResellerWorkspaceResponse {
     return onboardingCompletedAtUnix;
   }
 
-  /**
-   * @return Your own key-value pairs for the workspace.
-   */
-  @JsonProperty("metadata")
-  public Optional<Map<String, String>> getMetadata() {
-    return metadata;
-  }
-
   @JsonProperty("member_results")
   public Optional<List<TeamInviteResult>> getMemberResults() {
     return memberResults;
@@ -177,6 +177,7 @@ public final class ProvisionResellerWorkspaceResponse {
     return (
       Objects.equals(workspaceId, that.workspaceId) &&
       Objects.equals(businessName, that.businessName) &&
+      Objects.equals(metadata, that.metadata) &&
       Objects.equals(billingTier, that.billingTier) &&
       Objects.equals(receptionistCount, that.receptionistCount) &&
       Objects.equals(callsLast30Days, that.callsLast30Days) &&
@@ -187,7 +188,6 @@ public final class ProvisionResellerWorkspaceResponse {
       Objects.equals(hasPaymentIssue, that.hasPaymentIssue) &&
       Objects.equals(ownerEmail, that.ownerEmail) &&
       Objects.equals(onboardingCompletedAtUnix, that.onboardingCompletedAtUnix) &&
-      Objects.equals(metadata, that.metadata) &&
       Objects.equals(memberResults, that.memberResults)
     );
   }
@@ -197,6 +197,7 @@ public final class ProvisionResellerWorkspaceResponse {
     return Objects.hash(
       this.workspaceId,
       this.businessName,
+      this.metadata,
       this.billingTier,
       this.receptionistCount,
       this.callsLast30Days,
@@ -207,7 +208,6 @@ public final class ProvisionResellerWorkspaceResponse {
       this.hasPaymentIssue,
       this.ownerEmail,
       this.onboardingCompletedAtUnix,
-      this.metadata,
       this.memberResults
     );
   }
@@ -250,6 +250,10 @@ public final class ProvisionResellerWorkspaceResponse {
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+    _FinalStage metadata(Optional<Map<String, String>> metadata);
+
+    _FinalStage metadata(Map<String, String> metadata);
+
     _FinalStage billingTier(String billingTier);
 
     _FinalStage subscription(Optional<ResellerWorkspaceSubscription> subscription);
@@ -280,10 +284,6 @@ public final class ProvisionResellerWorkspaceResponse {
 
     _FinalStage onboardingCompletedAtUnix(Nullable<Integer> onboardingCompletedAtUnix);
 
-    _FinalStage metadata(Optional<Map<String, String>> metadata);
-
-    _FinalStage metadata(Map<String, String> metadata);
-
     _FinalStage memberResults(Optional<List<TeamInviteResult>> memberResults);
 
     _FinalStage memberResults(List<TeamInviteResult> memberResults);
@@ -301,6 +301,7 @@ public final class ProvisionResellerWorkspaceResponse {
 
     private String workspaceId;
     private String businessName;
+    private Optional<Map<String, String>> metadata = Optional.empty();
     private String billingTier;
     private int receptionistCount;
     private int callsLast30Days;
@@ -311,7 +312,6 @@ public final class ProvisionResellerWorkspaceResponse {
     private Optional<Boolean> hasPaymentIssue = Optional.empty();
     private Optional<String> ownerEmail = Optional.empty();
     private Optional<Integer> onboardingCompletedAtUnix = Optional.empty();
-    private Optional<Map<String, String>> metadata = Optional.empty();
     private Optional<List<TeamInviteResult>> memberResults = Optional.empty();
 
     @JsonAnySetter
@@ -322,6 +322,7 @@ public final class ProvisionResellerWorkspaceResponse {
     public Builder from(ProvisionResellerWorkspaceResponse other) {
       workspaceId(other.getWorkspaceId());
       businessName(other.getBusinessName());
+      metadata(other.getMetadata());
       billingTier(other.getBillingTier());
       receptionistCount(other.getReceptionistCount());
       callsLast30Days(other.getCallsLast30Days());
@@ -332,7 +333,6 @@ public final class ProvisionResellerWorkspaceResponse {
       hasPaymentIssue(other.getHasPaymentIssue());
       ownerEmail(other.getOwnerEmail());
       onboardingCompletedAtUnix(other.getOnboardingCompletedAtUnix());
-      metadata(other.getMetadata());
       memberResults(other.getMemberResults());
       return this;
     }
@@ -369,6 +369,19 @@ public final class ProvisionResellerWorkspaceResponse {
     @JsonSetter("created_at_unix")
     public _FinalStage createdAtUnix(int createdAtUnix) {
       this.createdAtUnix = createdAtUnix;
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "metadata", nulls = Nulls.SKIP)
+    public _FinalStage metadata(Optional<Map<String, String>> metadata) {
+      this.metadata = metadata;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage metadata(Map<String, String> metadata) {
+      this.metadata = Optional.ofNullable(metadata);
       return this;
     }
 
@@ -478,19 +491,6 @@ public final class ProvisionResellerWorkspaceResponse {
       } else {
         this.onboardingCompletedAtUnix = Optional.of(onboardingCompletedAtUnix.get());
       }
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter(value = "metadata", nulls = Nulls.SKIP)
-    public _FinalStage metadata(Optional<Map<String, String>> metadata) {
-      this.metadata = metadata;
-      return this;
-    }
-
-    @java.lang.Override
-    public _FinalStage metadata(Map<String, String> metadata) {
-      this.metadata = Optional.ofNullable(metadata);
       return this;
     }
 

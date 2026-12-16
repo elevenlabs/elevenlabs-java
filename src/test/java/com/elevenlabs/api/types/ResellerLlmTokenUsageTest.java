@@ -19,6 +19,7 @@ class ResellerLlmTokenUsageTest {
   void roundTrips_fully_populated() throws Exception {
     ResellerLlmTokenUsage value = ResellerLlmTokenUsage.builder()
       .chargeType(LlmChargeType.LLM_INPUT_TOKENS)
+      .model(Llm.GPT_4_O_MINI)
       .quantity(1d)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

@@ -3,7 +3,7 @@
  */
 package com.elevenlabs.api.types;
 
-import com.elevenlabs.api.core.OneOf3;
+import com.elevenlabs.api.core.OneOf4;
 import com.elevenlabs.api.core.OneOfJsonDeserializer;
 import com.elevenlabs.api.core.OneOfJsonSerializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -13,8 +13,9 @@ import java.util.Optional;
 @JsonSerialize(using = OneOfJsonSerializer.class)
 @JsonDeserialize(using = OneOfJsonDeserializer.class)
 public class TicketTagIdsChangedEventResponseAuthor
-  extends OneOf3<
+  extends OneOf4<
     TicketEventRequesterAuthorResponse,
+    TicketEventThirdPartyAuthorResponse,
     TicketEventAiAgentAuthorResponse,
     TicketEventHumanAgentAuthorResponse
   > {
@@ -26,11 +27,13 @@ public class TicketTagIdsChangedEventResponseAuthor
     }
     switch (value.asText()) {
       case "ai_agent":
-        return 1;
-      case "human_agent":
         return 2;
+      case "human_agent":
+        return 3;
       case "requester":
         return 0;
+      case "third_party":
+        return 1;
       default:
         return -1;
     }
@@ -45,7 +48,7 @@ public class TicketTagIdsChangedEventResponseAuthor
 
   private TicketTagIdsChangedEventResponseAuthor(int index, Object value) {
     super(index, value);
-    this.unknown = index < 0 || index >= 3;
+    this.unknown = index < 0 || index >= 4;
     this.unknownValue = unknown ? value : null;
   }
 
@@ -60,6 +63,7 @@ public class TicketTagIdsChangedEventResponseAuthor
     }
     return match(
       requester -> visitor.visitRequester(requester),
+      thirdParty -> visitor.visitThirdParty(thirdParty),
       aiAgent -> visitor.visitAiAgent(aiAgent),
       humanAgent -> visitor.visitHumanAgent(humanAgent)
     );
@@ -79,32 +83,46 @@ public class TicketTagIdsChangedEventResponseAuthor
     return Optional.ofNullable(getValue0());
   }
 
-  public static TicketTagIdsChangedEventResponseAuthor aiAgent(
-    TicketEventAiAgentAuthorResponse value
+  public static TicketTagIdsChangedEventResponseAuthor thirdParty(
+    TicketEventThirdPartyAuthorResponse value
   ) {
     return new TicketTagIdsChangedEventResponseAuthor(1, value);
   }
 
-  public boolean isAiAgent() {
+  public boolean isThirdParty() {
     return getValue1() != null;
   }
 
-  public Optional<TicketEventAiAgentAuthorResponse> getAiAgent() {
+  public Optional<TicketEventThirdPartyAuthorResponse> getThirdParty() {
     return Optional.ofNullable(getValue1());
+  }
+
+  public static TicketTagIdsChangedEventResponseAuthor aiAgent(
+    TicketEventAiAgentAuthorResponse value
+  ) {
+    return new TicketTagIdsChangedEventResponseAuthor(2, value);
+  }
+
+  public boolean isAiAgent() {
+    return getValue2() != null;
+  }
+
+  public Optional<TicketEventAiAgentAuthorResponse> getAiAgent() {
+    return Optional.ofNullable(getValue2());
   }
 
   public static TicketTagIdsChangedEventResponseAuthor humanAgent(
     TicketEventHumanAgentAuthorResponse value
   ) {
-    return new TicketTagIdsChangedEventResponseAuthor(2, value);
+    return new TicketTagIdsChangedEventResponseAuthor(3, value);
   }
 
   public boolean isHumanAgent() {
-    return getValue2() != null;
+    return getValue3() != null;
   }
 
   public Optional<TicketEventHumanAgentAuthorResponse> getHumanAgent() {
-    return Optional.ofNullable(getValue2());
+    return Optional.ofNullable(getValue3());
   }
 
   public boolean _isUnknown() {
@@ -117,6 +135,8 @@ public class TicketTagIdsChangedEventResponseAuthor
 
   public interface Visitor<T> {
     T visitRequester(TicketEventRequesterAuthorResponse requester);
+
+    T visitThirdParty(TicketEventThirdPartyAuthorResponse thirdParty);
 
     T visitAiAgent(TicketEventAiAgentAuthorResponse aiAgent);
 

@@ -35,6 +35,25 @@ class TicketMessageEventResponseAuthorTest {
   }
 
   @Test
+  void roundTrips_branch_thirdParty() throws Exception {
+    TicketMessageEventResponseAuthor value = TicketMessageEventResponseAuthor.thirdParty(
+      TicketEventThirdPartyAuthorResponse.builder()
+        .id("test-value")
+        .firstName("test-value")
+        .lastName("test-value")
+        .fullName("test-value")
+        .email("test-value")
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TicketMessageEventResponseAuthor roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TicketMessageEventResponseAuthor.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
   void roundTrips_branch_aiAgent() throws Exception {
     TicketMessageEventResponseAuthor value = TicketMessageEventResponseAuthor.aiAgent(
       TicketEventAiAgentAuthorResponse.builder().id("test-value").name("test-value").build()

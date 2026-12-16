@@ -12,6 +12,7 @@ import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.reception.workspaces.usage.requests.GetUsageRequest;
 import com.elevenlabs.api.resources.reception.workspaces.usage.requests.ListUsageRequest;
 import com.elevenlabs.api.types.HttpValidationError;
+import com.elevenlabs.api.types.Llm;
 import com.elevenlabs.api.types.LlmChargeType;
 import com.elevenlabs.api.types.ResellerChannelUsage;
 import com.elevenlabs.api.types.ResellerLlmTokenUsage;
@@ -155,10 +156,12 @@ class UsageClientWireTest {
                 java.util.List.of(
                   ResellerLlmTokenUsage.builder()
                     .chargeType(LlmChargeType.LLM_INPUT_TOKENS)
+                    .model(Llm.GPT_4_O_MINI)
                     .quantity(1d)
                     .build()
                 )
               )
+              .metadata(java.util.Map.of("key", "test-value"))
               .phoneNumbers(java.util.List.of("test-value"))
               .receptionists(java.util.List.of(ResellerReceptionistUsage.builder().build()))
               .build()
@@ -185,10 +188,12 @@ class UsageClientWireTest {
             java.util.List.of(
               ResellerLlmTokenUsage.builder()
                 .chargeType(LlmChargeType.LLM_INPUT_TOKENS)
+                .model(Llm.GPT_4_O_MINI)
                 .quantity(1d)
                 .build()
             )
           )
+          .metadata(java.util.Map.of("key", "test-value"))
           .phoneNumbers(java.util.List.of("test-value"))
           .receptionists(java.util.List.of(ResellerReceptionistUsage.builder().build()))
           .build()

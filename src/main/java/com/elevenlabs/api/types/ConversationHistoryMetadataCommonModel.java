@@ -36,6 +36,7 @@ public final class ConversationHistoryMetadataCommonModel {
   private final Optional<ConversationChargingCommonModel> charging;
   private final Optional<ConversationHistoryMetadataCommonModelPhoneCall> phoneCall;
   private final Optional<ConversationHistoryBatchCallModel> batchCall;
+  private final Optional<BatchCallingCampaignInformation> campaign;
   private final Optional<String> terminationReason;
   private final Optional<ConversationHistoryErrorCommonModel> error;
   private final Optional<List<String>> warnings;
@@ -70,6 +71,7 @@ public final class ConversationHistoryMetadataCommonModel {
     this.charging = builder.charging;
     this.phoneCall = builder.phoneCall;
     this.batchCall = builder.batchCall;
+    this.campaign = builder.campaign;
     this.terminationReason = builder.terminationReason;
     this.error = builder.error;
     this.warnings = builder.warnings;
@@ -179,6 +181,11 @@ public final class ConversationHistoryMetadataCommonModel {
   @JsonProperty("batch_call")
   private Optional<ConversationHistoryBatchCallModel> _getBatchCall() {
     return batchCall;
+  }
+
+  @JsonProperty("campaign")
+  public Optional<BatchCallingCampaignInformation> getCampaign() {
+    return campaign;
   }
 
   @JsonProperty("termination_reason")
@@ -380,6 +387,7 @@ public final class ConversationHistoryMetadataCommonModel {
       Objects.equals(charging, that.charging) &&
       Objects.equals(phoneCall, that.phoneCall) &&
       Objects.equals(batchCall, that.batchCall) &&
+      Objects.equals(campaign, that.campaign) &&
       Objects.equals(terminationReason, that.terminationReason) &&
       Objects.equals(error, that.error) &&
       Objects.equals(warnings, that.warnings) &&
@@ -420,6 +428,7 @@ public final class ConversationHistoryMetadataCommonModel {
       this.charging,
       this.phoneCall,
       this.batchCall,
+      this.campaign,
       this.terminationReason,
       this.error,
       this.warnings,
@@ -514,6 +523,10 @@ public final class ConversationHistoryMetadataCommonModel {
     _FinalStage batchCall(ConversationHistoryBatchCallModel batchCall);
 
     _FinalStage batchCall(Nullable<ConversationHistoryBatchCallModel> batchCall);
+
+    _FinalStage campaign(Optional<BatchCallingCampaignInformation> campaign);
+
+    _FinalStage campaign(BatchCallingCampaignInformation campaign);
 
     _FinalStage terminationReason(Optional<String> terminationReason);
 
@@ -643,6 +656,7 @@ public final class ConversationHistoryMetadataCommonModel {
     private Optional<ConversationChargingCommonModel> charging = Optional.empty();
     private Optional<ConversationHistoryMetadataCommonModelPhoneCall> phoneCall = Optional.empty();
     private Optional<ConversationHistoryBatchCallModel> batchCall = Optional.empty();
+    private Optional<BatchCallingCampaignInformation> campaign = Optional.empty();
     private Optional<String> terminationReason = Optional.empty();
     private Optional<ConversationHistoryErrorCommonModel> error = Optional.empty();
     private Optional<List<String>> warnings = Optional.empty();
@@ -682,6 +696,7 @@ public final class ConversationHistoryMetadataCommonModel {
       charging(other.getCharging());
       phoneCall(other.getPhoneCall());
       batchCall(other.getBatchCall());
+      campaign(other.getCampaign());
       terminationReason(other.getTerminationReason());
       error(other.getError());
       warnings(other.getWarnings());
@@ -897,6 +912,19 @@ public final class ConversationHistoryMetadataCommonModel {
       } else {
         this.batchCall = Optional.of(batchCall.get());
       }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "campaign", nulls = Nulls.SKIP)
+    public _FinalStage campaign(Optional<BatchCallingCampaignInformation> campaign) {
+      this.campaign = campaign;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage campaign(BatchCallingCampaignInformation campaign) {
+      this.campaign = Optional.ofNullable(campaign);
       return this;
     }
 

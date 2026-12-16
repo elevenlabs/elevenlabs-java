@@ -21,21 +21,22 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Allows the agent to detect when a voicemail system is encountered.
+ * End the call when the agent detects a voicemail greeting instead of a human.
  *
- * This tool should be invoked by the LLM when it detects that the call has been
- * answered by a voicemail system rather than a human. If a voicemail message
- * is configured, it will be played; otherwise the call will end immediately.
+ * The agent can leave a spoken message before hanging up, run a saved tool
+ * after the call ends, do both, or do neither.
  */
 @JsonDeserialize(builder = VoicemailDetectionToolConfig.Builder.class)
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class VoicemailDetectionToolConfig {
 
   private final Optional<String> voicemailMessage;
+  private final Optional<String> followUpToolId;
   private final Map<String, Object> additionalProperties;
 
   private VoicemailDetectionToolConfig(Builder builder) {
     this.voicemailMessage = builder.voicemailMessage;
+    this.followUpToolId = builder.followUpToolId;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -53,6 +54,20 @@ public final class VoicemailDetectionToolConfig {
     return voicemailMessage;
   }
 
+  /**
+   * @return ID of an existing workspace webhook, integration webhook, or code tool. Set this on the agent, not a workflow node. When voicemail is detected, the agent collects the tool's inputs and runs it after the call ends, even if no voicemail_message is set. For example, select a tool that sends the recipient a WhatsApp message. Set to null for no follow-up. The tool does not run in simulations or in workspaces that require PCI compliance.
+   */
+  @JsonIgnore
+  public Optional<String> getFollowUpToolId() {
+    return followUpToolId == null ? Optional.empty() : followUpToolId;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("follow_up_tool_id")
+  private Optional<String> _getFollowUpToolId() {
+    return followUpToolId;
+  }
+
   @JsonProperty("system_tool_type")
   public String getSystemToolType() {
     return "voicemail_detection";
@@ -68,12 +83,15 @@ public final class VoicemailDetectionToolConfig {
     if (this == other) return true;
     if (!(other instanceof VoicemailDetectionToolConfig)) return false;
     VoicemailDetectionToolConfig that = (VoicemailDetectionToolConfig) other;
-    return Objects.equals(voicemailMessage, that.voicemailMessage);
+    return (
+      Objects.equals(voicemailMessage, that.voicemailMessage) &&
+      Objects.equals(followUpToolId, that.followUpToolId)
+    );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.voicemailMessage);
+    return Objects.hash(this.voicemailMessage, this.followUpToolId);
   }
 
   @java.lang.Override
@@ -89,6 +107,7 @@ public final class VoicemailDetectionToolConfig {
   public static final class Builder {
 
     private Optional<String> voicemailMessage = Optional.empty();
+    private Optional<String> followUpToolId = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -97,6 +116,7 @@ public final class VoicemailDetectionToolConfig {
 
     public Builder from(VoicemailDetectionToolConfig other) {
       voicemailMessage(other.getVoicemailMessage());
+      followUpToolId(other.getFollowUpToolId());
       return this;
     }
 
@@ -118,6 +138,28 @@ public final class VoicemailDetectionToolConfig {
         this.voicemailMessage = Optional.empty();
       } else {
         this.voicemailMessage = Optional.of(voicemailMessage.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "follow_up_tool_id", nulls = Nulls.SKIP)
+    public Builder followUpToolId(Optional<String> followUpToolId) {
+      this.followUpToolId = followUpToolId;
+      return this;
+    }
+
+    public Builder followUpToolId(String followUpToolId) {
+      this.followUpToolId = Optional.ofNullable(followUpToolId);
+      return this;
+    }
+
+    public Builder followUpToolId(Nullable<String> followUpToolId) {
+      if (followUpToolId.isNull()) {
+        this.followUpToolId = null;
+      } else if (followUpToolId.isEmpty()) {
+        this.followUpToolId = Optional.empty();
+      } else {
+        this.followUpToolId = Optional.of(followUpToolId.get());
       }
       return this;
     }

@@ -27,6 +27,7 @@ class ResellerReceptionistUsageTest {
         java.util.List.of(
           ResellerLlmTokenUsage.builder()
             .chargeType(LlmChargeType.LLM_INPUT_TOKENS)
+            .model(Llm.GPT_4_O_MINI)
             .quantity(1d)
             .build()
         )
@@ -53,6 +54,7 @@ class ResellerReceptionistUsageTest {
         java.util.List.of(
           ResellerLlmTokenUsage.builder()
             .chargeType(LlmChargeType.LLM_INPUT_TOKENS)
+            .model(Llm.GPT_4_O_MINI)
             .quantity(1d)
             .build()
         )

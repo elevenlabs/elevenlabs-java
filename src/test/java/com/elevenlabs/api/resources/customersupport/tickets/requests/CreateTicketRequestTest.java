@@ -28,13 +28,50 @@ class CreateTicketRequestTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     CreateTicketRequest value = CreateTicketRequest.builder()
+      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
+      .subject("test-value")
       .requester(
         CreateTicketRequestRequester.userId(
           TicketRequesterByUserIdRequest.builder().value("test-value").build()
         )
       )
+      .description("test-value")
+      .priority(TicketPriority.LOW)
+      .deadlineAtUnixSecs(1)
+      .tagIds(java.util.List.of("test-value"))
+      .assignee(
+        CreateTicketRequestAssignee.aiAgent(
+          TicketAiAgentAssigneeRequest.builder().id("test-value").build()
+        )
+      )
+      .secondaryAssignee(
+        CreateTicketRequestSecondaryAssignee.aiAgent(
+          TicketAiAgentAssigneeRequest.builder().id("test-value").build()
+        )
+      )
+      .subscribers(
+        java.util.List.of(
+          TicketSubscriberRequest.builder()
+            .id("test-value")
+            .type(TicketSubscriberRequestType.HUMAN_AGENT)
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    CreateTicketRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      CreateTicketRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_requester() throws Exception {
+    CreateTicketRequest value = CreateTicketRequest.builder()
       .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
       .subject("test-value")
+      .requester((CreateTicketRequestRequester) null)
       .description("test-value")
       .priority(TicketPriority.LOW)
       .deadlineAtUnixSecs(1)
@@ -69,13 +106,13 @@ class CreateTicketRequestTest {
   @Test
   void roundTrips_omit_description() throws Exception {
     CreateTicketRequest value = CreateTicketRequest.builder()
+      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
+      .subject("test-value")
       .requester(
         CreateTicketRequestRequester.userId(
           TicketRequesterByUserIdRequest.builder().value("test-value").build()
         )
       )
-      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
-      .subject("test-value")
       .priority(TicketPriority.LOW)
       .deadlineAtUnixSecs(1)
       .tagIds(java.util.List.of("test-value"))
@@ -109,13 +146,13 @@ class CreateTicketRequestTest {
   @Test
   void roundTrips_null_description() throws Exception {
     CreateTicketRequest value = CreateTicketRequest.builder()
+      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
+      .subject("test-value")
       .requester(
         CreateTicketRequestRequester.userId(
           TicketRequesterByUserIdRequest.builder().value("test-value").build()
         )
       )
-      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
-      .subject("test-value")
       .description((String) null)
       .priority(TicketPriority.LOW)
       .deadlineAtUnixSecs(1)
@@ -150,13 +187,13 @@ class CreateTicketRequestTest {
   @Test
   void roundTrips_omit_priority() throws Exception {
     CreateTicketRequest value = CreateTicketRequest.builder()
+      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
+      .subject("test-value")
       .requester(
         CreateTicketRequestRequester.userId(
           TicketRequesterByUserIdRequest.builder().value("test-value").build()
         )
       )
-      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
-      .subject("test-value")
       .description("test-value")
       .deadlineAtUnixSecs(1)
       .tagIds(java.util.List.of("test-value"))
@@ -190,13 +227,13 @@ class CreateTicketRequestTest {
   @Test
   void roundTrips_omit_deadlineAtUnixSecs() throws Exception {
     CreateTicketRequest value = CreateTicketRequest.builder()
+      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
+      .subject("test-value")
       .requester(
         CreateTicketRequestRequester.userId(
           TicketRequesterByUserIdRequest.builder().value("test-value").build()
         )
       )
-      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
-      .subject("test-value")
       .description("test-value")
       .priority(TicketPriority.LOW)
       .tagIds(java.util.List.of("test-value"))
@@ -230,13 +267,13 @@ class CreateTicketRequestTest {
   @Test
   void roundTrips_null_deadlineAtUnixSecs() throws Exception {
     CreateTicketRequest value = CreateTicketRequest.builder()
+      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
+      .subject("test-value")
       .requester(
         CreateTicketRequestRequester.userId(
           TicketRequesterByUserIdRequest.builder().value("test-value").build()
         )
       )
-      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
-      .subject("test-value")
       .description("test-value")
       .priority(TicketPriority.LOW)
       .deadlineAtUnixSecs((Integer) null)
@@ -271,13 +308,13 @@ class CreateTicketRequestTest {
   @Test
   void roundTrips_omit_tagIds() throws Exception {
     CreateTicketRequest value = CreateTicketRequest.builder()
+      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
+      .subject("test-value")
       .requester(
         CreateTicketRequestRequester.userId(
           TicketRequesterByUserIdRequest.builder().value("test-value").build()
         )
       )
-      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
-      .subject("test-value")
       .description("test-value")
       .priority(TicketPriority.LOW)
       .deadlineAtUnixSecs(1)
@@ -311,13 +348,13 @@ class CreateTicketRequestTest {
   @Test
   void roundTrips_omit_assignee() throws Exception {
     CreateTicketRequest value = CreateTicketRequest.builder()
+      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
+      .subject("test-value")
       .requester(
         CreateTicketRequestRequester.userId(
           TicketRequesterByUserIdRequest.builder().value("test-value").build()
         )
       )
-      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
-      .subject("test-value")
       .description("test-value")
       .priority(TicketPriority.LOW)
       .deadlineAtUnixSecs(1)
@@ -347,13 +384,13 @@ class CreateTicketRequestTest {
   @Test
   void roundTrips_null_assignee() throws Exception {
     CreateTicketRequest value = CreateTicketRequest.builder()
+      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
+      .subject("test-value")
       .requester(
         CreateTicketRequestRequester.userId(
           TicketRequesterByUserIdRequest.builder().value("test-value").build()
         )
       )
-      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
-      .subject("test-value")
       .description("test-value")
       .priority(TicketPriority.LOW)
       .deadlineAtUnixSecs(1)
@@ -384,13 +421,13 @@ class CreateTicketRequestTest {
   @Test
   void roundTrips_omit_secondaryAssignee() throws Exception {
     CreateTicketRequest value = CreateTicketRequest.builder()
+      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
+      .subject("test-value")
       .requester(
         CreateTicketRequestRequester.userId(
           TicketRequesterByUserIdRequest.builder().value("test-value").build()
         )
       )
-      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
-      .subject("test-value")
       .description("test-value")
       .priority(TicketPriority.LOW)
       .deadlineAtUnixSecs(1)
@@ -420,13 +457,13 @@ class CreateTicketRequestTest {
   @Test
   void roundTrips_null_secondaryAssignee() throws Exception {
     CreateTicketRequest value = CreateTicketRequest.builder()
+      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
+      .subject("test-value")
       .requester(
         CreateTicketRequestRequester.userId(
           TicketRequesterByUserIdRequest.builder().value("test-value").build()
         )
       )
-      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
-      .subject("test-value")
       .description("test-value")
       .priority(TicketPriority.LOW)
       .deadlineAtUnixSecs(1)
@@ -457,13 +494,13 @@ class CreateTicketRequestTest {
   @Test
   void roundTrips_omit_subscribers() throws Exception {
     CreateTicketRequest value = CreateTicketRequest.builder()
+      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
+      .subject("test-value")
       .requester(
         CreateTicketRequestRequester.userId(
           TicketRequesterByUserIdRequest.builder().value("test-value").build()
         )
       )
-      .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
-      .subject("test-value")
       .description("test-value")
       .priority(TicketPriority.LOW)
       .deadlineAtUnixSecs(1)

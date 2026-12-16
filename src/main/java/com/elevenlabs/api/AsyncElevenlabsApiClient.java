@@ -126,6 +126,9 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
     // the injected instance so its transport settings and interceptors are preserved, then
     // layers the SDK's own interceptors on top.
     final OkHttpClient customHttpClient = config.getHttpClient();
+    final int customInterceptorCount = customHttpClient != null
+      ? customHttpClient.interceptors().size()
+      : 0;
     final OkHttpClient.Builder httpClientBuilder =
       (customHttpClient != null
           ? customHttpClient.newBuilder()
@@ -134,6 +137,8 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
         // Logging is added last so it observes the fully-decorated request (auth headers
         // included, then redacted). Silent by default — see LogConfig.
         .addInterceptor(new LoggingInterceptor(Logger.from(config.getLogConfig())));
+
+    placeCustomInterceptorsAfterSdkHeaders(httpClientBuilder, customInterceptorCount);
 
     placeConcurrencyLimiterAfterRetry(httpClientBuilder);
 
@@ -207,6 +212,32 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
     );
     this.translationClient = new AsyncTranslationClient(httpClient, config, clientOptions);
     this.subtitlingClient = new AsyncSubtitlingClient(httpClient, config, clientOptions);
+  }
+
+  /**
+   * Moves the caller's own interceptors (first on a derived builder) to just after the SDK's
+   * default headers, so they see the SDK headers. Auth interceptors, retry and logging stay
+   * after them, so a caller-set Authorization header still wins over managed auth.
+   */
+  private static void placeCustomInterceptorsAfterSdkHeaders(
+    OkHttpClient.Builder builder,
+    int customCount
+  ) {
+    if (customCount == 0) {
+      return;
+    }
+    java.util.List<okhttp3.Interceptor> interceptors = builder.interceptors();
+    java.util.List<okhttp3.Interceptor> custom = new java.util.ArrayList<>(
+      interceptors.subList(0, customCount)
+    );
+    interceptors.subList(0, customCount).clear();
+    int insertAt = 0;
+    for (int i = 0; i < interceptors.size(); i++) {
+      if (interceptors.get(i) instanceof DefaultHeadersInterceptor) {
+        insertAt = i + 1;
+      }
+    }
+    interceptors.addAll(insertAt, custom);
   }
 
   private static void placeConcurrencyLimiterAfterRetry(OkHttpClient.Builder builder) {

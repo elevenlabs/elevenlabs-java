@@ -152,6 +152,7 @@ class BillingPeriodsClientWireTest {
             ReceptionResellerWorkspaceBillingPeriods.builder()
               .workspaceId("test-value")
               .businessName("test-value")
+              .metadata(java.util.Map.of("key", "test-value"))
               .periods(
                 java.util.List.of(
                   ReceptionResellerBillingPeriod.builder()
@@ -185,6 +186,7 @@ class BillingPeriodsClientWireTest {
         ReceptionResellerWorkspaceBillingPeriods.builder()
           .workspaceId("test-value")
           .businessName("test-value")
+          .metadata(java.util.Map.of("key", "test-value"))
           .periods(
             java.util.List.of(
               ReceptionResellerBillingPeriod.builder()

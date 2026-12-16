@@ -7,7 +7,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.
+ * Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
  */
 public final class VoiceDesignRequestModelModelId {
 
@@ -18,6 +18,8 @@ public final class VoiceDesignRequestModelModelId {
     );
   public static final VoiceDesignRequestModelModelId ELEVEN_TTV_V_3 =
     new VoiceDesignRequestModelModelId(Value.ELEVEN_TTV_V_3, "eleven_ttv_v3");
+  public static final VoiceDesignRequestModelModelId ELEVEN_TTV_V_4 =
+    new VoiceDesignRequestModelModelId(Value.ELEVEN_TTV_V_4, "eleven_ttv_v4");
 
   private final Value value;
 
@@ -58,6 +60,8 @@ public final class VoiceDesignRequestModelModelId {
         return visitor.visitElevenMultilingualTtvV2();
       case ELEVEN_TTV_V_3:
         return visitor.visitElevenTtvV3();
+      case ELEVEN_TTV_V_4:
+        return visitor.visitElevenTtvV4();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -74,6 +78,8 @@ public final class VoiceDesignRequestModelModelId {
         return ELEVEN_MULTILINGUAL_TTV_V_2;
       case "eleven_ttv_v3":
         return ELEVEN_TTV_V_3;
+      case "eleven_ttv_v4":
+        return ELEVEN_TTV_V_4;
       default:
         return new VoiceDesignRequestModelModelId(Value.UNKNOWN, value);
     }
@@ -82,12 +88,14 @@ public final class VoiceDesignRequestModelModelId {
   public enum Value {
     ELEVEN_MULTILINGUAL_TTV_V_2,
     ELEVEN_TTV_V_3,
+    ELEVEN_TTV_V_4,
     UNKNOWN,
   }
 
   public interface Visitor<T> {
     T visitElevenMultilingualTtvV2();
     T visitElevenTtvV3();
+    T visitElevenTtvV4();
     T visitUnknown(String unknownType);
   }
 }

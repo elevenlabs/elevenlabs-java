@@ -80,7 +80,7 @@ public final class VoiceDesignRequestModel {
   }
 
   /**
-   * @return Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.
+   * @return Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
    */
   @JsonProperty("model_id")
   public Optional<VoiceDesignRequestModelModelId> getModelId() {

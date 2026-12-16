@@ -6,6 +6,7 @@ package com.elevenlabs.api.resources.texttovoice.requests;
 import com.elevenlabs.api.core.ModelConverter;
 import com.elevenlabs.api.core.Nullable;
 import com.elevenlabs.api.core.NullableNonemptyFilter;
+import com.elevenlabs.api.resources.texttovoice.types.VoiceRemixRequestModelModelId;
 import com.elevenlabs.api.types.AllowedOutputFormats;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
@@ -37,6 +38,7 @@ public final class VoiceRemixRequestModel {
   private final Optional<String> remixingSessionId;
   private final Optional<String> remixingSessionIterationId;
   private final Optional<Double> promptStrength;
+  private final Optional<VoiceRemixRequestModelModelId> modelId;
   private final Map<String, Object> additionalProperties;
 
   private VoiceRemixRequestModel(Builder builder) {
@@ -51,6 +53,7 @@ public final class VoiceRemixRequestModel {
     this.remixingSessionId = builder.remixingSessionId;
     this.remixingSessionIterationId = builder.remixingSessionIterationId;
     this.promptStrength = builder.promptStrength;
+    this.modelId = builder.modelId;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -172,6 +175,14 @@ public final class VoiceRemixRequestModel {
     return promptStrength;
   }
 
+  /**
+   * @return Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.
+   */
+  @JsonProperty("model_id")
+  public Optional<VoiceRemixRequestModelModelId> getModelId() {
+    return modelId;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -193,7 +204,8 @@ public final class VoiceRemixRequestModel {
       Objects.equals(streamPreviews, that.streamPreviews) &&
       Objects.equals(remixingSessionId, that.remixingSessionId) &&
       Objects.equals(remixingSessionIterationId, that.remixingSessionIterationId) &&
-      Objects.equals(promptStrength, that.promptStrength)
+      Objects.equals(promptStrength, that.promptStrength) &&
+      Objects.equals(modelId, that.modelId)
     );
   }
 
@@ -210,7 +222,8 @@ public final class VoiceRemixRequestModel {
       this.streamPreviews,
       this.remixingSessionId,
       this.remixingSessionIterationId,
-      this.promptStrength
+      this.promptStrength,
+      this.modelId
     );
   }
 
@@ -290,6 +303,10 @@ public final class VoiceRemixRequestModel {
     _FinalStage promptStrength(Double promptStrength);
 
     _FinalStage promptStrength(Nullable<Double> promptStrength);
+
+    _FinalStage modelId(Optional<VoiceRemixRequestModelModelId> modelId);
+
+    _FinalStage modelId(VoiceRemixRequestModelModelId modelId);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
@@ -306,6 +323,7 @@ public final class VoiceRemixRequestModel {
     private Optional<String> remixingSessionId = Optional.empty();
     private Optional<String> remixingSessionIterationId = Optional.empty();
     private Optional<Double> promptStrength = Optional.empty();
+    private Optional<VoiceRemixRequestModelModelId> modelId = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -324,6 +342,7 @@ public final class VoiceRemixRequestModel {
       remixingSessionId(other.getRemixingSessionId());
       remixingSessionIterationId(other.getRemixingSessionIterationId());
       promptStrength(other.getPromptStrength());
+      modelId(other.getModelId());
       return this;
     }
 
@@ -536,6 +555,19 @@ public final class VoiceRemixRequestModel {
       } else {
         this.promptStrength = Optional.of(promptStrength.get());
       }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "model_id", nulls = Nulls.SKIP)
+    public _FinalStage modelId(Optional<VoiceRemixRequestModelModelId> modelId) {
+      this.modelId = modelId;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage modelId(VoiceRemixRequestModelModelId modelId) {
+      this.modelId = Optional.ofNullable(modelId);
       return this;
     }
 
