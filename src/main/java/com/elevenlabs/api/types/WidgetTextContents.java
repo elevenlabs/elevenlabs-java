@@ -221,7 +221,7 @@ public final class WidgetTextContents {
   }
 
   /**
-   * @return Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one.
+   * @return Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order to start the next one.
    */
   @JsonIgnore
   public Optional<String> getNewCall() {

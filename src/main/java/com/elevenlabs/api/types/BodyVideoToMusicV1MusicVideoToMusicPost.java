@@ -34,6 +34,8 @@ public final class BodyVideoToMusicV1MusicVideoToMusicPost {
   private final Optional<Boolean> addSfx;
   private final Optional<Boolean> separateTracks;
   private final Optional<Boolean> useAudioAsReference;
+  private final Optional<String> finetuneId;
+  private final Optional<Double> finetuneStrength;
   private final Optional<Boolean> signWithC2Pa;
   private final Map<String, Object> additionalProperties;
 
@@ -45,6 +47,8 @@ public final class BodyVideoToMusicV1MusicVideoToMusicPost {
     this.addSfx = builder.addSfx;
     this.separateTracks = builder.separateTracks;
     this.useAudioAsReference = builder.useAudioAsReference;
+    this.finetuneId = builder.finetuneId;
+    this.finetuneStrength = builder.finetuneStrength;
     this.signWithC2Pa = builder.signWithC2Pa;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -113,6 +117,28 @@ public final class BodyVideoToMusicV1MusicVideoToMusicPost {
   }
 
   /**
+   * @return The ID of the finetune to use for the generation
+   */
+  @JsonIgnore
+  public Optional<String> getFinetuneId() {
+    return finetuneId == null ? Optional.empty() : finetuneId;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("finetune_id")
+  private Optional<String> _getFinetuneId() {
+    return finetuneId;
+  }
+
+  /**
+   * @return How strongly the finetune influences the generation, where 1 is the strongest..
+   */
+  @JsonProperty("finetune_strength")
+  public Optional<Double> getFinetuneStrength() {
+    return finetuneStrength;
+  }
+
+  /**
    * @return Whether to sign the generated song with C2PA. Applicable only for mp3 files.
    */
   @JsonProperty("sign_with_c2pa")
@@ -138,6 +164,8 @@ public final class BodyVideoToMusicV1MusicVideoToMusicPost {
       Objects.equals(addSfx, that.addSfx) &&
       Objects.equals(separateTracks, that.separateTracks) &&
       Objects.equals(useAudioAsReference, that.useAudioAsReference) &&
+      Objects.equals(finetuneId, that.finetuneId) &&
+      Objects.equals(finetuneStrength, that.finetuneStrength) &&
       Objects.equals(signWithC2Pa, that.signWithC2Pa)
     );
   }
@@ -152,6 +180,8 @@ public final class BodyVideoToMusicV1MusicVideoToMusicPost {
       this.addSfx,
       this.separateTracks,
       this.useAudioAsReference,
+      this.finetuneId,
+      this.finetuneStrength,
       this.signWithC2Pa
     );
   }
@@ -175,6 +205,8 @@ public final class BodyVideoToMusicV1MusicVideoToMusicPost {
     private Optional<Boolean> addSfx = Optional.empty();
     private Optional<Boolean> separateTracks = Optional.empty();
     private Optional<Boolean> useAudioAsReference = Optional.empty();
+    private Optional<String> finetuneId = Optional.empty();
+    private Optional<Double> finetuneStrength = Optional.empty();
     private Optional<Boolean> signWithC2Pa = Optional.empty();
 
     @JsonAnySetter
@@ -190,6 +222,8 @@ public final class BodyVideoToMusicV1MusicVideoToMusicPost {
       addSfx(other.getAddSfx());
       separateTracks(other.getSeparateTracks());
       useAudioAsReference(other.getUseAudioAsReference());
+      finetuneId(other.getFinetuneId());
+      finetuneStrength(other.getFinetuneStrength());
       signWithC2Pa(other.getSignWithC2Pa());
       return this;
     }
@@ -289,6 +323,39 @@ public final class BodyVideoToMusicV1MusicVideoToMusicPost {
 
     public Builder useAudioAsReference(Boolean useAudioAsReference) {
       this.useAudioAsReference = Optional.ofNullable(useAudioAsReference);
+      return this;
+    }
+
+    @JsonSetter(value = "finetune_id", nulls = Nulls.SKIP)
+    public Builder finetuneId(Optional<String> finetuneId) {
+      this.finetuneId = finetuneId;
+      return this;
+    }
+
+    public Builder finetuneId(String finetuneId) {
+      this.finetuneId = Optional.ofNullable(finetuneId);
+      return this;
+    }
+
+    public Builder finetuneId(Nullable<String> finetuneId) {
+      if (finetuneId.isNull()) {
+        this.finetuneId = null;
+      } else if (finetuneId.isEmpty()) {
+        this.finetuneId = Optional.empty();
+      } else {
+        this.finetuneId = Optional.of(finetuneId.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "finetune_strength", nulls = Nulls.SKIP)
+    public Builder finetuneStrength(Optional<Double> finetuneStrength) {
+      this.finetuneStrength = finetuneStrength;
+      return this;
+    }
+
+    public Builder finetuneStrength(Double finetuneStrength) {
+      this.finetuneStrength = Optional.ofNullable(finetuneStrength);
       return this;
     }
 

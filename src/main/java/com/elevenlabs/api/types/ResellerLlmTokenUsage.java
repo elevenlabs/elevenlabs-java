@@ -21,11 +21,13 @@ import org.jetbrains.annotations.NotNull;
 public final class ResellerLlmTokenUsage {
 
   private final LlmChargeType chargeType;
+  private final Llm model;
   private final double quantity;
   private final Map<String, Object> additionalProperties;
 
   private ResellerLlmTokenUsage(Builder builder) {
     this.chargeType = builder.chargeType;
+    this.model = builder.model;
     this.quantity = builder.quantity;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -36,7 +38,15 @@ public final class ResellerLlmTokenUsage {
   }
 
   /**
-   * @return Tokens, summed across models.
+   * @return The LLM, as on your usage invoice; null for resellers not billed per model.
+   */
+  @JsonProperty("model")
+  public Llm getModel() {
+    return model;
+  }
+
+  /**
+   * @return Tokens.
    */
   @JsonProperty("quantity")
   public double getQuantity() {
@@ -53,12 +63,16 @@ public final class ResellerLlmTokenUsage {
     if (this == other) return true;
     if (!(other instanceof ResellerLlmTokenUsage)) return false;
     ResellerLlmTokenUsage that = (ResellerLlmTokenUsage) other;
-    return Objects.equals(chargeType, that.chargeType) && Objects.equals(quantity, that.quantity);
+    return (
+      Objects.equals(chargeType, that.chargeType) &&
+      Objects.equals(model, that.model) &&
+      Objects.equals(quantity, that.quantity)
+    );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.chargeType, this.quantity);
+    return Objects.hash(this.chargeType, this.model, this.quantity);
   }
 
   @java.lang.Override
@@ -71,14 +85,21 @@ public final class ResellerLlmTokenUsage {
   }
 
   public interface ChargeTypeStage {
-    QuantityStage chargeType(@NotNull LlmChargeType chargeType);
+    ModelStage chargeType(@NotNull LlmChargeType chargeType);
 
     Builder from(ResellerLlmTokenUsage other);
   }
 
+  public interface ModelStage {
+    /**
+     * The LLM, as on your usage invoice; null for resellers not billed per model.
+     */
+    QuantityStage model(@NotNull Llm model);
+  }
+
   public interface QuantityStage {
     /**
-     * Tokens, summed across models.
+     * Tokens.
      */
     _FinalStage quantity(double quantity);
   }
@@ -92,9 +113,11 @@ public final class ResellerLlmTokenUsage {
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
-  public static final class Builder implements ChargeTypeStage, QuantityStage, _FinalStage {
+  public static final class Builder
+    implements ChargeTypeStage, ModelStage, QuantityStage, _FinalStage {
 
     private LlmChargeType chargeType;
+    private Llm model;
     private double quantity;
 
     @JsonAnySetter
@@ -104,14 +127,22 @@ public final class ResellerLlmTokenUsage {
 
     public Builder from(ResellerLlmTokenUsage other) {
       chargeType(other.getChargeType());
+      model(other.getModel());
       quantity(other.getQuantity());
       return this;
     }
 
     @java.lang.Override
     @JsonSetter("charge_type")
-    public QuantityStage chargeType(@NotNull LlmChargeType chargeType) {
+    public ModelStage chargeType(@NotNull LlmChargeType chargeType) {
       this.chargeType = Objects.requireNonNull(chargeType, "chargeType must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("model")
+    public QuantityStage model(@NotNull Llm model) {
+      this.model = Objects.requireNonNull(model, "model must not be null");
       return this;
     }
 

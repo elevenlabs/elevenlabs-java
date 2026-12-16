@@ -15,7 +15,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Dubbing model (<code>dubbing_v1</code> or <code>dubbing_v2</code>) every language target of this project is dubbed with. Defaults to <code>dubbing_v2</code>. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
+ * Dubbing model (<code>dubbing_v1</code>, <code>dubbing_v2</code> or <code>dubbing_v2.5</code>) every language target of this project is dubbed with. Defaults to <code>dubbing_v2.5</code>. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
  */
 @JsonDeserialize(using = CreateProjectRequestModelId.Deserializer.class)
 public final class CreateProjectRequestModelId {

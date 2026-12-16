@@ -718,7 +718,11 @@ class ToolsClientWireTest {
 
     GetToolDependentAgentsResponseModel result = client.getDependentAgents(
       "test-value",
-      GetDependentAgentsToolsRequest.builder().cursor("test-value").pageSize(1).build()
+      GetDependentAgentsToolsRequest.builder()
+        .cursor("test-value")
+        .pageSize(1)
+        .includeBranches(true)
+        .build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
@@ -761,6 +765,7 @@ class ToolsClientWireTest {
     );
     assertEquals(true, recordedRequest.getPath().contains("cursor=test-value"));
     assertEquals(true, recordedRequest.getPath().contains("page_size=1"));
+    assertEquals(true, recordedRequest.getPath().contains("include_branches=true"));
   }
 
   @Test
@@ -785,7 +790,11 @@ class ToolsClientWireTest {
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
       client.getDependentAgents(
         "test-value",
-        GetDependentAgentsToolsRequest.builder().cursor("test-value").pageSize(1).build()
+        GetDependentAgentsToolsRequest.builder()
+          .cursor("test-value")
+          .pageSize(1)
+          .includeBranches(true)
+          .build()
       )
     );
     assertEquals(422, thrown.statusCode());

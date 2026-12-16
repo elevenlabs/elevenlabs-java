@@ -23,7 +23,7 @@ class GetTicketResponseEventsItemTest {
         .visibility(TicketEventVisibility.PUBLIC)
         .author(
           TicketMessageEventResponseAuthor.requester(
-            TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+            TicketEventRequesterAuthorResponse.builder().build()
           )
         )
         .createdAtUnixSecs(1)
@@ -46,7 +46,7 @@ class GetTicketResponseEventsItemTest {
         .visibility(TicketEventVisibility.PUBLIC)
         .author(
           TicketCreatedEventResponseAuthor.requester(
-            TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+            TicketEventRequesterAuthorResponse.builder().build()
           )
         )
         .createdAtUnixSecs(1)
@@ -69,7 +69,7 @@ class GetTicketResponseEventsItemTest {
         .visibility(TicketEventVisibility.PUBLIC)
         .author(
           TicketDeletedEventResponseAuthor.requester(
-            TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+            TicketEventRequesterAuthorResponse.builder().build()
           )
         )
         .createdAtUnixSecs(1)
@@ -91,7 +91,7 @@ class GetTicketResponseEventsItemTest {
         .visibility(TicketEventVisibility.PUBLIC)
         .author(
           TicketArchivedEventResponseAuthor.requester(
-            TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+            TicketEventRequesterAuthorResponse.builder().build()
           )
         )
         .createdAtUnixSecs(1)
@@ -113,7 +113,7 @@ class GetTicketResponseEventsItemTest {
         .visibility(TicketEventVisibility.PUBLIC)
         .author(
           TicketAssigneeChangedEventResponseAuthor.requester(
-            TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+            TicketEventRequesterAuthorResponse.builder().build()
           )
         )
         .createdAtUnixSecs(1)
@@ -145,7 +145,7 @@ class GetTicketResponseEventsItemTest {
         .visibility(TicketEventVisibility.PUBLIC)
         .author(
           TicketSecondaryAssigneeChangedEventResponseAuthor.requester(
-            TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+            TicketEventRequesterAuthorResponse.builder().build()
           )
         )
         .createdAtUnixSecs(1)
@@ -177,7 +177,7 @@ class GetTicketResponseEventsItemTest {
         .visibility(TicketEventVisibility.PUBLIC)
         .author(
           TicketSubscribersChangedEventResponseAuthor.requester(
-            TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+            TicketEventRequesterAuthorResponse.builder().build()
           )
         )
         .createdAtUnixSecs(1)
@@ -201,7 +201,7 @@ class GetTicketResponseEventsItemTest {
         .visibility(TicketEventVisibility.PUBLIC)
         .author(
           TicketSubjectChangedEventResponseAuthor.requester(
-            TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+            TicketEventRequesterAuthorResponse.builder().build()
           )
         )
         .createdAtUnixSecs(1)
@@ -225,7 +225,7 @@ class GetTicketResponseEventsItemTest {
         .visibility(TicketEventVisibility.PUBLIC)
         .author(
           TicketPriorityChangedEventResponseAuthor.requester(
-            TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+            TicketEventRequesterAuthorResponse.builder().build()
           )
         )
         .createdAtUnixSecs(1)
@@ -249,7 +249,7 @@ class GetTicketResponseEventsItemTest {
         .visibility(TicketEventVisibility.PUBLIC)
         .author(
           TicketStatusChangedEventResponseAuthor.requester(
-            TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+            TicketEventRequesterAuthorResponse.builder().build()
           )
         )
         .createdAtUnixSecs(1)
@@ -273,7 +273,7 @@ class GetTicketResponseEventsItemTest {
         .visibility(TicketEventVisibility.PUBLIC)
         .author(
           TicketDeadlineChangedEventResponseAuthor.requester(
-            TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+            TicketEventRequesterAuthorResponse.builder().build()
           )
         )
         .createdAtUnixSecs(1)
@@ -297,7 +297,7 @@ class GetTicketResponseEventsItemTest {
         .visibility(TicketEventVisibility.PUBLIC)
         .author(
           TicketTagIdsChangedEventResponseAuthor.requester(
-            TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+            TicketEventRequesterAuthorResponse.builder().build()
           )
         )
         .createdAtUnixSecs(1)

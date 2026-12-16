@@ -5,6 +5,7 @@ package com.elevenlabs.api.core;
 
 import com.elevenlabs.api.core.FileStream;
 import com.elevenlabs.api.core.ListValidator;
+import com.elevenlabs.api.core.NumericValidator;
 import com.elevenlabs.api.core.StringValidator;
 import com.elevenlabs.api.core.Violation;
 import com.elevenlabs.api.core.ViolationAggregator;
@@ -61,6 +62,18 @@ public class BodyVideoToMusicV1MusicVideoToMusicPostValidator
           .maxLength(10)
           .optional()
           .validate(bodyVideoToMusicV1MusicVideoToMusicPost.getTags().orElse(null))
+      )
+      .add(
+        new StringValidator("finetuneId")
+          .maxLength(100)
+          .optional()
+          .validate(bodyVideoToMusicV1MusicVideoToMusicPost.getFinetuneId().orElse(null))
+      )
+      .add(
+        new NumericValidator<Double>("finetuneStrength")
+          .max(1D)
+          .optional()
+          .validate(bodyVideoToMusicV1MusicVideoToMusicPost.getFinetuneStrength().orElse(null))
       )
       .aggregate();
   }

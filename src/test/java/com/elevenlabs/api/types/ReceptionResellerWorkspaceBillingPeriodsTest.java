@@ -21,6 +21,37 @@ class ReceptionResellerWorkspaceBillingPeriodsTest {
       ReceptionResellerWorkspaceBillingPeriods.builder()
         .workspaceId("test-value")
         .businessName("test-value")
+        .metadata(java.util.Map.of("key", "test-value"))
+        .periods(
+          java.util.List.of(
+            ReceptionResellerBillingPeriod.builder()
+              .billingCycleId("test-value")
+              .billingPeriod(BillingPeriod.MONTHLY_PERIOD)
+              .startUnix(1)
+              .endUnix(1)
+              .closedBy(ReceptionGrantReason.NEW_SUBSCRIPTION)
+              .tier(
+                ResellerPeriodTier.builder().tierId("test-value").tierName("test-value").build()
+              )
+              .counters(ResellerPeriodCounters.builder().build())
+              .build()
+          )
+        )
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ReceptionResellerWorkspaceBillingPeriods roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ReceptionResellerWorkspaceBillingPeriods.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_metadata() throws Exception {
+    ReceptionResellerWorkspaceBillingPeriods value =
+      ReceptionResellerWorkspaceBillingPeriods.builder()
+        .workspaceId("test-value")
+        .businessName("test-value")
         .periods(
           java.util.List.of(
             ReceptionResellerBillingPeriod.builder()

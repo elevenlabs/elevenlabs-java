@@ -35,6 +35,8 @@ public final class SessionStartedConfig {
   private final Optional<SessionStartedConfigTimestampsGranularity> timestampsGranularity;
   private final Optional<Boolean> vadCommitStrategy;
   private final Optional<Double> vadSilenceThresholdSecs;
+  private final Optional<Double> endOfTurnThreshold;
+  private final Optional<Double> eagerEndOfTurnThreshold;
   private final Optional<Double> vadThreshold;
   private final Optional<Integer> minSpeechDurationMs;
   private final Optional<Integer> minSilenceDurationMs;
@@ -62,6 +64,8 @@ public final class SessionStartedConfig {
     this.timestampsGranularity = builder.timestampsGranularity;
     this.vadCommitStrategy = builder.vadCommitStrategy;
     this.vadSilenceThresholdSecs = builder.vadSilenceThresholdSecs;
+    this.endOfTurnThreshold = builder.endOfTurnThreshold;
+    this.eagerEndOfTurnThreshold = builder.eagerEndOfTurnThreshold;
     this.vadThreshold = builder.vadThreshold;
     this.minSpeechDurationMs = builder.minSpeechDurationMs;
     this.minSilenceDurationMs = builder.minSilenceDurationMs;
@@ -124,6 +128,28 @@ public final class SessionStartedConfig {
   @JsonProperty("vad_silence_threshold_secs")
   public Optional<Double> getVadSilenceThresholdSecs() {
     return vadSilenceThresholdSecs;
+  }
+
+  @JsonIgnore
+  public Optional<Double> getEndOfTurnThreshold() {
+    return endOfTurnThreshold == null ? Optional.empty() : endOfTurnThreshold;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("end_of_turn_threshold")
+  private Optional<Double> _getEndOfTurnThreshold() {
+    return endOfTurnThreshold;
+  }
+
+  @JsonIgnore
+  public Optional<Double> getEagerEndOfTurnThreshold() {
+    return eagerEndOfTurnThreshold == null ? Optional.empty() : eagerEndOfTurnThreshold;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("eager_end_of_turn_threshold")
+  private Optional<Double> _getEagerEndOfTurnThreshold() {
+    return eagerEndOfTurnThreshold;
   }
 
   @JsonProperty("vad_threshold")
@@ -239,6 +265,8 @@ public final class SessionStartedConfig {
       Objects.equals(timestampsGranularity, that.timestampsGranularity) &&
       Objects.equals(vadCommitStrategy, that.vadCommitStrategy) &&
       Objects.equals(vadSilenceThresholdSecs, that.vadSilenceThresholdSecs) &&
+      Objects.equals(endOfTurnThreshold, that.endOfTurnThreshold) &&
+      Objects.equals(eagerEndOfTurnThreshold, that.eagerEndOfTurnThreshold) &&
       Objects.equals(vadThreshold, that.vadThreshold) &&
       Objects.equals(minSpeechDurationMs, that.minSpeechDurationMs) &&
       Objects.equals(minSilenceDurationMs, that.minSilenceDurationMs) &&
@@ -269,6 +297,8 @@ public final class SessionStartedConfig {
       this.timestampsGranularity,
       this.vadCommitStrategy,
       this.vadSilenceThresholdSecs,
+      this.endOfTurnThreshold,
+      this.eagerEndOfTurnThreshold,
       this.vadThreshold,
       this.minSpeechDurationMs,
       this.minSilenceDurationMs,
@@ -342,6 +372,18 @@ public final class SessionStartedConfig {
     _FinalStage vadSilenceThresholdSecs(Optional<Double> vadSilenceThresholdSecs);
 
     _FinalStage vadSilenceThresholdSecs(Double vadSilenceThresholdSecs);
+
+    _FinalStage endOfTurnThreshold(Optional<Double> endOfTurnThreshold);
+
+    _FinalStage endOfTurnThreshold(Double endOfTurnThreshold);
+
+    _FinalStage endOfTurnThreshold(Nullable<Double> endOfTurnThreshold);
+
+    _FinalStage eagerEndOfTurnThreshold(Optional<Double> eagerEndOfTurnThreshold);
+
+    _FinalStage eagerEndOfTurnThreshold(Double eagerEndOfTurnThreshold);
+
+    _FinalStage eagerEndOfTurnThreshold(Nullable<Double> eagerEndOfTurnThreshold);
 
     _FinalStage vadThreshold(Optional<Double> vadThreshold);
 
@@ -423,6 +465,8 @@ public final class SessionStartedConfig {
       Optional.empty();
     private Optional<Boolean> vadCommitStrategy = Optional.empty();
     private Optional<Double> vadSilenceThresholdSecs = Optional.empty();
+    private Optional<Double> endOfTurnThreshold = Optional.empty();
+    private Optional<Double> eagerEndOfTurnThreshold = Optional.empty();
     private Optional<Double> vadThreshold = Optional.empty();
     private Optional<Integer> minSpeechDurationMs = Optional.empty();
     private Optional<Integer> minSilenceDurationMs = Optional.empty();
@@ -454,6 +498,8 @@ public final class SessionStartedConfig {
       timestampsGranularity(other.getTimestampsGranularity());
       vadCommitStrategy(other.getVadCommitStrategy());
       vadSilenceThresholdSecs(other.getVadSilenceThresholdSecs());
+      endOfTurnThreshold(other.getEndOfTurnThreshold());
+      eagerEndOfTurnThreshold(other.getEagerEndOfTurnThreshold());
       vadThreshold(other.getVadThreshold());
       minSpeechDurationMs(other.getMinSpeechDurationMs());
       minSilenceDurationMs(other.getMinSilenceDurationMs());
@@ -572,6 +618,56 @@ public final class SessionStartedConfig {
     @java.lang.Override
     public _FinalStage vadSilenceThresholdSecs(Double vadSilenceThresholdSecs) {
       this.vadSilenceThresholdSecs = Optional.ofNullable(vadSilenceThresholdSecs);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "end_of_turn_threshold", nulls = Nulls.SKIP)
+    public _FinalStage endOfTurnThreshold(Optional<Double> endOfTurnThreshold) {
+      this.endOfTurnThreshold = endOfTurnThreshold;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage endOfTurnThreshold(Double endOfTurnThreshold) {
+      this.endOfTurnThreshold = Optional.ofNullable(endOfTurnThreshold);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage endOfTurnThreshold(Nullable<Double> endOfTurnThreshold) {
+      if (endOfTurnThreshold.isNull()) {
+        this.endOfTurnThreshold = null;
+      } else if (endOfTurnThreshold.isEmpty()) {
+        this.endOfTurnThreshold = Optional.empty();
+      } else {
+        this.endOfTurnThreshold = Optional.of(endOfTurnThreshold.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "eager_end_of_turn_threshold", nulls = Nulls.SKIP)
+    public _FinalStage eagerEndOfTurnThreshold(Optional<Double> eagerEndOfTurnThreshold) {
+      this.eagerEndOfTurnThreshold = eagerEndOfTurnThreshold;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage eagerEndOfTurnThreshold(Double eagerEndOfTurnThreshold) {
+      this.eagerEndOfTurnThreshold = Optional.ofNullable(eagerEndOfTurnThreshold);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage eagerEndOfTurnThreshold(Nullable<Double> eagerEndOfTurnThreshold) {
+      if (eagerEndOfTurnThreshold.isNull()) {
+        this.eagerEndOfTurnThreshold = null;
+      } else if (eagerEndOfTurnThreshold.isEmpty()) {
+        this.eagerEndOfTurnThreshold = Optional.empty();
+      } else {
+        this.eagerEndOfTurnThreshold = Optional.of(eagerEndOfTurnThreshold.get());
+      }
       return this;
     }
 

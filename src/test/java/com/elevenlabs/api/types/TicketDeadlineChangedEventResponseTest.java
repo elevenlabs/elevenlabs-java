@@ -22,7 +22,7 @@ class TicketDeadlineChangedEventResponseTest {
       .visibility(TicketEventVisibility.PUBLIC)
       .author(
         TicketDeadlineChangedEventResponseAuthor.requester(
-          TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+          TicketEventRequesterAuthorResponse.builder().build()
         )
       )
       .createdAtUnixSecs(1)
@@ -44,7 +44,7 @@ class TicketDeadlineChangedEventResponseTest {
       .visibility(TicketEventVisibility.PUBLIC)
       .author(
         TicketDeadlineChangedEventResponseAuthor.requester(
-          TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+          TicketEventRequesterAuthorResponse.builder().build()
         )
       )
       .createdAtUnixSecs(1)
@@ -66,7 +66,7 @@ class TicketDeadlineChangedEventResponseTest {
       .visibility(TicketEventVisibility.PUBLIC)
       .author(
         TicketDeadlineChangedEventResponseAuthor.requester(
-          TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+          TicketEventRequesterAuthorResponse.builder().build()
         )
       )
       .createdAtUnixSecs(1)

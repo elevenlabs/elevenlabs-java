@@ -46,12 +46,12 @@ public class AsyncChaptersClient {
 
   private final AsyncSnapshotsClient snapshotsClient;
 
+  private RequestConfig convertConfig;
   private RequestConfig listConfig;
   private RequestConfig createConfig;
   private RequestConfig getConfig;
   private RequestConfig updateConfig;
   private RequestConfig deleteConfig;
-  private RequestConfig convertConfig;
 
   /**
    * Constructs a new instance of AsyncChaptersClient.
@@ -125,6 +125,19 @@ public class AsyncChaptersClient {
   }
 
   /**
+   * Sets method-level configuration for {@code convert}.
+   * Method-level overrides take precedence over service-level configuration but are
+   * overridden by request-level configurations.
+   *
+   * @param config The configuration overrides to apply at the method level
+   * @return This service instance for method chaining
+   */
+  public AsyncChaptersClient setConvertConfig(RequestConfig config) {
+    this.convertConfig = config;
+    return this;
+  }
+
+  /**
    * Sets method-level configuration for {@code list}.
    * Method-level overrides take precedence over service-level configuration but are
    * overridden by request-level configurations.
@@ -190,16 +203,90 @@ public class AsyncChaptersClient {
   }
 
   /**
-   * Sets method-level configuration for {@code convert}.
-   * Method-level overrides take precedence over service-level configuration but are
-   * overridden by request-level configurations.
+   * Starts conversion of a specific chapter.
    *
-   * @param config The configuration overrides to apply at the method level
-   * @return This service instance for method chaining
+   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+   * @return response of {@code CompletableFuture<ConvertChapterResponseModel>}
    */
-  public AsyncChaptersClient setConvertConfig(RequestConfig config) {
-    this.convertConfig = config;
-    return this;
+  public CompletableFuture<ConvertChapterResponseModel> convert(
+    String projectId,
+    String chapterId
+  ) {
+    return this.convert(projectId, chapterId, ConvertChaptersRequest.builder().build());
+  }
+
+  /**
+   * Starts conversion of a specific chapter.
+   *
+   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+   * @return response of {@code CompletableFuture<ConvertChapterResponseModel>}
+   */
+  public CompletableFuture<ConvertChapterResponseModel> convert(
+    String projectId,
+    String chapterId,
+    RequestOptions requestOptions
+  ) {
+    return this.convert(
+        projectId,
+        chapterId,
+        ConvertChaptersRequest.builder().build(),
+        requestOptions
+      );
+  }
+
+  /**
+   * Starts conversion of a specific chapter.
+   *
+   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+   * @param requestParameters {@link ConvertChaptersRequest} Request Parameters Object
+   * @return response of {@code CompletableFuture<ConvertChapterResponseModel>}
+   */
+  public CompletableFuture<ConvertChapterResponseModel> convert(
+    String projectId,
+    String chapterId,
+    ConvertChaptersRequest requestParameters
+  ) {
+    return this.convert(projectId, chapterId, requestParameters, null);
+  }
+
+  /**
+   * Starts conversion of a specific chapter.
+   *
+   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+   * @param requestParameters {@link ConvertChaptersRequest} Request Parameters Object
+   * @return response of {@code CompletableFuture<ConvertChapterResponseModel>}
+   */
+  public CompletableFuture<ConvertChapterResponseModel> convert(
+    String projectId,
+    String chapterId,
+    ConvertChaptersRequest requestParameters,
+    RequestOptions requestOptions
+  ) {
+    return withRawResponse()
+      .convert(projectId, chapterId, requestParameters, requestOptions)
+      .thenApply(response -> response.getData());
+  }
+
+  private Request buildConvertRequest(
+    String projectId,
+    String chapterId,
+    ConvertChaptersRequest requestParameters,
+    RequestConfig resolvedConfig
+  ) {
+    return new RequestBuilder(
+      HttpMethod.POST,
+      resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
+      "v1/studio/projects/{project_id}/chapters/{chapter_id}/convert"
+    )
+      .setHeader("Accept", "application/json")
+      .setPathParameter("project_id", projectId)
+      .setPathParameter("chapter_id", chapterId)
+      .applyRequestConfig(resolvedConfig)
+      .build();
   }
 
   /**
@@ -588,93 +675,6 @@ public class AsyncChaptersClient {
   }
 
   /**
-   * Starts conversion of a specific chapter.
-   *
-   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-   * @return response of {@code CompletableFuture<ConvertChapterResponseModel>}
-   */
-  public CompletableFuture<ConvertChapterResponseModel> convert(
-    String projectId,
-    String chapterId
-  ) {
-    return this.convert(projectId, chapterId, ConvertChaptersRequest.builder().build());
-  }
-
-  /**
-   * Starts conversion of a specific chapter.
-   *
-   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-   * @return response of {@code CompletableFuture<ConvertChapterResponseModel>}
-   */
-  public CompletableFuture<ConvertChapterResponseModel> convert(
-    String projectId,
-    String chapterId,
-    RequestOptions requestOptions
-  ) {
-    return this.convert(
-        projectId,
-        chapterId,
-        ConvertChaptersRequest.builder().build(),
-        requestOptions
-      );
-  }
-
-  /**
-   * Starts conversion of a specific chapter.
-   *
-   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-   * @param requestParameters {@link ConvertChaptersRequest} Request Parameters Object
-   * @return response of {@code CompletableFuture<ConvertChapterResponseModel>}
-   */
-  public CompletableFuture<ConvertChapterResponseModel> convert(
-    String projectId,
-    String chapterId,
-    ConvertChaptersRequest requestParameters
-  ) {
-    return this.convert(projectId, chapterId, requestParameters, null);
-  }
-
-  /**
-   * Starts conversion of a specific chapter.
-   *
-   * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-   * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-   * @param requestParameters {@link ConvertChaptersRequest} Request Parameters Object
-   * @return response of {@code CompletableFuture<ConvertChapterResponseModel>}
-   */
-  public CompletableFuture<ConvertChapterResponseModel> convert(
-    String projectId,
-    String chapterId,
-    ConvertChaptersRequest requestParameters,
-    RequestOptions requestOptions
-  ) {
-    return withRawResponse()
-      .convert(projectId, chapterId, requestParameters, requestOptions)
-      .thenApply(response -> response.getData());
-  }
-
-  private Request buildConvertRequest(
-    String projectId,
-    String chapterId,
-    ConvertChaptersRequest requestParameters,
-    RequestConfig resolvedConfig
-  ) {
-    return new RequestBuilder(
-      HttpMethod.POST,
-      resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
-      "v1/studio/projects/{project_id}/chapters/{chapter_id}/convert"
-    )
-      .setHeader("Accept", "application/json")
-      .setPathParameter("project_id", projectId)
-      .setPathParameter("chapter_id", chapterId)
-      .applyRequestConfig(resolvedConfig)
-      .build();
-  }
-
-  /**
    * Returns an accessor whose methods mirror this service but return the full HTTP response
    * (status code, headers, and raw body) wrapped alongside the parsed data.
    *
@@ -689,6 +689,94 @@ public class AsyncChaptersClient {
    * Reuses the enclosing service's request builders and configuration.
    */
   public class WithRawResponse {
+
+    /**
+     * Starts conversion of a specific chapter.
+     *
+     * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+     * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>>}
+     */
+    public CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>> convert(
+      String projectId,
+      String chapterId
+    ) {
+      return this.convert(projectId, chapterId, ConvertChaptersRequest.builder().build());
+    }
+
+    /**
+     * Starts conversion of a specific chapter.
+     *
+     * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+     * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>>}
+     */
+    public CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>> convert(
+      String projectId,
+      String chapterId,
+      RequestOptions requestOptions
+    ) {
+      return this.convert(
+          projectId,
+          chapterId,
+          ConvertChaptersRequest.builder().build(),
+          requestOptions
+        );
+    }
+
+    /**
+     * Starts conversion of a specific chapter.
+     *
+     * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+     * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+     * @param requestParameters {@link ConvertChaptersRequest} Request Parameters Object
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>>}
+     */
+    public CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>> convert(
+      String projectId,
+      String chapterId,
+      ConvertChaptersRequest requestParameters
+    ) {
+      return this.convert(projectId, chapterId, requestParameters, null);
+    }
+
+    /**
+     * Starts conversion of a specific chapter.
+     *
+     * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+     * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+     * @param requestParameters {@link ConvertChaptersRequest} Request Parameters Object
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>>}
+     */
+    public CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>> convert(
+      String projectId,
+      String chapterId,
+      ConvertChaptersRequest requestParameters,
+      RequestOptions requestOptions
+    ) {
+      RequestConfig resolvedConfig = getResolvedConfig(
+        convertConfig,
+        requestOptions == null ? null : requestOptions.toRequestConfig()
+      );
+      addErrorMapping(422, HttpValidationError.class, (message, code, body, rawResponse) ->
+        new UnprocessableEntityError((HttpValidationError) body, rawResponse)
+      );
+      Request request = buildConvertRequest(
+        projectId,
+        chapterId,
+        requestParameters,
+        resolvedConfig
+      );
+      CompletableFuture<Response> futureResponse = executeAsync(request, resolvedConfig);
+      return futureResponse.thenApplyAsync(response -> {
+        byte[] bodyBytes = ModelConverter.readBytes(response);
+        return new ElevenlabsApiHttpResponse<>(
+          response,
+          bodyBytes,
+          ModelConverter.convert(bodyBytes, new TypeReference<ConvertChapterResponseModel>() {})
+        );
+      });
+    }
 
     /**
      * Returns a list of a Studio project's chapters.
@@ -1063,94 +1151,6 @@ public class AsyncChaptersClient {
           response,
           bodyBytes,
           ModelConverter.convert(bodyBytes, new TypeReference<DeleteChapterResponseModel>() {})
-        );
-      });
-    }
-
-    /**
-     * Starts conversion of a specific chapter.
-     *
-     * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-     * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>>}
-     */
-    public CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>> convert(
-      String projectId,
-      String chapterId
-    ) {
-      return this.convert(projectId, chapterId, ConvertChaptersRequest.builder().build());
-    }
-
-    /**
-     * Starts conversion of a specific chapter.
-     *
-     * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-     * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>>}
-     */
-    public CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>> convert(
-      String projectId,
-      String chapterId,
-      RequestOptions requestOptions
-    ) {
-      return this.convert(
-          projectId,
-          chapterId,
-          ConvertChaptersRequest.builder().build(),
-          requestOptions
-        );
-    }
-
-    /**
-     * Starts conversion of a specific chapter.
-     *
-     * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-     * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-     * @param requestParameters {@link ConvertChaptersRequest} Request Parameters Object
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>>}
-     */
-    public CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>> convert(
-      String projectId,
-      String chapterId,
-      ConvertChaptersRequest requestParameters
-    ) {
-      return this.convert(projectId, chapterId, requestParameters, null);
-    }
-
-    /**
-     * Starts conversion of a specific chapter.
-     *
-     * @param projectId String The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-     * @param chapterId String The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-     * @param requestParameters {@link ConvertChaptersRequest} Request Parameters Object
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>>}
-     */
-    public CompletableFuture<ElevenlabsApiHttpResponse<ConvertChapterResponseModel>> convert(
-      String projectId,
-      String chapterId,
-      ConvertChaptersRequest requestParameters,
-      RequestOptions requestOptions
-    ) {
-      RequestConfig resolvedConfig = getResolvedConfig(
-        convertConfig,
-        requestOptions == null ? null : requestOptions.toRequestConfig()
-      );
-      addErrorMapping(422, HttpValidationError.class, (message, code, body, rawResponse) ->
-        new UnprocessableEntityError((HttpValidationError) body, rawResponse)
-      );
-      Request request = buildConvertRequest(
-        projectId,
-        chapterId,
-        requestParameters,
-        resolvedConfig
-      );
-      CompletableFuture<Response> futureResponse = executeAsync(request, resolvedConfig);
-      return futureResponse.thenApplyAsync(response -> {
-        byte[] bodyBytes = ModelConverter.readBytes(response);
-        return new ElevenlabsApiHttpResponse<>(
-          response,
-          bodyBytes,
-          ModelConverter.convert(bodyBytes, new TypeReference<ConvertChapterResponseModel>() {})
         );
       });
     }

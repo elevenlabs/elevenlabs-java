@@ -22,7 +22,7 @@ class TicketAssigneeChangedEventResponseTest {
       .visibility(TicketEventVisibility.PUBLIC)
       .author(
         TicketAssigneeChangedEventResponseAuthor.requester(
-          TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+          TicketEventRequesterAuthorResponse.builder().build()
         )
       )
       .createdAtUnixSecs(1)
@@ -52,7 +52,7 @@ class TicketAssigneeChangedEventResponseTest {
       .visibility(TicketEventVisibility.PUBLIC)
       .author(
         TicketAssigneeChangedEventResponseAuthor.requester(
-          TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+          TicketEventRequesterAuthorResponse.builder().build()
         )
       )
       .createdAtUnixSecs(1)
@@ -78,7 +78,7 @@ class TicketAssigneeChangedEventResponseTest {
       .visibility(TicketEventVisibility.PUBLIC)
       .author(
         TicketAssigneeChangedEventResponseAuthor.requester(
-          TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+          TicketEventRequesterAuthorResponse.builder().build()
         )
       )
       .createdAtUnixSecs(1)

@@ -27,6 +27,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -62,6 +64,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -97,6 +101,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -133,6 +139,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -168,6 +176,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -203,6 +213,8 @@ class SessionStartedConfigTest {
       .secondaryLanguages(java.util.List.of("test-value"))
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -238,6 +250,8 @@ class SessionStartedConfigTest {
       .secondaryLanguages(java.util.List.of("test-value"))
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -273,6 +287,158 @@ class SessionStartedConfigTest {
       .secondaryLanguages(java.util.List.of("test-value"))
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
+      .vadThreshold(1d)
+      .minSpeechDurationMs(1)
+      .minSilenceDurationMs(1)
+      .maxTokensToRecompute(1)
+      .modelId(SessionStartedConfigModelId.SCRIBE_V_2_REALTIME)
+      .disableLogging(true)
+      .includeTimestamps(true)
+      .includeLanguageDetection(true)
+      .filterBackgroundAudio(true)
+      .keyterms(java.util.List.of("test-value"))
+      .noVerbatim(true)
+      .entityDetection(java.util.List.of("test-value"))
+      .entityRedaction(java.util.List.of("test-value"))
+      .entityRedactionMode("test-value")
+      .keepaliveIntervalMs(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SessionStartedConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SessionStartedConfig.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_endOfTurnThreshold() throws Exception {
+    SessionStartedConfig value = SessionStartedConfig.builder()
+      .sampleRate(1)
+      .audioFormat(SessionStartedConfigAudioFormat.PCM_8000)
+      .numChannels(1)
+      .useMultiChannel(true)
+      .languageCode("test-value")
+      .secondaryLanguages(java.util.List.of("test-value"))
+      .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
+      .vadCommitStrategy(true)
+      .vadSilenceThresholdSecs(1d)
+      .eagerEndOfTurnThreshold(1d)
+      .vadThreshold(1d)
+      .minSpeechDurationMs(1)
+      .minSilenceDurationMs(1)
+      .maxTokensToRecompute(1)
+      .modelId(SessionStartedConfigModelId.SCRIBE_V_2_REALTIME)
+      .disableLogging(true)
+      .includeTimestamps(true)
+      .includeLanguageDetection(true)
+      .filterBackgroundAudio(true)
+      .keyterms(java.util.List.of("test-value"))
+      .noVerbatim(true)
+      .entityDetection(java.util.List.of("test-value"))
+      .entityRedaction(java.util.List.of("test-value"))
+      .entityRedactionMode("test-value")
+      .keepaliveIntervalMs(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SessionStartedConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SessionStartedConfig.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_endOfTurnThreshold() throws Exception {
+    SessionStartedConfig value = SessionStartedConfig.builder()
+      .sampleRate(1)
+      .audioFormat(SessionStartedConfigAudioFormat.PCM_8000)
+      .numChannels(1)
+      .useMultiChannel(true)
+      .languageCode("test-value")
+      .secondaryLanguages(java.util.List.of("test-value"))
+      .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
+      .vadCommitStrategy(true)
+      .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold((Double) null)
+      .eagerEndOfTurnThreshold(1d)
+      .vadThreshold(1d)
+      .minSpeechDurationMs(1)
+      .minSilenceDurationMs(1)
+      .maxTokensToRecompute(1)
+      .modelId(SessionStartedConfigModelId.SCRIBE_V_2_REALTIME)
+      .disableLogging(true)
+      .includeTimestamps(true)
+      .includeLanguageDetection(true)
+      .filterBackgroundAudio(true)
+      .keyterms(java.util.List.of("test-value"))
+      .noVerbatim(true)
+      .entityDetection(java.util.List.of("test-value"))
+      .entityRedaction(java.util.List.of("test-value"))
+      .entityRedactionMode("test-value")
+      .keepaliveIntervalMs(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SessionStartedConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SessionStartedConfig.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_eagerEndOfTurnThreshold() throws Exception {
+    SessionStartedConfig value = SessionStartedConfig.builder()
+      .sampleRate(1)
+      .audioFormat(SessionStartedConfigAudioFormat.PCM_8000)
+      .numChannels(1)
+      .useMultiChannel(true)
+      .languageCode("test-value")
+      .secondaryLanguages(java.util.List.of("test-value"))
+      .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
+      .vadCommitStrategy(true)
+      .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .vadThreshold(1d)
+      .minSpeechDurationMs(1)
+      .minSilenceDurationMs(1)
+      .maxTokensToRecompute(1)
+      .modelId(SessionStartedConfigModelId.SCRIBE_V_2_REALTIME)
+      .disableLogging(true)
+      .includeTimestamps(true)
+      .includeLanguageDetection(true)
+      .filterBackgroundAudio(true)
+      .keyterms(java.util.List.of("test-value"))
+      .noVerbatim(true)
+      .entityDetection(java.util.List.of("test-value"))
+      .entityRedaction(java.util.List.of("test-value"))
+      .entityRedactionMode("test-value")
+      .keepaliveIntervalMs(1)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SessionStartedConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SessionStartedConfig.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_eagerEndOfTurnThreshold() throws Exception {
+    SessionStartedConfig value = SessionStartedConfig.builder()
+      .sampleRate(1)
+      .audioFormat(SessionStartedConfigAudioFormat.PCM_8000)
+      .numChannels(1)
+      .useMultiChannel(true)
+      .languageCode("test-value")
+      .secondaryLanguages(java.util.List.of("test-value"))
+      .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
+      .vadCommitStrategy(true)
+      .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold((Double) null)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -309,6 +475,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
       .maxTokensToRecompute(1)
@@ -344,6 +512,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSilenceDurationMs(1)
       .maxTokensToRecompute(1)
@@ -379,6 +549,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .maxTokensToRecompute(1)
@@ -414,6 +586,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -449,6 +623,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -484,6 +660,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -519,6 +697,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -554,6 +734,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -589,6 +771,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -624,6 +808,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -659,6 +845,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -694,6 +882,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -729,6 +919,8 @@ class SessionStartedConfigTest {
       .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
       .vadCommitStrategy(true)
       .vadSilenceThresholdSecs(1d)
+      .endOfTurnThreshold(1d)
+      .eagerEndOfTurnThreshold(1d)
       .vadThreshold(1d)
       .minSpeechDurationMs(1)
       .minSilenceDurationMs(1)
@@ -744,183 +936,6 @@ class SessionStartedConfigTest {
       .entityRedaction(java.util.List.of("test-value"))
       .entityRedactionMode("test-value")
       .keepaliveIntervalMs(1)
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    SessionStartedConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      SessionStartedConfig.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_entityRedaction() throws Exception {
-    SessionStartedConfig value = SessionStartedConfig.builder()
-      .sampleRate(1)
-      .audioFormat(SessionStartedConfigAudioFormat.PCM_8000)
-      .numChannels(1)
-      .useMultiChannel(true)
-      .languageCode("test-value")
-      .secondaryLanguages(java.util.List.of("test-value"))
-      .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
-      .vadCommitStrategy(true)
-      .vadSilenceThresholdSecs(1d)
-      .vadThreshold(1d)
-      .minSpeechDurationMs(1)
-      .minSilenceDurationMs(1)
-      .maxTokensToRecompute(1)
-      .modelId(SessionStartedConfigModelId.SCRIBE_V_2_REALTIME)
-      .disableLogging(true)
-      .includeTimestamps(true)
-      .includeLanguageDetection(true)
-      .filterBackgroundAudio(true)
-      .keyterms(java.util.List.of("test-value"))
-      .noVerbatim(true)
-      .entityDetection(java.util.List.of("test-value"))
-      .entityRedactionMode("test-value")
-      .keepaliveIntervalMs(1)
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    SessionStartedConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      SessionStartedConfig.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_entityRedaction() throws Exception {
-    SessionStartedConfig value = SessionStartedConfig.builder()
-      .sampleRate(1)
-      .audioFormat(SessionStartedConfigAudioFormat.PCM_8000)
-      .numChannels(1)
-      .useMultiChannel(true)
-      .languageCode("test-value")
-      .secondaryLanguages(java.util.List.of("test-value"))
-      .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
-      .vadCommitStrategy(true)
-      .vadSilenceThresholdSecs(1d)
-      .vadThreshold(1d)
-      .minSpeechDurationMs(1)
-      .minSilenceDurationMs(1)
-      .maxTokensToRecompute(1)
-      .modelId(SessionStartedConfigModelId.SCRIBE_V_2_REALTIME)
-      .disableLogging(true)
-      .includeTimestamps(true)
-      .includeLanguageDetection(true)
-      .filterBackgroundAudio(true)
-      .keyterms(java.util.List.of("test-value"))
-      .noVerbatim(true)
-      .entityDetection(java.util.List.of("test-value"))
-      .entityRedaction((java.util.List<String>) null)
-      .entityRedactionMode("test-value")
-      .keepaliveIntervalMs(1)
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    SessionStartedConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      SessionStartedConfig.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_entityRedactionMode() throws Exception {
-    SessionStartedConfig value = SessionStartedConfig.builder()
-      .sampleRate(1)
-      .audioFormat(SessionStartedConfigAudioFormat.PCM_8000)
-      .numChannels(1)
-      .useMultiChannel(true)
-      .languageCode("test-value")
-      .secondaryLanguages(java.util.List.of("test-value"))
-      .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
-      .vadCommitStrategy(true)
-      .vadSilenceThresholdSecs(1d)
-      .vadThreshold(1d)
-      .minSpeechDurationMs(1)
-      .minSilenceDurationMs(1)
-      .maxTokensToRecompute(1)
-      .modelId(SessionStartedConfigModelId.SCRIBE_V_2_REALTIME)
-      .disableLogging(true)
-      .includeTimestamps(true)
-      .includeLanguageDetection(true)
-      .filterBackgroundAudio(true)
-      .keyterms(java.util.List.of("test-value"))
-      .noVerbatim(true)
-      .entityDetection(java.util.List.of("test-value"))
-      .entityRedaction(java.util.List.of("test-value"))
-      .keepaliveIntervalMs(1)
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    SessionStartedConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      SessionStartedConfig.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_omit_keepaliveIntervalMs() throws Exception {
-    SessionStartedConfig value = SessionStartedConfig.builder()
-      .sampleRate(1)
-      .audioFormat(SessionStartedConfigAudioFormat.PCM_8000)
-      .numChannels(1)
-      .useMultiChannel(true)
-      .languageCode("test-value")
-      .secondaryLanguages(java.util.List.of("test-value"))
-      .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
-      .vadCommitStrategy(true)
-      .vadSilenceThresholdSecs(1d)
-      .vadThreshold(1d)
-      .minSpeechDurationMs(1)
-      .minSilenceDurationMs(1)
-      .maxTokensToRecompute(1)
-      .modelId(SessionStartedConfigModelId.SCRIBE_V_2_REALTIME)
-      .disableLogging(true)
-      .includeTimestamps(true)
-      .includeLanguageDetection(true)
-      .filterBackgroundAudio(true)
-      .keyterms(java.util.List.of("test-value"))
-      .noVerbatim(true)
-      .entityDetection(java.util.List.of("test-value"))
-      .entityRedaction(java.util.List.of("test-value"))
-      .entityRedactionMode("test-value")
-      .build();
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    SessionStartedConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      SessionStartedConfig.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
-  void roundTrips_null_keepaliveIntervalMs() throws Exception {
-    SessionStartedConfig value = SessionStartedConfig.builder()
-      .sampleRate(1)
-      .audioFormat(SessionStartedConfigAudioFormat.PCM_8000)
-      .numChannels(1)
-      .useMultiChannel(true)
-      .languageCode("test-value")
-      .secondaryLanguages(java.util.List.of("test-value"))
-      .timestampsGranularity(SessionStartedConfigTimestampsGranularity.NONE)
-      .vadCommitStrategy(true)
-      .vadSilenceThresholdSecs(1d)
-      .vadThreshold(1d)
-      .minSpeechDurationMs(1)
-      .minSilenceDurationMs(1)
-      .maxTokensToRecompute(1)
-      .modelId(SessionStartedConfigModelId.SCRIBE_V_2_REALTIME)
-      .disableLogging(true)
-      .includeTimestamps(true)
-      .includeLanguageDetection(true)
-      .filterBackgroundAudio(true)
-      .keyterms(java.util.List.of("test-value"))
-      .noVerbatim(true)
-      .entityDetection(java.util.List.of("test-value"))
-      .entityRedaction(java.util.List.of("test-value"))
-      .entityRedactionMode("test-value")
-      .keepaliveIntervalMs((Integer) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SessionStartedConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(

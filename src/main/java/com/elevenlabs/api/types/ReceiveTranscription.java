@@ -41,54 +41,58 @@ public final class ReceiveTranscription {
     } else if (this.type == 1) {
       return visitor.visit((PartialTranscript) this.value);
     } else if (this.type == 2) {
-      return visitor.visit((CommittedTranscript) this.value);
+      return visitor.visit((EagerEndOfTurn) this.value);
     } else if (this.type == 3) {
-      return visitor.visit((DiarizedTranscript) this.value);
+      return visitor.visit((TurnResumed) this.value);
     } else if (this.type == 4) {
-      return visitor.visit((SpeakersMerged) this.value);
+      return visitor.visit((CommittedTranscript) this.value);
     } else if (this.type == 5) {
-      return visitor.visit((SpeakerNames) this.value);
+      return visitor.visit((DiarizedTranscript) this.value);
     } else if (this.type == 6) {
-      return visitor.visit((CommittedTranscriptWithTimestamps) this.value);
+      return visitor.visit((SpeakersMerged) this.value);
     } else if (this.type == 7) {
-      return visitor.visit((CommittedTranscriptEntities) this.value);
+      return visitor.visit((SpeakerNames) this.value);
     } else if (this.type == 8) {
-      return visitor.visit((RedactedTranscript) this.value);
+      return visitor.visit((CommittedTranscriptWithTimestamps) this.value);
     } else if (this.type == 9) {
-      return visitor.visit((EditedTranscript) this.value);
+      return visitor.visit((CommittedTranscriptEntities) this.value);
     } else if (this.type == 10) {
-      return visitor.visit((ScribeWarning) this.value);
+      return visitor.visit((RedactedTranscript) this.value);
     } else if (this.type == 11) {
-      return visitor.visit((KeytermsUpdated) this.value);
+      return visitor.visit((EditedTranscript) this.value);
     } else if (this.type == 12) {
-      return visitor.visit((KeytermsUpdateRejected) this.value);
+      return visitor.visit((ScribeWarning) this.value);
     } else if (this.type == 13) {
-      return visitor.visit((ScribeError) this.value);
+      return visitor.visit((KeytermsUpdated) this.value);
     } else if (this.type == 14) {
-      return visitor.visit((ScribeAuthError) this.value);
+      return visitor.visit((KeytermsUpdateRejected) this.value);
     } else if (this.type == 15) {
-      return visitor.visit((ScribeQuotaExceededError) this.value);
+      return visitor.visit((ScribeError) this.value);
     } else if (this.type == 16) {
-      return visitor.visit((ScribeThrottledError) this.value);
+      return visitor.visit((ScribeAuthError) this.value);
     } else if (this.type == 17) {
-      return visitor.visit((ScribeUnacceptedTermsError) this.value);
+      return visitor.visit((ScribeQuotaExceededError) this.value);
     } else if (this.type == 18) {
-      return visitor.visit((ScribeRateLimitedError) this.value);
+      return visitor.visit((ScribeThrottledError) this.value);
     } else if (this.type == 19) {
-      return visitor.visit((ScribeQueueOverflowError) this.value);
+      return visitor.visit((ScribeUnacceptedTermsError) this.value);
     } else if (this.type == 20) {
-      return visitor.visit((ScribeResourceExhaustedError) this.value);
+      return visitor.visit((ScribeRateLimitedError) this.value);
     } else if (this.type == 21) {
-      return visitor.visit((ScribeSessionTimeLimitExceededError) this.value);
+      return visitor.visit((ScribeQueueOverflowError) this.value);
     } else if (this.type == 22) {
-      return visitor.visit((ScribeInputError) this.value);
+      return visitor.visit((ScribeResourceExhaustedError) this.value);
     } else if (this.type == 23) {
-      return visitor.visit((ScribeInvalidRequestError) this.value);
+      return visitor.visit((ScribeSessionTimeLimitExceededError) this.value);
     } else if (this.type == 24) {
-      return visitor.visit((ScribeChunkSizeExceededError) this.value);
+      return visitor.visit((ScribeInputError) this.value);
     } else if (this.type == 25) {
-      return visitor.visit((ScribeInsufficientAudioActivityError) this.value);
+      return visitor.visit((ScribeInvalidRequestError) this.value);
     } else if (this.type == 26) {
+      return visitor.visit((ScribeChunkSizeExceededError) this.value);
+    } else if (this.type == 27) {
+      return visitor.visit((ScribeInsufficientAudioActivityError) this.value);
+    } else if (this.type == 28) {
       return visitor.visit((ScribeTranscriberError) this.value);
     }
     throw new IllegalStateException("Failed to visit value. This should never happen.");
@@ -125,104 +129,112 @@ public final class ReceiveTranscription {
     return new ReceiveTranscription(value, 1);
   }
 
-  public static ReceiveTranscription of(CommittedTranscript value) {
+  public static ReceiveTranscription of(EagerEndOfTurn value) {
     return new ReceiveTranscription(value, 2);
   }
 
-  public static ReceiveTranscription of(DiarizedTranscript value) {
+  public static ReceiveTranscription of(TurnResumed value) {
     return new ReceiveTranscription(value, 3);
   }
 
-  public static ReceiveTranscription of(SpeakersMerged value) {
+  public static ReceiveTranscription of(CommittedTranscript value) {
     return new ReceiveTranscription(value, 4);
   }
 
-  public static ReceiveTranscription of(SpeakerNames value) {
+  public static ReceiveTranscription of(DiarizedTranscript value) {
     return new ReceiveTranscription(value, 5);
   }
 
-  public static ReceiveTranscription of(CommittedTranscriptWithTimestamps value) {
+  public static ReceiveTranscription of(SpeakersMerged value) {
     return new ReceiveTranscription(value, 6);
   }
 
-  public static ReceiveTranscription of(CommittedTranscriptEntities value) {
+  public static ReceiveTranscription of(SpeakerNames value) {
     return new ReceiveTranscription(value, 7);
   }
 
-  public static ReceiveTranscription of(RedactedTranscript value) {
+  public static ReceiveTranscription of(CommittedTranscriptWithTimestamps value) {
     return new ReceiveTranscription(value, 8);
   }
 
-  public static ReceiveTranscription of(EditedTranscript value) {
+  public static ReceiveTranscription of(CommittedTranscriptEntities value) {
     return new ReceiveTranscription(value, 9);
   }
 
-  public static ReceiveTranscription of(ScribeWarning value) {
+  public static ReceiveTranscription of(RedactedTranscript value) {
     return new ReceiveTranscription(value, 10);
   }
 
-  public static ReceiveTranscription of(KeytermsUpdated value) {
+  public static ReceiveTranscription of(EditedTranscript value) {
     return new ReceiveTranscription(value, 11);
   }
 
-  public static ReceiveTranscription of(KeytermsUpdateRejected value) {
+  public static ReceiveTranscription of(ScribeWarning value) {
     return new ReceiveTranscription(value, 12);
   }
 
-  public static ReceiveTranscription of(ScribeError value) {
+  public static ReceiveTranscription of(KeytermsUpdated value) {
     return new ReceiveTranscription(value, 13);
   }
 
-  public static ReceiveTranscription of(ScribeAuthError value) {
+  public static ReceiveTranscription of(KeytermsUpdateRejected value) {
     return new ReceiveTranscription(value, 14);
   }
 
-  public static ReceiveTranscription of(ScribeQuotaExceededError value) {
+  public static ReceiveTranscription of(ScribeError value) {
     return new ReceiveTranscription(value, 15);
   }
 
-  public static ReceiveTranscription of(ScribeThrottledError value) {
+  public static ReceiveTranscription of(ScribeAuthError value) {
     return new ReceiveTranscription(value, 16);
   }
 
-  public static ReceiveTranscription of(ScribeUnacceptedTermsError value) {
+  public static ReceiveTranscription of(ScribeQuotaExceededError value) {
     return new ReceiveTranscription(value, 17);
   }
 
-  public static ReceiveTranscription of(ScribeRateLimitedError value) {
+  public static ReceiveTranscription of(ScribeThrottledError value) {
     return new ReceiveTranscription(value, 18);
   }
 
-  public static ReceiveTranscription of(ScribeQueueOverflowError value) {
+  public static ReceiveTranscription of(ScribeUnacceptedTermsError value) {
     return new ReceiveTranscription(value, 19);
   }
 
-  public static ReceiveTranscription of(ScribeResourceExhaustedError value) {
+  public static ReceiveTranscription of(ScribeRateLimitedError value) {
     return new ReceiveTranscription(value, 20);
   }
 
-  public static ReceiveTranscription of(ScribeSessionTimeLimitExceededError value) {
+  public static ReceiveTranscription of(ScribeQueueOverflowError value) {
     return new ReceiveTranscription(value, 21);
   }
 
-  public static ReceiveTranscription of(ScribeInputError value) {
+  public static ReceiveTranscription of(ScribeResourceExhaustedError value) {
     return new ReceiveTranscription(value, 22);
   }
 
-  public static ReceiveTranscription of(ScribeInvalidRequestError value) {
+  public static ReceiveTranscription of(ScribeSessionTimeLimitExceededError value) {
     return new ReceiveTranscription(value, 23);
   }
 
-  public static ReceiveTranscription of(ScribeChunkSizeExceededError value) {
+  public static ReceiveTranscription of(ScribeInputError value) {
     return new ReceiveTranscription(value, 24);
   }
 
-  public static ReceiveTranscription of(ScribeInsufficientAudioActivityError value) {
+  public static ReceiveTranscription of(ScribeInvalidRequestError value) {
     return new ReceiveTranscription(value, 25);
   }
 
-  public static ReceiveTranscription of(ScribeTranscriberError value) {
+  public static ReceiveTranscription of(ScribeChunkSizeExceededError value) {
     return new ReceiveTranscription(value, 26);
+  }
+
+  public static ReceiveTranscription of(ScribeInsufficientAudioActivityError value) {
+    return new ReceiveTranscription(value, 27);
+  }
+
+  public static ReceiveTranscription of(ScribeTranscriberError value) {
+    return new ReceiveTranscription(value, 28);
   }
 
   public boolean isSessionStarted() {
@@ -243,8 +255,24 @@ public final class ReceiveTranscription {
       : Optional.empty();
   }
 
-  public boolean isCommittedTranscript() {
+  public boolean isEagerEndOfTurn() {
     return this.type == 2;
+  }
+
+  public Optional<EagerEndOfTurn> getEagerEndOfTurn() {
+    return isEagerEndOfTurn() ? Optional.ofNullable((EagerEndOfTurn) this.value) : Optional.empty();
+  }
+
+  public boolean isTurnResumed() {
+    return this.type == 3;
+  }
+
+  public Optional<TurnResumed> getTurnResumed() {
+    return isTurnResumed() ? Optional.ofNullable((TurnResumed) this.value) : Optional.empty();
+  }
+
+  public boolean isCommittedTranscript() {
+    return this.type == 4;
   }
 
   public Optional<CommittedTranscript> getCommittedTranscript() {
@@ -254,7 +282,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isDiarizedTranscript() {
-    return this.type == 3;
+    return this.type == 5;
   }
 
   public Optional<DiarizedTranscript> getDiarizedTranscript() {
@@ -264,7 +292,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isSpeakersMerged() {
-    return this.type == 4;
+    return this.type == 6;
   }
 
   public Optional<SpeakersMerged> getSpeakersMerged() {
@@ -272,7 +300,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isSpeakerNames() {
-    return this.type == 5;
+    return this.type == 7;
   }
 
   public Optional<SpeakerNames> getSpeakerNames() {
@@ -280,7 +308,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isCommittedTranscriptWithTimestamps() {
-    return this.type == 6;
+    return this.type == 8;
   }
 
   public Optional<CommittedTranscriptWithTimestamps> getCommittedTranscriptWithTimestamps() {
@@ -290,7 +318,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isCommittedTranscriptEntities() {
-    return this.type == 7;
+    return this.type == 9;
   }
 
   public Optional<CommittedTranscriptEntities> getCommittedTranscriptEntities() {
@@ -300,7 +328,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isRedactedTranscript() {
-    return this.type == 8;
+    return this.type == 10;
   }
 
   public Optional<RedactedTranscript> getRedactedTranscript() {
@@ -310,7 +338,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isEditedTranscript() {
-    return this.type == 9;
+    return this.type == 11;
   }
 
   public Optional<EditedTranscript> getEditedTranscript() {
@@ -320,7 +348,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeWarning() {
-    return this.type == 10;
+    return this.type == 12;
   }
 
   public Optional<ScribeWarning> getScribeWarning() {
@@ -328,7 +356,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isKeytermsUpdated() {
-    return this.type == 11;
+    return this.type == 13;
   }
 
   public Optional<KeytermsUpdated> getKeytermsUpdated() {
@@ -338,7 +366,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isKeytermsUpdateRejected() {
-    return this.type == 12;
+    return this.type == 14;
   }
 
   public Optional<KeytermsUpdateRejected> getKeytermsUpdateRejected() {
@@ -348,7 +376,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeError() {
-    return this.type == 13;
+    return this.type == 15;
   }
 
   public Optional<ScribeError> getScribeError() {
@@ -356,7 +384,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeAuthError() {
-    return this.type == 14;
+    return this.type == 16;
   }
 
   public Optional<ScribeAuthError> getScribeAuthError() {
@@ -366,7 +394,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeQuotaExceededError() {
-    return this.type == 15;
+    return this.type == 17;
   }
 
   public Optional<ScribeQuotaExceededError> getScribeQuotaExceededError() {
@@ -376,7 +404,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeThrottledError() {
-    return this.type == 16;
+    return this.type == 18;
   }
 
   public Optional<ScribeThrottledError> getScribeThrottledError() {
@@ -386,7 +414,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeUnacceptedTermsError() {
-    return this.type == 17;
+    return this.type == 19;
   }
 
   public Optional<ScribeUnacceptedTermsError> getScribeUnacceptedTermsError() {
@@ -396,7 +424,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeRateLimitedError() {
-    return this.type == 18;
+    return this.type == 20;
   }
 
   public Optional<ScribeRateLimitedError> getScribeRateLimitedError() {
@@ -406,7 +434,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeQueueOverflowError() {
-    return this.type == 19;
+    return this.type == 21;
   }
 
   public Optional<ScribeQueueOverflowError> getScribeQueueOverflowError() {
@@ -416,7 +444,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeResourceExhaustedError() {
-    return this.type == 20;
+    return this.type == 22;
   }
 
   public Optional<ScribeResourceExhaustedError> getScribeResourceExhaustedError() {
@@ -426,7 +454,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeSessionTimeLimitExceededError() {
-    return this.type == 21;
+    return this.type == 23;
   }
 
   public Optional<ScribeSessionTimeLimitExceededError> getScribeSessionTimeLimitExceededError() {
@@ -436,7 +464,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeInputError() {
-    return this.type == 22;
+    return this.type == 24;
   }
 
   public Optional<ScribeInputError> getScribeInputError() {
@@ -446,7 +474,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeInvalidRequestError() {
-    return this.type == 23;
+    return this.type == 25;
   }
 
   public Optional<ScribeInvalidRequestError> getScribeInvalidRequestError() {
@@ -456,7 +484,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeChunkSizeExceededError() {
-    return this.type == 24;
+    return this.type == 26;
   }
 
   public Optional<ScribeChunkSizeExceededError> getScribeChunkSizeExceededError() {
@@ -466,7 +494,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeInsufficientAudioActivityError() {
-    return this.type == 25;
+    return this.type == 27;
   }
 
   public Optional<ScribeInsufficientAudioActivityError> getScribeInsufficientAudioActivityError() {
@@ -476,7 +504,7 @@ public final class ReceiveTranscription {
   }
 
   public boolean isScribeTranscriberError() {
-    return this.type == 26;
+    return this.type == 28;
   }
 
   public Optional<ScribeTranscriberError> getScribeTranscriberError() {
@@ -489,6 +517,10 @@ public final class ReceiveTranscription {
     T visit(SessionStarted value);
 
     T visit(PartialTranscript value);
+
+    T visit(EagerEndOfTurn value);
+
+    T visit(TurnResumed value);
 
     T visit(CommittedTranscript value);
 
@@ -726,6 +758,31 @@ public final class ReceiveTranscription {
     if (
       value instanceof Map<?, ?> &&
       ((Map<?, ?>) value).containsKey("text") &&
+      ((Map<?, ?>) value).containsKey("turn_probability") &&
+      (!((Map<?, ?>) value).containsKey("message_type") ||
+        "eager_end_of_turn".equals(((Map<?, ?>) value).get("message_type")))
+    ) {
+      try {
+        return of(ModelConverter.convertValue(value, EagerEndOfTurn.class));
+      } catch (RuntimeException e) {
+        lastFailure = e;
+      }
+    }
+    if (
+      value instanceof Map<?, ?> &&
+      ((Map<?, ?>) value).containsKey("text") &&
+      (!((Map<?, ?>) value).containsKey("message_type") ||
+        "turn_resumed".equals(((Map<?, ?>) value).get("message_type")))
+    ) {
+      try {
+        return of(ModelConverter.convertValue(value, TurnResumed.class));
+      } catch (RuntimeException e) {
+        lastFailure = e;
+      }
+    }
+    if (
+      value instanceof Map<?, ?> &&
+      ((Map<?, ?>) value).containsKey("text") &&
       (!((Map<?, ?>) value).containsKey("message_type") ||
         "committed_transcript".equals(((Map<?, ?>) value).get("message_type")))
     ) {
@@ -880,6 +937,28 @@ public final class ReceiveTranscription {
     ) {
       try {
         return of(ModelConverter.convertValue(value, PartialTranscript.class));
+      } catch (RuntimeException e) {
+        lastFailure = e;
+      }
+    }
+    if (
+      value instanceof Map<?, ?> &&
+      (!((Map<?, ?>) value).containsKey("message_type") ||
+        "eager_end_of_turn".equals(((Map<?, ?>) value).get("message_type")))
+    ) {
+      try {
+        return of(ModelConverter.convertValue(value, EagerEndOfTurn.class));
+      } catch (RuntimeException e) {
+        lastFailure = e;
+      }
+    }
+    if (
+      value instanceof Map<?, ?> &&
+      (!((Map<?, ?>) value).containsKey("message_type") ||
+        "turn_resumed".equals(((Map<?, ?>) value).get("message_type")))
+    ) {
+      try {
+        return of(ModelConverter.convertValue(value, TurnResumed.class));
       } catch (RuntimeException e) {
         lastFailure = e;
       }

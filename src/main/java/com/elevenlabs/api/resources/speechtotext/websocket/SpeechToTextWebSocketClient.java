@@ -130,6 +130,21 @@ public class SpeechToTextWebSocketClient implements AutoCloseable {
         String.valueOf(options.getCommitStrategy().get())
       );
     }
+    if (options.getEndOfTurnThreshold() != null && options.getEndOfTurnThreshold().isPresent()) {
+      urlBuilder.addQueryParameter(
+        "end_of_turn_threshold",
+        String.valueOf(options.getEndOfTurnThreshold().get())
+      );
+    }
+    if (
+      options.getEagerEndOfTurnThreshold() != null &&
+      options.getEagerEndOfTurnThreshold().isPresent()
+    ) {
+      urlBuilder.addQueryParameter(
+        "eager_end_of_turn_threshold",
+        String.valueOf(options.getEagerEndOfTurnThreshold().get())
+      );
+    }
     if (options.getVadThreshold() != null && options.getVadThreshold().isPresent()) {
       urlBuilder.addQueryParameter(
         "vad_threshold",
@@ -252,10 +267,10 @@ public class SpeechToTextWebSocketClient implements AutoCloseable {
       requestBuilder.header("X-Fern-SDK-Name", "io.elevenlabs:elevenlabs-java");
     }
     if (!containsHeader(handshakeHeaders, "X-Fern-SDK-Version")) {
-      requestBuilder.header("X-Fern-SDK-Version", "1.3.1");
+      requestBuilder.header("X-Fern-SDK-Version", "1.4.0");
     }
     if (!containsHeader(handshakeHeaders, "User-Agent")) {
-      requestBuilder.header("User-Agent", "io.elevenlabs:elevenlabs-java/1.3.1");
+      requestBuilder.header("User-Agent", "io.elevenlabs:elevenlabs-java/1.4.0");
     }
     connectHeaders.forEach((name, value) -> {
       if (value == null) {

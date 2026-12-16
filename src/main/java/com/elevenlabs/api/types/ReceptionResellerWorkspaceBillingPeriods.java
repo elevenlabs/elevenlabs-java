@@ -17,6 +17,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonDeserialize(builder = ReceptionResellerWorkspaceBillingPeriods.Builder.class)
@@ -25,12 +26,14 @@ public final class ReceptionResellerWorkspaceBillingPeriods {
 
   private final String workspaceId;
   private final String businessName;
+  private final Optional<Map<String, String>> metadata;
   private final List<ReceptionResellerBillingPeriod> periods;
   private final Map<String, Object> additionalProperties;
 
   private ReceptionResellerWorkspaceBillingPeriods(Builder builder) {
     this.workspaceId = builder.workspaceId;
     this.businessName = builder.businessName;
+    this.metadata = builder.metadata;
     this.periods = builder.periods;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -43,6 +46,14 @@ public final class ReceptionResellerWorkspaceBillingPeriods {
   @JsonProperty("business_name")
   public String getBusinessName() {
     return businessName;
+  }
+
+  /**
+   * @return Your own key-value pairs for the workspace.
+   */
+  @JsonProperty("metadata")
+  public Optional<Map<String, String>> getMetadata() {
+    return metadata;
   }
 
   /**
@@ -67,13 +78,14 @@ public final class ReceptionResellerWorkspaceBillingPeriods {
     return (
       Objects.equals(workspaceId, that.workspaceId) &&
       Objects.equals(businessName, that.businessName) &&
+      Objects.equals(metadata, that.metadata) &&
       Objects.equals(periods, that.periods)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.workspaceId, this.businessName, this.periods);
+    return Objects.hash(this.workspaceId, this.businessName, this.metadata, this.periods);
   }
 
   @java.lang.Override
@@ -102,6 +114,10 @@ public final class ReceptionResellerWorkspaceBillingPeriods {
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+    _FinalStage metadata(Optional<Map<String, String>> metadata);
+
+    _FinalStage metadata(Map<String, String> metadata);
+
     _FinalStage periods(List<ReceptionResellerBillingPeriod> periods);
 
     _FinalStage addPeriods(ReceptionResellerBillingPeriod periods);
@@ -114,6 +130,7 @@ public final class ReceptionResellerWorkspaceBillingPeriods {
 
     private String workspaceId;
     private String businessName;
+    private Optional<Map<String, String>> metadata = Optional.empty();
     private List<ReceptionResellerBillingPeriod> periods = new ArrayList<>();
 
     @JsonAnySetter
@@ -124,6 +141,7 @@ public final class ReceptionResellerWorkspaceBillingPeriods {
     public Builder from(ReceptionResellerWorkspaceBillingPeriods other) {
       workspaceId(other.getWorkspaceId());
       businessName(other.getBusinessName());
+      metadata(other.getMetadata());
       periods(other.getPeriods());
       return this;
     }
@@ -139,6 +157,19 @@ public final class ReceptionResellerWorkspaceBillingPeriods {
     @JsonSetter("business_name")
     public _FinalStage businessName(@NotNull String businessName) {
       this.businessName = Objects.requireNonNull(businessName, "businessName must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "metadata", nulls = Nulls.SKIP)
+    public _FinalStage metadata(Optional<Map<String, String>> metadata) {
+      this.metadata = metadata;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage metadata(Map<String, String> metadata) {
+      this.metadata = Optional.ofNullable(metadata);
       return this;
     }
 

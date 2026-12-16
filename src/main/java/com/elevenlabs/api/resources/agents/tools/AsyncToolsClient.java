@@ -573,6 +573,10 @@ public class AsyncToolsClient {
       .applyRequestConfig(resolvedConfig)
       .setOptionalQueryParameter("cursor", requestParameters.getCursor().orElse(null))
       .setOptionalQueryParameter("page_size", requestParameters.getPageSize().orElse(null))
+      .setOptionalQueryParameter(
+        "include_branches",
+        requestParameters.getIncludeBranches().orElse(null)
+      )
       .build();
   }
 

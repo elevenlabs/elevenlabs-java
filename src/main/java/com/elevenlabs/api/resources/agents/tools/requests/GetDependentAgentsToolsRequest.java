@@ -25,11 +25,13 @@ public final class GetDependentAgentsToolsRequest {
 
   private final Optional<String> cursor;
   private final Optional<Integer> pageSize;
+  private final Optional<Boolean> includeBranches;
   private final Map<String, Object> additionalProperties;
 
   private GetDependentAgentsToolsRequest(Builder builder) {
     this.cursor = builder.cursor;
     this.pageSize = builder.pageSize;
+    this.includeBranches = builder.includeBranches;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -49,6 +51,14 @@ public final class GetDependentAgentsToolsRequest {
     return pageSize == null ? Optional.empty() : pageSize;
   }
 
+  /**
+   * @return Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.
+   */
+  @JsonIgnore
+  public Optional<Boolean> getIncludeBranches() {
+    return includeBranches == null ? Optional.empty() : includeBranches;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -59,12 +69,16 @@ public final class GetDependentAgentsToolsRequest {
     if (this == other) return true;
     if (!(other instanceof GetDependentAgentsToolsRequest)) return false;
     GetDependentAgentsToolsRequest that = (GetDependentAgentsToolsRequest) other;
-    return Objects.equals(cursor, that.cursor) && Objects.equals(pageSize, that.pageSize);
+    return (
+      Objects.equals(cursor, that.cursor) &&
+      Objects.equals(pageSize, that.pageSize) &&
+      Objects.equals(includeBranches, that.includeBranches)
+    );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.cursor, this.pageSize);
+    return Objects.hash(this.cursor, this.pageSize, this.includeBranches);
   }
 
   @java.lang.Override
@@ -81,6 +95,7 @@ public final class GetDependentAgentsToolsRequest {
 
     private Optional<String> cursor = Optional.empty();
     private Optional<Integer> pageSize = Optional.empty();
+    private Optional<Boolean> includeBranches = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -90,6 +105,7 @@ public final class GetDependentAgentsToolsRequest {
     public Builder from(GetDependentAgentsToolsRequest other) {
       cursor(other.getCursor());
       pageSize(other.getPageSize());
+      includeBranches(other.getIncludeBranches());
       return this;
     }
 
@@ -133,6 +149,28 @@ public final class GetDependentAgentsToolsRequest {
         this.pageSize = Optional.empty();
       } else {
         this.pageSize = Optional.of(pageSize.get());
+      }
+      return this;
+    }
+
+    @JsonSetter(value = "include_branches", nulls = Nulls.SKIP)
+    public Builder includeBranches(Optional<Boolean> includeBranches) {
+      this.includeBranches = includeBranches;
+      return this;
+    }
+
+    public Builder includeBranches(Boolean includeBranches) {
+      this.includeBranches = Optional.ofNullable(includeBranches);
+      return this;
+    }
+
+    public Builder includeBranches(Nullable<Boolean> includeBranches) {
+      if (includeBranches.isNull()) {
+        this.includeBranches = null;
+      } else if (includeBranches.isEmpty()) {
+        this.includeBranches = Optional.empty();
+      } else {
+        this.includeBranches = Optional.of(includeBranches.get());
       }
       return this;
     }

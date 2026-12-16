@@ -33,6 +33,23 @@ class TicketEventRequesterAuthorResponseTest {
   }
 
   @Test
+  void roundTrips_null_id() throws Exception {
+    TicketEventRequesterAuthorResponse value = TicketEventRequesterAuthorResponse.builder()
+      .id((String) null)
+      .firstName("test-value")
+      .lastName("test-value")
+      .fullName("test-value")
+      .email("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    TicketEventRequesterAuthorResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      TicketEventRequesterAuthorResponse.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
   void roundTrips_null_firstName() throws Exception {
     TicketEventRequesterAuthorResponse value = TicketEventRequesterAuthorResponse.builder()
       .id("test-value")

@@ -254,7 +254,7 @@ class TicketsClientWireTest {
                       .visibility(TicketEventVisibility.PUBLIC)
                       .author(
                         TicketMessageEventResponseAuthor.requester(
-                          TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+                          TicketEventRequesterAuthorResponse.builder().build()
                         )
                       )
                       .createdAtUnixSecs(1)
@@ -271,13 +271,13 @@ class TicketsClientWireTest {
 
     GetTicketResponse result = client.create(
       CreateTicketRequest.builder()
+        .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
+        .subject("test-value")
         .requester(
           CreateTicketRequestRequester.userId(
             TicketRequesterByUserIdRequest.builder().value("test-value").build()
           )
         )
-        .author(CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build()))
-        .subject("test-value")
         .description("test-value")
         .priority(TicketPriority.LOW)
         .deadlineAtUnixSecs(1)
@@ -337,7 +337,7 @@ class TicketsClientWireTest {
                   .visibility(TicketEventVisibility.PUBLIC)
                   .author(
                     TicketMessageEventResponseAuthor.requester(
-                      TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+                      TicketEventRequesterAuthorResponse.builder().build()
                     )
                   )
                   .createdAtUnixSecs(1)
@@ -356,15 +356,15 @@ class TicketsClientWireTest {
     assertJsonEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
         CreateTicketRequest.builder()
+          .author(
+            CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build())
+          )
+          .subject("test-value")
           .requester(
             CreateTicketRequestRequester.userId(
               TicketRequesterByUserIdRequest.builder().value("test-value").build()
             )
           )
-          .author(
-            CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build())
-          )
-          .subject("test-value")
           .description("test-value")
           .priority(TicketPriority.LOW)
           .deadlineAtUnixSecs(1)
@@ -410,15 +410,15 @@ class TicketsClientWireTest {
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
       client.create(
         CreateTicketRequest.builder()
+          .author(
+            CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build())
+          )
+          .subject("test-value")
           .requester(
             CreateTicketRequestRequester.userId(
               TicketRequesterByUserIdRequest.builder().value("test-value").build()
             )
           )
-          .author(
-            CreateTicketRequestAuthor.requester(TicketRequesterAuthorRequest.builder().build())
-          )
-          .subject("test-value")
           .description("test-value")
           .priority(TicketPriority.LOW)
           .deadlineAtUnixSecs(1)
@@ -457,7 +457,7 @@ class TicketsClientWireTest {
                   .visibility(TicketEventVisibility.PUBLIC)
                   .author(
                     TicketMessageEventResponseAuthor.requester(
-                      TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+                      TicketEventRequesterAuthorResponse.builder().build()
                     )
                   )
                   .createdAtUnixSecs(1)
@@ -491,7 +491,7 @@ class TicketsClientWireTest {
               .visibility(TicketEventVisibility.PUBLIC)
               .author(
                 TicketMessageEventResponseAuthor.requester(
-                  TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+                  TicketEventRequesterAuthorResponse.builder().build()
                 )
               )
               .createdAtUnixSecs(1)
@@ -610,7 +610,7 @@ class TicketsClientWireTest {
                       .visibility(TicketEventVisibility.PUBLIC)
                       .author(
                         TicketMessageEventResponseAuthor.requester(
-                          TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+                          TicketEventRequesterAuthorResponse.builder().build()
                         )
                       )
                       .createdAtUnixSecs(1)
@@ -668,7 +668,7 @@ class TicketsClientWireTest {
                   .visibility(TicketEventVisibility.PUBLIC)
                   .author(
                     TicketMessageEventResponseAuthor.requester(
-                      TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+                      TicketEventRequesterAuthorResponse.builder().build()
                     )
                   )
                   .createdAtUnixSecs(1)
@@ -759,7 +759,7 @@ class TicketsClientWireTest {
                       .visibility(TicketEventVisibility.PUBLIC)
                       .author(
                         TicketMessageEventResponseAuthor.requester(
-                          TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+                          TicketEventRequesterAuthorResponse.builder().build()
                         )
                       )
                       .createdAtUnixSecs(1)
@@ -838,7 +838,7 @@ class TicketsClientWireTest {
                   .visibility(TicketEventVisibility.PUBLIC)
                   .author(
                     TicketMessageEventResponseAuthor.requester(
-                      TicketEventRequesterAuthorResponse.builder().id("test-value").build()
+                      TicketEventRequesterAuthorResponse.builder().build()
                     )
                   )
                   .createdAtUnixSecs(1)

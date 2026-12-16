@@ -115,7 +115,10 @@ class SystemToolConfigOutputParamsTest {
   @Test
   void roundTrips_branch_voicemailDetection() throws Exception {
     SystemToolConfigOutputParams value = SystemToolConfigOutputParams.voicemailDetection(
-      VoicemailDetectionToolConfig.builder().voicemailMessage("test-value").build()
+      VoicemailDetectionToolConfig.builder()
+        .voicemailMessage("test-value")
+        .followUpToolId("test-value")
+        .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigOutputParams roundTripped = ObjectMappers.JSON_MAPPER.readValue(

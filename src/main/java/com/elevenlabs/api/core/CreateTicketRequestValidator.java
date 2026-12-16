@@ -38,7 +38,7 @@ public class CreateTicketRequestValidator extends AbstractModelValidator<CreateT
     return new ViolationAggregator()
       .add(
         new CreateTicketRequestRequesterValidator("requester")
-          .required()
+          .optional()
           .validate(createTicketRequest.getRequester())
       )
       .aggregate();

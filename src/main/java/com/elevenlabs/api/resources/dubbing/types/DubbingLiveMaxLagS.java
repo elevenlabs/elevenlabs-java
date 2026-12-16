@@ -15,6 +15,9 @@ import lombok.Getter;
 @Getter
 @AllArgsConstructor
 public enum DubbingLiveMaxLagS {
+  _7(7),
+  _8(8),
+  _9(9),
   _10(10),
   _12(12),
   _15(15),
