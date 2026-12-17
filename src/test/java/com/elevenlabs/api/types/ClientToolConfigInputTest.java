@@ -39,6 +39,13 @@ class ClientToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyInput.builder()
           .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)
@@ -105,6 +112,13 @@ class ClientToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyInput.builder()
           .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)
@@ -171,6 +185,13 @@ class ClientToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyInput.builder()
           .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)
@@ -237,6 +258,13 @@ class ClientToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyInput.builder()
           .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)
@@ -303,6 +331,13 @@ class ClientToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyInput.builder()
           .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)
@@ -369,6 +404,13 @@ class ClientToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyInput.builder()
           .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)
@@ -425,6 +467,13 @@ class ClientToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyInput.builder()
           .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)
@@ -491,6 +540,13 @@ class ClientToolConfigInputTest {
       )
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyInput.builder()
           .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)
@@ -557,6 +613,13 @@ class ClientToolConfigInputTest {
       )
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyInput.builder()
           .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)
@@ -623,6 +686,80 @@ class ClientToolConfigInputTest {
       )
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
+      .parameters(
+        ObjectJsonSchemaPropertyInput.builder()
+          .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)
+          .description("test-value")
+          .dynamicVariable("test-value")
+          .constantValue(java.util.Map.of())
+          .isOmitted(true)
+          .type(ObjectJsonSchemaPropertyInputType.OBJECT)
+          .required(java.util.List.of("test-value"))
+          .properties(
+            java.util.Map.of(
+              "key",
+              ObjectJsonSchemaPropertyInputPropertiesValue.of(
+                LiteralJsonSchemaProperty.builder()
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .build()
+              )
+            )
+          )
+          .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyInputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
+          .build()
+      )
+      .expectsResponse(true)
+      .dynamicVariables(
+        DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
+      )
+      .executionMode(ToolExecutionMode.IMMEDIATE)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ClientToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ClientToolConfigInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_largeResultHandling() throws Exception {
+    ClientToolConfigInput value = ClientToolConfigInput.builder()
+      .name("test-value")
+      .description("test-value")
+      .responseTimeoutSecs(-1)
+      .disableInterruptions(true)
+      .interruptionMode(ToolInterruptionMode.ALLOW)
+      .forcePreToolSpeech(true)
+      .preToolSpeech(PreToolSpeechMode.AUTO)
+      .assignments(
+        java.util.List.of(
+          DynamicVariableAssignment.builder()
+            .dynamicVariable("test-value")
+            .valuePath("test-value")
+            .source(DynamicVariableAssignmentSource.RESPONSE)
+            .sanitize(true)
+            .preserveNativeType(true)
+            .build()
+        )
+      )
+      .toolCallSound(ToolCallSoundType.TYPING)
+      .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
       .parameters(
         ObjectJsonSchemaPropertyInput.builder()
           .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)
@@ -690,6 +827,13 @@ class ClientToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .expectsResponse(true)
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
@@ -728,6 +872,13 @@ class ClientToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyInput.builder()
           .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)
@@ -794,6 +945,13 @@ class ClientToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyInput.builder()
           .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)
@@ -858,6 +1016,13 @@ class ClientToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyInput.builder()
           .propertyKind(ObjectJsonSchemaPropertyInputPropertyKind.ARRAY)

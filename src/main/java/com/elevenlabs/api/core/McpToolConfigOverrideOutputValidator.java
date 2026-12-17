@@ -39,6 +39,11 @@ public class McpToolConfigOverrideOutputValidator
   protected Violation[] validateModel(McpToolConfigOverrideOutput mcpToolConfigOverrideOutput) {
     return new ViolationAggregator()
       .add(
+        new LargeResultHandlingValidator("largeResultHandling")
+          .optional()
+          .validate(mcpToolConfigOverrideOutput.getLargeResultHandling().orElse(null))
+      )
+      .add(
         new NumericValidator<Integer>("responseTimeoutSecs")
           .min(5)
           .max(300)

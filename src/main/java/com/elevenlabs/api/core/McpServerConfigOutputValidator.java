@@ -40,6 +40,11 @@ public class McpServerConfigOutputValidator extends AbstractModelValidator<McpSe
   protected Violation[] validateModel(McpServerConfigOutput mcpServerConfigOutput) {
     return new ViolationAggregator()
       .add(
+        new LargeResultHandlingValidator("largeResultHandling")
+          .optional()
+          .validate(mcpServerConfigOutput.getLargeResultHandling().orElse(null))
+      )
+      .add(
         new NumericValidator<Integer>("responseTimeoutSecs")
           .min(5)
           .max(300)

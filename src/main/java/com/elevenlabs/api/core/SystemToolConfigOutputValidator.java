@@ -45,6 +45,11 @@ public class SystemToolConfigOutputValidator
           .validate(systemToolConfigOutput.getName())
       )
       .add(
+        new LargeResultHandlingValidator("largeResultHandling")
+          .optional()
+          .validate(systemToolConfigOutput.getLargeResultHandling().orElse(null))
+      )
+      .add(
         new SystemToolConfigOutputParamsValidator("params")
           .required()
           .validate(systemToolConfigOutput.getParams())

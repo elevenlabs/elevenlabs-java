@@ -28,6 +28,13 @@ class ApiIntegrationWebhookToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )

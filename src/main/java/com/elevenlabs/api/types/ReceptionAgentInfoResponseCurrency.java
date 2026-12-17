@@ -109,6 +109,30 @@ public final class ReceptionAgentInfoResponseCurrency {
     new ReceptionAgentInfoResponseCurrency(Value.PKR, "PKR");
   public static final ReceptionAgentInfoResponseCurrency GEL =
     new ReceptionAgentInfoResponseCurrency(Value.GEL, "GEL");
+  public static final ReceptionAgentInfoResponseCurrency UYU =
+    new ReceptionAgentInfoResponseCurrency(Value.UYU, "UYU");
+  public static final ReceptionAgentInfoResponseCurrency CRC =
+    new ReceptionAgentInfoResponseCurrency(Value.CRC, "CRC");
+  public static final ReceptionAgentInfoResponseCurrency GTQ =
+    new ReceptionAgentInfoResponseCurrency(Value.GTQ, "GTQ");
+  public static final ReceptionAgentInfoResponseCurrency BOB =
+    new ReceptionAgentInfoResponseCurrency(Value.BOB, "BOB");
+  public static final ReceptionAgentInfoResponseCurrency PYG =
+    new ReceptionAgentInfoResponseCurrency(Value.PYG, "PYG");
+  public static final ReceptionAgentInfoResponseCurrency MAD =
+    new ReceptionAgentInfoResponseCurrency(Value.MAD, "MAD");
+  public static final ReceptionAgentInfoResponseCurrency JOD =
+    new ReceptionAgentInfoResponseCurrency(Value.JOD, "JOD");
+  public static final ReceptionAgentInfoResponseCurrency BHD =
+    new ReceptionAgentInfoResponseCurrency(Value.BHD, "BHD");
+  public static final ReceptionAgentInfoResponseCurrency OMR =
+    new ReceptionAgentInfoResponseCurrency(Value.OMR, "OMR");
+  public static final ReceptionAgentInfoResponseCurrency ZMW =
+    new ReceptionAgentInfoResponseCurrency(Value.ZMW, "ZMW");
+  public static final ReceptionAgentInfoResponseCurrency MKD =
+    new ReceptionAgentInfoResponseCurrency(Value.MKD, "MKD");
+  public static final ReceptionAgentInfoResponseCurrency NPR =
+    new ReceptionAgentInfoResponseCurrency(Value.NPR, "NPR");
 
   private final Value value;
 
@@ -243,6 +267,30 @@ public final class ReceptionAgentInfoResponseCurrency {
         return visitor.visitPkr();
       case GEL:
         return visitor.visitGel();
+      case UYU:
+        return visitor.visitUyu();
+      case CRC:
+        return visitor.visitCrc();
+      case GTQ:
+        return visitor.visitGtq();
+      case BOB:
+        return visitor.visitBob();
+      case PYG:
+        return visitor.visitPyg();
+      case MAD:
+        return visitor.visitMad();
+      case JOD:
+        return visitor.visitJod();
+      case BHD:
+        return visitor.visitBhd();
+      case OMR:
+        return visitor.visitOmr();
+      case ZMW:
+        return visitor.visitZmw();
+      case MKD:
+        return visitor.visitMkd();
+      case NPR:
+        return visitor.visitNpr();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -353,6 +401,30 @@ public final class ReceptionAgentInfoResponseCurrency {
         return PKR;
       case "GEL":
         return GEL;
+      case "UYU":
+        return UYU;
+      case "CRC":
+        return CRC;
+      case "GTQ":
+        return GTQ;
+      case "BOB":
+        return BOB;
+      case "PYG":
+        return PYG;
+      case "MAD":
+        return MAD;
+      case "JOD":
+        return JOD;
+      case "BHD":
+        return BHD;
+      case "OMR":
+        return OMR;
+      case "ZMW":
+        return ZMW;
+      case "MKD":
+        return MKD;
+      case "NPR":
+        return NPR;
       default:
         return new ReceptionAgentInfoResponseCurrency(Value.UNKNOWN, value);
     }
@@ -408,6 +480,18 @@ public final class ReceptionAgentInfoResponseCurrency {
     KES,
     PKR,
     GEL,
+    UYU,
+    CRC,
+    GTQ,
+    BOB,
+    PYG,
+    MAD,
+    JOD,
+    BHD,
+    OMR,
+    ZMW,
+    MKD,
+    NPR,
     UNKNOWN,
   }
 
@@ -461,6 +545,18 @@ public final class ReceptionAgentInfoResponseCurrency {
     T visitKes();
     T visitPkr();
     T visitGel();
+    T visitUyu();
+    T visitCrc();
+    T visitGtq();
+    T visitBob();
+    T visitPyg();
+    T visitMad();
+    T visitJod();
+    T visitBhd();
+    T visitOmr();
+    T visitZmw();
+    T visitMkd();
+    T visitNpr();
     T visitUnknown(String unknownType);
   }
 }

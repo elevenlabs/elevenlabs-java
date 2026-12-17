@@ -38,6 +38,7 @@ public class CreateAuthConnectionsResponseValidator
     return createAuthConnectionsResponse.match(
       o -> new Violation[0],
       r -> new Violation[0],
+      o -> new Violation[0],
       b -> new Violation[0],
       b -> new Violation[0],
       o -> new OAuth2JwtResponseValidator().optional().validate(o),

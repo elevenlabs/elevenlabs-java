@@ -41,6 +41,13 @@ class SystemToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -75,6 +82,13 @@ class SystemToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -109,6 +123,13 @@ class SystemToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -143,6 +164,13 @@ class SystemToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -177,6 +205,13 @@ class SystemToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -211,6 +246,13 @@ class SystemToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -245,6 +287,13 @@ class SystemToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -279,6 +328,13 @@ class SystemToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -303,6 +359,13 @@ class SystemToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -337,6 +400,13 @@ class SystemToolConfigInputTest {
       )
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -372,6 +442,13 @@ class SystemToolConfigInputTest {
       .toolCallSound((ToolCallSoundType) null)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -406,6 +483,13 @@ class SystemToolConfigInputTest {
       )
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -440,6 +524,84 @@ class SystemToolConfigInputTest {
       )
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SystemToolConfigInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_largeResultHandling() throws Exception {
+    SystemToolConfigInput value = SystemToolConfigInput.builder()
+      .name("test-value")
+      .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+      .type(SystemToolConfigInputType.SYSTEM)
+      .description("test-value")
+      .responseTimeoutSecs(1)
+      .disableInterruptions(true)
+      .interruptionMode(ToolInterruptionMode.ALLOW)
+      .forcePreToolSpeech(true)
+      .preToolSpeech(PreToolSpeechMode.AUTO)
+      .assignments(
+        java.util.List.of(
+          DynamicVariableAssignment.builder()
+            .dynamicVariable("test-value")
+            .valuePath("test-value")
+            .source(DynamicVariableAssignmentSource.RESPONSE)
+            .sanitize(true)
+            .preserveNativeType(true)
+            .build()
+        )
+      )
+      .toolCallSound(ToolCallSoundType.TYPING)
+      .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      SystemToolConfigInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_largeResultHandling() throws Exception {
+    SystemToolConfigInput value = SystemToolConfigInput.builder()
+      .name("test-value")
+      .params(SystemToolConfigInputParams.endCall(EndCallToolConfig.builder().build()))
+      .type(SystemToolConfigInputType.SYSTEM)
+      .description("test-value")
+      .responseTimeoutSecs(1)
+      .disableInterruptions(true)
+      .interruptionMode(ToolInterruptionMode.ALLOW)
+      .forcePreToolSpeech(true)
+      .preToolSpeech(PreToolSpeechMode.AUTO)
+      .assignments(
+        java.util.List.of(
+          DynamicVariableAssignment.builder()
+            .dynamicVariable("test-value")
+            .valuePath("test-value")
+            .source(DynamicVariableAssignmentSource.RESPONSE)
+            .sanitize(true)
+            .preserveNativeType(true)
+            .build()
+        )
+      )
+      .toolCallSound(ToolCallSoundType.TYPING)
+      .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling((LargeResultHandling) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     SystemToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(

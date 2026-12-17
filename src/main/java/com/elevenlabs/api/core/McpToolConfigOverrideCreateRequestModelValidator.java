@@ -39,6 +39,11 @@ public class McpToolConfigOverrideCreateRequestModelValidator
   protected Violation[] validateModel(McpToolConfigOverrideCreateRequestModel requestParameters) {
     return new ViolationAggregator()
       .add(
+        new LargeResultHandlingValidator("largeResultHandling")
+          .optional()
+          .validate(requestParameters.getLargeResultHandling().orElse(null))
+      )
+      .add(
         new NumericValidator<Integer>("responseTimeoutSecs")
           .min(5)
           .max(300)

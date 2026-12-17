@@ -267,10 +267,10 @@ public class SpeechToTextWebSocketClient implements AutoCloseable {
       requestBuilder.header("X-Fern-SDK-Name", "io.elevenlabs:elevenlabs-java");
     }
     if (!containsHeader(handshakeHeaders, "X-Fern-SDK-Version")) {
-      requestBuilder.header("X-Fern-SDK-Version", "1.4.0");
+      requestBuilder.header("X-Fern-SDK-Version", "1.5.0");
     }
     if (!containsHeader(handshakeHeaders, "User-Agent")) {
-      requestBuilder.header("User-Agent", "io.elevenlabs:elevenlabs-java/1.4.0");
+      requestBuilder.header("User-Agent", "io.elevenlabs:elevenlabs-java/1.5.0");
     }
     connectHeaders.forEach((name, value) -> {
       if (value == null) {

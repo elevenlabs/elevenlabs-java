@@ -19,6 +19,36 @@ class BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTran
   void roundTrips_fully_populated() throws Exception {
     BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost value =
       BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+        .segmentIds(java.util.List.of("test-value"))
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_segmentIds() throws Exception {
+    BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost value =
+      BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_segmentIds() throws Exception {
+    BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost value =
+      BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+        .segmentIds((java.util.List<String>) null)
         .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost roundTripped =

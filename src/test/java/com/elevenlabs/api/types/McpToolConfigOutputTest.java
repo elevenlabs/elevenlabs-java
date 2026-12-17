@@ -44,6 +44,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -118,6 +125,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -192,6 +206,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -266,6 +287,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -340,6 +368,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -414,6 +449,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -478,6 +520,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -552,6 +601,13 @@ class McpToolConfigOutputTest {
       )
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -626,6 +682,13 @@ class McpToolConfigOutputTest {
       )
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -700,6 +763,88 @@ class McpToolConfigOutputTest {
       )
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
+      .parameters(
+        ObjectJsonSchemaPropertyOutput.builder()
+          .description("test-value")
+          .dynamicVariable("test-value")
+          .constantValue(java.util.Map.of())
+          .isOmitted(true)
+          .type(ObjectJsonSchemaPropertyOutputType.OBJECT)
+          .required(java.util.List.of("test-value"))
+          .properties(
+            java.util.Map.of(
+              "key",
+              ObjectJsonSchemaPropertyOutputPropertiesValue.of(
+                LiteralJsonSchemaProperty.builder()
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .build()
+              )
+            )
+          )
+          .requiredConstraints(RequiredConstraints.builder().build())
+          .additionalProperties(
+            ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
+              LiteralJsonSchemaProperty.builder()
+                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .build()
+            )
+          )
+          .build()
+      )
+      .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
+      .mcpInputSchema(java.util.Map.of())
+      .executionMode(ToolExecutionMode.IMMEDIATE)
+      .inputOverrides(
+        java.util.Map.of(
+          "key",
+          McpToolConfigOutputInputOverridesValue.constant(ConstantSchemaOverride.builder().build())
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    McpToolConfigOutput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      McpToolConfigOutput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_largeResultHandling() throws Exception {
+    McpToolConfigOutput value = McpToolConfigOutput.builder()
+      .name("test-value")
+      .description("test-value")
+      .integrationType(IntegrationType.MCP_SERVER)
+      .mcpToolName("test-value")
+      .mcpToolDescription("test-value")
+      .mcpServerId("test-value")
+      .mcpServerName("test-value")
+      .responseTimeoutSecs(5)
+      .disableInterruptions(true)
+      .interruptionMode(ToolInterruptionMode.ALLOW)
+      .forcePreToolSpeech(true)
+      .preToolSpeech(PreToolSpeechMode.AUTO)
+      .assignments(
+        java.util.List.of(
+          DynamicVariableAssignment.builder()
+            .dynamicVariable("test-value")
+            .valuePath("test-value")
+            .source(DynamicVariableAssignmentSource.RESPONSE)
+            .sanitize(true)
+            .preserveNativeType(true)
+            .build()
+        )
+      )
+      .toolCallSound(ToolCallSoundType.TYPING)
+      .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -775,6 +920,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
       .mcpInputSchema(java.util.Map.of())
       .executionMode(ToolExecutionMode.IMMEDIATE)
@@ -822,6 +974,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -896,6 +1055,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -970,6 +1136,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -1045,6 +1218,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -1119,6 +1299,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")
@@ -1188,6 +1375,13 @@ class McpToolConfigOutputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .parameters(
         ObjectJsonSchemaPropertyOutput.builder()
           .description("test-value")

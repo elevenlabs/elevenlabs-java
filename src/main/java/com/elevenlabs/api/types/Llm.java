@@ -121,6 +121,7 @@ public final class Llm {
     Value.DEEPSEEK_V_41_FLASH_1214,
     "deepseek-v41-flash-1214"
   );
+  public static final Llm QWEN_4_35_B_A_3_B = new Llm(Value.QWEN_4_35_B_A_3_B, "qwen4-35b-a3b");
   public static final Llm NEMOTRON_35_SUPER_VL_NVFP_4 = new Llm(
     Value.NEMOTRON_35_SUPER_VL_NVFP_4,
     "nemotron-35-super-vl-nvfp4"
@@ -454,6 +455,8 @@ public final class Llm {
         return visitor.visitDeepseekV41Flash();
       case DEEPSEEK_V_41_FLASH_1214:
         return visitor.visitDeepseekV41Flash1214();
+      case QWEN_4_35_B_A_3_B:
+        return visitor.visitQwen4_35BA3B();
       case NEMOTRON_35_SUPER_VL_NVFP_4:
         return visitor.visitNemotron35SuperVlNvfp4();
       case GEMINI_2_5_FLASH_PREVIEW_09_2025:
@@ -698,6 +701,8 @@ public final class Llm {
         return DEEPSEEK_V_41_FLASH;
       case "deepseek-v41-flash-1214":
         return DEEPSEEK_V_41_FLASH_1214;
+      case "qwen4-35b-a3b":
+        return QWEN_4_35_B_A_3_B;
       case "nemotron-35-super-vl-nvfp4":
         return NEMOTRON_35_SUPER_VL_NVFP_4;
       case "gemini-2.5-flash-preview-09-2025":
@@ -862,6 +867,7 @@ public final class Llm {
     GLM_52,
     DEEPSEEK_V_41_FLASH,
     DEEPSEEK_V_41_FLASH_1214,
+    QWEN_4_35_B_A_3_B,
     NEMOTRON_35_SUPER_VL_NVFP_4,
     GEMINI_2_5_FLASH_PREVIEW_09_2025,
     GEMINI_2_5_FLASH_LITE_PREVIEW_09_2025,
@@ -982,6 +988,7 @@ public final class Llm {
     T visitGlm52();
     T visitDeepseekV41Flash();
     T visitDeepseekV41Flash1214();
+    T visitQwen4_35BA3B();
     T visitNemotron35SuperVlNvfp4();
     T visitGemini2_5FlashPreview09_2025();
     T visitGemini2_5FlashLitePreview09_2025();

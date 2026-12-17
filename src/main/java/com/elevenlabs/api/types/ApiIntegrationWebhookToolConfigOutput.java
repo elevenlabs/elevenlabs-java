@@ -34,6 +34,7 @@ public final class ApiIntegrationWebhookToolConfigOutput {
   private final ToolCallSoundType toolCallSound;
   private final ToolCallSoundBehavior toolCallSoundBehavior;
   private final ToolErrorHandlingMode toolErrorHandlingMode;
+  private final LargeResultHandling largeResultHandling;
   private final DynamicVariablesConfig dynamicVariables;
   private final ToolExecutionMode executionMode;
   private final String toolVersion;
@@ -54,6 +55,7 @@ public final class ApiIntegrationWebhookToolConfigOutput {
     this.toolCallSound = builder.toolCallSound;
     this.toolCallSoundBehavior = builder.toolCallSoundBehavior;
     this.toolErrorHandlingMode = builder.toolErrorHandlingMode;
+    this.largeResultHandling = builder.largeResultHandling;
     this.dynamicVariables = builder.dynamicVariables;
     this.executionMode = builder.executionMode;
     this.toolVersion = builder.toolVersion;
@@ -142,6 +144,14 @@ public final class ApiIntegrationWebhookToolConfigOutput {
     return toolErrorHandlingMode;
   }
 
+  /**
+   * @return How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+   */
+  @JsonProperty("large_result_handling")
+  public LargeResultHandling getLargeResultHandling() {
+    return largeResultHandling;
+  }
+
   @JsonProperty("dynamic_variables")
   public DynamicVariablesConfig getDynamicVariables() {
     return dynamicVariables;
@@ -205,6 +215,7 @@ public final class ApiIntegrationWebhookToolConfigOutput {
       Objects.equals(toolCallSound, that.toolCallSound) &&
       Objects.equals(toolCallSoundBehavior, that.toolCallSoundBehavior) &&
       Objects.equals(toolErrorHandlingMode, that.toolErrorHandlingMode) &&
+      Objects.equals(largeResultHandling, that.largeResultHandling) &&
       Objects.equals(dynamicVariables, that.dynamicVariables) &&
       Objects.equals(executionMode, that.executionMode) &&
       Objects.equals(toolVersion, that.toolVersion) &&
@@ -228,6 +239,7 @@ public final class ApiIntegrationWebhookToolConfigOutput {
       this.toolCallSound,
       this.toolCallSoundBehavior,
       this.toolErrorHandlingMode,
+      this.largeResultHandling,
       this.dynamicVariables,
       this.executionMode,
       this.toolVersion,
@@ -308,9 +320,16 @@ public final class ApiIntegrationWebhookToolConfigOutput {
     /**
      * Controls how tool errors are processed before being shared with the agent.
      */
-    DynamicVariablesStage toolErrorHandlingMode(
+    LargeResultHandlingStage toolErrorHandlingMode(
       @NotNull ToolErrorHandlingMode toolErrorHandlingMode
     );
+  }
+
+  public interface LargeResultHandlingStage {
+    /**
+     * How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+     */
+    DynamicVariablesStage largeResultHandling(@NotNull LargeResultHandling largeResultHandling);
   }
 
   public interface DynamicVariablesStage {
@@ -370,6 +389,7 @@ public final class ApiIntegrationWebhookToolConfigOutput {
       ToolCallSoundStage,
       ToolCallSoundBehaviorStage,
       ToolErrorHandlingModeStage,
+      LargeResultHandlingStage,
       DynamicVariablesStage,
       ExecutionModeStage,
       ToolVersionStage,
@@ -389,6 +409,7 @@ public final class ApiIntegrationWebhookToolConfigOutput {
     private ToolCallSoundType toolCallSound;
     private ToolCallSoundBehavior toolCallSoundBehavior;
     private ToolErrorHandlingMode toolErrorHandlingMode;
+    private LargeResultHandling largeResultHandling;
     private DynamicVariablesConfig dynamicVariables;
     private ToolExecutionMode executionMode;
     private String toolVersion = "1.0.0";
@@ -413,6 +434,7 @@ public final class ApiIntegrationWebhookToolConfigOutput {
       toolCallSound(other.getToolCallSound());
       toolCallSoundBehavior(other.getToolCallSoundBehavior());
       toolErrorHandlingMode(other.getToolErrorHandlingMode());
+      largeResultHandling(other.getLargeResultHandling());
       dynamicVariables(other.getDynamicVariables());
       executionMode(other.getExecutionMode());
       toolVersion(other.getToolVersion());
@@ -497,12 +519,24 @@ public final class ApiIntegrationWebhookToolConfigOutput {
 
     @java.lang.Override
     @JsonSetter("tool_error_handling_mode")
-    public DynamicVariablesStage toolErrorHandlingMode(
+    public LargeResultHandlingStage toolErrorHandlingMode(
       @NotNull ToolErrorHandlingMode toolErrorHandlingMode
     ) {
       this.toolErrorHandlingMode = Objects.requireNonNull(
         toolErrorHandlingMode,
         "toolErrorHandlingMode must not be null"
+      );
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("large_result_handling")
+    public DynamicVariablesStage largeResultHandling(
+      @NotNull LargeResultHandling largeResultHandling
+    ) {
+      this.largeResultHandling = Objects.requireNonNull(
+        largeResultHandling,
+        "largeResultHandling must not be null"
       );
       return this;
     }

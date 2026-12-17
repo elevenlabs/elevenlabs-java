@@ -37,6 +37,7 @@ public final class WebhookToolConfigOutput {
   private final Optional<ToolCallSoundType> toolCallSound;
   private final Optional<ToolCallSoundBehavior> toolCallSoundBehavior;
   private final Optional<ToolErrorHandlingMode> toolErrorHandlingMode;
+  private final Optional<LargeResultHandling> largeResultHandling;
   private final Optional<DynamicVariablesConfig> dynamicVariables;
   private final Optional<ToolExecutionMode> executionMode;
   private final WebhookToolApiSchemaConfigOutput apiSchema;
@@ -56,6 +57,7 @@ public final class WebhookToolConfigOutput {
     this.toolCallSound = builder.toolCallSound;
     this.toolCallSoundBehavior = builder.toolCallSoundBehavior;
     this.toolErrorHandlingMode = builder.toolErrorHandlingMode;
+    this.largeResultHandling = builder.largeResultHandling;
     this.dynamicVariables = builder.dynamicVariables;
     this.executionMode = builder.executionMode;
     this.apiSchema = builder.apiSchema;
@@ -143,6 +145,14 @@ public final class WebhookToolConfigOutput {
     return toolErrorHandlingMode;
   }
 
+  /**
+   * @return How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+   */
+  @JsonProperty("large_result_handling")
+  public Optional<LargeResultHandling> getLargeResultHandling() {
+    return largeResultHandling;
+  }
+
   @JsonProperty("dynamic_variables")
   public Optional<DynamicVariablesConfig> getDynamicVariables() {
     return dynamicVariables;
@@ -204,6 +214,7 @@ public final class WebhookToolConfigOutput {
       Objects.equals(toolCallSound, that.toolCallSound) &&
       Objects.equals(toolCallSoundBehavior, that.toolCallSoundBehavior) &&
       Objects.equals(toolErrorHandlingMode, that.toolErrorHandlingMode) &&
+      Objects.equals(largeResultHandling, that.largeResultHandling) &&
       Objects.equals(dynamicVariables, that.dynamicVariables) &&
       Objects.equals(executionMode, that.executionMode) &&
       Objects.equals(apiSchema, that.apiSchema) &&
@@ -226,6 +237,7 @@ public final class WebhookToolConfigOutput {
       this.toolCallSound,
       this.toolCallSoundBehavior,
       this.toolErrorHandlingMode,
+      this.largeResultHandling,
       this.dynamicVariables,
       this.executionMode,
       this.apiSchema,
@@ -303,6 +315,10 @@ public final class WebhookToolConfigOutput {
 
     _FinalStage toolErrorHandlingMode(ToolErrorHandlingMode toolErrorHandlingMode);
 
+    _FinalStage largeResultHandling(Optional<LargeResultHandling> largeResultHandling);
+
+    _FinalStage largeResultHandling(LargeResultHandling largeResultHandling);
+
     _FinalStage dynamicVariables(Optional<DynamicVariablesConfig> dynamicVariables);
 
     _FinalStage dynamicVariables(DynamicVariablesConfig dynamicVariables);
@@ -335,6 +351,7 @@ public final class WebhookToolConfigOutput {
     private Optional<ToolCallSoundType> toolCallSound = Optional.empty();
     private Optional<ToolCallSoundBehavior> toolCallSoundBehavior = Optional.empty();
     private Optional<ToolErrorHandlingMode> toolErrorHandlingMode = Optional.empty();
+    private Optional<LargeResultHandling> largeResultHandling = Optional.empty();
     private Optional<DynamicVariablesConfig> dynamicVariables = Optional.empty();
     private Optional<ToolExecutionMode> executionMode = Optional.empty();
     private WebhookToolApiSchemaConfigOutput apiSchema;
@@ -358,6 +375,7 @@ public final class WebhookToolConfigOutput {
       toolCallSound(other.getToolCallSound());
       toolCallSoundBehavior(other.getToolCallSoundBehavior());
       toolErrorHandlingMode(other.getToolErrorHandlingMode());
+      largeResultHandling(other.getLargeResultHandling());
       dynamicVariables(other.getDynamicVariables());
       executionMode(other.getExecutionMode());
       apiSchema(other.getApiSchema());
@@ -505,6 +523,19 @@ public final class WebhookToolConfigOutput {
     @java.lang.Override
     public _FinalStage toolErrorHandlingMode(ToolErrorHandlingMode toolErrorHandlingMode) {
       this.toolErrorHandlingMode = Optional.ofNullable(toolErrorHandlingMode);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "large_result_handling", nulls = Nulls.SKIP)
+    public _FinalStage largeResultHandling(Optional<LargeResultHandling> largeResultHandling) {
+      this.largeResultHandling = largeResultHandling;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage largeResultHandling(LargeResultHandling largeResultHandling) {
+      this.largeResultHandling = Optional.ofNullable(largeResultHandling);
       return this;
     }
 

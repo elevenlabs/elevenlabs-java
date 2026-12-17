@@ -37,7 +37,7 @@ public class DefaultHeadersInterceptor implements Interceptor {
     // Fern's SDK-identifying headers, added only when the client has not set them under any casing.
     addIfAbsent("X-Fern-Language", "JAVA");
     addIfAbsent("X-Fern-SDK-Name", "io.elevenlabs:elevenlabs-java");
-    addIfAbsent("X-Fern-SDK-Version", "1.4.0");
+    addIfAbsent("X-Fern-SDK-Version", "1.5.0");
   }
 
   private void addIfAbsent(String name, String value) {

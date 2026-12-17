@@ -223,6 +223,7 @@ class SystemToolConfigOutputParamsTest {
             )
           )
         )
+        .completionBehavior(EndProcedureCompletionBehavior.CONTINUE)
         .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

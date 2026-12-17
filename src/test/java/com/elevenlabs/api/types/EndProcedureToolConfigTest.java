@@ -26,6 +26,7 @@ class EndProcedureToolConfigTest {
           )
         )
       )
+      .completionBehavior(EndProcedureCompletionBehavior.CONTINUE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     EndProcedureToolConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -37,7 +38,29 @@ class EndProcedureToolConfigTest {
 
   @Test
   void roundTrips_omit_procedures() throws Exception {
-    EndProcedureToolConfig value = EndProcedureToolConfig.builder().build();
+    EndProcedureToolConfig value = EndProcedureToolConfig.builder()
+      .completionBehavior(EndProcedureCompletionBehavior.CONTINUE)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    EndProcedureToolConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      EndProcedureToolConfig.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_completionBehavior() throws Exception {
+    EndProcedureToolConfig value = EndProcedureToolConfig.builder()
+      .procedures(
+        java.util.Map.of(
+          "key",
+          EndProcedureToolConfigProceduresValue.of(
+            ProcedureVersionRef.builder().procedureId("test-value").versionId("test-value").build()
+          )
+        )
+      )
+      .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     EndProcedureToolConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(
       json,

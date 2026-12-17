@@ -376,6 +376,16 @@ public final class ConversationInitiationClientDataConversationConfigOverrideAge
       Value.DEEPSEEK_V_41_FLASH,
       "deepseek-v41-flash"
     );
+  public static final ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm DEEPSEEK_V_41_FLASH_1214 =
+    new ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm(
+      Value.DEEPSEEK_V_41_FLASH_1214,
+      "deepseek-v41-flash-1214"
+    );
+  public static final ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm QWEN_4_35_B_A_3_B =
+    new ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm(
+      Value.QWEN_4_35_B_A_3_B,
+      "qwen4-35b-a3b"
+    );
   public static final ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm NEMOTRON_35_SUPER_VL_NVFP_4 =
     new ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm(
       Value.NEMOTRON_35_SUPER_VL_NVFP_4,
@@ -773,6 +783,10 @@ public final class ConversationInitiationClientDataConversationConfigOverrideAge
         return visitor.visitGlm52();
       case DEEPSEEK_V_41_FLASH:
         return visitor.visitDeepseekV41Flash();
+      case DEEPSEEK_V_41_FLASH_1214:
+        return visitor.visitDeepseekV41Flash1214();
+      case QWEN_4_35_B_A_3_B:
+        return visitor.visitQwen4_35BA3B();
       case NEMOTRON_35_SUPER_VL_NVFP_4:
         return visitor.visitNemotron35SuperVlNvfp4();
       case GEMINI_2_5_FLASH_PREVIEW_09_2025:
@@ -1017,6 +1031,10 @@ public final class ConversationInitiationClientDataConversationConfigOverrideAge
         return GLM_52;
       case "deepseek-v41-flash":
         return DEEPSEEK_V_41_FLASH;
+      case "deepseek-v41-flash-1214":
+        return DEEPSEEK_V_41_FLASH_1214;
+      case "qwen4-35b-a3b":
+        return QWEN_4_35_B_A_3_B;
       case "nemotron-35-super-vl-nvfp4":
         return NEMOTRON_35_SUPER_VL_NVFP_4;
       case "gemini-2.5-flash-preview-09-2025":
@@ -1183,6 +1201,8 @@ public final class ConversationInitiationClientDataConversationConfigOverrideAge
     GLM_45_AIR_FP_8,
     GLM_52,
     DEEPSEEK_V_41_FLASH,
+    DEEPSEEK_V_41_FLASH_1214,
+    QWEN_4_35_B_A_3_B,
     NEMOTRON_35_SUPER_VL_NVFP_4,
     GEMINI_2_5_FLASH_PREVIEW_09_2025,
     GEMINI_2_5_FLASH_LITE_PREVIEW_09_2025,
@@ -1302,6 +1322,8 @@ public final class ConversationInitiationClientDataConversationConfigOverrideAge
     T visitGlm45AirFp8();
     T visitGlm52();
     T visitDeepseekV41Flash();
+    T visitDeepseekV41Flash1214();
+    T visitQwen4_35BA3B();
     T visitNemotron35SuperVlNvfp4();
     T visitGemini2_5FlashPreview09_2025();
     T visitGemini2_5FlashLitePreview09_2025();

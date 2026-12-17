@@ -72,6 +72,14 @@ public final class PermissionType {
     Value.DUBBING_WRITE,
     "dubbing_write"
   );
+  public static final PermissionType LIPSYNC_READ = new PermissionType(
+    Value.LIPSYNC_READ,
+    "lipsync_read"
+  );
+  public static final PermissionType LIPSYNC_WRITE = new PermissionType(
+    Value.LIPSYNC_WRITE,
+    "lipsync_write"
+  );
   public static final PermissionType PRONUNCIATION_DICTIONARIES_READ = new PermissionType(
     Value.PRONUNCIATION_DICTIONARIES_READ,
     "pronunciation_dictionaries_read"
@@ -187,6 +195,10 @@ public final class PermissionType {
     Value.WORKSPACE_MEMBERS_INVITE,
     "workspace_members_invite"
   );
+  public static final PermissionType WORKSPACE_MEMBERS_UPDATE = new PermissionType(
+    Value.WORKSPACE_MEMBERS_UPDATE,
+    "workspace_members_update"
+  );
   public static final PermissionType WORKSPACE_MEMBERS_REMOVE = new PermissionType(
     Value.WORKSPACE_MEMBERS_REMOVE,
     "workspace_members_remove"
@@ -279,6 +291,10 @@ public final class PermissionType {
         return visitor.visitDubbingRead();
       case DUBBING_WRITE:
         return visitor.visitDubbingWrite();
+      case LIPSYNC_READ:
+        return visitor.visitLipsyncRead();
+      case LIPSYNC_WRITE:
+        return visitor.visitLipsyncWrite();
       case PRONUNCIATION_DICTIONARIES_READ:
         return visitor.visitPronunciationDictionariesRead();
       case PRONUNCIATION_DICTIONARIES_WRITE:
@@ -341,6 +357,8 @@ public final class PermissionType {
         return visitor.visitWorkspaceMembersRead();
       case WORKSPACE_MEMBERS_INVITE:
         return visitor.visitWorkspaceMembersInvite();
+      case WORKSPACE_MEMBERS_UPDATE:
+        return visitor.visitWorkspaceMembersUpdate();
       case WORKSPACE_MEMBERS_REMOVE:
         return visitor.visitWorkspaceMembersRemove();
       case TERMS_OF_SERVICE_ACCEPT:
@@ -399,6 +417,10 @@ public final class PermissionType {
         return DUBBING_READ;
       case "dubbing_write":
         return DUBBING_WRITE;
+      case "lipsync_read":
+        return LIPSYNC_READ;
+      case "lipsync_write":
+        return LIPSYNC_WRITE;
       case "pronunciation_dictionaries_read":
         return PRONUNCIATION_DICTIONARIES_READ;
       case "pronunciation_dictionaries_write":
@@ -461,6 +483,8 @@ public final class PermissionType {
         return WORKSPACE_MEMBERS_READ;
       case "workspace_members_invite":
         return WORKSPACE_MEMBERS_INVITE;
+      case "workspace_members_update":
+        return WORKSPACE_MEMBERS_UPDATE;
       case "workspace_members_remove":
         return WORKSPACE_MEMBERS_REMOVE;
       case "terms_of_service_accept":
@@ -497,6 +521,8 @@ public final class PermissionType {
     VOICE_GENERATION,
     DUBBING_READ,
     DUBBING_WRITE,
+    LIPSYNC_READ,
+    LIPSYNC_WRITE,
     PRONUNCIATION_DICTIONARIES_READ,
     PRONUNCIATION_DICTIONARIES_WRITE,
     USER_READ,
@@ -528,6 +554,7 @@ public final class PermissionType {
     GROUP_MEMBERS_MANAGE,
     WORKSPACE_MEMBERS_READ,
     WORKSPACE_MEMBERS_INVITE,
+    WORKSPACE_MEMBERS_UPDATE,
     WORKSPACE_MEMBERS_REMOVE,
     TERMS_OF_SERVICE_ACCEPT,
     AUDIT_LOG_READ,
@@ -555,6 +582,8 @@ public final class PermissionType {
     T visitVoiceGeneration();
     T visitDubbingRead();
     T visitDubbingWrite();
+    T visitLipsyncRead();
+    T visitLipsyncWrite();
     T visitPronunciationDictionariesRead();
     T visitPronunciationDictionariesWrite();
     T visitUserRead();
@@ -586,6 +615,7 @@ public final class PermissionType {
     T visitGroupMembersManage();
     T visitWorkspaceMembersRead();
     T visitWorkspaceMembersInvite();
+    T visitWorkspaceMembersUpdate();
     T visitWorkspaceMembersRemove();
     T visitTermsOfServiceAccept();
     T visitAuditLogRead();

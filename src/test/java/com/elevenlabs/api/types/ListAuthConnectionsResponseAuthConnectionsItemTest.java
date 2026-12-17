@@ -72,6 +72,33 @@ class ListAuthConnectionsResponseAuthConnectionsItemTest {
   }
 
   @Test
+  void roundTrips_branch_oauth2PasswordGrant() throws Exception {
+    ListAuthConnectionsResponseAuthConnectionsItem value =
+      ListAuthConnectionsResponseAuthConnectionsItem.oauth2PasswordGrant(
+        OAuth2PasswordGrantResponse.builder()
+          .name("test-value")
+          .provider("test-value")
+          .tokenUrl("test-value")
+          .username("test-value")
+          .credentialId("test-value")
+          .id("test-value")
+          .scopes(java.util.List.of("test-value"))
+          .usedBy(AuthConnectionDependencies.builder().build())
+          .status(AuthConnectionStatus.ACTIVE)
+          .statusDetail("test-value")
+          .statusUpdatedAt("test-value")
+          .build()
+      );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ListAuthConnectionsResponseAuthConnectionsItem roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        ListAuthConnectionsResponseAuthConnectionsItem.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
   void roundTrips_branch_basicAuth() throws Exception {
     ListAuthConnectionsResponseAuthConnectionsItem value =
       ListAuthConnectionsResponseAuthConnectionsItem.basicAuth(

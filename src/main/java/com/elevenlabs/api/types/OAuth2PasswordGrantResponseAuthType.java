@@ -6,16 +6,16 @@ package com.elevenlabs.api.types;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
-public final class ListGroupSessionsParamsSmbToolType {
+public final class OAuth2PasswordGrantResponseAuthType {
 
-  public static final ListGroupSessionsParamsSmbToolType LIST_GROUP_SESSIONS =
-    new ListGroupSessionsParamsSmbToolType(Value.LIST_GROUP_SESSIONS, "list_group_sessions");
+  public static final OAuth2PasswordGrantResponseAuthType OAUTH_2_PASSWORD_GRANT =
+    new OAuth2PasswordGrantResponseAuthType(Value.OAUTH_2_PASSWORD_GRANT, "oauth2_password_grant");
 
   private final Value value;
 
   private final String string;
 
-  ListGroupSessionsParamsSmbToolType(Value value, String string) {
+  OAuth2PasswordGrantResponseAuthType(Value value, String string) {
     this.value = value;
     this.string = string;
   }
@@ -34,8 +34,8 @@ public final class ListGroupSessionsParamsSmbToolType {
   public boolean equals(Object other) {
     return (
       (this == other) ||
-      (other instanceof ListGroupSessionsParamsSmbToolType &&
-        this.string.equals(((ListGroupSessionsParamsSmbToolType) other).string))
+      (other instanceof OAuth2PasswordGrantResponseAuthType &&
+        this.string.equals(((OAuth2PasswordGrantResponseAuthType) other).string))
     );
   }
 
@@ -46,8 +46,8 @@ public final class ListGroupSessionsParamsSmbToolType {
 
   public <T> T visit(Visitor<T> visitor) {
     switch (value) {
-      case LIST_GROUP_SESSIONS:
-        return visitor.visitListGroupSessions();
+      case OAUTH_2_PASSWORD_GRANT:
+        return visitor.visitOauth2PasswordGrant();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -55,25 +55,25 @@ public final class ListGroupSessionsParamsSmbToolType {
   }
 
   @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-  public static ListGroupSessionsParamsSmbToolType valueOf(String value) {
+  public static OAuth2PasswordGrantResponseAuthType valueOf(String value) {
     if (value == null) {
       return null;
     }
     switch (value) {
-      case "list_group_sessions":
-        return LIST_GROUP_SESSIONS;
+      case "oauth2_password_grant":
+        return OAUTH_2_PASSWORD_GRANT;
       default:
-        return new ListGroupSessionsParamsSmbToolType(Value.UNKNOWN, value);
+        return new OAuth2PasswordGrantResponseAuthType(Value.UNKNOWN, value);
     }
   }
 
   public enum Value {
-    LIST_GROUP_SESSIONS,
+    OAUTH_2_PASSWORD_GRANT,
     UNKNOWN,
   }
 
   public interface Visitor<T> {
-    T visitListGroupSessions();
+    T visitOauth2PasswordGrant();
     T visitUnknown(String unknownType);
   }
 }

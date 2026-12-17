@@ -3,7 +3,7 @@
  */
 package com.elevenlabs.api.types;
 
-import com.elevenlabs.api.core.OneOf101;
+import com.elevenlabs.api.core.OneOf100;
 import com.elevenlabs.api.core.OneOfJsonDeserializer;
 import com.elevenlabs.api.core.OneOfJsonSerializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -13,7 +13,7 @@ import java.util.Optional;
 @JsonSerialize(using = OneOfJsonSerializer.class)
 @JsonDeserialize(using = OneOfJsonDeserializer.class)
 public class SmbToolConfigParams
-  extends OneOf101<
+  extends OneOf100<
     SearchClientsParams,
     SendCustomEmailParams,
     ListClientsParams,
@@ -46,7 +46,6 @@ public class SmbToolConfigParams
     GetClientOrdersParams,
     UpdateOrderParams,
     CancelOrderParams,
-    ListGroupSessionsParams,
     ScheduleGroupSessionParams,
     RegisterForGroupSessionParams,
     CancelGroupSessionRegistrationParams,
@@ -124,21 +123,21 @@ public class SmbToolConfigParams
     }
     switch (value.asText()) {
       case "answer_knowledge_gap":
-        return 62;
+        return 61;
       case "cancel_calendar_event":
-        return 41;
+        return 40;
       case "cancel_group_session_for_all":
-        return 37;
+        return 36;
       case "cancel_group_session_registration":
-        return 35;
+        return 34;
       case "cancel_order":
         return 31;
       case "check_service_availability":
         return 23;
       case "create_agent_procedure":
-        return 57;
+        return 56;
       case "create_agent_rule":
-        return 47;
+        return 46;
       case "create_asset":
         return 12;
       case "create_client":
@@ -146,43 +145,43 @@ public class SmbToolConfigParams
       case "create_client_appointment":
         return 24;
       case "create_client_interaction":
-        return 81;
+        return 80;
       case "create_holiday":
-        return 65;
+        return 64;
       case "create_location":
-        return 84;
+        return 83;
       case "create_order":
         return 27;
       case "create_product":
         return 20;
       case "create_product_quote_request":
-        return 89;
+        return 88;
       case "create_service":
         return 16;
       case "create_service_quote_request":
-        return 88;
+        return 87;
       case "create_staff":
         return 8;
       case "create_transfer_rule":
-        return 51;
+        return 50;
       case "delete_agent_procedure":
-        return 59;
+        return 58;
       case "delete_agent_rule":
-        return 49;
+        return 48;
       case "delete_asset":
         return 14;
       case "delete_calendar_event":
-        return 43;
+        return 42;
       case "delete_client":
         return 6;
       case "delete_client_interaction":
-        return 82;
+        return 81;
       case "delete_group_session":
-        return 38;
+        return 37;
       case "delete_holiday":
-        return 67;
+        return 66;
       case "delete_location":
-        return 86;
+        return 85;
       case "delete_product":
         return 22;
       case "delete_service":
@@ -190,17 +189,17 @@ public class SmbToolConfigParams
       case "delete_staff":
         return 10;
       case "delete_transfer_rule":
-        return 53;
+        return 52;
       case "get_agent_config":
-        return 45;
+        return 44;
       case "get_analytics_summary":
-        return 72;
+        return 71;
       case "get_appointment_by_confirmation_number":
         return 26;
       case "get_booking_page_settings":
-        return 74;
+        return 73;
       case "get_booking_slug_status":
-        return 77;
+        return 76;
       case "get_client_appointments":
         return 25;
       case "get_client_by_phone":
@@ -208,41 +207,39 @@ public class SmbToolConfigParams
       case "get_client_orders":
         return 29;
       case "get_conversation_details":
-        return 56;
+        return 55;
       case "get_order_by_confirmation_number":
         return 28;
       case "get_schedule":
-        return 68;
+        return 67;
       case "get_workspace_plan":
-        return 73;
+        return 72;
       case "leave_message":
-        return 87;
+        return 86;
       case "list_agent_procedures":
-        return 54;
+        return 53;
       case "list_agent_references":
-        return 55;
+        return 54;
       case "list_agent_rules":
-        return 46;
+        return 45;
       case "list_assets":
         return 11;
       case "list_calendar_events":
-        return 39;
+        return 38;
       case "list_client_interactions":
-        return 80;
+        return 79;
       case "list_clients":
         return 2;
       case "list_customer_facing_agents":
-        return 44;
-      case "list_group_sessions":
-        return 32;
+        return 43;
       case "list_holidays":
-        return 60;
+        return 59;
       case "list_knowledge_gaps":
-        return 61;
+        return 60;
       case "list_locations":
-        return 83;
+        return 82;
       case "list_new_activity":
-        return 63;
+        return 62;
       case "list_products":
         return 19;
       case "list_services":
@@ -250,69 +247,69 @@ public class SmbToolConfigParams
       case "list_staff":
         return 7;
       case "list_transfer_rules":
-        return 50;
+        return 49;
       case "mark_activity_read":
-        return 64;
+        return 63;
       case "opt_in_sms_reminder":
-        return 91;
-      case "opt_out_sms_reminder":
-        return 92;
-      case "owner_get_client_appointments":
-        return 100;
-      case "owner_list_assets":
-        return 96;
-      case "owner_list_locations":
-        return 97;
-      case "owner_list_products":
-        return 99;
-      case "owner_list_services":
-        return 98;
-      case "owner_list_staff":
-        return 95;
-      case "register_for_group_session":
-        return 34;
-      case "report_knowledge_gap":
         return 90;
-      case "restore_calendar_event":
-        return 42;
-      case "schedule_group_session":
+      case "opt_out_sms_reminder":
+        return 91;
+      case "owner_get_client_appointments":
+        return 99;
+      case "owner_list_assets":
+        return 95;
+      case "owner_list_locations":
+        return 96;
+      case "owner_list_products":
+        return 98;
+      case "owner_list_services":
+        return 97;
+      case "owner_list_staff":
+        return 94;
+      case "register_for_group_session":
         return 33;
+      case "report_knowledge_gap":
+        return 89;
+      case "restore_calendar_event":
+        return 41;
+      case "schedule_group_session":
+        return 32;
       case "search_clients":
         return 0;
       case "send_custom_email":
         return 1;
       case "set_booking_slug":
-        return 79;
-      case "smb_confirm_change":
         return 78;
+      case "smb_confirm_change":
+        return 77;
       case "submit_business_info":
-        return 69;
+        return 68;
       case "trigger_user_verification":
-        return 93;
+        return 92;
       case "update_agent_config":
-        return 71;
+        return 70;
       case "update_agent_procedure":
-        return 58;
+        return 57;
       case "update_agent_rule":
-        return 48;
+        return 47;
       case "update_asset":
         return 13;
       case "update_booking_page_appearance":
-        return 76;
-      case "update_booking_page_settings":
         return 75;
+      case "update_booking_page_settings":
+        return 74;
       case "update_business_info":
-        return 70;
+        return 69;
       case "update_calendar_event":
-        return 40;
+        return 39;
       case "update_client":
         return 5;
       case "update_group_session_seats":
-        return 36;
+        return 35;
       case "update_holiday":
-        return 66;
+        return 65;
       case "update_location":
-        return 85;
+        return 84;
       case "update_order":
         return 30;
       case "update_product":
@@ -322,9 +319,9 @@ public class SmbToolConfigParams
       case "update_staff":
         return 9;
       case "update_transfer_rule":
-        return 52;
+        return 51;
       case "validate_user_verification_code":
-        return 94;
+        return 93;
       default:
         return -1;
     }
@@ -339,7 +336,7 @@ public class SmbToolConfigParams
 
   private SmbToolConfigParams(int index, Object value) {
     super(index, value);
-    this.unknown = index < 0 || index >= 101;
+    this.unknown = index < 0 || index >= 100;
     this.unknownValue = unknown ? value : null;
   }
 
@@ -387,7 +384,6 @@ public class SmbToolConfigParams
       getClientOrders -> visitor.visitGetClientOrders(getClientOrders),
       updateOrder -> visitor.visitUpdateOrder(updateOrder),
       cancelOrder -> visitor.visitCancelOrder(cancelOrder),
-      listGroupSessions -> visitor.visitListGroupSessions(listGroupSessions),
       scheduleGroupSession -> visitor.visitScheduleGroupSession(scheduleGroupSession),
       registerForGroupSession -> visitor.visitRegisterForGroupSession(registerForGroupSession),
       cancelGroupSessionRegistration ->
@@ -856,846 +852,834 @@ public class SmbToolConfigParams
     return Optional.ofNullable(getValue31());
   }
 
-  public static SmbToolConfigParams listGroupSessions(ListGroupSessionsParams value) {
+  public static SmbToolConfigParams scheduleGroupSession(ScheduleGroupSessionParams value) {
     return new SmbToolConfigParams(32, value);
   }
 
-  public boolean isListGroupSessions() {
+  public boolean isScheduleGroupSession() {
     return getValue32() != null;
   }
 
-  public Optional<ListGroupSessionsParams> getListGroupSessions() {
+  public Optional<ScheduleGroupSessionParams> getScheduleGroupSession() {
     return Optional.ofNullable(getValue32());
   }
 
-  public static SmbToolConfigParams scheduleGroupSession(ScheduleGroupSessionParams value) {
+  public static SmbToolConfigParams registerForGroupSession(RegisterForGroupSessionParams value) {
     return new SmbToolConfigParams(33, value);
   }
 
-  public boolean isScheduleGroupSession() {
+  public boolean isRegisterForGroupSession() {
     return getValue33() != null;
   }
 
-  public Optional<ScheduleGroupSessionParams> getScheduleGroupSession() {
-    return Optional.ofNullable(getValue33());
-  }
-
-  public static SmbToolConfigParams registerForGroupSession(RegisterForGroupSessionParams value) {
-    return new SmbToolConfigParams(34, value);
-  }
-
-  public boolean isRegisterForGroupSession() {
-    return getValue34() != null;
-  }
-
   public Optional<RegisterForGroupSessionParams> getRegisterForGroupSession() {
-    return Optional.ofNullable(getValue34());
+    return Optional.ofNullable(getValue33());
   }
 
   public static SmbToolConfigParams cancelGroupSessionRegistration(
     CancelGroupSessionRegistrationParams value
   ) {
-    return new SmbToolConfigParams(35, value);
+    return new SmbToolConfigParams(34, value);
   }
 
   public boolean isCancelGroupSessionRegistration() {
-    return getValue35() != null;
+    return getValue34() != null;
   }
 
   public Optional<CancelGroupSessionRegistrationParams> getCancelGroupSessionRegistration() {
-    return Optional.ofNullable(getValue35());
+    return Optional.ofNullable(getValue34());
   }
 
   public static SmbToolConfigParams updateGroupSessionSeats(UpdateGroupSessionSeatsParams value) {
-    return new SmbToolConfigParams(36, value);
+    return new SmbToolConfigParams(35, value);
   }
 
   public boolean isUpdateGroupSessionSeats() {
-    return getValue36() != null;
+    return getValue35() != null;
   }
 
   public Optional<UpdateGroupSessionSeatsParams> getUpdateGroupSessionSeats() {
-    return Optional.ofNullable(getValue36());
+    return Optional.ofNullable(getValue35());
   }
 
   public static SmbToolConfigParams cancelGroupSessionForAll(CancelGroupSessionForAllParams value) {
-    return new SmbToolConfigParams(37, value);
+    return new SmbToolConfigParams(36, value);
   }
 
   public boolean isCancelGroupSessionForAll() {
-    return getValue37() != null;
+    return getValue36() != null;
   }
 
   public Optional<CancelGroupSessionForAllParams> getCancelGroupSessionForAll() {
-    return Optional.ofNullable(getValue37());
+    return Optional.ofNullable(getValue36());
   }
 
   public static SmbToolConfigParams deleteGroupSession(DeleteGroupSessionParams value) {
-    return new SmbToolConfigParams(38, value);
+    return new SmbToolConfigParams(37, value);
   }
 
   public boolean isDeleteGroupSession() {
-    return getValue38() != null;
+    return getValue37() != null;
   }
 
   public Optional<DeleteGroupSessionParams> getDeleteGroupSession() {
-    return Optional.ofNullable(getValue38());
+    return Optional.ofNullable(getValue37());
   }
 
   public static SmbToolConfigParams listCalendarEvents(ListCalendarEventsParams value) {
-    return new SmbToolConfigParams(39, value);
+    return new SmbToolConfigParams(38, value);
   }
 
   public boolean isListCalendarEvents() {
-    return getValue39() != null;
+    return getValue38() != null;
   }
 
   public Optional<ListCalendarEventsParams> getListCalendarEvents() {
-    return Optional.ofNullable(getValue39());
+    return Optional.ofNullable(getValue38());
   }
 
   public static SmbToolConfigParams updateCalendarEvent(UpdateCalendarEventParams value) {
-    return new SmbToolConfigParams(40, value);
+    return new SmbToolConfigParams(39, value);
   }
 
   public boolean isUpdateCalendarEvent() {
-    return getValue40() != null;
+    return getValue39() != null;
   }
 
   public Optional<UpdateCalendarEventParams> getUpdateCalendarEvent() {
-    return Optional.ofNullable(getValue40());
+    return Optional.ofNullable(getValue39());
   }
 
   public static SmbToolConfigParams cancelCalendarEvent(CancelCalendarEventParams value) {
-    return new SmbToolConfigParams(41, value);
+    return new SmbToolConfigParams(40, value);
   }
 
   public boolean isCancelCalendarEvent() {
-    return getValue41() != null;
+    return getValue40() != null;
   }
 
   public Optional<CancelCalendarEventParams> getCancelCalendarEvent() {
-    return Optional.ofNullable(getValue41());
+    return Optional.ofNullable(getValue40());
   }
 
   public static SmbToolConfigParams restoreCalendarEvent(RestoreCalendarEventParams value) {
-    return new SmbToolConfigParams(42, value);
+    return new SmbToolConfigParams(41, value);
   }
 
   public boolean isRestoreCalendarEvent() {
-    return getValue42() != null;
+    return getValue41() != null;
   }
 
   public Optional<RestoreCalendarEventParams> getRestoreCalendarEvent() {
-    return Optional.ofNullable(getValue42());
+    return Optional.ofNullable(getValue41());
   }
 
   public static SmbToolConfigParams deleteCalendarEvent(DeleteCalendarEventParams value) {
-    return new SmbToolConfigParams(43, value);
+    return new SmbToolConfigParams(42, value);
   }
 
   public boolean isDeleteCalendarEvent() {
-    return getValue43() != null;
+    return getValue42() != null;
   }
 
   public Optional<DeleteCalendarEventParams> getDeleteCalendarEvent() {
-    return Optional.ofNullable(getValue43());
+    return Optional.ofNullable(getValue42());
   }
 
   public static SmbToolConfigParams listCustomerFacingAgents(ListCustomerFacingAgentsParams value) {
-    return new SmbToolConfigParams(44, value);
+    return new SmbToolConfigParams(43, value);
   }
 
   public boolean isListCustomerFacingAgents() {
-    return getValue44() != null;
+    return getValue43() != null;
   }
 
   public Optional<ListCustomerFacingAgentsParams> getListCustomerFacingAgents() {
-    return Optional.ofNullable(getValue44());
+    return Optional.ofNullable(getValue43());
   }
 
   public static SmbToolConfigParams getAgentConfig(GetAgentConfigParams value) {
-    return new SmbToolConfigParams(45, value);
+    return new SmbToolConfigParams(44, value);
   }
 
   public boolean isGetAgentConfig() {
-    return getValue45() != null;
+    return getValue44() != null;
   }
 
   public Optional<GetAgentConfigParams> getGetAgentConfig() {
-    return Optional.ofNullable(getValue45());
+    return Optional.ofNullable(getValue44());
   }
 
   public static SmbToolConfigParams listAgentRules(ListAgentRulesParams value) {
-    return new SmbToolConfigParams(46, value);
+    return new SmbToolConfigParams(45, value);
   }
 
   public boolean isListAgentRules() {
-    return getValue46() != null;
+    return getValue45() != null;
   }
 
   public Optional<ListAgentRulesParams> getListAgentRules() {
-    return Optional.ofNullable(getValue46());
+    return Optional.ofNullable(getValue45());
   }
 
   public static SmbToolConfigParams createAgentRule(CreateAgentRuleParams value) {
-    return new SmbToolConfigParams(47, value);
+    return new SmbToolConfigParams(46, value);
   }
 
   public boolean isCreateAgentRule() {
-    return getValue47() != null;
+    return getValue46() != null;
   }
 
   public Optional<CreateAgentRuleParams> getCreateAgentRule() {
-    return Optional.ofNullable(getValue47());
+    return Optional.ofNullable(getValue46());
   }
 
   public static SmbToolConfigParams updateAgentRule(UpdateAgentRuleParams value) {
-    return new SmbToolConfigParams(48, value);
+    return new SmbToolConfigParams(47, value);
   }
 
   public boolean isUpdateAgentRule() {
-    return getValue48() != null;
+    return getValue47() != null;
   }
 
   public Optional<UpdateAgentRuleParams> getUpdateAgentRule() {
-    return Optional.ofNullable(getValue48());
+    return Optional.ofNullable(getValue47());
   }
 
   public static SmbToolConfigParams deleteAgentRule(DeleteAgentRuleParams value) {
-    return new SmbToolConfigParams(49, value);
+    return new SmbToolConfigParams(48, value);
   }
 
   public boolean isDeleteAgentRule() {
-    return getValue49() != null;
+    return getValue48() != null;
   }
 
   public Optional<DeleteAgentRuleParams> getDeleteAgentRule() {
-    return Optional.ofNullable(getValue49());
+    return Optional.ofNullable(getValue48());
   }
 
   public static SmbToolConfigParams listTransferRules(ListTransferRulesParams value) {
-    return new SmbToolConfigParams(50, value);
+    return new SmbToolConfigParams(49, value);
   }
 
   public boolean isListTransferRules() {
-    return getValue50() != null;
+    return getValue49() != null;
   }
 
   public Optional<ListTransferRulesParams> getListTransferRules() {
-    return Optional.ofNullable(getValue50());
+    return Optional.ofNullable(getValue49());
   }
 
   public static SmbToolConfigParams createTransferRule(CreateTransferRuleParams value) {
-    return new SmbToolConfigParams(51, value);
+    return new SmbToolConfigParams(50, value);
   }
 
   public boolean isCreateTransferRule() {
-    return getValue51() != null;
+    return getValue50() != null;
   }
 
   public Optional<CreateTransferRuleParams> getCreateTransferRule() {
-    return Optional.ofNullable(getValue51());
+    return Optional.ofNullable(getValue50());
   }
 
   public static SmbToolConfigParams updateTransferRule(UpdateTransferRuleParams value) {
-    return new SmbToolConfigParams(52, value);
+    return new SmbToolConfigParams(51, value);
   }
 
   public boolean isUpdateTransferRule() {
-    return getValue52() != null;
+    return getValue51() != null;
   }
 
   public Optional<UpdateTransferRuleParams> getUpdateTransferRule() {
-    return Optional.ofNullable(getValue52());
+    return Optional.ofNullable(getValue51());
   }
 
   public static SmbToolConfigParams deleteTransferRule(DeleteTransferRuleParams value) {
-    return new SmbToolConfigParams(53, value);
+    return new SmbToolConfigParams(52, value);
   }
 
   public boolean isDeleteTransferRule() {
-    return getValue53() != null;
+    return getValue52() != null;
   }
 
   public Optional<DeleteTransferRuleParams> getDeleteTransferRule() {
-    return Optional.ofNullable(getValue53());
+    return Optional.ofNullable(getValue52());
   }
 
   public static SmbToolConfigParams listAgentProcedures(ListAgentProceduresParams value) {
-    return new SmbToolConfigParams(54, value);
+    return new SmbToolConfigParams(53, value);
   }
 
   public boolean isListAgentProcedures() {
-    return getValue54() != null;
+    return getValue53() != null;
   }
 
   public Optional<ListAgentProceduresParams> getListAgentProcedures() {
-    return Optional.ofNullable(getValue54());
+    return Optional.ofNullable(getValue53());
   }
 
   public static SmbToolConfigParams listAgentReferences(ListAgentReferencesParams value) {
-    return new SmbToolConfigParams(55, value);
+    return new SmbToolConfigParams(54, value);
   }
 
   public boolean isListAgentReferences() {
-    return getValue55() != null;
+    return getValue54() != null;
   }
 
   public Optional<ListAgentReferencesParams> getListAgentReferences() {
-    return Optional.ofNullable(getValue55());
+    return Optional.ofNullable(getValue54());
   }
 
   public static SmbToolConfigParams getConversationDetails(GetConversationDetailsParams value) {
-    return new SmbToolConfigParams(56, value);
+    return new SmbToolConfigParams(55, value);
   }
 
   public boolean isGetConversationDetails() {
-    return getValue56() != null;
+    return getValue55() != null;
   }
 
   public Optional<GetConversationDetailsParams> getGetConversationDetails() {
-    return Optional.ofNullable(getValue56());
+    return Optional.ofNullable(getValue55());
   }
 
   public static SmbToolConfigParams createAgentProcedure(CreateAgentProcedureParams value) {
-    return new SmbToolConfigParams(57, value);
+    return new SmbToolConfigParams(56, value);
   }
 
   public boolean isCreateAgentProcedure() {
-    return getValue57() != null;
+    return getValue56() != null;
   }
 
   public Optional<CreateAgentProcedureParams> getCreateAgentProcedure() {
-    return Optional.ofNullable(getValue57());
+    return Optional.ofNullable(getValue56());
   }
 
   public static SmbToolConfigParams updateAgentProcedure(UpdateAgentProcedureParams value) {
-    return new SmbToolConfigParams(58, value);
+    return new SmbToolConfigParams(57, value);
   }
 
   public boolean isUpdateAgentProcedure() {
-    return getValue58() != null;
+    return getValue57() != null;
   }
 
   public Optional<UpdateAgentProcedureParams> getUpdateAgentProcedure() {
-    return Optional.ofNullable(getValue58());
+    return Optional.ofNullable(getValue57());
   }
 
   public static SmbToolConfigParams deleteAgentProcedure(DeleteAgentProcedureParams value) {
-    return new SmbToolConfigParams(59, value);
+    return new SmbToolConfigParams(58, value);
   }
 
   public boolean isDeleteAgentProcedure() {
-    return getValue59() != null;
+    return getValue58() != null;
   }
 
   public Optional<DeleteAgentProcedureParams> getDeleteAgentProcedure() {
-    return Optional.ofNullable(getValue59());
+    return Optional.ofNullable(getValue58());
   }
 
   public static SmbToolConfigParams listHolidays(ListHolidaysParams value) {
-    return new SmbToolConfigParams(60, value);
+    return new SmbToolConfigParams(59, value);
   }
 
   public boolean isListHolidays() {
-    return getValue60() != null;
+    return getValue59() != null;
   }
 
   public Optional<ListHolidaysParams> getListHolidays() {
-    return Optional.ofNullable(getValue60());
+    return Optional.ofNullable(getValue59());
   }
 
   public static SmbToolConfigParams listKnowledgeGaps(ListKnowledgeGapsParams value) {
-    return new SmbToolConfigParams(61, value);
+    return new SmbToolConfigParams(60, value);
   }
 
   public boolean isListKnowledgeGaps() {
-    return getValue61() != null;
+    return getValue60() != null;
   }
 
   public Optional<ListKnowledgeGapsParams> getListKnowledgeGaps() {
-    return Optional.ofNullable(getValue61());
+    return Optional.ofNullable(getValue60());
   }
 
   public static SmbToolConfigParams answerKnowledgeGap(AnswerKnowledgeGapParams value) {
-    return new SmbToolConfigParams(62, value);
+    return new SmbToolConfigParams(61, value);
   }
 
   public boolean isAnswerKnowledgeGap() {
-    return getValue62() != null;
+    return getValue61() != null;
   }
 
   public Optional<AnswerKnowledgeGapParams> getAnswerKnowledgeGap() {
-    return Optional.ofNullable(getValue62());
+    return Optional.ofNullable(getValue61());
   }
 
   public static SmbToolConfigParams listNewActivity(ListNewActivityParams value) {
-    return new SmbToolConfigParams(63, value);
+    return new SmbToolConfigParams(62, value);
   }
 
   public boolean isListNewActivity() {
-    return getValue63() != null;
+    return getValue62() != null;
   }
 
   public Optional<ListNewActivityParams> getListNewActivity() {
-    return Optional.ofNullable(getValue63());
+    return Optional.ofNullable(getValue62());
   }
 
   public static SmbToolConfigParams markActivityRead(MarkActivityReadParams value) {
-    return new SmbToolConfigParams(64, value);
+    return new SmbToolConfigParams(63, value);
   }
 
   public boolean isMarkActivityRead() {
-    return getValue64() != null;
+    return getValue63() != null;
   }
 
   public Optional<MarkActivityReadParams> getMarkActivityRead() {
-    return Optional.ofNullable(getValue64());
+    return Optional.ofNullable(getValue63());
   }
 
   public static SmbToolConfigParams createHoliday(CreateHolidayParams value) {
-    return new SmbToolConfigParams(65, value);
+    return new SmbToolConfigParams(64, value);
   }
 
   public boolean isCreateHoliday() {
-    return getValue65() != null;
+    return getValue64() != null;
   }
 
   public Optional<CreateHolidayParams> getCreateHoliday() {
-    return Optional.ofNullable(getValue65());
+    return Optional.ofNullable(getValue64());
   }
 
   public static SmbToolConfigParams updateHoliday(UpdateHolidayParams value) {
-    return new SmbToolConfigParams(66, value);
+    return new SmbToolConfigParams(65, value);
   }
 
   public boolean isUpdateHoliday() {
-    return getValue66() != null;
+    return getValue65() != null;
   }
 
   public Optional<UpdateHolidayParams> getUpdateHoliday() {
-    return Optional.ofNullable(getValue66());
+    return Optional.ofNullable(getValue65());
   }
 
   public static SmbToolConfigParams deleteHoliday(DeleteHolidayParams value) {
-    return new SmbToolConfigParams(67, value);
+    return new SmbToolConfigParams(66, value);
   }
 
   public boolean isDeleteHoliday() {
-    return getValue67() != null;
+    return getValue66() != null;
   }
 
   public Optional<DeleteHolidayParams> getDeleteHoliday() {
-    return Optional.ofNullable(getValue67());
+    return Optional.ofNullable(getValue66());
   }
 
   public static SmbToolConfigParams getSchedule(GetScheduleParams value) {
-    return new SmbToolConfigParams(68, value);
+    return new SmbToolConfigParams(67, value);
   }
 
   public boolean isGetSchedule() {
-    return getValue68() != null;
+    return getValue67() != null;
   }
 
   public Optional<GetScheduleParams> getGetSchedule() {
-    return Optional.ofNullable(getValue68());
+    return Optional.ofNullable(getValue67());
   }
 
   public static SmbToolConfigParams submitBusinessInfo(SubmitBusinessInfoParams value) {
-    return new SmbToolConfigParams(69, value);
+    return new SmbToolConfigParams(68, value);
   }
 
   public boolean isSubmitBusinessInfo() {
-    return getValue69() != null;
+    return getValue68() != null;
   }
 
   public Optional<SubmitBusinessInfoParams> getSubmitBusinessInfo() {
-    return Optional.ofNullable(getValue69());
+    return Optional.ofNullable(getValue68());
   }
 
   public static SmbToolConfigParams updateBusinessInfo(UpdateBusinessInfoParams value) {
-    return new SmbToolConfigParams(70, value);
+    return new SmbToolConfigParams(69, value);
   }
 
   public boolean isUpdateBusinessInfo() {
-    return getValue70() != null;
+    return getValue69() != null;
   }
 
   public Optional<UpdateBusinessInfoParams> getUpdateBusinessInfo() {
-    return Optional.ofNullable(getValue70());
+    return Optional.ofNullable(getValue69());
   }
 
   public static SmbToolConfigParams updateAgentConfig(UpdateAgentConfigParams value) {
-    return new SmbToolConfigParams(71, value);
+    return new SmbToolConfigParams(70, value);
   }
 
   public boolean isUpdateAgentConfig() {
-    return getValue71() != null;
+    return getValue70() != null;
   }
 
   public Optional<UpdateAgentConfigParams> getUpdateAgentConfig() {
-    return Optional.ofNullable(getValue71());
+    return Optional.ofNullable(getValue70());
   }
 
   public static SmbToolConfigParams getAnalyticsSummary(GetAnalyticsSummaryParams value) {
-    return new SmbToolConfigParams(72, value);
+    return new SmbToolConfigParams(71, value);
   }
 
   public boolean isGetAnalyticsSummary() {
-    return getValue72() != null;
+    return getValue71() != null;
   }
 
   public Optional<GetAnalyticsSummaryParams> getGetAnalyticsSummary() {
-    return Optional.ofNullable(getValue72());
+    return Optional.ofNullable(getValue71());
   }
 
   public static SmbToolConfigParams getWorkspacePlan(GetWorkspacePlanParams value) {
-    return new SmbToolConfigParams(73, value);
+    return new SmbToolConfigParams(72, value);
   }
 
   public boolean isGetWorkspacePlan() {
-    return getValue73() != null;
+    return getValue72() != null;
   }
 
   public Optional<GetWorkspacePlanParams> getGetWorkspacePlan() {
-    return Optional.ofNullable(getValue73());
+    return Optional.ofNullable(getValue72());
   }
 
   public static SmbToolConfigParams getBookingPageSettings(GetBookingPageSettingsParams value) {
-    return new SmbToolConfigParams(74, value);
+    return new SmbToolConfigParams(73, value);
   }
 
   public boolean isGetBookingPageSettings() {
-    return getValue74() != null;
+    return getValue73() != null;
   }
 
   public Optional<GetBookingPageSettingsParams> getGetBookingPageSettings() {
-    return Optional.ofNullable(getValue74());
+    return Optional.ofNullable(getValue73());
   }
 
   public static SmbToolConfigParams updateBookingPageSettings(
     UpdateBookingPageSettingsParams value
   ) {
-    return new SmbToolConfigParams(75, value);
+    return new SmbToolConfigParams(74, value);
   }
 
   public boolean isUpdateBookingPageSettings() {
-    return getValue75() != null;
+    return getValue74() != null;
   }
 
   public Optional<UpdateBookingPageSettingsParams> getUpdateBookingPageSettings() {
-    return Optional.ofNullable(getValue75());
+    return Optional.ofNullable(getValue74());
   }
 
   public static SmbToolConfigParams updateBookingPageAppearance(
     UpdateBookingPageAppearanceParams value
   ) {
-    return new SmbToolConfigParams(76, value);
+    return new SmbToolConfigParams(75, value);
   }
 
   public boolean isUpdateBookingPageAppearance() {
-    return getValue76() != null;
+    return getValue75() != null;
   }
 
   public Optional<UpdateBookingPageAppearanceParams> getUpdateBookingPageAppearance() {
-    return Optional.ofNullable(getValue76());
+    return Optional.ofNullable(getValue75());
   }
 
   public static SmbToolConfigParams getBookingSlugStatus(GetBookingSlugStatusParams value) {
-    return new SmbToolConfigParams(77, value);
+    return new SmbToolConfigParams(76, value);
   }
 
   public boolean isGetBookingSlugStatus() {
-    return getValue77() != null;
+    return getValue76() != null;
   }
 
   public Optional<GetBookingSlugStatusParams> getGetBookingSlugStatus() {
-    return Optional.ofNullable(getValue77());
+    return Optional.ofNullable(getValue76());
   }
 
   public static SmbToolConfigParams smbConfirmChange(ConfirmChangeParams value) {
-    return new SmbToolConfigParams(78, value);
+    return new SmbToolConfigParams(77, value);
   }
 
   public boolean isSmbConfirmChange() {
-    return getValue78() != null;
+    return getValue77() != null;
   }
 
   public Optional<ConfirmChangeParams> getSmbConfirmChange() {
-    return Optional.ofNullable(getValue78());
+    return Optional.ofNullable(getValue77());
   }
 
   public static SmbToolConfigParams setBookingSlug(SetBookingSlugParams value) {
-    return new SmbToolConfigParams(79, value);
+    return new SmbToolConfigParams(78, value);
   }
 
   public boolean isSetBookingSlug() {
-    return getValue79() != null;
+    return getValue78() != null;
   }
 
   public Optional<SetBookingSlugParams> getSetBookingSlug() {
-    return Optional.ofNullable(getValue79());
+    return Optional.ofNullable(getValue78());
   }
 
   public static SmbToolConfigParams listClientInteractions(ListClientInteractionsParams value) {
-    return new SmbToolConfigParams(80, value);
+    return new SmbToolConfigParams(79, value);
   }
 
   public boolean isListClientInteractions() {
-    return getValue80() != null;
+    return getValue79() != null;
   }
 
   public Optional<ListClientInteractionsParams> getListClientInteractions() {
-    return Optional.ofNullable(getValue80());
+    return Optional.ofNullable(getValue79());
   }
 
   public static SmbToolConfigParams createClientInteraction(CreateClientInteractionParams value) {
-    return new SmbToolConfigParams(81, value);
+    return new SmbToolConfigParams(80, value);
   }
 
   public boolean isCreateClientInteraction() {
-    return getValue81() != null;
+    return getValue80() != null;
   }
 
   public Optional<CreateClientInteractionParams> getCreateClientInteraction() {
-    return Optional.ofNullable(getValue81());
+    return Optional.ofNullable(getValue80());
   }
 
   public static SmbToolConfigParams deleteClientInteraction(DeleteClientInteractionParams value) {
-    return new SmbToolConfigParams(82, value);
+    return new SmbToolConfigParams(81, value);
   }
 
   public boolean isDeleteClientInteraction() {
-    return getValue82() != null;
+    return getValue81() != null;
   }
 
   public Optional<DeleteClientInteractionParams> getDeleteClientInteraction() {
-    return Optional.ofNullable(getValue82());
+    return Optional.ofNullable(getValue81());
   }
 
   public static SmbToolConfigParams listLocations(ListLocationsParams value) {
-    return new SmbToolConfigParams(83, value);
+    return new SmbToolConfigParams(82, value);
   }
 
   public boolean isListLocations() {
-    return getValue83() != null;
+    return getValue82() != null;
   }
 
   public Optional<ListLocationsParams> getListLocations() {
-    return Optional.ofNullable(getValue83());
+    return Optional.ofNullable(getValue82());
   }
 
   public static SmbToolConfigParams createLocation(CreateLocationParams value) {
-    return new SmbToolConfigParams(84, value);
+    return new SmbToolConfigParams(83, value);
   }
 
   public boolean isCreateLocation() {
-    return getValue84() != null;
+    return getValue83() != null;
   }
 
   public Optional<CreateLocationParams> getCreateLocation() {
-    return Optional.ofNullable(getValue84());
+    return Optional.ofNullable(getValue83());
   }
 
   public static SmbToolConfigParams updateLocation(UpdateLocationParams value) {
-    return new SmbToolConfigParams(85, value);
+    return new SmbToolConfigParams(84, value);
   }
 
   public boolean isUpdateLocation() {
-    return getValue85() != null;
+    return getValue84() != null;
   }
 
   public Optional<UpdateLocationParams> getUpdateLocation() {
-    return Optional.ofNullable(getValue85());
+    return Optional.ofNullable(getValue84());
   }
 
   public static SmbToolConfigParams deleteLocation(DeleteLocationParams value) {
-    return new SmbToolConfigParams(86, value);
+    return new SmbToolConfigParams(85, value);
   }
 
   public boolean isDeleteLocation() {
-    return getValue86() != null;
+    return getValue85() != null;
   }
 
   public Optional<DeleteLocationParams> getDeleteLocation() {
-    return Optional.ofNullable(getValue86());
+    return Optional.ofNullable(getValue85());
   }
 
   public static SmbToolConfigParams leaveMessage(LeaveMessageParams value) {
-    return new SmbToolConfigParams(87, value);
+    return new SmbToolConfigParams(86, value);
   }
 
   public boolean isLeaveMessage() {
-    return getValue87() != null;
+    return getValue86() != null;
   }
 
   public Optional<LeaveMessageParams> getLeaveMessage() {
-    return Optional.ofNullable(getValue87());
+    return Optional.ofNullable(getValue86());
   }
 
   public static SmbToolConfigParams createServiceQuoteRequest(
     CreateServiceQuoteRequestParams value
   ) {
-    return new SmbToolConfigParams(88, value);
+    return new SmbToolConfigParams(87, value);
   }
 
   public boolean isCreateServiceQuoteRequest() {
-    return getValue88() != null;
+    return getValue87() != null;
   }
 
   public Optional<CreateServiceQuoteRequestParams> getCreateServiceQuoteRequest() {
-    return Optional.ofNullable(getValue88());
+    return Optional.ofNullable(getValue87());
   }
 
   public static SmbToolConfigParams createProductQuoteRequest(
     CreateProductQuoteRequestParams value
   ) {
-    return new SmbToolConfigParams(89, value);
+    return new SmbToolConfigParams(88, value);
   }
 
   public boolean isCreateProductQuoteRequest() {
-    return getValue89() != null;
+    return getValue88() != null;
   }
 
   public Optional<CreateProductQuoteRequestParams> getCreateProductQuoteRequest() {
-    return Optional.ofNullable(getValue89());
+    return Optional.ofNullable(getValue88());
   }
 
   public static SmbToolConfigParams reportKnowledgeGap(ReportKnowledgeGapParams value) {
-    return new SmbToolConfigParams(90, value);
+    return new SmbToolConfigParams(89, value);
   }
 
   public boolean isReportKnowledgeGap() {
-    return getValue90() != null;
+    return getValue89() != null;
   }
 
   public Optional<ReportKnowledgeGapParams> getReportKnowledgeGap() {
-    return Optional.ofNullable(getValue90());
+    return Optional.ofNullable(getValue89());
   }
 
   public static SmbToolConfigParams optInSmsReminder(OptInSmsReminderParams value) {
-    return new SmbToolConfigParams(91, value);
+    return new SmbToolConfigParams(90, value);
   }
 
   public boolean isOptInSmsReminder() {
-    return getValue91() != null;
+    return getValue90() != null;
   }
 
   public Optional<OptInSmsReminderParams> getOptInSmsReminder() {
-    return Optional.ofNullable(getValue91());
+    return Optional.ofNullable(getValue90());
   }
 
   public static SmbToolConfigParams optOutSmsReminder(OptOutSmsReminderParams value) {
-    return new SmbToolConfigParams(92, value);
+    return new SmbToolConfigParams(91, value);
   }
 
   public boolean isOptOutSmsReminder() {
-    return getValue92() != null;
+    return getValue91() != null;
   }
 
   public Optional<OptOutSmsReminderParams> getOptOutSmsReminder() {
-    return Optional.ofNullable(getValue92());
+    return Optional.ofNullable(getValue91());
   }
 
   public static SmbToolConfigParams triggerUserVerification(TriggerUserVerificationParams value) {
-    return new SmbToolConfigParams(93, value);
+    return new SmbToolConfigParams(92, value);
   }
 
   public boolean isTriggerUserVerification() {
-    return getValue93() != null;
+    return getValue92() != null;
   }
 
   public Optional<TriggerUserVerificationParams> getTriggerUserVerification() {
-    return Optional.ofNullable(getValue93());
+    return Optional.ofNullable(getValue92());
   }
 
   public static SmbToolConfigParams validateUserVerificationCode(
     ValidateUserVerificationCodeParams value
   ) {
-    return new SmbToolConfigParams(94, value);
+    return new SmbToolConfigParams(93, value);
   }
 
   public boolean isValidateUserVerificationCode() {
-    return getValue94() != null;
+    return getValue93() != null;
   }
 
   public Optional<ValidateUserVerificationCodeParams> getValidateUserVerificationCode() {
-    return Optional.ofNullable(getValue94());
+    return Optional.ofNullable(getValue93());
   }
 
   public static SmbToolConfigParams ownerListStaff(OwnerListStaffParams value) {
-    return new SmbToolConfigParams(95, value);
+    return new SmbToolConfigParams(94, value);
   }
 
   public boolean isOwnerListStaff() {
-    return getValue95() != null;
+    return getValue94() != null;
   }
 
   public Optional<OwnerListStaffParams> getOwnerListStaff() {
-    return Optional.ofNullable(getValue95());
+    return Optional.ofNullable(getValue94());
   }
 
   public static SmbToolConfigParams ownerListAssets(OwnerListAssetsParams value) {
-    return new SmbToolConfigParams(96, value);
+    return new SmbToolConfigParams(95, value);
   }
 
   public boolean isOwnerListAssets() {
-    return getValue96() != null;
+    return getValue95() != null;
   }
 
   public Optional<OwnerListAssetsParams> getOwnerListAssets() {
-    return Optional.ofNullable(getValue96());
+    return Optional.ofNullable(getValue95());
   }
 
   public static SmbToolConfigParams ownerListLocations(OwnerListLocationsParams value) {
-    return new SmbToolConfigParams(97, value);
+    return new SmbToolConfigParams(96, value);
   }
 
   public boolean isOwnerListLocations() {
-    return getValue97() != null;
+    return getValue96() != null;
   }
 
   public Optional<OwnerListLocationsParams> getOwnerListLocations() {
-    return Optional.ofNullable(getValue97());
+    return Optional.ofNullable(getValue96());
   }
 
   public static SmbToolConfigParams ownerListServices(OwnerListServicesParams value) {
-    return new SmbToolConfigParams(98, value);
+    return new SmbToolConfigParams(97, value);
   }
 
   public boolean isOwnerListServices() {
-    return getValue98() != null;
+    return getValue97() != null;
   }
 
   public Optional<OwnerListServicesParams> getOwnerListServices() {
-    return Optional.ofNullable(getValue98());
+    return Optional.ofNullable(getValue97());
   }
 
   public static SmbToolConfigParams ownerListProducts(OwnerListProductsParams value) {
-    return new SmbToolConfigParams(99, value);
+    return new SmbToolConfigParams(98, value);
   }
 
   public boolean isOwnerListProducts() {
-    return getValue99() != null;
+    return getValue98() != null;
   }
 
   public Optional<OwnerListProductsParams> getOwnerListProducts() {
-    return Optional.ofNullable(getValue99());
+    return Optional.ofNullable(getValue98());
   }
 
   public static SmbToolConfigParams ownerGetClientAppointments(
     OwnerGetClientAppointmentsParams value
   ) {
-    return new SmbToolConfigParams(100, value);
+    return new SmbToolConfigParams(99, value);
   }
 
   public boolean isOwnerGetClientAppointments() {
-    return getValue100() != null;
+    return getValue99() != null;
   }
 
   public Optional<OwnerGetClientAppointmentsParams> getOwnerGetClientAppointments() {
-    return Optional.ofNullable(getValue100());
+    return Optional.ofNullable(getValue99());
   }
 
   public boolean _isUnknown() {
@@ -1774,8 +1758,6 @@ public class SmbToolConfigParams
     T visitUpdateOrder(UpdateOrderParams updateOrder);
 
     T visitCancelOrder(CancelOrderParams cancelOrder);
-
-    T visitListGroupSessions(ListGroupSessionsParams listGroupSessions);
 
     T visitScheduleGroupSession(ScheduleGroupSessionParams scheduleGroupSession);
 

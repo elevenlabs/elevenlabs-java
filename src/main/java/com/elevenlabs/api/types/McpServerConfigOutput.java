@@ -43,6 +43,7 @@ public final class McpServerConfigOutput {
   private final Optional<ToolCallSoundType> toolCallSound;
   private final Optional<ToolCallSoundBehavior> toolCallSoundBehavior;
   private final Optional<ToolExecutionMode> executionMode;
+  private final Optional<LargeResultHandling> largeResultHandling;
   private final Optional<Integer> responseTimeoutSecs;
   private final Optional<List<McpToolConfigOverrideOutput>> toolConfigOverrides;
   private final Optional<Boolean> disableCompression;
@@ -66,6 +67,7 @@ public final class McpServerConfigOutput {
     this.toolCallSound = builder.toolCallSound;
     this.toolCallSoundBehavior = builder.toolCallSoundBehavior;
     this.executionMode = builder.executionMode;
+    this.largeResultHandling = builder.largeResultHandling;
     this.responseTimeoutSecs = builder.responseTimeoutSecs;
     this.toolConfigOverrides = builder.toolConfigOverrides;
     this.disableCompression = builder.disableCompression;
@@ -206,6 +208,14 @@ public final class McpServerConfigOutput {
   }
 
   /**
+   * @return How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview and reads the parts it needs; with enabled false, it always gets the whole result. A new server that leaves this out gets enabled true. Applies to every tool from this MCP server unless overridden per tool.
+   */
+  @JsonProperty("large_result_handling")
+  public Optional<LargeResultHandling> getLargeResultHandling() {
+    return largeResultHandling;
+  }
+
+  /**
    * @return The maximum time in seconds to wait for each MCP tool call to complete. Must be between 5 and 300 seconds (inclusive).
    */
   @JsonProperty("response_timeout_secs")
@@ -257,6 +267,7 @@ public final class McpServerConfigOutput {
       Objects.equals(toolCallSound, that.toolCallSound) &&
       Objects.equals(toolCallSoundBehavior, that.toolCallSoundBehavior) &&
       Objects.equals(executionMode, that.executionMode) &&
+      Objects.equals(largeResultHandling, that.largeResultHandling) &&
       Objects.equals(responseTimeoutSecs, that.responseTimeoutSecs) &&
       Objects.equals(toolConfigOverrides, that.toolConfigOverrides) &&
       Objects.equals(disableCompression, that.disableCompression)
@@ -283,6 +294,7 @@ public final class McpServerConfigOutput {
       this.toolCallSound,
       this.toolCallSoundBehavior,
       this.executionMode,
+      this.largeResultHandling,
       this.responseTimeoutSecs,
       this.toolConfigOverrides,
       this.disableCompression
@@ -388,6 +400,10 @@ public final class McpServerConfigOutput {
 
     _FinalStage executionMode(ToolExecutionMode executionMode);
 
+    _FinalStage largeResultHandling(Optional<LargeResultHandling> largeResultHandling);
+
+    _FinalStage largeResultHandling(LargeResultHandling largeResultHandling);
+
     _FinalStage responseTimeoutSecs(Optional<Integer> responseTimeoutSecs);
 
     _FinalStage responseTimeoutSecs(Integer responseTimeoutSecs);
@@ -425,6 +441,7 @@ public final class McpServerConfigOutput {
     private Optional<ToolCallSoundType> toolCallSound = Optional.empty();
     private Optional<ToolCallSoundBehavior> toolCallSoundBehavior = Optional.empty();
     private Optional<ToolExecutionMode> executionMode = Optional.empty();
+    private Optional<LargeResultHandling> largeResultHandling = Optional.empty();
     private Optional<Integer> responseTimeoutSecs = Optional.empty();
     private Optional<List<McpToolConfigOverrideOutput>> toolConfigOverrides = Optional.empty();
     private Optional<Boolean> disableCompression = Optional.empty();
@@ -452,6 +469,7 @@ public final class McpServerConfigOutput {
       toolCallSound(other.getToolCallSound());
       toolCallSoundBehavior(other.getToolCallSoundBehavior());
       executionMode(other.getExecutionMode());
+      largeResultHandling(other.getLargeResultHandling());
       responseTimeoutSecs(other.getResponseTimeoutSecs());
       toolConfigOverrides(other.getToolConfigOverrides());
       disableCompression(other.getDisableCompression());
@@ -700,6 +718,19 @@ public final class McpServerConfigOutput {
     @java.lang.Override
     public _FinalStage executionMode(ToolExecutionMode executionMode) {
       this.executionMode = Optional.ofNullable(executionMode);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "large_result_handling", nulls = Nulls.SKIP)
+    public _FinalStage largeResultHandling(Optional<LargeResultHandling> largeResultHandling) {
+      this.largeResultHandling = largeResultHandling;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage largeResultHandling(LargeResultHandling largeResultHandling) {
+      this.largeResultHandling = Optional.ofNullable(largeResultHandling);
       return this;
     }
 

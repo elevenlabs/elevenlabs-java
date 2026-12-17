@@ -440,6 +440,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultTest {
           .procedureId("test-value")
           .procedureName("test-value")
           .status(EndProcedureToolResultSuccessModelStatus.SUCCESS)
+          .completionBehavior(EndProcedureCompletionBehavior.CONTINUE)
           .message("test-value")
           .build()
       );

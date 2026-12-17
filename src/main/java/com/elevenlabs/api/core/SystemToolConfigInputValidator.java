@@ -44,6 +44,11 @@ public class SystemToolConfigInputValidator extends AbstractModelValidator<Syste
           .validate(systemToolConfigInput.getName())
       )
       .add(
+        new LargeResultHandlingValidator("largeResultHandling")
+          .optional()
+          .validate(systemToolConfigInput.getLargeResultHandling().orElse(null))
+      )
+      .add(
         new SystemToolConfigInputParamsValidator("params")
           .required()
           .validate(systemToolConfigInput.getParams())

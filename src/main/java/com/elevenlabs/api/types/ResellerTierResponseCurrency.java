@@ -207,6 +207,54 @@ public final class ResellerTierResponseCurrency {
     Value.GEL,
     "GEL"
   );
+  public static final ResellerTierResponseCurrency UYU = new ResellerTierResponseCurrency(
+    Value.UYU,
+    "UYU"
+  );
+  public static final ResellerTierResponseCurrency CRC = new ResellerTierResponseCurrency(
+    Value.CRC,
+    "CRC"
+  );
+  public static final ResellerTierResponseCurrency GTQ = new ResellerTierResponseCurrency(
+    Value.GTQ,
+    "GTQ"
+  );
+  public static final ResellerTierResponseCurrency BOB = new ResellerTierResponseCurrency(
+    Value.BOB,
+    "BOB"
+  );
+  public static final ResellerTierResponseCurrency PYG = new ResellerTierResponseCurrency(
+    Value.PYG,
+    "PYG"
+  );
+  public static final ResellerTierResponseCurrency MAD = new ResellerTierResponseCurrency(
+    Value.MAD,
+    "MAD"
+  );
+  public static final ResellerTierResponseCurrency JOD = new ResellerTierResponseCurrency(
+    Value.JOD,
+    "JOD"
+  );
+  public static final ResellerTierResponseCurrency BHD = new ResellerTierResponseCurrency(
+    Value.BHD,
+    "BHD"
+  );
+  public static final ResellerTierResponseCurrency OMR = new ResellerTierResponseCurrency(
+    Value.OMR,
+    "OMR"
+  );
+  public static final ResellerTierResponseCurrency ZMW = new ResellerTierResponseCurrency(
+    Value.ZMW,
+    "ZMW"
+  );
+  public static final ResellerTierResponseCurrency MKD = new ResellerTierResponseCurrency(
+    Value.MKD,
+    "MKD"
+  );
+  public static final ResellerTierResponseCurrency NPR = new ResellerTierResponseCurrency(
+    Value.NPR,
+    "NPR"
+  );
 
   private final Value value;
 
@@ -341,6 +389,30 @@ public final class ResellerTierResponseCurrency {
         return visitor.visitPkr();
       case GEL:
         return visitor.visitGel();
+      case UYU:
+        return visitor.visitUyu();
+      case CRC:
+        return visitor.visitCrc();
+      case GTQ:
+        return visitor.visitGtq();
+      case BOB:
+        return visitor.visitBob();
+      case PYG:
+        return visitor.visitPyg();
+      case MAD:
+        return visitor.visitMad();
+      case JOD:
+        return visitor.visitJod();
+      case BHD:
+        return visitor.visitBhd();
+      case OMR:
+        return visitor.visitOmr();
+      case ZMW:
+        return visitor.visitZmw();
+      case MKD:
+        return visitor.visitMkd();
+      case NPR:
+        return visitor.visitNpr();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -451,6 +523,30 @@ public final class ResellerTierResponseCurrency {
         return PKR;
       case "GEL":
         return GEL;
+      case "UYU":
+        return UYU;
+      case "CRC":
+        return CRC;
+      case "GTQ":
+        return GTQ;
+      case "BOB":
+        return BOB;
+      case "PYG":
+        return PYG;
+      case "MAD":
+        return MAD;
+      case "JOD":
+        return JOD;
+      case "BHD":
+        return BHD;
+      case "OMR":
+        return OMR;
+      case "ZMW":
+        return ZMW;
+      case "MKD":
+        return MKD;
+      case "NPR":
+        return NPR;
       default:
         return new ResellerTierResponseCurrency(Value.UNKNOWN, value);
     }
@@ -506,6 +602,18 @@ public final class ResellerTierResponseCurrency {
     KES,
     PKR,
     GEL,
+    UYU,
+    CRC,
+    GTQ,
+    BOB,
+    PYG,
+    MAD,
+    JOD,
+    BHD,
+    OMR,
+    ZMW,
+    MKD,
+    NPR,
     UNKNOWN,
   }
 
@@ -559,6 +667,18 @@ public final class ResellerTierResponseCurrency {
     T visitKes();
     T visitPkr();
     T visitGel();
+    T visitUyu();
+    T visitCrc();
+    T visitGtq();
+    T visitBob();
+    T visitPyg();
+    T visitMad();
+    T visitJod();
+    T visitBhd();
+    T visitOmr();
+    T visitZmw();
+    T visitMkd();
+    T visitNpr();
     T visitUnknown(String unknownType);
   }
 }

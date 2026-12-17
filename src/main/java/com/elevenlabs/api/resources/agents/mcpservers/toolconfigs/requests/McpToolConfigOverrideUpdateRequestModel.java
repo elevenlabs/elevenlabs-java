@@ -11,6 +11,7 @@ import com.elevenlabs.api.resources.agents.mcpservers.toolconfigs.types.McpToolC
 import com.elevenlabs.api.types.ConstantSchemaOverride;
 import com.elevenlabs.api.types.DynamicVariableAssignment;
 import com.elevenlabs.api.types.DynamicVariableSchemaOverride;
+import com.elevenlabs.api.types.LargeResultHandling;
 import com.elevenlabs.api.types.LlmSchemaOverride;
 import com.elevenlabs.api.types.OmitSchemaOverride;
 import com.elevenlabs.api.types.PreToolSpeechMode;
@@ -46,6 +47,7 @@ public final class McpToolConfigOverrideUpdateRequestModel {
   private final Optional<McpToolConfigOverrideUpdateRequestModelToolCallSound> toolCallSound;
   private final Optional<ToolCallSoundBehavior> toolCallSoundBehavior;
   private final Optional<ToolExecutionMode> executionMode;
+  private final Optional<LargeResultHandling> largeResultHandling;
   private final Optional<Integer> responseTimeoutSecs;
   private final Optional<List<DynamicVariableAssignment>> assignments;
   private final Optional<
@@ -63,6 +65,7 @@ public final class McpToolConfigOverrideUpdateRequestModel {
     this.toolCallSound = builder.toolCallSound;
     this.toolCallSoundBehavior = builder.toolCallSoundBehavior;
     this.executionMode = builder.executionMode;
+    this.largeResultHandling = builder.largeResultHandling;
     this.responseTimeoutSecs = builder.responseTimeoutSecs;
     this.assignments = builder.assignments;
     this.inputOverrides = builder.inputOverrides;
@@ -153,6 +156,14 @@ public final class McpToolConfigOverrideUpdateRequestModel {
   }
 
   /**
+   * @return If set, replaces the server's whole large_result_handling setting for this tool.
+   */
+  @JsonProperty("large_result_handling")
+  public Optional<LargeResultHandling> getLargeResultHandling() {
+    return largeResultHandling;
+  }
+
+  /**
    * @return If set, overrides the server's response timeout for this MCP tool.
    */
   @JsonIgnore
@@ -231,6 +242,7 @@ public final class McpToolConfigOverrideUpdateRequestModel {
       Objects.equals(toolCallSound, that.toolCallSound) &&
       Objects.equals(toolCallSoundBehavior, that.toolCallSoundBehavior) &&
       Objects.equals(executionMode, that.executionMode) &&
+      Objects.equals(largeResultHandling, that.largeResultHandling) &&
       Objects.equals(responseTimeoutSecs, that.responseTimeoutSecs) &&
       Objects.equals(assignments, that.assignments) &&
       Objects.equals(inputOverrides, that.inputOverrides) &&
@@ -249,6 +261,7 @@ public final class McpToolConfigOverrideUpdateRequestModel {
       this.toolCallSound,
       this.toolCallSoundBehavior,
       this.executionMode,
+      this.largeResultHandling,
       this.responseTimeoutSecs,
       this.assignments,
       this.inputOverrides,
@@ -277,6 +290,7 @@ public final class McpToolConfigOverrideUpdateRequestModel {
       Optional.empty();
     private Optional<ToolCallSoundBehavior> toolCallSoundBehavior = Optional.empty();
     private Optional<ToolExecutionMode> executionMode = Optional.empty();
+    private Optional<LargeResultHandling> largeResultHandling = Optional.empty();
     private Optional<Integer> responseTimeoutSecs = Optional.empty();
     private Optional<List<DynamicVariableAssignment>> assignments = Optional.empty();
     private Optional<
@@ -298,6 +312,7 @@ public final class McpToolConfigOverrideUpdateRequestModel {
       toolCallSound(other.getToolCallSound());
       toolCallSoundBehavior(other.getToolCallSoundBehavior());
       executionMode(other.getExecutionMode());
+      largeResultHandling(other.getLargeResultHandling());
       responseTimeoutSecs(other.getResponseTimeoutSecs());
       assignments(other.getAssignments());
       inputOverrides(other.getInputOverrides());
@@ -440,6 +455,17 @@ public final class McpToolConfigOverrideUpdateRequestModel {
 
     public Builder executionMode(ToolExecutionMode executionMode) {
       this.executionMode = Optional.ofNullable(executionMode);
+      return this;
+    }
+
+    @JsonSetter(value = "large_result_handling", nulls = Nulls.SKIP)
+    public Builder largeResultHandling(Optional<LargeResultHandling> largeResultHandling) {
+      this.largeResultHandling = largeResultHandling;
+      return this;
+    }
+
+    public Builder largeResultHandling(LargeResultHandling largeResultHandling) {
+      this.largeResultHandling = Optional.ofNullable(largeResultHandling);
       return this;
     }
 

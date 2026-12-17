@@ -370,6 +370,7 @@ class TranscriptClientWireTest {
       "test-value",
       "test-value",
       BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+        .segmentIds(java.util.List.of("test-value"))
         .build()
     );
     assertEquals(
@@ -395,6 +396,7 @@ class TranscriptClientWireTest {
     assertJsonEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
         BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+          .segmentIds(java.util.List.of("test-value"))
           .build()
       ),
       recordedRequest.getBody().readUtf8()
@@ -425,6 +427,7 @@ class TranscriptClientWireTest {
         "test-value",
         "test-value",
         BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.builder()
+          .segmentIds(java.util.List.of("test-value"))
           .build()
       )
     );

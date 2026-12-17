@@ -11,6 +11,7 @@ import com.elevenlabs.api.resources.agents.mcpservers.types.McpServerConfigUpdat
 import com.elevenlabs.api.resources.agents.mcpservers.types.McpServerConfigUpdateRequestModelRequestMetaValue;
 import com.elevenlabs.api.types.AuthConnectionLocator;
 import com.elevenlabs.api.types.ConvAiSecretLocator;
+import com.elevenlabs.api.types.LargeResultHandling;
 import com.elevenlabs.api.types.McpApprovalPolicy;
 import com.elevenlabs.api.types.PreToolSpeechMode;
 import com.elevenlabs.api.types.ToolCallSoundBehavior;
@@ -37,6 +38,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -73,6 +81,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -109,6 +124,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -146,6 +168,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -182,6 +211,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -218,6 +254,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -255,6 +298,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -291,6 +341,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -327,6 +384,13 @@ class McpServerConfigUpdateRequestModelTest {
       .interruptionMode(ToolInterruptionMode.ALLOW)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -363,6 +427,13 @@ class McpServerConfigUpdateRequestModelTest {
       .interruptionMode(ToolInterruptionMode.ALLOW)
       .toolCallSound(ToolCallSoundType.TYPING)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -399,6 +470,50 @@ class McpServerConfigUpdateRequestModelTest {
       .interruptionMode(ToolInterruptionMode.ALLOW)
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
+      .responseTimeoutSecs(5)
+      .requestHeaders(
+        java.util.Map.of(
+          "key",
+          McpServerConfigUpdateRequestModelRequestHeadersValue.of("test-value")
+        )
+      )
+      .requestMeta(
+        java.util.Map.of("key", McpServerConfigUpdateRequestModelRequestMetaValue.of("test-value"))
+      )
+      .disableCompression(true)
+      .secretToken(ConvAiSecretLocator.builder().secretId("test-value").build())
+      .authConnection(
+        McpServerConfigUpdateRequestModelAuthConnection.of(
+          AuthConnectionLocator.builder().authConnectionId("test-value").build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    McpServerConfigUpdateRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      McpServerConfigUpdateRequestModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_largeResultHandling() throws Exception {
+    McpServerConfigUpdateRequestModel value = McpServerConfigUpdateRequestModel.builder()
+      .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
+      .forcePreToolSpeech(true)
+      .preToolSpeech(PreToolSpeechMode.AUTO)
+      .disableInterruptions(true)
+      .interruptionMode(ToolInterruptionMode.ALLOW)
+      .toolCallSound(ToolCallSoundType.TYPING)
+      .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .executionMode(ToolExecutionMode.IMMEDIATE)
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -436,6 +551,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .requestHeaders(
         java.util.Map.of(
           "key",
@@ -472,6 +594,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs((Integer) null)
       .requestHeaders(
         java.util.Map.of(
@@ -509,6 +638,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestMeta(
         java.util.Map.of("key", McpServerConfigUpdateRequestModelRequestMetaValue.of("test-value"))
@@ -540,6 +676,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         (java.util.Map<String, McpServerConfigUpdateRequestModelRequestHeadersValue>) null
@@ -574,6 +717,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -608,6 +758,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -643,6 +800,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -679,6 +843,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -716,6 +887,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -752,6 +930,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(
@@ -784,6 +969,13 @@ class McpServerConfigUpdateRequestModelTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .requestHeaders(
         java.util.Map.of(

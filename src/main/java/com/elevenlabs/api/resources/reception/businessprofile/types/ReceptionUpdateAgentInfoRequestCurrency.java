@@ -109,6 +109,30 @@ public final class ReceptionUpdateAgentInfoRequestCurrency {
     new ReceptionUpdateAgentInfoRequestCurrency(Value.PKR, "PKR");
   public static final ReceptionUpdateAgentInfoRequestCurrency GEL =
     new ReceptionUpdateAgentInfoRequestCurrency(Value.GEL, "GEL");
+  public static final ReceptionUpdateAgentInfoRequestCurrency UYU =
+    new ReceptionUpdateAgentInfoRequestCurrency(Value.UYU, "UYU");
+  public static final ReceptionUpdateAgentInfoRequestCurrency CRC =
+    new ReceptionUpdateAgentInfoRequestCurrency(Value.CRC, "CRC");
+  public static final ReceptionUpdateAgentInfoRequestCurrency GTQ =
+    new ReceptionUpdateAgentInfoRequestCurrency(Value.GTQ, "GTQ");
+  public static final ReceptionUpdateAgentInfoRequestCurrency BOB =
+    new ReceptionUpdateAgentInfoRequestCurrency(Value.BOB, "BOB");
+  public static final ReceptionUpdateAgentInfoRequestCurrency PYG =
+    new ReceptionUpdateAgentInfoRequestCurrency(Value.PYG, "PYG");
+  public static final ReceptionUpdateAgentInfoRequestCurrency MAD =
+    new ReceptionUpdateAgentInfoRequestCurrency(Value.MAD, "MAD");
+  public static final ReceptionUpdateAgentInfoRequestCurrency JOD =
+    new ReceptionUpdateAgentInfoRequestCurrency(Value.JOD, "JOD");
+  public static final ReceptionUpdateAgentInfoRequestCurrency BHD =
+    new ReceptionUpdateAgentInfoRequestCurrency(Value.BHD, "BHD");
+  public static final ReceptionUpdateAgentInfoRequestCurrency OMR =
+    new ReceptionUpdateAgentInfoRequestCurrency(Value.OMR, "OMR");
+  public static final ReceptionUpdateAgentInfoRequestCurrency ZMW =
+    new ReceptionUpdateAgentInfoRequestCurrency(Value.ZMW, "ZMW");
+  public static final ReceptionUpdateAgentInfoRequestCurrency MKD =
+    new ReceptionUpdateAgentInfoRequestCurrency(Value.MKD, "MKD");
+  public static final ReceptionUpdateAgentInfoRequestCurrency NPR =
+    new ReceptionUpdateAgentInfoRequestCurrency(Value.NPR, "NPR");
 
   private final Value value;
 
@@ -243,6 +267,30 @@ public final class ReceptionUpdateAgentInfoRequestCurrency {
         return visitor.visitPkr();
       case GEL:
         return visitor.visitGel();
+      case UYU:
+        return visitor.visitUyu();
+      case CRC:
+        return visitor.visitCrc();
+      case GTQ:
+        return visitor.visitGtq();
+      case BOB:
+        return visitor.visitBob();
+      case PYG:
+        return visitor.visitPyg();
+      case MAD:
+        return visitor.visitMad();
+      case JOD:
+        return visitor.visitJod();
+      case BHD:
+        return visitor.visitBhd();
+      case OMR:
+        return visitor.visitOmr();
+      case ZMW:
+        return visitor.visitZmw();
+      case MKD:
+        return visitor.visitMkd();
+      case NPR:
+        return visitor.visitNpr();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -353,6 +401,30 @@ public final class ReceptionUpdateAgentInfoRequestCurrency {
         return PKR;
       case "GEL":
         return GEL;
+      case "UYU":
+        return UYU;
+      case "CRC":
+        return CRC;
+      case "GTQ":
+        return GTQ;
+      case "BOB":
+        return BOB;
+      case "PYG":
+        return PYG;
+      case "MAD":
+        return MAD;
+      case "JOD":
+        return JOD;
+      case "BHD":
+        return BHD;
+      case "OMR":
+        return OMR;
+      case "ZMW":
+        return ZMW;
+      case "MKD":
+        return MKD;
+      case "NPR":
+        return NPR;
       default:
         return new ReceptionUpdateAgentInfoRequestCurrency(Value.UNKNOWN, value);
     }
@@ -408,6 +480,18 @@ public final class ReceptionUpdateAgentInfoRequestCurrency {
     KES,
     PKR,
     GEL,
+    UYU,
+    CRC,
+    GTQ,
+    BOB,
+    PYG,
+    MAD,
+    JOD,
+    BHD,
+    OMR,
+    ZMW,
+    MKD,
+    NPR,
     UNKNOWN,
   }
 
@@ -461,6 +545,18 @@ public final class ReceptionUpdateAgentInfoRequestCurrency {
     T visitKes();
     T visitPkr();
     T visitGel();
+    T visitUyu();
+    T visitCrc();
+    T visitGtq();
+    T visitBob();
+    T visitPyg();
+    T visitMad();
+    T visitJod();
+    T visitBhd();
+    T visitOmr();
+    T visitZmw();
+    T visitMkd();
+    T visitNpr();
     T visitUnknown(String unknownType);
   }
 }

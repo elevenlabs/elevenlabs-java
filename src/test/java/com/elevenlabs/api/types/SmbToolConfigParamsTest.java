@@ -432,19 +432,6 @@ class SmbToolConfigParamsTest {
   }
 
   @Test
-  void roundTrips_branch_listGroupSessions() throws Exception {
-    SmbToolConfigParams value = SmbToolConfigParams.listGroupSessions(
-      ListGroupSessionsParams.builder().build()
-    );
-    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
-    SmbToolConfigParams roundTripped = ObjectMappers.JSON_MAPPER.readValue(
-      json,
-      SmbToolConfigParams.class
-    );
-    assertEquals(value, roundTripped);
-  }
-
-  @Test
   void roundTrips_branch_scheduleGroupSession() throws Exception {
     SmbToolConfigParams value = SmbToolConfigParams.scheduleGroupSession(
       ScheduleGroupSessionParams.builder().build()

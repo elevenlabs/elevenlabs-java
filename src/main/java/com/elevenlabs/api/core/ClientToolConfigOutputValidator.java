@@ -53,6 +53,11 @@ public class ClientToolConfigOutputValidator
           .validate(clientToolConfigOutput.getResponseTimeoutSecs().orElse(null))
       )
       .add(
+        new LargeResultHandlingValidator("largeResultHandling")
+          .optional()
+          .validate(clientToolConfigOutput.getLargeResultHandling().orElse(null))
+      )
+      .add(
         new ObjectJsonSchemaPropertyOutputValidator("parameters")
           .optional()
           .validate(clientToolConfigOutput.getParameters().orElse(null))

@@ -40,6 +40,11 @@ public class McpServerConfigInputValidator extends AbstractModelValidator<McpSer
   protected Violation[] validateModel(McpServerConfigInput mcpServerConfigInput) {
     return new ViolationAggregator()
       .add(
+        new LargeResultHandlingValidator("largeResultHandling")
+          .optional()
+          .validate(mcpServerConfigInput.getLargeResultHandling().orElse(null))
+      )
+      .add(
         new NumericValidator<Integer>("responseTimeoutSecs")
           .min(5)
           .max(300)
