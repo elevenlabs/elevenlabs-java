@@ -40,6 +40,13 @@ class SmbToolConfigTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .humanDescription("test-value")
       .enabled(true)
       .build();
@@ -72,6 +79,13 @@ class SmbToolConfigTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .humanDescription("test-value")
       .enabled(true)
       .build();
@@ -104,6 +118,13 @@ class SmbToolConfigTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .humanDescription("test-value")
       .enabled(true)
       .build();
@@ -136,6 +157,13 @@ class SmbToolConfigTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .humanDescription("test-value")
       .enabled(true)
       .build();
@@ -168,6 +196,13 @@ class SmbToolConfigTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .humanDescription("test-value")
       .enabled(true)
       .build();
@@ -200,6 +235,13 @@ class SmbToolConfigTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .humanDescription("test-value")
       .enabled(true)
       .build();
@@ -232,6 +274,13 @@ class SmbToolConfigTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .humanDescription("test-value")
       .enabled(true)
       .build();
@@ -254,6 +303,13 @@ class SmbToolConfigTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .humanDescription("test-value")
       .enabled(true)
       .build();
@@ -286,6 +342,13 @@ class SmbToolConfigTest {
       )
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .humanDescription("test-value")
       .enabled(true)
       .build();
@@ -318,6 +381,13 @@ class SmbToolConfigTest {
       )
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .humanDescription("test-value")
       .enabled(true)
       .build();
@@ -350,6 +420,46 @@ class SmbToolConfigTest {
       )
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
+      .humanDescription("test-value")
+      .enabled(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    SmbToolConfig roundTripped = ObjectMappers.JSON_MAPPER.readValue(json, SmbToolConfig.class);
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_largeResultHandling() throws Exception {
+    SmbToolConfig value = SmbToolConfig.builder()
+      .name("test-value")
+      .params(SmbToolConfigParams.searchClients(SearchClientsParams.builder().build()))
+      .description("test-value")
+      .responseTimeoutSecs(1)
+      .disableInterruptions(true)
+      .interruptionMode(ToolInterruptionMode.ALLOW)
+      .forcePreToolSpeech(true)
+      .preToolSpeech(PreToolSpeechMode.AUTO)
+      .assignments(
+        java.util.List.of(
+          DynamicVariableAssignment.builder()
+            .dynamicVariable("test-value")
+            .valuePath("test-value")
+            .source(DynamicVariableAssignmentSource.RESPONSE)
+            .sanitize(true)
+            .preserveNativeType(true)
+            .build()
+        )
+      )
+      .toolCallSound(ToolCallSoundType.TYPING)
+      .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
       .humanDescription("test-value")
       .enabled(true)
       .build();
@@ -383,6 +493,13 @@ class SmbToolConfigTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .enabled(true)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -415,6 +532,13 @@ class SmbToolConfigTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .humanDescription("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

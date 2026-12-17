@@ -42,7 +42,7 @@ public final class AgentCallLimits {
   }
 
   /**
-   * @return The maximum number of conversations per day
+   * @return The maximum number of conversations per day. -1 indicates that there is no maximum
    */
   @JsonProperty("daily_limit")
   public Optional<Integer> getDailyLimit() {

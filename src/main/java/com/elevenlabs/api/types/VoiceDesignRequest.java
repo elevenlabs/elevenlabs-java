@@ -78,7 +78,7 @@ public final class VoiceDesignRequest {
   }
 
   /**
-   * @return Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+   * @return Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
    */
   @JsonProperty("loudness")
   public Optional<Double> getLoudness() {
@@ -108,7 +108,7 @@ public final class VoiceDesignRequest {
   }
 
   /**
-   * @return Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+   * @return Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
    */
   @JsonProperty("guidance_scale")
   public Optional<Double> getGuidanceScale() {

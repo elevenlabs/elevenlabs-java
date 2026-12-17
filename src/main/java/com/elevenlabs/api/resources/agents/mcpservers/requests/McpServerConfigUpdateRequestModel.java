@@ -14,6 +14,7 @@ import com.elevenlabs.api.types.ConvAiDynamicVariable;
 import com.elevenlabs.api.types.ConvAiEnvVarLocator;
 import com.elevenlabs.api.types.ConvAiSecretLocator;
 import com.elevenlabs.api.types.EnvironmentAuthConnectionLocator;
+import com.elevenlabs.api.types.LargeResultHandling;
 import com.elevenlabs.api.types.McpApprovalPolicy;
 import com.elevenlabs.api.types.PreToolSpeechMode;
 import com.elevenlabs.api.types.ToolCallSoundBehavior;
@@ -49,6 +50,7 @@ public final class McpServerConfigUpdateRequestModel {
   private final Optional<ToolCallSoundType> toolCallSound;
   private final Optional<ToolCallSoundBehavior> toolCallSoundBehavior;
   private final Optional<ToolExecutionMode> executionMode;
+  private final Optional<LargeResultHandling> largeResultHandling;
   private final Optional<Integer> responseTimeoutSecs;
   private final Optional<
     Map<String, McpServerConfigUpdateRequestModelRequestHeadersValue>
@@ -70,6 +72,7 @@ public final class McpServerConfigUpdateRequestModel {
     this.toolCallSound = builder.toolCallSound;
     this.toolCallSoundBehavior = builder.toolCallSoundBehavior;
     this.executionMode = builder.executionMode;
+    this.largeResultHandling = builder.largeResultHandling;
     this.responseTimeoutSecs = builder.responseTimeoutSecs;
     this.requestHeaders = builder.requestHeaders;
     this.requestMeta = builder.requestMeta;
@@ -153,6 +156,14 @@ public final class McpServerConfigUpdateRequestModel {
   @JsonProperty("execution_mode")
   public Optional<ToolExecutionMode> getExecutionMode() {
     return executionMode;
+  }
+
+  /**
+   * @return If set, changes how the agent receives large results from the tools of this MCP server.
+   */
+  @JsonProperty("large_result_handling")
+  public Optional<LargeResultHandling> getLargeResultHandling() {
+    return largeResultHandling;
   }
 
   /**
@@ -258,6 +269,7 @@ public final class McpServerConfigUpdateRequestModel {
       Objects.equals(toolCallSound, that.toolCallSound) &&
       Objects.equals(toolCallSoundBehavior, that.toolCallSoundBehavior) &&
       Objects.equals(executionMode, that.executionMode) &&
+      Objects.equals(largeResultHandling, that.largeResultHandling) &&
       Objects.equals(responseTimeoutSecs, that.responseTimeoutSecs) &&
       Objects.equals(requestHeaders, that.requestHeaders) &&
       Objects.equals(requestMeta, that.requestMeta) &&
@@ -278,6 +290,7 @@ public final class McpServerConfigUpdateRequestModel {
       this.toolCallSound,
       this.toolCallSoundBehavior,
       this.executionMode,
+      this.largeResultHandling,
       this.responseTimeoutSecs,
       this.requestHeaders,
       this.requestMeta,
@@ -307,6 +320,7 @@ public final class McpServerConfigUpdateRequestModel {
     private Optional<ToolCallSoundType> toolCallSound = Optional.empty();
     private Optional<ToolCallSoundBehavior> toolCallSoundBehavior = Optional.empty();
     private Optional<ToolExecutionMode> executionMode = Optional.empty();
+    private Optional<LargeResultHandling> largeResultHandling = Optional.empty();
     private Optional<Integer> responseTimeoutSecs = Optional.empty();
     private Optional<
       Map<String, McpServerConfigUpdateRequestModelRequestHeadersValue>
@@ -332,6 +346,7 @@ public final class McpServerConfigUpdateRequestModel {
       toolCallSound(other.getToolCallSound());
       toolCallSoundBehavior(other.getToolCallSoundBehavior());
       executionMode(other.getExecutionMode());
+      largeResultHandling(other.getLargeResultHandling());
       responseTimeoutSecs(other.getResponseTimeoutSecs());
       requestHeaders(other.getRequestHeaders());
       requestMeta(other.getRequestMeta());
@@ -448,6 +463,17 @@ public final class McpServerConfigUpdateRequestModel {
 
     public Builder executionMode(ToolExecutionMode executionMode) {
       this.executionMode = Optional.ofNullable(executionMode);
+      return this;
+    }
+
+    @JsonSetter(value = "large_result_handling", nulls = Nulls.SKIP)
+    public Builder largeResultHandling(Optional<LargeResultHandling> largeResultHandling) {
+      this.largeResultHandling = largeResultHandling;
+      return this;
+    }
+
+    public Builder largeResultHandling(LargeResultHandling largeResultHandling) {
+      this.largeResultHandling = Optional.ofNullable(largeResultHandling);
       return this;
     }
 

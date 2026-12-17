@@ -52,6 +52,11 @@ public class ClientToolConfigInputValidator extends AbstractModelValidator<Clien
           .validate(clientToolConfigInput.getResponseTimeoutSecs().orElse(null))
       )
       .add(
+        new LargeResultHandlingValidator("largeResultHandling")
+          .optional()
+          .validate(clientToolConfigInput.getLargeResultHandling().orElse(null))
+      )
+      .add(
         new ObjectJsonSchemaPropertyInputValidator("parameters")
           .optional()
           .validate(clientToolConfigInput.getParameters().orElse(null))

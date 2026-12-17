@@ -43,6 +43,11 @@ public class SmbToolConfigValidator extends AbstractModelValidator<SmbToolConfig
           .required()
           .validate(smbToolConfig.getName())
       )
+      .add(
+        new LargeResultHandlingValidator("largeResultHandling")
+          .optional()
+          .validate(smbToolConfig.getLargeResultHandling().orElse(null))
+      )
       .aggregate();
   }
 }

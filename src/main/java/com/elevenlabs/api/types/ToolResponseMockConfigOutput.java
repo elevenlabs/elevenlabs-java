@@ -19,6 +19,11 @@ import java.util.Objects;
 import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
+/**
+ * For the escalate system tool in a simulation, <code>is_error</code> picks the outcome
+ * (false: handed over, true: failed) and <code>mock_result</code> is ignored. An exact
+ * condition on <code>escalation_rule</code> limits the mock to that rule.
+ */
 @JsonDeserialize(builder = ToolResponseMockConfigOutput.Builder.class)
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class ToolResponseMockConfigOutput {

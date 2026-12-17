@@ -52,6 +52,11 @@ public class McpToolConfigInputValidator extends AbstractModelValidator<McpToolC
           .validate(mcpToolConfigInput.getResponseTimeoutSecs().orElse(null))
       )
       .add(
+        new LargeResultHandlingValidator("largeResultHandling")
+          .optional()
+          .validate(mcpToolConfigInput.getLargeResultHandling().orElse(null))
+      )
+      .add(
         new ObjectJsonSchemaPropertyInputValidator("parameters")
           .optional()
           .validate(mcpToolConfigInput.getParameters().orElse(null))

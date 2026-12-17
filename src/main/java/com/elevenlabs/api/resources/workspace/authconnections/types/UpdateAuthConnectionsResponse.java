@@ -3,7 +3,7 @@
  */
 package com.elevenlabs.api.resources.workspace.authconnections.types;
 
-import com.elevenlabs.api.core.OneOf13;
+import com.elevenlabs.api.core.OneOf14;
 import com.elevenlabs.api.core.OneOfJsonDeserializer;
 import com.elevenlabs.api.core.OneOfJsonSerializer;
 import com.elevenlabs.api.types.ApiIntegrationOAuth2AuthCodeResponse;
@@ -14,6 +14,7 @@ import com.elevenlabs.api.types.CustomHeaderAuthResponse;
 import com.elevenlabs.api.types.MtlsAuthResponse;
 import com.elevenlabs.api.types.OAuth2ClientCredsResponse;
 import com.elevenlabs.api.types.OAuth2JwtResponse;
+import com.elevenlabs.api.types.OAuth2PasswordGrantResponse;
 import com.elevenlabs.api.types.PrivateKeyJwtResponse;
 import com.elevenlabs.api.types.RefreshTokenAuthResponse;
 import com.elevenlabs.api.types.SlackBotAuthResponse;
@@ -29,9 +30,10 @@ import java.util.Optional;
 @JsonSerialize(using = OneOfJsonSerializer.class)
 @JsonDeserialize(using = OneOfJsonDeserializer.class)
 public class UpdateAuthConnectionsResponse
-  extends OneOf13<
+  extends OneOf14<
     OAuth2ClientCredsResponse,
     RefreshTokenAuthResponse,
+    OAuth2PasswordGrantResponse,
     BasicAuthResponse,
     BearerAuthResponse,
     OAuth2JwtResponse,
@@ -55,28 +57,30 @@ public class UpdateAuthConnectionsResponse
         return 0;
       case "refresh_token_auth":
         return 1;
-      case "basic_auth":
+      case "oauth2_password_grant":
         return 2;
-      case "bearer_auth":
+      case "basic_auth":
         return 3;
-      case "oauth2_jwt":
+      case "bearer_auth":
         return 4;
-      case "private_key_jwt":
+      case "oauth2_jwt":
         return 5;
-      case "mtls":
+      case "private_key_jwt":
         return 6;
-      case "custom_header_auth":
+      case "mtls":
         return 7;
-      case "api_integration_oauth2_auth_code":
+      case "custom_header_auth":
         return 8;
-      case "api_integration_oauth2_custom_app":
+      case "api_integration_oauth2_auth_code":
         return 9;
-      case "whatsapp_auth":
+      case "api_integration_oauth2_custom_app":
         return 10;
-      case "slack_bot_auth":
+      case "whatsapp_auth":
         return 11;
-      case "url_secret":
+      case "slack_bot_auth":
         return 12;
+      case "url_secret":
+        return 13;
       default:
         return -1;
     }
@@ -91,7 +95,7 @@ public class UpdateAuthConnectionsResponse
 
   private UpdateAuthConnectionsResponse(int index, Object value) {
     super(index, value);
-    this.unknown = index < 0 || index >= 13;
+    this.unknown = index < 0 || index >= 14;
     this.unknownValue = unknown ? value : null;
   }
 
@@ -107,6 +111,7 @@ public class UpdateAuthConnectionsResponse
     return match(
       oauth2ClientCredentials -> visitor.visitOauth2ClientCredentials(oauth2ClientCredentials),
       refreshTokenAuth -> visitor.visitRefreshTokenAuth(refreshTokenAuth),
+      oauth2PasswordGrant -> visitor.visitOauth2PasswordGrant(oauth2PasswordGrant),
       basicAuth -> visitor.visitBasicAuth(basicAuth),
       bearerAuth -> visitor.visitBearerAuth(bearerAuth),
       oauth2Jwt -> visitor.visitOauth2Jwt(oauth2Jwt),
@@ -149,140 +154,154 @@ public class UpdateAuthConnectionsResponse
     return Optional.ofNullable(getValue1());
   }
 
-  public static UpdateAuthConnectionsResponse basicAuth(BasicAuthResponse value) {
+  public static UpdateAuthConnectionsResponse oauth2PasswordGrant(
+    OAuth2PasswordGrantResponse value
+  ) {
     return new UpdateAuthConnectionsResponse(2, value);
   }
 
-  public boolean isBasicAuth() {
+  public boolean isOauth2PasswordGrant() {
     return getValue2() != null;
   }
 
-  public Optional<BasicAuthResponse> getBasicAuth() {
+  public Optional<OAuth2PasswordGrantResponse> getOauth2PasswordGrant() {
     return Optional.ofNullable(getValue2());
   }
 
-  public static UpdateAuthConnectionsResponse bearerAuth(BearerAuthResponse value) {
+  public static UpdateAuthConnectionsResponse basicAuth(BasicAuthResponse value) {
     return new UpdateAuthConnectionsResponse(3, value);
   }
 
-  public boolean isBearerAuth() {
+  public boolean isBasicAuth() {
     return getValue3() != null;
   }
 
-  public Optional<BearerAuthResponse> getBearerAuth() {
+  public Optional<BasicAuthResponse> getBasicAuth() {
     return Optional.ofNullable(getValue3());
   }
 
-  public static UpdateAuthConnectionsResponse oauth2Jwt(OAuth2JwtResponse value) {
+  public static UpdateAuthConnectionsResponse bearerAuth(BearerAuthResponse value) {
     return new UpdateAuthConnectionsResponse(4, value);
   }
 
-  public boolean isOauth2Jwt() {
+  public boolean isBearerAuth() {
     return getValue4() != null;
   }
 
-  public Optional<OAuth2JwtResponse> getOauth2Jwt() {
+  public Optional<BearerAuthResponse> getBearerAuth() {
     return Optional.ofNullable(getValue4());
   }
 
-  public static UpdateAuthConnectionsResponse privateKeyJwt(PrivateKeyJwtResponse value) {
+  public static UpdateAuthConnectionsResponse oauth2Jwt(OAuth2JwtResponse value) {
     return new UpdateAuthConnectionsResponse(5, value);
   }
 
-  public boolean isPrivateKeyJwt() {
+  public boolean isOauth2Jwt() {
     return getValue5() != null;
   }
 
-  public Optional<PrivateKeyJwtResponse> getPrivateKeyJwt() {
+  public Optional<OAuth2JwtResponse> getOauth2Jwt() {
     return Optional.ofNullable(getValue5());
   }
 
-  public static UpdateAuthConnectionsResponse mtls(MtlsAuthResponse value) {
+  public static UpdateAuthConnectionsResponse privateKeyJwt(PrivateKeyJwtResponse value) {
     return new UpdateAuthConnectionsResponse(6, value);
   }
 
-  public boolean isMtls() {
+  public boolean isPrivateKeyJwt() {
     return getValue6() != null;
   }
 
-  public Optional<MtlsAuthResponse> getMtls() {
+  public Optional<PrivateKeyJwtResponse> getPrivateKeyJwt() {
     return Optional.ofNullable(getValue6());
   }
 
-  public static UpdateAuthConnectionsResponse customHeaderAuth(CustomHeaderAuthResponse value) {
+  public static UpdateAuthConnectionsResponse mtls(MtlsAuthResponse value) {
     return new UpdateAuthConnectionsResponse(7, value);
   }
 
-  public boolean isCustomHeaderAuth() {
+  public boolean isMtls() {
     return getValue7() != null;
   }
 
-  public Optional<CustomHeaderAuthResponse> getCustomHeaderAuth() {
+  public Optional<MtlsAuthResponse> getMtls() {
     return Optional.ofNullable(getValue7());
+  }
+
+  public static UpdateAuthConnectionsResponse customHeaderAuth(CustomHeaderAuthResponse value) {
+    return new UpdateAuthConnectionsResponse(8, value);
+  }
+
+  public boolean isCustomHeaderAuth() {
+    return getValue8() != null;
+  }
+
+  public Optional<CustomHeaderAuthResponse> getCustomHeaderAuth() {
+    return Optional.ofNullable(getValue8());
   }
 
   public static UpdateAuthConnectionsResponse apiIntegrationOauth2AuthCode(
     ApiIntegrationOAuth2AuthCodeResponse value
   ) {
-    return new UpdateAuthConnectionsResponse(8, value);
+    return new UpdateAuthConnectionsResponse(9, value);
   }
 
   public boolean isApiIntegrationOauth2AuthCode() {
-    return getValue8() != null;
+    return getValue9() != null;
   }
 
   public Optional<ApiIntegrationOAuth2AuthCodeResponse> getApiIntegrationOauth2AuthCode() {
-    return Optional.ofNullable(getValue8());
+    return Optional.ofNullable(getValue9());
   }
 
   public static UpdateAuthConnectionsResponse apiIntegrationOauth2CustomApp(
     ApiIntegrationOAuth2CustomAppResponse value
   ) {
-    return new UpdateAuthConnectionsResponse(9, value);
-  }
-
-  public boolean isApiIntegrationOauth2CustomApp() {
-    return getValue9() != null;
-  }
-
-  public Optional<ApiIntegrationOAuth2CustomAppResponse> getApiIntegrationOauth2CustomApp() {
-    return Optional.ofNullable(getValue9());
-  }
-
-  public static UpdateAuthConnectionsResponse whatsappAuth(WhatsAppAuthResponse value) {
     return new UpdateAuthConnectionsResponse(10, value);
   }
 
-  public boolean isWhatsappAuth() {
+  public boolean isApiIntegrationOauth2CustomApp() {
     return getValue10() != null;
   }
 
-  public Optional<WhatsAppAuthResponse> getWhatsappAuth() {
+  public Optional<ApiIntegrationOAuth2CustomAppResponse> getApiIntegrationOauth2CustomApp() {
     return Optional.ofNullable(getValue10());
   }
 
-  public static UpdateAuthConnectionsResponse slackBotAuth(SlackBotAuthResponse value) {
+  public static UpdateAuthConnectionsResponse whatsappAuth(WhatsAppAuthResponse value) {
     return new UpdateAuthConnectionsResponse(11, value);
   }
 
-  public boolean isSlackBotAuth() {
+  public boolean isWhatsappAuth() {
     return getValue11() != null;
   }
 
-  public Optional<SlackBotAuthResponse> getSlackBotAuth() {
+  public Optional<WhatsAppAuthResponse> getWhatsappAuth() {
     return Optional.ofNullable(getValue11());
   }
 
-  public static UpdateAuthConnectionsResponse urlSecret(UrlSecretAuthResponse value) {
+  public static UpdateAuthConnectionsResponse slackBotAuth(SlackBotAuthResponse value) {
     return new UpdateAuthConnectionsResponse(12, value);
   }
 
-  public boolean isUrlSecret() {
+  public boolean isSlackBotAuth() {
     return getValue12() != null;
   }
 
-  public Optional<UrlSecretAuthResponse> getUrlSecret() {
+  public Optional<SlackBotAuthResponse> getSlackBotAuth() {
     return Optional.ofNullable(getValue12());
+  }
+
+  public static UpdateAuthConnectionsResponse urlSecret(UrlSecretAuthResponse value) {
+    return new UpdateAuthConnectionsResponse(13, value);
+  }
+
+  public boolean isUrlSecret() {
+    return getValue13() != null;
+  }
+
+  public Optional<UrlSecretAuthResponse> getUrlSecret() {
+    return Optional.ofNullable(getValue13());
   }
 
   public boolean _isUnknown() {
@@ -297,6 +316,8 @@ public class UpdateAuthConnectionsResponse
     T visitOauth2ClientCredentials(OAuth2ClientCredsResponse oauth2ClientCredentials);
 
     T visitRefreshTokenAuth(RefreshTokenAuthResponse refreshTokenAuth);
+
+    T visitOauth2PasswordGrant(OAuth2PasswordGrantResponse oauth2PasswordGrant);
 
     T visitBasicAuth(BasicAuthResponse basicAuth);
 

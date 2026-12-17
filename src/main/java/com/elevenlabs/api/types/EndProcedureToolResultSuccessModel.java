@@ -25,6 +25,7 @@ public final class EndProcedureToolResultSuccessModel {
   private final Optional<EndProcedureToolResultSuccessModelStatus> status;
   private final String procedureId;
   private final String procedureName;
+  private final Optional<EndProcedureCompletionBehavior> completionBehavior;
   private final Optional<String> message;
   private final Map<String, Object> additionalProperties;
 
@@ -32,6 +33,7 @@ public final class EndProcedureToolResultSuccessModel {
     this.status = builder.status;
     this.procedureId = builder.procedureId;
     this.procedureName = builder.procedureName;
+    this.completionBehavior = builder.completionBehavior;
     this.message = builder.message;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -49,6 +51,11 @@ public final class EndProcedureToolResultSuccessModel {
   @JsonProperty("procedure_name")
   public String getProcedureName() {
     return procedureName;
+  }
+
+  @JsonProperty("completion_behavior")
+  public Optional<EndProcedureCompletionBehavior> getCompletionBehavior() {
+    return completionBehavior;
   }
 
   @JsonProperty("message")
@@ -75,13 +82,20 @@ public final class EndProcedureToolResultSuccessModel {
       Objects.equals(status, that.status) &&
       Objects.equals(procedureId, that.procedureId) &&
       Objects.equals(procedureName, that.procedureName) &&
+      Objects.equals(completionBehavior, that.completionBehavior) &&
       Objects.equals(message, that.message)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.status, this.procedureId, this.procedureName, this.message);
+    return Objects.hash(
+      this.status,
+      this.procedureId,
+      this.procedureName,
+      this.completionBehavior,
+      this.message
+    );
   }
 
   @java.lang.Override
@@ -114,6 +128,10 @@ public final class EndProcedureToolResultSuccessModel {
 
     _FinalStage status(EndProcedureToolResultSuccessModelStatus status);
 
+    _FinalStage completionBehavior(Optional<EndProcedureCompletionBehavior> completionBehavior);
+
+    _FinalStage completionBehavior(EndProcedureCompletionBehavior completionBehavior);
+
     _FinalStage message(Optional<String> message);
 
     _FinalStage message(String message);
@@ -125,6 +143,7 @@ public final class EndProcedureToolResultSuccessModel {
     private Optional<EndProcedureToolResultSuccessModelStatus> status = Optional.empty();
     private String procedureId;
     private String procedureName;
+    private Optional<EndProcedureCompletionBehavior> completionBehavior = Optional.empty();
     private Optional<String> message = Optional.empty();
 
     @JsonAnySetter
@@ -136,6 +155,7 @@ public final class EndProcedureToolResultSuccessModel {
       status(other.getStatus());
       procedureId(other.getProcedureId());
       procedureName(other.getProcedureName());
+      completionBehavior(other.getCompletionBehavior());
       message(other.getMessage());
       return this;
     }
@@ -164,6 +184,21 @@ public final class EndProcedureToolResultSuccessModel {
     @java.lang.Override
     public _FinalStage status(EndProcedureToolResultSuccessModelStatus status) {
       this.status = Optional.ofNullable(status);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "completion_behavior", nulls = Nulls.SKIP)
+    public _FinalStage completionBehavior(
+      Optional<EndProcedureCompletionBehavior> completionBehavior
+    ) {
+      this.completionBehavior = completionBehavior;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage completionBehavior(EndProcedureCompletionBehavior completionBehavior) {
+      this.completionBehavior = Optional.ofNullable(completionBehavior);
       return this;
     }
 

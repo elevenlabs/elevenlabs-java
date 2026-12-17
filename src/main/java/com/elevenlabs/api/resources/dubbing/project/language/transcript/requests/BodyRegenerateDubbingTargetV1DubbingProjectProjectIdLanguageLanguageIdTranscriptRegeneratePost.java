@@ -4,15 +4,22 @@
 package com.elevenlabs.api.resources.dubbing.project.language.transcript.requests;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
+import com.elevenlabs.api.core.NullableNonemptyFilter;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 @JsonDeserialize(
   builder = BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.Builder.class
@@ -20,12 +27,28 @@ import java.util.Objects;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost {
 
+  private final Optional<List<String>> segmentIds;
   private final Map<String, Object> additionalProperties;
 
   private BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost(
     Builder builder
   ) {
+    this.segmentIds = builder.segmentIds;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Segments to re-dub even though they have not been edited, for a fresh take. Billed like edited segments. Edited segments are re-dubbed either way.
+   */
+  @JsonIgnore
+  public Optional<List<String>> getSegmentIds() {
+    return segmentIds == null ? Optional.empty() : segmentIds;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("segment_ids")
+  private Optional<List<String>> _getSegmentIds() {
+    return segmentIds;
   }
 
   @JsonAnyGetter
@@ -42,12 +65,12 @@ public final class BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageL
     ) return false;
     BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost that =
       (BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) other;
-    return true;
+    return Objects.equals(segmentIds, that.segmentIds);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(this.segmentIds);
   }
 
   @java.lang.Override
@@ -62,6 +85,8 @@ public final class BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageL
   @JsonIgnoreProperties(ignoreUnknown = true)
   public static final class Builder {
 
+    private Optional<List<String>> segmentIds = Optional.empty();
+
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -70,6 +95,29 @@ public final class BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageL
     public Builder from(
       BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost other
     ) {
+      segmentIds(other.getSegmentIds());
+      return this;
+    }
+
+    @JsonSetter(value = "segment_ids", nulls = Nulls.SKIP)
+    public Builder segmentIds(Optional<List<String>> segmentIds) {
+      this.segmentIds = segmentIds;
+      return this;
+    }
+
+    public Builder segmentIds(List<String> segmentIds) {
+      this.segmentIds = Optional.ofNullable(segmentIds);
+      return this;
+    }
+
+    public Builder segmentIds(Nullable<List<String>> segmentIds) {
+      if (segmentIds.isNull()) {
+        this.segmentIds = null;
+      } else if (segmentIds.isEmpty()) {
+        this.segmentIds = Optional.empty();
+      } else {
+        this.segmentIds = Optional.of(segmentIds.get());
+      }
       return this;
     }
 

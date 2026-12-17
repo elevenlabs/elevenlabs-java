@@ -414,7 +414,7 @@ public class AsyncTranscriptClient {
   }
 
   /**
-   * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+   * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in <code>segment_ids</code> (charged like a generation, less the free-regeneration allowance). Name unedited segments in <code>segment_ids</code> to get a fresh take of them. Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no <code>segment_ids</code> are given — nothing is dispatched and nothing is charged.
    *
    * @param projectId String Identifier of the dubbing project.
    * @param languageId String Identifier of the language target.
@@ -433,7 +433,7 @@ public class AsyncTranscriptClient {
   }
 
   /**
-   * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+   * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in <code>segment_ids</code> (charged like a generation, less the free-regeneration allowance). Name unedited segments in <code>segment_ids</code> to get a fresh take of them. Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no <code>segment_ids</code> are given — nothing is dispatched and nothing is charged.
    *
    * @param projectId String Identifier of the dubbing project.
    * @param languageId String Identifier of the language target.
@@ -454,7 +454,7 @@ public class AsyncTranscriptClient {
   }
 
   /**
-   * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+   * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in <code>segment_ids</code> (charged like a generation, less the free-regeneration allowance). Name unedited segments in <code>segment_ids</code> to get a fresh take of them. Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no <code>segment_ids</code> are given — nothing is dispatched and nothing is charged.
    *
    * @param projectId String Identifier of the dubbing project.
    * @param languageId String Identifier of the language target.
@@ -475,7 +475,7 @@ public class AsyncTranscriptClient {
   }
 
   /**
-   * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+   * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in <code>segment_ids</code> (charged like a generation, less the free-regeneration allowance). Name unedited segments in <code>segment_ids</code> to get a fresh take of them. Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no <code>segment_ids</code> are given — nothing is dispatched and nothing is charged.
    *
    * @param projectId String Identifier of the dubbing project.
    * @param languageId String Identifier of the language target.
@@ -806,7 +806,7 @@ public class AsyncTranscriptClient {
     }
 
     /**
-     * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+     * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in <code>segment_ids</code> (charged like a generation, less the free-regeneration allowance). Name unedited segments in <code>segment_ids</code> to get a fresh take of them. Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no <code>segment_ids</code> are given — nothing is dispatched and nothing is charged.
      *
      * @param projectId String Identifier of the dubbing project.
      * @param languageId String Identifier of the language target.
@@ -825,7 +825,7 @@ public class AsyncTranscriptClient {
     }
 
     /**
-     * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+     * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in <code>segment_ids</code> (charged like a generation, less the free-regeneration allowance). Name unedited segments in <code>segment_ids</code> to get a fresh take of them. Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no <code>segment_ids</code> are given — nothing is dispatched and nothing is charged.
      *
      * @param projectId String Identifier of the dubbing project.
      * @param languageId String Identifier of the language target.
@@ -846,7 +846,7 @@ public class AsyncTranscriptClient {
     }
 
     /**
-     * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+     * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in <code>segment_ids</code> (charged like a generation, less the free-regeneration allowance). Name unedited segments in <code>segment_ids</code> to get a fresh take of them. Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no <code>segment_ids</code> are given — nothing is dispatched and nothing is charged.
      *
      * @param projectId String Identifier of the dubbing project.
      * @param languageId String Identifier of the language target.
@@ -867,7 +867,7 @@ public class AsyncTranscriptClient {
     }
 
     /**
-     * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+     * Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in <code>segment_ids</code> (charged like a generation, less the free-regeneration allowance). Name unedited segments in <code>segment_ids</code> to get a fresh take of them. Accepted asynchronously: the target returns to <code>processing</code> and sends a <code>dubbing_language_completed</code> event to the project's <code>webhook_ids</code> when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no <code>segment_ids</code> are given — nothing is dispatched and nothing is charged.
      *
      * @param projectId String Identifier of the dubbing project.
      * @param languageId String Identifier of the language target.

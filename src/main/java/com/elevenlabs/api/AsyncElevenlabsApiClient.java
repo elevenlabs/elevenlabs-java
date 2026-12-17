@@ -24,6 +24,7 @@ import com.elevenlabs.api.resources.environmentvariables.AsyncEnvironmentVariabl
 import com.elevenlabs.api.resources.flows.AsyncFlowsClient;
 import com.elevenlabs.api.resources.forcedalignment.AsyncForcedAlignmentClient;
 import com.elevenlabs.api.resources.history.AsyncHistoryClient;
+import com.elevenlabs.api.resources.lipsync.AsyncLipsyncClient;
 import com.elevenlabs.api.resources.models.AsyncModelsClient;
 import com.elevenlabs.api.resources.music.AsyncMusicClient;
 import com.elevenlabs.api.resources.productions.AsyncProductionsClient;
@@ -74,6 +75,7 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
   private final AsyncStudioClient studioClient;
   private final AsyncPronunciationDictionariesClient pronunciationDictionariesClient;
   private final AsyncAudioNativeClient audioNativeClient;
+  private final AsyncLipsyncClient lipsyncClient;
   private final AsyncSpeechToTextClient speechToTextClient;
   private final AsyncModelsClient modelsClient;
   private final AsyncContentProvenanceClient contentProvenanceClient;
@@ -175,6 +177,7 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
       clientOptions
     );
     this.audioNativeClient = new AsyncAudioNativeClient(httpClient, config, clientOptions);
+    this.lipsyncClient = new AsyncLipsyncClient(httpClient, config, clientOptions);
     this.speechToTextClient = new AsyncSpeechToTextClient(httpClient, config, clientOptions);
     this.modelsClient = new AsyncModelsClient(httpClient, config, clientOptions);
     this.contentProvenanceClient = new AsyncContentProvenanceClient(
@@ -363,6 +366,11 @@ public class AsyncElevenlabsApiClient implements AutoCloseable {
   /** Returns the top-level AsyncAudioNativeClient. */
   public AsyncAudioNativeClient audioNative() {
     return this.audioNativeClient;
+  }
+
+  /** Returns the top-level AsyncLipsyncClient. */
+  public AsyncLipsyncClient lipsync() {
+    return this.lipsyncClient;
   }
 
   /** Returns the top-level AsyncSpeechToTextClient. */

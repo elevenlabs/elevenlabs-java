@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import com.elevenlabs.api.core.ObjectMappers;
 import com.elevenlabs.api.types.AuthConnectionLocator;
 import com.elevenlabs.api.types.ConvAiSecretLocator;
+import com.elevenlabs.api.types.LargeResultHandling;
 import com.elevenlabs.api.types.McpApprovalPolicy;
 import com.elevenlabs.api.types.McpServerConfigInput;
 import com.elevenlabs.api.types.McpServerConfigInputAuthConnection;
@@ -70,6 +71,7 @@ class McpServerRequestModelTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .executionMode(ToolExecutionMode.IMMEDIATE)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .responseTimeoutSecs(5)
           .toolConfigOverrides(
             java.util.List.of(McpToolConfigOverrideInput.builder().toolName("test-value").build())

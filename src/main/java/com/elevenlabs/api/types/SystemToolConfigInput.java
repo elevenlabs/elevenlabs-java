@@ -41,6 +41,7 @@ public final class SystemToolConfigInput {
   private final Optional<ToolCallSoundType> toolCallSound;
   private final Optional<ToolCallSoundBehavior> toolCallSoundBehavior;
   private final Optional<ToolErrorHandlingMode> toolErrorHandlingMode;
+  private final Optional<LargeResultHandling> largeResultHandling;
   private final SystemToolConfigInputParams params;
   private final Map<String, Object> additionalProperties;
 
@@ -57,6 +58,7 @@ public final class SystemToolConfigInput {
     this.toolCallSound = builder.toolCallSound;
     this.toolCallSoundBehavior = builder.toolCallSoundBehavior;
     this.toolErrorHandlingMode = builder.toolErrorHandlingMode;
+    this.largeResultHandling = builder.largeResultHandling;
     this.params = builder.params;
     this.additionalProperties = builder.additionalProperties;
   }
@@ -154,6 +156,20 @@ public final class SystemToolConfigInput {
     return toolErrorHandlingMode;
   }
 
+  /**
+   * @return How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+   */
+  @JsonIgnore
+  public Optional<LargeResultHandling> getLargeResultHandling() {
+    return largeResultHandling == null ? Optional.empty() : largeResultHandling;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("large_result_handling")
+  private Optional<LargeResultHandling> _getLargeResultHandling() {
+    return largeResultHandling;
+  }
+
   @JsonProperty("params")
   public SystemToolConfigInputParams getParams() {
     return params;
@@ -182,6 +198,7 @@ public final class SystemToolConfigInput {
       Objects.equals(toolCallSound, that.toolCallSound) &&
       Objects.equals(toolCallSoundBehavior, that.toolCallSoundBehavior) &&
       Objects.equals(toolErrorHandlingMode, that.toolErrorHandlingMode) &&
+      Objects.equals(largeResultHandling, that.largeResultHandling) &&
       Objects.equals(params, that.params)
     );
   }
@@ -201,6 +218,7 @@ public final class SystemToolConfigInput {
       this.toolCallSound,
       this.toolCallSoundBehavior,
       this.toolErrorHandlingMode,
+      this.largeResultHandling,
       this.params
     );
   }
@@ -276,6 +294,12 @@ public final class SystemToolConfigInput {
     _FinalStage toolErrorHandlingMode(Optional<ToolErrorHandlingMode> toolErrorHandlingMode);
 
     _FinalStage toolErrorHandlingMode(ToolErrorHandlingMode toolErrorHandlingMode);
+
+    _FinalStage largeResultHandling(Optional<LargeResultHandling> largeResultHandling);
+
+    _FinalStage largeResultHandling(LargeResultHandling largeResultHandling);
+
+    _FinalStage largeResultHandling(Nullable<LargeResultHandling> largeResultHandling);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
@@ -293,6 +317,7 @@ public final class SystemToolConfigInput {
     private Optional<ToolCallSoundType> toolCallSound = Optional.empty();
     private Optional<ToolCallSoundBehavior> toolCallSoundBehavior = Optional.empty();
     private Optional<ToolErrorHandlingMode> toolErrorHandlingMode = Optional.empty();
+    private Optional<LargeResultHandling> largeResultHandling = Optional.empty();
     private SystemToolConfigInputParams params;
 
     @JsonAnySetter
@@ -313,6 +338,7 @@ public final class SystemToolConfigInput {
       toolCallSound(other.getToolCallSound());
       toolCallSoundBehavior(other.getToolCallSoundBehavior());
       toolErrorHandlingMode(other.getToolErrorHandlingMode());
+      largeResultHandling(other.getLargeResultHandling());
       params(other.getParams());
       return this;
     }
@@ -487,6 +513,31 @@ public final class SystemToolConfigInput {
     @java.lang.Override
     public _FinalStage toolErrorHandlingMode(ToolErrorHandlingMode toolErrorHandlingMode) {
       this.toolErrorHandlingMode = Optional.ofNullable(toolErrorHandlingMode);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "large_result_handling", nulls = Nulls.SKIP)
+    public _FinalStage largeResultHandling(Optional<LargeResultHandling> largeResultHandling) {
+      this.largeResultHandling = largeResultHandling;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage largeResultHandling(LargeResultHandling largeResultHandling) {
+      this.largeResultHandling = Optional.ofNullable(largeResultHandling);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage largeResultHandling(Nullable<LargeResultHandling> largeResultHandling) {
+      if (largeResultHandling.isNull()) {
+        this.largeResultHandling = null;
+      } else if (largeResultHandling.isEmpty()) {
+        this.largeResultHandling = Optional.empty();
+      } else {
+        this.largeResultHandling = Optional.of(largeResultHandling.get());
+      }
       return this;
     }
 

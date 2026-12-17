@@ -34,6 +34,7 @@ public final class McpToolConfigOverrideInput {
   private final Optional<McpToolConfigOverrideInputToolCallSound> toolCallSound;
   private final Optional<ToolCallSoundBehavior> toolCallSoundBehavior;
   private final Optional<ToolExecutionMode> executionMode;
+  private final Optional<LargeResultHandling> largeResultHandling;
   private final Optional<Integer> responseTimeoutSecs;
   private final Optional<List<DynamicVariableAssignment>> assignments;
   private final Optional<Map<String, McpToolConfigOverrideInputInputOverridesValue>> inputOverrides;
@@ -49,6 +50,7 @@ public final class McpToolConfigOverrideInput {
     this.toolCallSound = builder.toolCallSound;
     this.toolCallSoundBehavior = builder.toolCallSoundBehavior;
     this.executionMode = builder.executionMode;
+    this.largeResultHandling = builder.largeResultHandling;
     this.responseTimeoutSecs = builder.responseTimeoutSecs;
     this.assignments = builder.assignments;
     this.inputOverrides = builder.inputOverrides;
@@ -139,6 +141,14 @@ public final class McpToolConfigOverrideInput {
   }
 
   /**
+   * @return If set, replaces the server's whole large_result_handling setting for this tool.
+   */
+  @JsonProperty("large_result_handling")
+  public Optional<LargeResultHandling> getLargeResultHandling() {
+    return largeResultHandling;
+  }
+
+  /**
    * @return If set, overrides the server's response timeout for this MCP tool (seconds).
    */
   @JsonIgnore
@@ -209,6 +219,7 @@ public final class McpToolConfigOverrideInput {
       Objects.equals(toolCallSound, that.toolCallSound) &&
       Objects.equals(toolCallSoundBehavior, that.toolCallSoundBehavior) &&
       Objects.equals(executionMode, that.executionMode) &&
+      Objects.equals(largeResultHandling, that.largeResultHandling) &&
       Objects.equals(responseTimeoutSecs, that.responseTimeoutSecs) &&
       Objects.equals(assignments, that.assignments) &&
       Objects.equals(inputOverrides, that.inputOverrides) &&
@@ -227,6 +238,7 @@ public final class McpToolConfigOverrideInput {
       this.toolCallSound,
       this.toolCallSoundBehavior,
       this.executionMode,
+      this.largeResultHandling,
       this.responseTimeoutSecs,
       this.assignments,
       this.inputOverrides,
@@ -293,6 +305,10 @@ public final class McpToolConfigOverrideInput {
 
     _FinalStage executionMode(ToolExecutionMode executionMode);
 
+    _FinalStage largeResultHandling(Optional<LargeResultHandling> largeResultHandling);
+
+    _FinalStage largeResultHandling(LargeResultHandling largeResultHandling);
+
     _FinalStage responseTimeoutSecs(Optional<Integer> responseTimeoutSecs);
 
     _FinalStage responseTimeoutSecs(Integer responseTimeoutSecs);
@@ -333,6 +349,7 @@ public final class McpToolConfigOverrideInput {
     private Optional<McpToolConfigOverrideInputToolCallSound> toolCallSound = Optional.empty();
     private Optional<ToolCallSoundBehavior> toolCallSoundBehavior = Optional.empty();
     private Optional<ToolExecutionMode> executionMode = Optional.empty();
+    private Optional<LargeResultHandling> largeResultHandling = Optional.empty();
     private Optional<Integer> responseTimeoutSecs = Optional.empty();
     private Optional<List<DynamicVariableAssignment>> assignments = Optional.empty();
     private Optional<Map<String, McpToolConfigOverrideInputInputOverridesValue>> inputOverrides =
@@ -353,6 +370,7 @@ public final class McpToolConfigOverrideInput {
       toolCallSound(other.getToolCallSound());
       toolCallSoundBehavior(other.getToolCallSoundBehavior());
       executionMode(other.getExecutionMode());
+      largeResultHandling(other.getLargeResultHandling());
       responseTimeoutSecs(other.getResponseTimeoutSecs());
       assignments(other.getAssignments());
       inputOverrides(other.getInputOverrides());
@@ -497,6 +515,19 @@ public final class McpToolConfigOverrideInput {
     @java.lang.Override
     public _FinalStage executionMode(ToolExecutionMode executionMode) {
       this.executionMode = Optional.ofNullable(executionMode);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "large_result_handling", nulls = Nulls.SKIP)
+    public _FinalStage largeResultHandling(Optional<LargeResultHandling> largeResultHandling) {
+      this.largeResultHandling = largeResultHandling;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage largeResultHandling(LargeResultHandling largeResultHandling) {
+      this.largeResultHandling = Optional.ofNullable(largeResultHandling);
       return this;
     }
 

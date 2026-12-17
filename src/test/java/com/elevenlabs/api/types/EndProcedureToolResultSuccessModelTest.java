@@ -21,6 +21,7 @@ class EndProcedureToolResultSuccessModelTest {
       .procedureId("test-value")
       .procedureName("test-value")
       .status(EndProcedureToolResultSuccessModelStatus.SUCCESS)
+      .completionBehavior(EndProcedureCompletionBehavior.CONTINUE)
       .message("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -36,6 +37,23 @@ class EndProcedureToolResultSuccessModelTest {
     EndProcedureToolResultSuccessModel value = EndProcedureToolResultSuccessModel.builder()
       .procedureId("test-value")
       .procedureName("test-value")
+      .completionBehavior(EndProcedureCompletionBehavior.CONTINUE)
+      .message("test-value")
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    EndProcedureToolResultSuccessModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      EndProcedureToolResultSuccessModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_completionBehavior() throws Exception {
+    EndProcedureToolResultSuccessModel value = EndProcedureToolResultSuccessModel.builder()
+      .procedureId("test-value")
+      .procedureName("test-value")
+      .status(EndProcedureToolResultSuccessModelStatus.SUCCESS)
       .message("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -52,6 +70,7 @@ class EndProcedureToolResultSuccessModelTest {
       .procedureId("test-value")
       .procedureName("test-value")
       .status(EndProcedureToolResultSuccessModelStatus.SUCCESS)
+      .completionBehavior(EndProcedureCompletionBehavior.CONTINUE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     EndProcedureToolResultSuccessModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(

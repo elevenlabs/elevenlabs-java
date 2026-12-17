@@ -54,6 +54,11 @@ public class ApiIntegrationWebhookToolConfigInputValidator
           .optional()
           .validate(apiIntegrationWebhookToolConfigInput.getResponseTimeoutSecs().orElse(null))
       )
+      .add(
+        new LargeResultHandlingValidator("largeResultHandling")
+          .optional()
+          .validate(apiIntegrationWebhookToolConfigInput.getLargeResultHandling().orElse(null))
+      )
       .aggregate();
   }
 }

@@ -53,6 +53,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -65,6 +72,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -137,6 +145,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -149,6 +164,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -213,6 +229,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -225,6 +248,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -297,6 +321,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -309,6 +340,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -377,6 +409,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -389,6 +428,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -458,6 +498,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -470,6 +517,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -540,6 +588,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -552,6 +607,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -624,6 +680,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -636,6 +699,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -704,6 +768,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -716,6 +787,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -785,6 +857,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -797,6 +876,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -869,6 +949,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -881,6 +968,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -953,6 +1041,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -965,6 +1060,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -1037,6 +1133,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -1049,6 +1152,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -1121,6 +1225,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -1133,6 +1244,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -1205,6 +1317,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -1217,6 +1336,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -1289,6 +1409,13 @@ class McpServerConfigInputTest {
       .interruptionMode(ToolInterruptionMode.ALLOW)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -1301,6 +1428,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -1373,6 +1501,13 @@ class McpServerConfigInputTest {
       .interruptionMode(ToolInterruptionMode.ALLOW)
       .toolCallSound(ToolCallSoundType.TYPING)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -1385,6 +1520,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -1457,6 +1593,13 @@ class McpServerConfigInputTest {
       .interruptionMode(ToolInterruptionMode.ALLOW)
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -1469,6 +1612,93 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
+            .responseTimeoutSecs(5)
+            .assignments(
+              java.util.List.of(
+                DynamicVariableAssignment.builder()
+                  .dynamicVariable("test-value")
+                  .valuePath("test-value")
+                  .build()
+              )
+            )
+            .inputOverrides(
+              java.util.Map.of(
+                "key",
+                McpToolConfigOverrideInputInputOverridesValue.constant(
+                  ConstantSchemaOverride.builder().build()
+                )
+              )
+            )
+            .responseMocks(
+              java.util.List.of(
+                ToolResponseMockConfigInput.builder().mockResult("test-value").build()
+              )
+            )
+            .build()
+        )
+      )
+      .disableCompression(true)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    McpServerConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      McpServerConfigInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_largeResultHandling() throws Exception {
+    McpServerConfigInput value = McpServerConfigInput.builder()
+      .url(McpServerConfigInputUrl.of("test-value"))
+      .name("test-value")
+      .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
+      .toolApprovalHashes(
+        java.util.List.of(
+          McpToolApprovalHash.builder()
+            .toolName("test-value")
+            .toolHash("test-value")
+            .approvalPolicy(McpToolApprovalPolicy.AUTO_APPROVED)
+            .build()
+        )
+      )
+      .transport(McpServerTransport.SSE)
+      .secretToken(
+        McpServerConfigInputSecretToken.of(
+          ConvAiSecretLocator.builder().secretId("test-value").build()
+        )
+      )
+      .requestHeaders(
+        java.util.Map.of("key", McpServerConfigInputRequestHeadersValue.of("test-value"))
+      )
+      .requestMeta(java.util.Map.of("key", McpServerConfigInputRequestMetaValue.of("test-value")))
+      .authConnection(
+        McpServerConfigInputAuthConnection.of(
+          AuthConnectionLocator.builder().authConnectionId("test-value").build()
+        )
+      )
+      .description("test-value")
+      .forcePreToolSpeech(true)
+      .preToolSpeech(PreToolSpeechMode.AUTO)
+      .disableInterruptions(true)
+      .interruptionMode(ToolInterruptionMode.ALLOW)
+      .toolCallSound(ToolCallSoundType.TYPING)
+      .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .executionMode(ToolExecutionMode.IMMEDIATE)
+      .responseTimeoutSecs(5)
+      .toolConfigOverrides(
+        java.util.List.of(
+          McpToolConfigOverrideInput.builder()
+            .toolName("test-value")
+            .forcePreToolSpeech(true)
+            .preToolSpeech(PreToolSpeechMode.AUTO)
+            .disableInterruptions(true)
+            .interruptionMode(ToolInterruptionMode.ALLOW)
+            .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
+            .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+            .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -1542,6 +1772,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .toolConfigOverrides(
         java.util.List.of(
           McpToolConfigOverrideInput.builder()
@@ -1553,6 +1790,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(
@@ -1626,6 +1864,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .disableCompression(true)
       .build();
@@ -1675,6 +1920,13 @@ class McpServerConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .executionMode(ToolExecutionMode.IMMEDIATE)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .responseTimeoutSecs(5)
       .toolConfigOverrides(
         java.util.List.of(
@@ -1687,6 +1939,7 @@ class McpServerConfigInputTest {
             .toolCallSound(McpToolConfigOverrideInputToolCallSound.of(ToolCallSoundType.TYPING))
             .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
             .executionMode(ToolExecutionMode.IMMEDIATE)
+            .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
             .responseTimeoutSecs(5)
             .assignments(
               java.util.List.of(

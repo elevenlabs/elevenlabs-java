@@ -137,6 +137,8 @@ public final class WorkspaceGroupPermission {
     new WorkspaceGroupPermission(Value.WORKSPACE_MEMBERS_INVITE, "workspace_members_invite");
   public static final WorkspaceGroupPermission WORKSPACE_MEMBERS_REMOVE =
     new WorkspaceGroupPermission(Value.WORKSPACE_MEMBERS_REMOVE, "workspace_members_remove");
+  public static final WorkspaceGroupPermission WORKSPACE_MEMBERS_UPDATE =
+    new WorkspaceGroupPermission(Value.WORKSPACE_MEMBERS_UPDATE, "workspace_members_update");
   public static final WorkspaceGroupPermission TERMS_OF_SERVICE_ACCEPT =
     new WorkspaceGroupPermission(Value.TERMS_OF_SERVICE_ACCEPT, "terms_of_service_accept");
   public static final WorkspaceGroupPermission AUDIT_LOG_READ = new WorkspaceGroupPermission(
@@ -268,6 +270,8 @@ public final class WorkspaceGroupPermission {
         return visitor.visitWorkspaceMembersInvite();
       case WORKSPACE_MEMBERS_REMOVE:
         return visitor.visitWorkspaceMembersRemove();
+      case WORKSPACE_MEMBERS_UPDATE:
+        return visitor.visitWorkspaceMembersUpdate();
       case TERMS_OF_SERVICE_ACCEPT:
         return visitor.visitTermsOfServiceAccept();
       case AUDIT_LOG_READ:
@@ -364,6 +368,8 @@ public final class WorkspaceGroupPermission {
         return WORKSPACE_MEMBERS_INVITE;
       case "workspace_members_remove":
         return WORKSPACE_MEMBERS_REMOVE;
+      case "workspace_members_update":
+        return WORKSPACE_MEMBERS_UPDATE;
       case "terms_of_service_accept":
         return TERMS_OF_SERVICE_ACCEPT;
       case "audit_log_read":
@@ -419,6 +425,7 @@ public final class WorkspaceGroupPermission {
     GROUP_MEMBERS_MANAGE,
     WORKSPACE_MEMBERS_INVITE,
     WORKSPACE_MEMBERS_REMOVE,
+    WORKSPACE_MEMBERS_UPDATE,
     TERMS_OF_SERVICE_ACCEPT,
     AUDIT_LOG_READ,
     CONVERSATION_PRIVACY_MANAGE,
@@ -465,6 +472,7 @@ public final class WorkspaceGroupPermission {
     T visitGroupMembersManage();
     T visitWorkspaceMembersInvite();
     T visitWorkspaceMembersRemove();
+    T visitWorkspaceMembersUpdate();
     T visitTermsOfServiceAccept();
     T visitAuditLogRead();
     T visitConversationPrivacyManage();

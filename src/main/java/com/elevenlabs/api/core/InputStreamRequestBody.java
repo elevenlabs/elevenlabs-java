@@ -3,8 +3,11 @@
  */
 package com.elevenlabs.api.core;
 
+import java.io.ByteArrayInputStream;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.channels.FileChannel;
 import java.util.Objects;
 import okhttp3.MediaType;
 import okhttp3.RequestBody;
@@ -32,7 +35,20 @@ public class InputStreamRequestBody extends RequestBody {
 
   @Override
   public long contentLength() throws IOException {
-    return inputStream.available() == 0 ? -1 : inputStream.available();
+    if (inputStream.getClass() == ByteArrayInputStream.class) {
+      int remaining = ((ByteArrayInputStream) inputStream).available();
+      return remaining > 0 ? remaining : -1;
+    }
+    if (inputStream.getClass() == FileInputStream.class) {
+      try {
+        FileChannel channel = ((FileInputStream) inputStream).getChannel();
+        long remaining = channel.size() - channel.position();
+        return remaining > 0 ? remaining : -1;
+      } catch (IOException ignored) {
+        return -1;
+      }
+    }
+    return -1;
   }
 
   @Override

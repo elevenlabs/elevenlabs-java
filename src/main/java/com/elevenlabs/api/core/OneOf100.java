@@ -8,8 +8,8 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
- * Concrete oneOf implementation for union types with 101 possible types.
- * Represents a value that can be exactly one of 101 different types at runtime.
+ * Concrete oneOf implementation for union types with 100 possible types.
+ * Represents a value that can be exactly one of 100 different types at runtime.
  * Provides type-safe pattern matching through switchCase() and match() methods.
  *
  * * @param <Type0> The type of the first possible value
@@ -112,9 +112,8 @@ import java.util.function.Function;
  * * @param <Type97> The type of the 98th possible value
  * * @param <Type98> The type of the 99th possible value
  * * @param <Type99> The type of the 100th possible value
- * * @param <Type100> The type of the 101th possible value
  * */
-public class OneOf101<
+public class OneOf100<
   Type0,
   Type1,
   Type2,
@@ -214,8 +213,7 @@ public class OneOf101<
   Type96,
   Type97,
   Type98,
-  Type99,
-  Type100
+  Type99
 >
   extends OneOf {
 
@@ -320,17 +318,16 @@ public class OneOf101<
   private final Type97 value97;
   private final Type98 value98;
   private final Type99 value99;
-  private final Type100 value100;
 
   /**
    * Protected constructor for creating a oneOf instance.
    * Called by generated factory methods to construct instances with the appropriate type index.
    *
-   * @param index The type index (0-100) indicating which type this instance holds
+   * @param index The type index (0-99) indicating which type this instance holds
    * @param value The actual value (will be cast to the appropriate type)
    */
   @SuppressWarnings("unchecked")
-  protected OneOf101(int index, Object value) {
+  protected OneOf100(int index, Object value) {
     this.index = index;
     this.value0 = index == 0 ? (Type0) value : null;
     this.value1 = index == 1 ? (Type1) value : null;
@@ -432,7 +429,6 @@ public class OneOf101<
     this.value97 = index == 97 ? (Type97) value : null;
     this.value98 = index == 98 ? (Type98) value : null;
     this.value99 = index == 99 ? (Type99) value : null;
-    this.value100 = index == 100 ? (Type100) value : null;
   }
 
   /**
@@ -539,7 +535,6 @@ public class OneOf101<
    *	 * @param case97 Handler for Type97
    *	 * @param case98 Handler for Type98
    *	 * @param case99 Handler for Type99
-   *	 * @param case100 Handler for Type100
    *	 */
   public void switchCase(
     Consumer<Type0> case0,
@@ -641,8 +636,7 @@ public class OneOf101<
     Consumer<Type96> case96,
     Consumer<Type97> case97,
     Consumer<Type98> case98,
-    Consumer<Type99> case99,
-    Consumer<Type100> case100
+    Consumer<Type99> case99
   ) {
     switch (index) {
       case 0:
@@ -945,9 +939,6 @@ public class OneOf101<
       case 99:
         case99.accept(value99);
         break;
-      case 100:
-        case100.accept(value100);
-        break;
       default:
         throw new IllegalStateException("Unknown index: " + index);
     }
@@ -1058,7 +1049,6 @@ public class OneOf101<
    *	 * @param case97 Handler for Type97 that returns TResult
    *	 * @param case98 Handler for Type98 that returns TResult
    *	 * @param case99 Handler for Type99 that returns TResult
-   *	 * @param case100 Handler for Type100 that returns TResult
    *	 * @return The result from the matching handler
    */
   public <TResult> TResult match(
@@ -1161,8 +1151,7 @@ public class OneOf101<
     Function<Type96, TResult> case96,
     Function<Type97, TResult> case97,
     Function<Type98, TResult> case98,
-    Function<Type99, TResult> case99,
-    Function<Type100, TResult> case100
+    Function<Type99, TResult> case99
   ) {
     switch (index) {
       case 0:
@@ -1365,8 +1354,6 @@ public class OneOf101<
         return case98.apply(value98);
       case 99:
         return case99.apply(value99);
-      case 100:
-        return case100.apply(value100);
       default:
         throw new IllegalStateException("Unknown index: " + index);
     }
@@ -2273,15 +2260,6 @@ public class OneOf101<
   }
 
   /**
-   * Gets the value as Type100, or null if this instance holds a different type.
-   *
-   * @return The value if this is Type100, otherwise null
-   */
-  protected Type100 getValue100() {
-    return value100;
-  }
-
-  /**
    * Gets the actual value regardless of which type it is.
    *
    * @return The underlying value as Object
@@ -2489,8 +2467,6 @@ public class OneOf101<
         return value98;
       case 99:
         return value99;
-      case 100:
-        return value100;
       default:
         throw new IllegalStateException("Unknown index: " + index);
     }
@@ -2513,8 +2489,7 @@ public class OneOf101<
     if (other == null || getClass() != other.getClass()) {
       return false;
     }
-    OneOf101<
-      ?,
+    OneOf100<
       ?,
       ?,
       ?,
@@ -2615,8 +2590,7 @@ public class OneOf101<
       ?,
       ?,
       ?
-    > that = (OneOf101<
-        ?,
+    > that = (OneOf100<
         ?,
         ?,
         ?,
@@ -3043,9 +3017,6 @@ public class OneOf101<
       ", " +
       "value99=" +
       (value99 != null ? value99.toString() : "null") +
-      ", " +
-      "value100=" +
-      (value100 != null ? value100.toString() : "null") +
       '}'
     );
   }

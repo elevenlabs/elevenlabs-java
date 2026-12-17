@@ -22,6 +22,7 @@ import com.elevenlabs.api.types.ConvAiSecretLocator;
 import com.elevenlabs.api.types.DependentAvailableAgentIdentifier;
 import com.elevenlabs.api.types.DependentAvailableAgentIdentifierAccessLevel;
 import com.elevenlabs.api.types.HttpValidationError;
+import com.elevenlabs.api.types.LargeResultHandling;
 import com.elevenlabs.api.types.McpApprovalPolicy;
 import com.elevenlabs.api.types.McpServerConfigInput;
 import com.elevenlabs.api.types.McpServerConfigInputUrl;
@@ -462,6 +463,7 @@ class McpServersClientWireTest {
         .toolCallSound(ToolCallSoundType.TYPING)
         .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
         .executionMode(ToolExecutionMode.IMMEDIATE)
+        .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
         .responseTimeoutSecs(5)
         .requestHeaders(
           java.util.Map.of(
@@ -534,6 +536,7 @@ class McpServersClientWireTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .executionMode(ToolExecutionMode.IMMEDIATE)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .responseTimeoutSecs(5)
           .requestHeaders(
             java.util.Map.of(
@@ -591,6 +594,7 @@ class McpServersClientWireTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .executionMode(ToolExecutionMode.IMMEDIATE)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .responseTimeoutSecs(5)
           .requestHeaders(
             java.util.Map.of(

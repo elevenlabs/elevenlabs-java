@@ -22,6 +22,7 @@ import com.elevenlabs.api.types.DependentAvailableAgentIdentifier;
 import com.elevenlabs.api.types.DependentAvailableAgentIdentifierAccessLevel;
 import com.elevenlabs.api.types.DynamicVariableAssignment;
 import com.elevenlabs.api.types.HttpValidationError;
+import com.elevenlabs.api.types.LargeResultHandling;
 import com.elevenlabs.api.types.McpServerConfigOutput;
 import com.elevenlabs.api.types.McpServerConfigOutputUrl;
 import com.elevenlabs.api.types.McpServerMetadataResponseModel;
@@ -128,6 +129,7 @@ class ToolConfigsClientWireTest {
         )
         .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
         .executionMode(ToolExecutionMode.IMMEDIATE)
+        .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
         .responseTimeoutSecs(5)
         .assignments(
           java.util.List.of(
@@ -229,6 +231,7 @@ class ToolConfigsClientWireTest {
           )
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .executionMode(ToolExecutionMode.IMMEDIATE)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .responseTimeoutSecs(5)
           .assignments(
             java.util.List.of(
@@ -273,6 +276,7 @@ class ToolConfigsClientWireTest {
               .toolCallSound(McpToolConfigOverrideOutputToolCallSound.of(ToolCallSoundType.TYPING))
               .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
               .executionMode(ToolExecutionMode.IMMEDIATE)
+              .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
               .responseTimeoutSecs(5)
               .assignments(
                 java.util.List.of(
@@ -317,6 +321,7 @@ class ToolConfigsClientWireTest {
           .toolCallSound(McpToolConfigOverrideOutputToolCallSound.of(ToolCallSoundType.TYPING))
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .executionMode(ToolExecutionMode.IMMEDIATE)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .responseTimeoutSecs(5)
           .assignments(
             java.util.List.of(
@@ -435,6 +440,7 @@ class ToolConfigsClientWireTest {
         )
         .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
         .executionMode(ToolExecutionMode.IMMEDIATE)
+        .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
         .responseTimeoutSecs(5)
         .assignments(
           java.util.List.of(
@@ -538,6 +544,7 @@ class ToolConfigsClientWireTest {
           )
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .executionMode(ToolExecutionMode.IMMEDIATE)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .responseTimeoutSecs(5)
           .assignments(
             java.util.List.of(

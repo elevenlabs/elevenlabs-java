@@ -41,6 +41,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )
@@ -100,6 +107,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )
@@ -159,6 +173,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )
@@ -218,6 +239,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )
@@ -277,6 +305,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )
@@ -336,6 +371,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )
@@ -385,6 +427,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )
@@ -444,6 +493,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       )
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )
@@ -503,6 +559,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       )
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )
@@ -562,6 +625,73 @@ class ApiIntegrationWebhookToolConfigInputTest {
       )
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
+      .dynamicVariables(
+        DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
+      )
+      .executionMode(ToolExecutionMode.IMMEDIATE)
+      .toolVersion("test-value")
+      .apiSchemaOverrides(
+        ApiIntegrationWebhookOverrides.builder()
+          .schemaOverrides(
+            java.util.Map.of(
+              "key",
+              ApiIntegrationWebhookOverridesSchemaOverridesValue.constant(
+                ConstantSchemaOverride.builder().build()
+              )
+            )
+          )
+          .responseFilterMode(ResponseFilterMode.ALL)
+          .responseFilters(java.util.List.of("test-value"))
+          .requestHeaders(
+            java.util.Map.of(
+              "key",
+              ApiIntegrationWebhookOverridesRequestHeadersValue.of("test-value")
+            )
+          )
+          .build()
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ApiIntegrationWebhookToolConfigInput roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      ApiIntegrationWebhookToolConfigInput.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_largeResultHandling() throws Exception {
+    ApiIntegrationWebhookToolConfigInput value = ApiIntegrationWebhookToolConfigInput.builder()
+      .name("test-value")
+      .description("test-value")
+      .apiIntegrationId("test-value")
+      .apiIntegrationConnectionId("test-value")
+      .responseTimeoutSecs(5)
+      .disableInterruptions(true)
+      .interruptionMode(ToolInterruptionMode.ALLOW)
+      .forcePreToolSpeech(true)
+      .preToolSpeech(PreToolSpeechMode.AUTO)
+      .assignments(
+        java.util.List.of(
+          DynamicVariableAssignment.builder()
+            .dynamicVariable("test-value")
+            .valuePath("test-value")
+            .source(DynamicVariableAssignmentSource.RESPONSE)
+            .sanitize(true)
+            .preserveNativeType(true)
+            .build()
+        )
+      )
+      .toolCallSound(ToolCallSoundType.TYPING)
+      .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
+      .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )
@@ -622,6 +752,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .executionMode(ToolExecutionMode.IMMEDIATE)
       .toolVersion("test-value")
       .apiSchemaOverrides(
@@ -679,6 +816,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )
@@ -738,6 +882,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )
@@ -797,6 +948,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )
@@ -837,6 +995,13 @@ class ApiIntegrationWebhookToolConfigInputTest {
       .toolCallSound(ToolCallSoundType.TYPING)
       .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
       .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+      .largeResultHandling(
+        LargeResultHandling.builder()
+          .enabled(true)
+          .maxTextResultLength(262144)
+          .maxVoiceResultLength(262144)
+          .build()
+      )
       .dynamicVariables(
         DynamicVariablesConfig.builder().dynamicVariablePlaceholders(java.util.Map.of()).build()
       )

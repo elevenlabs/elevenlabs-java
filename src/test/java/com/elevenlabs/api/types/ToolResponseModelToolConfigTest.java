@@ -38,6 +38,7 @@ class ToolResponseModelToolConfigTest {
         .toolCallSound(ToolCallSoundType.TYPING)
         .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
         .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+        .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
         .dynamicVariables(DynamicVariablesConfig.builder().build())
         .executionMode(ToolExecutionMode.IMMEDIATE)
         .followRedirects(true)
@@ -74,6 +75,7 @@ class ToolResponseModelToolConfigTest {
         .toolCallSound(ToolCallSoundType.TYPING)
         .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
         .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+        .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
         .parameters(ObjectJsonSchemaPropertyOutput.builder().build())
         .expectsResponse(true)
         .dynamicVariables(DynamicVariablesConfig.builder().build())
@@ -112,6 +114,7 @@ class ToolResponseModelToolConfigTest {
         .toolCallSound(ToolCallSoundType.TYPING)
         .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
         .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+        .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
         .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -149,6 +152,7 @@ class ToolResponseModelToolConfigTest {
         .toolCallSound(ToolCallSoundType.TYPING)
         .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
         .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+        .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
         .parameters(ObjectJsonSchemaPropertyOutput.builder().build())
         .approvalPolicy(McpApprovalPolicy.AUTO_APPROVE_ALL)
         .mcpInputSchema(java.util.Map.of())

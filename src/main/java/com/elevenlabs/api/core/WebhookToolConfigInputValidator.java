@@ -54,6 +54,11 @@ public class WebhookToolConfigInputValidator
           .validate(webhookToolConfigInput.getResponseTimeoutSecs().orElse(null))
       )
       .add(
+        new LargeResultHandlingValidator("largeResultHandling")
+          .optional()
+          .validate(webhookToolConfigInput.getLargeResultHandling().orElse(null))
+      )
+      .add(
         new WebhookToolApiSchemaConfigInputValidator("apiSchema")
           .required()
           .validate(webhookToolConfigInput.getApiSchema())

@@ -54,6 +54,7 @@ class McpServerResponseModelTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .executionMode(ToolExecutionMode.IMMEDIATE)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .responseTimeoutSecs(5)
           .toolConfigOverrides(
             java.util.List.of(McpToolConfigOverrideOutput.builder().toolName("test-value").build())
@@ -134,6 +135,7 @@ class McpServerResponseModelTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .executionMode(ToolExecutionMode.IMMEDIATE)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .responseTimeoutSecs(5)
           .toolConfigOverrides(
             java.util.List.of(McpToolConfigOverrideOutput.builder().toolName("test-value").build())
@@ -204,6 +206,7 @@ class McpServerResponseModelTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .executionMode(ToolExecutionMode.IMMEDIATE)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .responseTimeoutSecs(5)
           .toolConfigOverrides(
             java.util.List.of(McpToolConfigOverrideOutput.builder().toolName("test-value").build())

@@ -40,6 +40,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .updateState(
@@ -64,6 +65,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .endCall(
@@ -88,6 +90,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .languageDetection(
@@ -112,6 +115,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .transferToNumber(
@@ -136,6 +140,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .skipTurn(
@@ -160,6 +165,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .playKeypadTouchTone(
@@ -184,6 +190,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .voicemailDetection(
@@ -208,6 +215,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .build();
@@ -244,6 +252,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .endCall(
@@ -268,6 +277,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .languageDetection(
@@ -292,6 +302,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .transferToNumber(
@@ -316,6 +327,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .skipTurn(
@@ -340,6 +352,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .playKeypadTouchTone(
@@ -364,6 +377,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .voicemailDetection(
@@ -388,6 +402,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .build();
@@ -425,6 +440,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .endCall(
@@ -449,6 +465,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .languageDetection(
@@ -473,6 +490,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .transferToNumber(
@@ -497,6 +515,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .skipTurn(
@@ -521,6 +540,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .playKeypadTouchTone(
@@ -545,6 +565,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .voicemailDetection(
@@ -569,6 +590,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .build();
@@ -605,6 +627,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .endCall(
@@ -629,6 +652,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .languageDetection(
@@ -653,6 +677,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .transferToNumber(
@@ -677,6 +702,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .skipTurn(
@@ -701,6 +727,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .playKeypadTouchTone(
@@ -725,6 +752,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .voicemailDetection(
@@ -749,6 +777,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .build();
@@ -785,6 +814,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .updateState(
@@ -809,6 +839,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .languageDetection(
@@ -833,6 +864,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .transferToNumber(
@@ -857,6 +889,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .skipTurn(
@@ -881,6 +914,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .playKeypadTouchTone(
@@ -905,6 +939,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .voicemailDetection(
@@ -929,6 +964,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .build();
@@ -965,6 +1001,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .updateState(
@@ -989,6 +1026,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .endCall(
@@ -1013,6 +1051,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .transferToNumber(
@@ -1037,6 +1076,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .skipTurn(
@@ -1061,6 +1101,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .playKeypadTouchTone(
@@ -1085,6 +1126,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .voicemailDetection(
@@ -1109,6 +1151,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .build();
@@ -1145,6 +1188,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .updateState(
@@ -1169,6 +1213,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .endCall(
@@ -1193,6 +1238,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .languageDetection(
@@ -1217,6 +1263,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .skipTurn(
@@ -1241,6 +1288,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .playKeypadTouchTone(
@@ -1265,6 +1313,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .voicemailDetection(
@@ -1289,6 +1338,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .build();
@@ -1325,6 +1375,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .updateState(
@@ -1349,6 +1400,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .endCall(
@@ -1373,6 +1425,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .languageDetection(
@@ -1397,6 +1450,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .transferToNumber(
@@ -1421,6 +1475,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .playKeypadTouchTone(
@@ -1445,6 +1500,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .voicemailDetection(
@@ -1469,6 +1525,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .build();
@@ -1505,6 +1562,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .updateState(
@@ -1529,6 +1587,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .endCall(
@@ -1553,6 +1612,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .languageDetection(
@@ -1577,6 +1637,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .transferToNumber(
@@ -1601,6 +1662,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .skipTurn(
@@ -1625,6 +1687,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .voicemailDetection(
@@ -1649,6 +1712,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .build();
@@ -1685,6 +1749,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .updateState(
@@ -1709,6 +1774,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .endCall(
@@ -1733,6 +1799,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .languageDetection(
@@ -1757,6 +1824,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .transferToNumber(
@@ -1781,6 +1849,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .skipTurn(
@@ -1805,6 +1874,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .playKeypadTouchTone(
@@ -1829,6 +1899,7 @@ class BuiltInToolsWorkflowOverrideOutputTest {
           .toolCallSound(ToolCallSoundType.TYPING)
           .toolCallSoundBehavior(ToolCallSoundBehavior.AUTO)
           .toolErrorHandlingMode(ToolErrorHandlingMode.AUTO)
+          .largeResultHandling(LargeResultHandling.builder().enabled(true).build())
           .build()
       )
       .build();

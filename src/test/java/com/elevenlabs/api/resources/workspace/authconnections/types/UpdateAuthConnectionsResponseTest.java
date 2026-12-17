@@ -21,6 +21,7 @@ import com.elevenlabs.api.types.OAuth2JwtResponse;
 import com.elevenlabs.api.types.OAuth2JwtResponseAlgorithm;
 import com.elevenlabs.api.types.OAuth2JwtResponseJwtUsage;
 import com.elevenlabs.api.types.OAuth2JwtResponseTokenResponseField;
+import com.elevenlabs.api.types.OAuth2PasswordGrantResponse;
 import com.elevenlabs.api.types.PrivateKeyJwtResponse;
 import com.elevenlabs.api.types.PrivateKeyJwtResponseAlgorithm;
 import com.elevenlabs.api.types.RefreshTokenAuthResponse;
@@ -76,6 +77,31 @@ class UpdateAuthConnectionsResponseTest {
         .id("test-value")
         .scopes(java.util.List.of("test-value"))
         .extraParams(java.util.Map.of("key", "test-value"))
+        .usedBy(AuthConnectionDependencies.builder().build())
+        .status(AuthConnectionStatus.ACTIVE)
+        .statusDetail("test-value")
+        .statusUpdatedAt("test-value")
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    UpdateAuthConnectionsResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      UpdateAuthConnectionsResponse.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_oauth2PasswordGrant() throws Exception {
+    UpdateAuthConnectionsResponse value = UpdateAuthConnectionsResponse.oauth2PasswordGrant(
+      OAuth2PasswordGrantResponse.builder()
+        .name("test-value")
+        .provider("test-value")
+        .tokenUrl("test-value")
+        .username("test-value")
+        .credentialId("test-value")
+        .id("test-value")
+        .scopes(java.util.List.of("test-value"))
         .usedBy(AuthConnectionDependencies.builder().build())
         .status(AuthConnectionStatus.ACTIVE)
         .statusDetail("test-value")

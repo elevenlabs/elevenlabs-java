@@ -40,7 +40,7 @@ public final class DubbingRegenerateResponse {
   }
 
   /**
-   * @return The segments this re-dub re-synthesizes: those with edits to apply.
+   * @return The segments this re-dub re-synthesizes: those with edits to apply and those named in <code>segment_ids</code>.
    */
   @JsonProperty("regenerated_segment_ids")
   public List<String> getRegeneratedSegmentIds() {

@@ -22,16 +22,23 @@ import java.util.Optional;
 public final class EndProcedureToolConfig {
 
   private final Optional<Map<String, EndProcedureToolConfigProceduresValue>> procedures;
+  private final Optional<EndProcedureCompletionBehavior> completionBehavior;
   private final Map<String, Object> additionalProperties;
 
   private EndProcedureToolConfig(Builder builder) {
     this.procedures = builder.procedures;
+    this.completionBehavior = builder.completionBehavior;
     this.additionalProperties = builder.additionalProperties;
   }
 
   @JsonProperty("procedures")
   public Optional<Map<String, EndProcedureToolConfigProceduresValue>> getProcedures() {
     return procedures;
+  }
+
+  @JsonProperty("completion_behavior")
+  public Optional<EndProcedureCompletionBehavior> getCompletionBehavior() {
+    return completionBehavior;
   }
 
   @JsonProperty("system_tool_type")
@@ -49,12 +56,15 @@ public final class EndProcedureToolConfig {
     if (this == other) return true;
     if (!(other instanceof EndProcedureToolConfig)) return false;
     EndProcedureToolConfig that = (EndProcedureToolConfig) other;
-    return Objects.equals(procedures, that.procedures);
+    return (
+      Objects.equals(procedures, that.procedures) &&
+      Objects.equals(completionBehavior, that.completionBehavior)
+    );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.procedures);
+    return Objects.hash(this.procedures, this.completionBehavior);
   }
 
   @java.lang.Override
@@ -71,6 +81,7 @@ public final class EndProcedureToolConfig {
 
     private Optional<Map<String, EndProcedureToolConfigProceduresValue>> procedures =
       Optional.empty();
+    private Optional<EndProcedureCompletionBehavior> completionBehavior = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -79,6 +90,7 @@ public final class EndProcedureToolConfig {
 
     public Builder from(EndProcedureToolConfig other) {
       procedures(other.getProcedures());
+      completionBehavior(other.getCompletionBehavior());
       return this;
     }
 
@@ -92,6 +104,17 @@ public final class EndProcedureToolConfig {
 
     public Builder procedures(Map<String, EndProcedureToolConfigProceduresValue> procedures) {
       this.procedures = Optional.ofNullable(procedures);
+      return this;
+    }
+
+    @JsonSetter(value = "completion_behavior", nulls = Nulls.SKIP)
+    public Builder completionBehavior(Optional<EndProcedureCompletionBehavior> completionBehavior) {
+      this.completionBehavior = completionBehavior;
+      return this;
+    }
+
+    public Builder completionBehavior(EndProcedureCompletionBehavior completionBehavior) {
+      this.completionBehavior = Optional.ofNullable(completionBehavior);
       return this;
     }
 
