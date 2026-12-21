@@ -28,7 +28,7 @@ public final class DataCollectionResultCommonModel {
   private final String dataCollectionId;
   private final Optional<String> name;
   private final Optional<Object> value;
-  private final Optional<LiteralJsonSchemaProperty> jsonSchema;
+  private final Optional<DataCollectionJsonSchemaProperty> jsonSchema;
   private final String rationale;
   private final Map<String, Object> additionalProperties;
 
@@ -62,8 +62,14 @@ public final class DataCollectionResultCommonModel {
     return value;
   }
 
+  @JsonIgnore
+  public Optional<DataCollectionJsonSchemaProperty> getJsonSchema() {
+    return jsonSchema == null ? Optional.empty() : jsonSchema;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
   @JsonProperty("json_schema")
-  public Optional<LiteralJsonSchemaProperty> getJsonSchema() {
+  private Optional<DataCollectionJsonSchemaProperty> _getJsonSchema() {
     return jsonSchema;
   }
 
@@ -138,9 +144,11 @@ public final class DataCollectionResultCommonModel {
 
     _FinalStage value(Object value);
 
-    _FinalStage jsonSchema(Optional<LiteralJsonSchemaProperty> jsonSchema);
+    _FinalStage jsonSchema(Optional<DataCollectionJsonSchemaProperty> jsonSchema);
 
-    _FinalStage jsonSchema(LiteralJsonSchemaProperty jsonSchema);
+    _FinalStage jsonSchema(DataCollectionJsonSchemaProperty jsonSchema);
+
+    _FinalStage jsonSchema(Nullable<DataCollectionJsonSchemaProperty> jsonSchema);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
@@ -149,7 +157,7 @@ public final class DataCollectionResultCommonModel {
     private String dataCollectionId;
     private Optional<String> name = Optional.empty();
     private Optional<Object> value = Optional.empty();
-    private Optional<LiteralJsonSchemaProperty> jsonSchema = Optional.empty();
+    private Optional<DataCollectionJsonSchemaProperty> jsonSchema = Optional.empty();
     private String rationale;
 
     @JsonAnySetter
@@ -223,14 +231,26 @@ public final class DataCollectionResultCommonModel {
 
     @java.lang.Override
     @JsonSetter(value = "json_schema", nulls = Nulls.SKIP)
-    public _FinalStage jsonSchema(Optional<LiteralJsonSchemaProperty> jsonSchema) {
+    public _FinalStage jsonSchema(Optional<DataCollectionJsonSchemaProperty> jsonSchema) {
       this.jsonSchema = jsonSchema;
       return this;
     }
 
     @java.lang.Override
-    public _FinalStage jsonSchema(LiteralJsonSchemaProperty jsonSchema) {
+    public _FinalStage jsonSchema(DataCollectionJsonSchemaProperty jsonSchema) {
       this.jsonSchema = Optional.ofNullable(jsonSchema);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage jsonSchema(Nullable<DataCollectionJsonSchemaProperty> jsonSchema) {
+      if (jsonSchema.isNull()) {
+        this.jsonSchema = null;
+      } else if (jsonSchema.isEmpty()) {
+        this.jsonSchema = Optional.empty();
+      } else {
+        this.jsonSchema = Optional.of(jsonSchema.get());
+      }
       return this;
     }
 

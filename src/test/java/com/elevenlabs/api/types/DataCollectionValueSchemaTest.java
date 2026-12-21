@@ -18,7 +18,7 @@ class DataCollectionValueSchemaTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     DataCollectionValueSchema value = DataCollectionValueSchema.builder()
-      .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+      .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
@@ -41,7 +41,7 @@ class DataCollectionValueSchemaTest {
   @Test
   void roundTrips_omit_description() throws Exception {
     DataCollectionValueSchema value = DataCollectionValueSchema.builder()
-      .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+      .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
@@ -63,7 +63,7 @@ class DataCollectionValueSchemaTest {
   @Test
   void roundTrips_omit_enum() throws Exception {
     DataCollectionValueSchema value = DataCollectionValueSchema.builder()
-      .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+      .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
       .description("test-value")
       .isSystemProvided(true)
       .dynamicVariable("test-value")
@@ -85,7 +85,7 @@ class DataCollectionValueSchemaTest {
   @Test
   void roundTrips_null_enum() throws Exception {
     DataCollectionValueSchema value = DataCollectionValueSchema.builder()
-      .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+      .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
       .description("test-value")
       .enum_((java.util.List<String>) null)
       .isSystemProvided(true)
@@ -108,7 +108,7 @@ class DataCollectionValueSchemaTest {
   @Test
   void roundTrips_omit_isSystemProvided() throws Exception {
     DataCollectionValueSchema value = DataCollectionValueSchema.builder()
-      .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+      .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .dynamicVariable("test-value")
@@ -130,7 +130,7 @@ class DataCollectionValueSchemaTest {
   @Test
   void roundTrips_omit_dynamicVariable() throws Exception {
     DataCollectionValueSchema value = DataCollectionValueSchema.builder()
-      .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+      .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
@@ -152,7 +152,7 @@ class DataCollectionValueSchemaTest {
   @Test
   void roundTrips_omit_allowedValues() throws Exception {
     DataCollectionValueSchema value = DataCollectionValueSchema.builder()
-      .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+      .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
@@ -172,7 +172,7 @@ class DataCollectionValueSchemaTest {
   @Test
   void roundTrips_omit_allowedValuesDynamicVariable() throws Exception {
     DataCollectionValueSchema value = DataCollectionValueSchema.builder()
-      .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+      .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
@@ -194,7 +194,7 @@ class DataCollectionValueSchemaTest {
   @Test
   void roundTrips_omit_constantValue() throws Exception {
     DataCollectionValueSchema value = DataCollectionValueSchema.builder()
-      .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+      .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
@@ -216,7 +216,7 @@ class DataCollectionValueSchemaTest {
   @Test
   void roundTrips_null_constantValue() throws Exception {
     DataCollectionValueSchema value = DataCollectionValueSchema.builder()
-      .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+      .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
@@ -239,7 +239,7 @@ class DataCollectionValueSchemaTest {
   @Test
   void roundTrips_omit_isOmitted() throws Exception {
     DataCollectionValueSchema value = DataCollectionValueSchema.builder()
-      .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+      .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)

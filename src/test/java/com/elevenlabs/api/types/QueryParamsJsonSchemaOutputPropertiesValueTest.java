@@ -20,7 +20,7 @@ class QueryParamsJsonSchemaOutputPropertiesValueTest {
     QueryParamsJsonSchemaOutputPropertiesValue value =
       QueryParamsJsonSchemaOutputPropertiesValue.of(
         LiteralJsonSchemaProperty.builder()
-          .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+          .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
           .description("test-value")
           .enum_(java.util.List.of("test-value"))
           .isSystemProvided(true)
@@ -51,7 +51,7 @@ class QueryParamsJsonSchemaOutputPropertiesValueTest {
           .items(
             QueryArrayJsonSchemaPropertyOutputItems.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )

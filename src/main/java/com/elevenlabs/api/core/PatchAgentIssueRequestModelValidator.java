@@ -3,6 +3,7 @@
  */
 package com.elevenlabs.api.core;
 
+import com.elevenlabs.api.core.ListValidator;
 import com.elevenlabs.api.core.StringValidator;
 import com.elevenlabs.api.core.Violation;
 import com.elevenlabs.api.core.ViolationAggregator;
@@ -51,6 +52,12 @@ public class PatchAgentIssueRequestModelValidator
           .maxLength(10000)
           .optional()
           .validate(patchAgentIssueRequestModel.getQaComment().orElse(null))
+      )
+      .add(
+        new ListValidator<String>("labels")
+          .maxLength(20)
+          .optional()
+          .validate(patchAgentIssueRequestModel.getLabels().orElse(null))
       )
       .aggregate();
   }

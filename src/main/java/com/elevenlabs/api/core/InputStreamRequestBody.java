@@ -52,9 +52,21 @@ public class InputStreamRequestBody extends RequestBody {
   }
 
   @Override
+  public boolean isOneShot() {
+    return inputStream.getClass() != ByteArrayInputStream.class;
+  }
+
+  @Override
   public void writeTo(BufferedSink sink) throws IOException {
+    boolean replayable = !isOneShot();
+    if (replayable) {
+      inputStream.mark(0);
+    }
     try (Source source = Okio.source(inputStream)) {
       sink.writeAll(source);
+    }
+    if (replayable) {
+      inputStream.reset();
     }
   }
 }

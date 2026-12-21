@@ -850,6 +850,10 @@ public class ProjectsClient {
       .setHeader("Accept", "application/json")
       .setPathParameter("project_id", projectId)
       .applyRequestConfig(resolvedConfig)
+      .setOptionalQueryParameter(
+        "regenerate_outdated",
+        requestParameters.getRegenerateOutdated().orElse(null)
+      )
       .build();
   }
 

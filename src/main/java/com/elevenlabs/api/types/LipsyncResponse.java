@@ -61,7 +61,7 @@ public final class LipsyncResponse {
   }
 
   /**
-   * @return <code>processing</code> while the media is being prepared and lipsynced, <code>completed</code> once the lipsynced video is ready, or <code>failed</code>.
+   * @return <code>preparing</code> while the media is fetched and prepared, <code>queued</code> while it waits for a lipsync worker, <code>processing</code> while it is lipsynced, <code>completed</code> once the lipsynced video is ready, <code>rejected</code> when the source can't be lipsynced (too long, no audio, unreadable), or <code>failed</code>.
    */
   @JsonProperty("status")
   public LipsyncResponseStatus getStatus() {
@@ -91,7 +91,7 @@ public final class LipsyncResponse {
   }
 
   /**
-   * @return Duration of the source video, in seconds; null until the video has been processed.
+   * @return Duration of the source video, in seconds; <code>null</code> until the video has been processed.
    */
   @JsonIgnore
   public Optional<Double> getDurationS() {
@@ -105,7 +105,7 @@ public final class LipsyncResponse {
   }
 
   /**
-   * @return Signed output URLs; null unless <code>status</code> is <code>completed</code>.
+   * @return Signed output URLs; <code>null</code> unless <code>status</code> is <code>completed</code>.
    */
   @JsonIgnore
   public Optional<LipsyncOutputs> getOutputs() {
@@ -119,7 +119,7 @@ public final class LipsyncResponse {
   }
 
   /**
-   * @return Why the job failed; null unless <code>status</code> is <code>failed</code>.
+   * @return Why the job failed; <code>null</code> unless <code>status</code> is <code>failed</code> or <code>rejected</code>.
    */
   @JsonProperty("error")
   public Optional<DubbingErrorResponse> getError() {
@@ -135,7 +135,7 @@ public final class LipsyncResponse {
   }
 
   /**
-   * @return When the job completed or failed; null while it is in progress.
+   * @return When the job completed or failed; <code>null</code> while it is in progress.
    */
   @JsonIgnore
   public Optional<OffsetDateTime> getCompletedAt() {
@@ -149,7 +149,7 @@ public final class LipsyncResponse {
   }
 
   /**
-   * @return When the job and its output are scheduled for deletion; null while it is in progress.
+   * @return When the job and its output are scheduled for deletion; from then on the job can no longer be fetched. <code>null</code> while it is in progress.
    */
   @JsonIgnore
   public Optional<OffsetDateTime> getExpiresAt() {
@@ -222,7 +222,7 @@ public final class LipsyncResponse {
 
   public interface StatusStage {
     /**
-     * <code>processing</code> while the media is being prepared and lipsynced, <code>completed</code> once the lipsynced video is ready, or <code>failed</code>.
+     * <code>preparing</code> while the media is fetched and prepared, <code>queued</code> while it waits for a lipsync worker, <code>processing</code> while it is lipsynced, <code>completed</code> once the lipsynced video is ready, <code>rejected</code> when the source can't be lipsynced (too long, no audio, unreadable), or <code>failed</code>.
      */
     ModelIdStage status(@NotNull LipsyncResponseStatus status);
   }

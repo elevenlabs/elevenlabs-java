@@ -26,6 +26,7 @@ import org.jetbrains.annotations.NotNull;
 public final class ConversationHistoryEvaluationCriteriaResultCommonModel {
 
   private final String criteriaId;
+  private final Optional<String> name;
   private final EvaluationSuccessResult result;
   private final String rationale;
   private final Optional<CriteriaScoringMode> scoringMode;
@@ -35,6 +36,7 @@ public final class ConversationHistoryEvaluationCriteriaResultCommonModel {
 
   private ConversationHistoryEvaluationCriteriaResultCommonModel(Builder builder) {
     this.criteriaId = builder.criteriaId;
+    this.name = builder.name;
     this.result = builder.result;
     this.rationale = builder.rationale;
     this.scoringMode = builder.scoringMode;
@@ -46,6 +48,17 @@ public final class ConversationHistoryEvaluationCriteriaResultCommonModel {
   @JsonProperty("criteria_id")
   public String getCriteriaId() {
     return criteriaId;
+  }
+
+  @JsonIgnore
+  public Optional<String> getName() {
+    return name == null ? Optional.empty() : name;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("name")
+  private Optional<String> _getName() {
+    return name;
   }
 
   @JsonProperty("result")
@@ -98,6 +111,7 @@ public final class ConversationHistoryEvaluationCriteriaResultCommonModel {
       (ConversationHistoryEvaluationCriteriaResultCommonModel) other;
     return (
       Objects.equals(criteriaId, that.criteriaId) &&
+      Objects.equals(name, that.name) &&
       Objects.equals(result, that.result) &&
       Objects.equals(rationale, that.rationale) &&
       Objects.equals(scoringMode, that.scoringMode) &&
@@ -110,6 +124,7 @@ public final class ConversationHistoryEvaluationCriteriaResultCommonModel {
   public int hashCode() {
     return Objects.hash(
       this.criteriaId,
+      this.name,
       this.result,
       this.rationale,
       this.scoringMode,
@@ -148,6 +163,12 @@ public final class ConversationHistoryEvaluationCriteriaResultCommonModel {
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+    _FinalStage name(Optional<String> name);
+
+    _FinalStage name(String name);
+
+    _FinalStage name(Nullable<String> name);
+
     _FinalStage scoringMode(Optional<CriteriaScoringMode> scoringMode);
 
     _FinalStage scoringMode(CriteriaScoringMode scoringMode);
@@ -170,6 +191,7 @@ public final class ConversationHistoryEvaluationCriteriaResultCommonModel {
     implements CriteriaIdStage, ResultStage, RationaleStage, _FinalStage {
 
     private String criteriaId;
+    private Optional<String> name = Optional.empty();
     private EvaluationSuccessResult result;
     private String rationale;
     private Optional<CriteriaScoringMode> scoringMode = Optional.empty();
@@ -183,6 +205,7 @@ public final class ConversationHistoryEvaluationCriteriaResultCommonModel {
 
     public Builder from(ConversationHistoryEvaluationCriteriaResultCommonModel other) {
       criteriaId(other.getCriteriaId());
+      name(other.getName());
       result(other.getResult());
       rationale(other.getRationale());
       scoringMode(other.getScoringMode());
@@ -209,6 +232,31 @@ public final class ConversationHistoryEvaluationCriteriaResultCommonModel {
     @JsonSetter("rationale")
     public _FinalStage rationale(@NotNull String rationale) {
       this.rationale = Objects.requireNonNull(rationale, "rationale must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "name", nulls = Nulls.SKIP)
+    public _FinalStage name(Optional<String> name) {
+      this.name = name;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage name(String name) {
+      this.name = Optional.ofNullable(name);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage name(Nullable<String> name) {
+      if (name.isNull()) {
+        this.name = null;
+      } else if (name.isEmpty()) {
+        this.name = Optional.empty();
+      } else {
+        this.name = Optional.of(name.get());
+      }
       return this;
     }
 

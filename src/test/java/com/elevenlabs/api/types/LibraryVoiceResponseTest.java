@@ -60,6 +60,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -113,6 +114,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -167,6 +169,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -220,6 +223,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -274,6 +278,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -327,6 +332,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -381,6 +387,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -434,6 +441,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -488,6 +496,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -541,6 +550,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -595,6 +605,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -648,6 +659,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -702,6 +714,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -745,6 +758,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -789,6 +803,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -842,6 +857,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -896,6 +912,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -949,6 +966,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -1003,6 +1021,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -1056,6 +1075,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -1110,6 +1130,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -1163,6 +1184,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -1217,6 +1239,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -1270,6 +1293,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -1324,6 +1348,7 @@ class LibraryVoiceResponseTest {
       .imageUrl("test-value")
       .isAddedByUser(true)
       .isBookmarked(true)
+      .addBlockedReason(LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LibraryVoiceResponse roundTripped = ObjectMappers.JSON_MAPPER.readValue(

@@ -38,7 +38,7 @@ public final class LiteralJsonSchemaPropertyType {
   @SuppressWarnings("unchecked")
   public <T> T visit(Visitor<T> visitor) {
     if (this.type == 0) {
-      return visitor.visit((Type1_1) this.value);
+      return visitor.visit((Type1_2) this.value);
     } else if (this.type == 1) {
       return visitor.visit((List<String>) this.value);
     }
@@ -68,7 +68,7 @@ public final class LiteralJsonSchemaPropertyType {
     return String.valueOf(this.value);
   }
 
-  public static LiteralJsonSchemaPropertyType of(Type1_1 value) {
+  public static LiteralJsonSchemaPropertyType of(Type1_2 value) {
     return new LiteralJsonSchemaPropertyType(value, 0);
   }
 
@@ -76,12 +76,12 @@ public final class LiteralJsonSchemaPropertyType {
     return new LiteralJsonSchemaPropertyType(value, 1);
   }
 
-  public boolean isType1_1() {
+  public boolean isType1_2() {
     return this.type == 0;
   }
 
-  public Optional<Type1_1> getType1_1() {
-    return isType1_1() ? Optional.ofNullable((Type1_1) this.value) : Optional.empty();
+  public Optional<Type1_2> getType1_2() {
+    return isType1_2() ? Optional.ofNullable((Type1_2) this.value) : Optional.empty();
   }
 
   public boolean isListOfString() {
@@ -94,7 +94,7 @@ public final class LiteralJsonSchemaPropertyType {
   }
 
   public interface Visitor<T> {
-    T visit(Type1_1 value);
+    T visit(Type1_2 value);
 
     T visit(List<String> value);
   }
@@ -103,7 +103,7 @@ public final class LiteralJsonSchemaPropertyType {
     Object value = p.readValueAs(Object.class);
     RuntimeException lastFailure = null;
     try {
-      return of(ModelConverter.convertValue(value, Type1_1.class));
+      return of(ModelConverter.convertValue(value, Type1_2.class));
     } catch (RuntimeException e) {
       lastFailure = e;
     }

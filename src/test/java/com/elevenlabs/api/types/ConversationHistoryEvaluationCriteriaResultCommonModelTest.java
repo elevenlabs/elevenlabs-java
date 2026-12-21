@@ -22,6 +22,48 @@ class ConversationHistoryEvaluationCriteriaResultCommonModelTest {
         .criteriaId("test-value")
         .result(EvaluationSuccessResult.SUCCESS)
         .rationale("test-value")
+        .name("test-value")
+        .scoringMode(CriteriaScoringMode.BINARY)
+        .score(1)
+        .maxScore(1)
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConversationHistoryEvaluationCriteriaResultCommonModel roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        ConversationHistoryEvaluationCriteriaResultCommonModel.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_name() throws Exception {
+    ConversationHistoryEvaluationCriteriaResultCommonModel value =
+      ConversationHistoryEvaluationCriteriaResultCommonModel.builder()
+        .criteriaId("test-value")
+        .result(EvaluationSuccessResult.SUCCESS)
+        .rationale("test-value")
+        .scoringMode(CriteriaScoringMode.BINARY)
+        .score(1)
+        .maxScore(1)
+        .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    ConversationHistoryEvaluationCriteriaResultCommonModel roundTripped =
+      ObjectMappers.JSON_MAPPER.readValue(
+        json,
+        ConversationHistoryEvaluationCriteriaResultCommonModel.class
+      );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_name() throws Exception {
+    ConversationHistoryEvaluationCriteriaResultCommonModel value =
+      ConversationHistoryEvaluationCriteriaResultCommonModel.builder()
+        .criteriaId("test-value")
+        .result(EvaluationSuccessResult.SUCCESS)
+        .rationale("test-value")
+        .name((String) null)
         .scoringMode(CriteriaScoringMode.BINARY)
         .score(1)
         .maxScore(1)
@@ -42,6 +84,7 @@ class ConversationHistoryEvaluationCriteriaResultCommonModelTest {
         .criteriaId("test-value")
         .result(EvaluationSuccessResult.SUCCESS)
         .rationale("test-value")
+        .name("test-value")
         .score(1)
         .maxScore(1)
         .build();
@@ -61,6 +104,7 @@ class ConversationHistoryEvaluationCriteriaResultCommonModelTest {
         .criteriaId("test-value")
         .result(EvaluationSuccessResult.SUCCESS)
         .rationale("test-value")
+        .name("test-value")
         .scoringMode(CriteriaScoringMode.BINARY)
         .maxScore(1)
         .build();
@@ -80,6 +124,7 @@ class ConversationHistoryEvaluationCriteriaResultCommonModelTest {
         .criteriaId("test-value")
         .result(EvaluationSuccessResult.SUCCESS)
         .rationale("test-value")
+        .name("test-value")
         .scoringMode(CriteriaScoringMode.BINARY)
         .score((Integer) null)
         .maxScore(1)
@@ -100,6 +145,7 @@ class ConversationHistoryEvaluationCriteriaResultCommonModelTest {
         .criteriaId("test-value")
         .result(EvaluationSuccessResult.SUCCESS)
         .rationale("test-value")
+        .name("test-value")
         .scoringMode(CriteriaScoringMode.BINARY)
         .score(1)
         .build();
@@ -119,6 +165,7 @@ class ConversationHistoryEvaluationCriteriaResultCommonModelTest {
         .criteriaId("test-value")
         .result(EvaluationSuccessResult.SUCCESS)
         .rationale("test-value")
+        .name("test-value")
         .scoringMode(CriteriaScoringMode.BINARY)
         .score(1)
         .maxScore((Integer) null)

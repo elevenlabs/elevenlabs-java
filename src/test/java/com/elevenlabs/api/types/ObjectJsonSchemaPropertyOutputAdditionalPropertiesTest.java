@@ -20,7 +20,7 @@ class ObjectJsonSchemaPropertyOutputAdditionalPropertiesTest {
     ObjectJsonSchemaPropertyOutputAdditionalProperties value =
       ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
         LiteralJsonSchemaProperty.builder()
-          .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+          .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
           .description("test-value")
           .enum_(java.util.List.of("test-value"))
           .isSystemProvided(true)
@@ -56,7 +56,7 @@ class ObjectJsonSchemaPropertyOutputAdditionalPropertiesTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -65,7 +65,7 @@ class ObjectJsonSchemaPropertyOutputAdditionalPropertiesTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -96,7 +96,7 @@ class ObjectJsonSchemaPropertyOutputAdditionalPropertiesTest {
           .items(
             ArrayJsonSchemaPropertyOutputItems.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )

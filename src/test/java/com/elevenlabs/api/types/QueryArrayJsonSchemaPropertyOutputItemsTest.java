@@ -19,7 +19,7 @@ class QueryArrayJsonSchemaPropertyOutputItemsTest {
   void roundTrips_branch_of0() throws Exception {
     QueryArrayJsonSchemaPropertyOutputItems value = QueryArrayJsonSchemaPropertyOutputItems.of(
       LiteralJsonSchemaProperty.builder()
-        .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+        .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
         .description("test-value")
         .enum_(java.util.List.of("test-value"))
         .isSystemProvided(true)
@@ -53,7 +53,7 @@ class QueryArrayJsonSchemaPropertyOutputItemsTest {
             "key",
             ObjectJsonSchemaPropertyOutputPropertiesValue.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -62,7 +62,7 @@ class QueryArrayJsonSchemaPropertyOutputItemsTest {
         .additionalProperties(
           ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
             LiteralJsonSchemaProperty.builder()
-              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
               .build()
           )
         )
@@ -91,7 +91,7 @@ class QueryArrayJsonSchemaPropertyOutputItemsTest {
         .items(
           ArrayJsonSchemaPropertyOutputItems.of(
             LiteralJsonSchemaProperty.builder()
-              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
               .build()
           )
         )

@@ -17,7 +17,7 @@ class DataCollectionValueSchemaTypeTest {
 
   @Test
   void roundTrips_branch_of0() throws Exception {
-    DataCollectionValueSchemaType value = DataCollectionValueSchemaType.of(Type1_3.BOOLEAN);
+    DataCollectionValueSchemaType value = DataCollectionValueSchemaType.of(Type1_4.BOOLEAN);
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     DataCollectionValueSchemaType roundTripped = ObjectMappers.JSON_MAPPER.readValue(
       json,

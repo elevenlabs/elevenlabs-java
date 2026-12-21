@@ -303,8 +303,8 @@ public final class ClientOptions {
     public Builder identityHeaders() {
       headers.put("X-Fern-Language", "JAVA");
       headers.put("X-Fern-SDK-Name", "io.elevenlabs:elevenlabs-java");
-      headers.put("X-Fern-SDK-Version", "1.5.0");
-      headers.put("User-Agent", "io.elevenlabs:elevenlabs-java/1.5.0");
+      headers.put("X-Fern-SDK-Version", "1.6.0");
+      headers.put("User-Agent", "io.elevenlabs:elevenlabs-java/1.6.0");
       return this;
     }
 

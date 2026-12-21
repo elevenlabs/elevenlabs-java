@@ -6,7 +6,7 @@ package com.elevenlabs.api.core;
 import com.elevenlabs.api.core.ListValidator;
 import com.elevenlabs.api.core.Violation;
 import com.elevenlabs.api.types.DataCollectionValueSchemaType;
-import com.elevenlabs.api.types.Type1_3;
+import com.elevenlabs.api.types.Type1_4;
 import java.util.List;
 
 /**
@@ -41,7 +41,7 @@ public class DataCollectionValueSchemaTypeValidator
     return dataCollectionValueSchemaType.visit(
       new DataCollectionValueSchemaType.Visitor<Violation[]>() {
         @Override
-        public Violation[] visit(Type1_3 t) {
+        public Violation[] visit(Type1_4 t) {
           return new Violation[0];
         }
 

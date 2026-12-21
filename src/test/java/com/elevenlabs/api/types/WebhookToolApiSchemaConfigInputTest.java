@@ -27,7 +27,7 @@ class WebhookToolApiSchemaConfigInputTest {
         java.util.Map.of(
           "key",
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .description("test-value")
             .enum_(java.util.List.of("test-value"))
             .isSystemProvided(true)
@@ -46,7 +46,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               QueryParamsJsonSchemaInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -68,7 +68,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -77,7 +77,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -97,7 +97,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -106,7 +106,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -144,7 +144,7 @@ class WebhookToolApiSchemaConfigInputTest {
         java.util.Map.of(
           "key",
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .description("test-value")
             .enum_(java.util.List.of("test-value"))
             .isSystemProvided(true)
@@ -163,7 +163,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               QueryParamsJsonSchemaInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -185,7 +185,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -194,7 +194,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -214,7 +214,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -223,7 +223,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -263,7 +263,7 @@ class WebhookToolApiSchemaConfigInputTest {
         java.util.Map.of(
           "key",
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .description("test-value")
             .enum_(java.util.List.of("test-value"))
             .isSystemProvided(true)
@@ -282,7 +282,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               QueryParamsJsonSchemaInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -304,7 +304,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -313,7 +313,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -333,7 +333,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -342,7 +342,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -386,7 +386,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               QueryParamsJsonSchemaInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -408,7 +408,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -417,7 +417,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -437,7 +437,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -446,7 +446,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -487,7 +487,7 @@ class WebhookToolApiSchemaConfigInputTest {
         java.util.Map.of(
           "key",
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .description("test-value")
             .enum_(java.util.List.of("test-value"))
             .isSystemProvided(true)
@@ -513,7 +513,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -522,7 +522,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -542,7 +542,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -551,7 +551,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -592,7 +592,7 @@ class WebhookToolApiSchemaConfigInputTest {
         java.util.Map.of(
           "key",
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .description("test-value")
             .enum_(java.util.List.of("test-value"))
             .isSystemProvided(true)
@@ -619,7 +619,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -628,7 +628,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -648,7 +648,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -657,7 +657,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -698,7 +698,7 @@ class WebhookToolApiSchemaConfigInputTest {
         java.util.Map.of(
           "key",
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .description("test-value")
             .enum_(java.util.List.of("test-value"))
             .isSystemProvided(true)
@@ -717,7 +717,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               QueryParamsJsonSchemaInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -739,7 +739,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -748,7 +748,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -789,7 +789,7 @@ class WebhookToolApiSchemaConfigInputTest {
         java.util.Map.of(
           "key",
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .description("test-value")
             .enum_(java.util.List.of("test-value"))
             .isSystemProvided(true)
@@ -808,7 +808,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               QueryParamsJsonSchemaInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -830,7 +830,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -839,7 +839,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -880,7 +880,7 @@ class WebhookToolApiSchemaConfigInputTest {
         java.util.Map.of(
           "key",
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .description("test-value")
             .enum_(java.util.List.of("test-value"))
             .isSystemProvided(true)
@@ -899,7 +899,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               QueryParamsJsonSchemaInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -921,7 +921,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -930,7 +930,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -950,7 +950,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -959,7 +959,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -993,7 +993,7 @@ class WebhookToolApiSchemaConfigInputTest {
         java.util.Map.of(
           "key",
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .description("test-value")
             .enum_(java.util.List.of("test-value"))
             .isSystemProvided(true)
@@ -1012,7 +1012,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               QueryParamsJsonSchemaInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1034,7 +1034,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1043,7 +1043,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -1063,7 +1063,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1072,7 +1072,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -1107,7 +1107,7 @@ class WebhookToolApiSchemaConfigInputTest {
         java.util.Map.of(
           "key",
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .description("test-value")
             .enum_(java.util.List.of("test-value"))
             .isSystemProvided(true)
@@ -1126,7 +1126,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               QueryParamsJsonSchemaInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1148,7 +1148,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1157,7 +1157,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -1177,7 +1177,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1186,7 +1186,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -1226,7 +1226,7 @@ class WebhookToolApiSchemaConfigInputTest {
         java.util.Map.of(
           "key",
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .description("test-value")
             .enum_(java.util.List.of("test-value"))
             .isSystemProvided(true)
@@ -1245,7 +1245,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               QueryParamsJsonSchemaInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1267,7 +1267,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1276,7 +1276,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -1296,7 +1296,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1305,7 +1305,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -1345,7 +1345,7 @@ class WebhookToolApiSchemaConfigInputTest {
         java.util.Map.of(
           "key",
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .description("test-value")
             .enum_(java.util.List.of("test-value"))
             .isSystemProvided(true)
@@ -1364,7 +1364,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               QueryParamsJsonSchemaInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1386,7 +1386,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1395,7 +1395,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -1415,7 +1415,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1424,7 +1424,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -1460,7 +1460,7 @@ class WebhookToolApiSchemaConfigInputTest {
         java.util.Map.of(
           "key",
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .description("test-value")
             .enum_(java.util.List.of("test-value"))
             .isSystemProvided(true)
@@ -1479,7 +1479,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               QueryParamsJsonSchemaInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1501,7 +1501,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1510,7 +1510,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -1530,7 +1530,7 @@ class WebhookToolApiSchemaConfigInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1539,7 +1539,7 @@ class WebhookToolApiSchemaConfigInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )

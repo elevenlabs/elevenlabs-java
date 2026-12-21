@@ -14,6 +14,7 @@ import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.reception.receptionists.conversations.ConversationsClient;
 import com.elevenlabs.api.resources.reception.receptionists.procedures.ProceduresClient;
 import com.elevenlabs.api.resources.reception.receptionists.requests.ActivateReceptionistsRequest;
 import com.elevenlabs.api.resources.reception.receptionists.requests.ListReceptionistsRequest;
@@ -40,6 +41,7 @@ public class ReceptionistsClient {
   private final ApiConfig config;
 
   private final RulesClient rulesClient;
+  private final ConversationsClient conversationsClient;
   private final ProceduresClient proceduresClient;
   private final TransferRulesClient transferRulesClient;
 
@@ -70,6 +72,7 @@ public class ReceptionistsClient {
     this.config = config;
     this.baseService = new BaseService(httpClient, config);
     this.rulesClient = new RulesClient(httpClient, config, clientOptions);
+    this.conversationsClient = new ConversationsClient(httpClient, config, clientOptions);
     this.proceduresClient = new ProceduresClient(httpClient, config, clientOptions);
     this.transferRulesClient = new TransferRulesClient(httpClient, config, clientOptions);
   }
@@ -118,6 +121,11 @@ public class ReceptionistsClient {
   /** Returns the nested RulesClient. */
   public RulesClient rules() {
     return this.rulesClient;
+  }
+
+  /** Returns the nested ConversationsClient. */
+  public ConversationsClient conversations() {
+    return this.conversationsClient;
   }
 
   /** Returns the nested ProceduresClient. */

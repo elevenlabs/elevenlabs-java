@@ -29,7 +29,7 @@ class ObjectJsonSchemaPropertyOutputTest {
           "key",
           ObjectJsonSchemaPropertyOutputPropertiesValue.of(
             LiteralJsonSchemaProperty.builder()
-              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
               .build()
           )
         )
@@ -43,7 +43,7 @@ class ObjectJsonSchemaPropertyOutputTest {
       .additionalProperties(
         ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .build()
         )
       )
@@ -69,7 +69,7 @@ class ObjectJsonSchemaPropertyOutputTest {
           "key",
           ObjectJsonSchemaPropertyOutputPropertiesValue.of(
             LiteralJsonSchemaProperty.builder()
-              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
               .build()
           )
         )
@@ -83,7 +83,7 @@ class ObjectJsonSchemaPropertyOutputTest {
       .additionalProperties(
         ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .build()
         )
       )
@@ -109,7 +109,7 @@ class ObjectJsonSchemaPropertyOutputTest {
           "key",
           ObjectJsonSchemaPropertyOutputPropertiesValue.of(
             LiteralJsonSchemaProperty.builder()
-              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
               .build()
           )
         )
@@ -123,7 +123,7 @@ class ObjectJsonSchemaPropertyOutputTest {
       .additionalProperties(
         ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .build()
         )
       )
@@ -149,7 +149,7 @@ class ObjectJsonSchemaPropertyOutputTest {
           "key",
           ObjectJsonSchemaPropertyOutputPropertiesValue.of(
             LiteralJsonSchemaProperty.builder()
-              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
               .build()
           )
         )
@@ -163,7 +163,7 @@ class ObjectJsonSchemaPropertyOutputTest {
       .additionalProperties(
         ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .build()
         )
       )
@@ -190,7 +190,7 @@ class ObjectJsonSchemaPropertyOutputTest {
           "key",
           ObjectJsonSchemaPropertyOutputPropertiesValue.of(
             LiteralJsonSchemaProperty.builder()
-              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
               .build()
           )
         )
@@ -204,7 +204,7 @@ class ObjectJsonSchemaPropertyOutputTest {
       .additionalProperties(
         ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .build()
         )
       )
@@ -230,7 +230,7 @@ class ObjectJsonSchemaPropertyOutputTest {
           "key",
           ObjectJsonSchemaPropertyOutputPropertiesValue.of(
             LiteralJsonSchemaProperty.builder()
-              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
               .build()
           )
         )
@@ -244,7 +244,7 @@ class ObjectJsonSchemaPropertyOutputTest {
       .additionalProperties(
         ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .build()
         )
       )
@@ -270,7 +270,7 @@ class ObjectJsonSchemaPropertyOutputTest {
           "key",
           ObjectJsonSchemaPropertyOutputPropertiesValue.of(
             LiteralJsonSchemaProperty.builder()
-              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
               .build()
           )
         )
@@ -284,7 +284,7 @@ class ObjectJsonSchemaPropertyOutputTest {
       .additionalProperties(
         ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .build()
         )
       )
@@ -310,7 +310,7 @@ class ObjectJsonSchemaPropertyOutputTest {
           "key",
           ObjectJsonSchemaPropertyOutputPropertiesValue.of(
             LiteralJsonSchemaProperty.builder()
-              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
               .build()
           )
         )
@@ -324,7 +324,7 @@ class ObjectJsonSchemaPropertyOutputTest {
       .additionalProperties(
         ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .build()
         )
       )
@@ -355,7 +355,7 @@ class ObjectJsonSchemaPropertyOutputTest {
       .additionalProperties(
         ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .build()
         )
       )
@@ -382,7 +382,7 @@ class ObjectJsonSchemaPropertyOutputTest {
           "key",
           ObjectJsonSchemaPropertyOutputPropertiesValue.of(
             LiteralJsonSchemaProperty.builder()
-              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
               .build()
           )
         )
@@ -390,7 +390,7 @@ class ObjectJsonSchemaPropertyOutputTest {
       .additionalProperties(
         ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
           LiteralJsonSchemaProperty.builder()
-            .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+            .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
             .build()
         )
       )
@@ -417,7 +417,7 @@ class ObjectJsonSchemaPropertyOutputTest {
           "key",
           ObjectJsonSchemaPropertyOutputPropertiesValue.of(
             LiteralJsonSchemaProperty.builder()
-              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
               .build()
           )
         )
@@ -451,7 +451,7 @@ class ObjectJsonSchemaPropertyOutputTest {
           "key",
           ObjectJsonSchemaPropertyOutputPropertiesValue.of(
             LiteralJsonSchemaProperty.builder()
-              .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+              .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
               .build()
           )
         )

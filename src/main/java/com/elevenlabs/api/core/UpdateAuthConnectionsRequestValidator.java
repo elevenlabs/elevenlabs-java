@@ -7,6 +7,7 @@ import com.elevenlabs.api.core.Violation;
 import com.elevenlabs.api.resources.workspace.authconnections.requests.UpdateAuthConnectionsRequest;
 import com.elevenlabs.api.types.UpdateBasicAuthRequest;
 import com.elevenlabs.api.types.UpdateBearerAuthRequest;
+import com.elevenlabs.api.types.UpdateMtlsAuthRequest;
 import com.elevenlabs.api.types.UpdateOAuth2ClientCredsRequest;
 import com.elevenlabs.api.types.UpdateOAuth2JwtRequest;
 
@@ -59,6 +60,11 @@ public class UpdateAuthConnectionsRequestValidator
         @Override
         public Violation[] visit(UpdateOAuth2JwtRequest u) {
           return new UpdateOAuth2JwtRequestValidator().optional().validate(u);
+        }
+
+        @Override
+        public Violation[] visit(UpdateMtlsAuthRequest u) {
+          return new Violation[0];
         }
       }
     );

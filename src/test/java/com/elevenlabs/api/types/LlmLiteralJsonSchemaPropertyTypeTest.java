@@ -17,7 +17,7 @@ class LlmLiteralJsonSchemaPropertyTypeTest {
 
   @Test
   void roundTrips_branch_of0() throws Exception {
-    LlmLiteralJsonSchemaPropertyType value = LlmLiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN);
+    LlmLiteralJsonSchemaPropertyType value = LlmLiteralJsonSchemaPropertyType.of(Type1_3.BOOLEAN);
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     LlmLiteralJsonSchemaPropertyType roundTripped = ObjectMappers.JSON_MAPPER.readValue(
       json,

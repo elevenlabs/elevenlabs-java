@@ -23,6 +23,7 @@ class PatchAgentIssueRequestModelTest {
       .status(AgentIssueStatus.OPEN)
       .assigneeUserId("test-value")
       .priority(AgentIssuePriority.LOW)
+      .labels(java.util.List.of("test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchAgentIssueRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -39,6 +40,7 @@ class PatchAgentIssueRequestModelTest {
       .status(AgentIssueStatus.OPEN)
       .assigneeUserId("test-value")
       .priority(AgentIssuePriority.LOW)
+      .labels(java.util.List.of("test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchAgentIssueRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -56,6 +58,7 @@ class PatchAgentIssueRequestModelTest {
       .status(AgentIssueStatus.OPEN)
       .assigneeUserId("test-value")
       .priority(AgentIssuePriority.LOW)
+      .labels(java.util.List.of("test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchAgentIssueRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -72,6 +75,7 @@ class PatchAgentIssueRequestModelTest {
       .status(AgentIssueStatus.OPEN)
       .assigneeUserId("test-value")
       .priority(AgentIssuePriority.LOW)
+      .labels(java.util.List.of("test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchAgentIssueRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -89,6 +93,7 @@ class PatchAgentIssueRequestModelTest {
       .status(AgentIssueStatus.OPEN)
       .assigneeUserId("test-value")
       .priority(AgentIssuePriority.LOW)
+      .labels(java.util.List.of("test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchAgentIssueRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -105,6 +110,7 @@ class PatchAgentIssueRequestModelTest {
       .qaComment("test-value")
       .assigneeUserId("test-value")
       .priority(AgentIssuePriority.LOW)
+      .labels(java.util.List.of("test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchAgentIssueRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -121,6 +127,7 @@ class PatchAgentIssueRequestModelTest {
       .qaComment("test-value")
       .status(AgentIssueStatus.OPEN)
       .priority(AgentIssuePriority.LOW)
+      .labels(java.util.List.of("test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchAgentIssueRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -138,6 +145,7 @@ class PatchAgentIssueRequestModelTest {
       .status(AgentIssueStatus.OPEN)
       .assigneeUserId((String) null)
       .priority(AgentIssuePriority.LOW)
+      .labels(java.util.List.of("test-value"))
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchAgentIssueRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -154,6 +162,42 @@ class PatchAgentIssueRequestModelTest {
       .qaComment("test-value")
       .status(AgentIssueStatus.OPEN)
       .assigneeUserId("test-value")
+      .labels(java.util.List.of("test-value"))
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    PatchAgentIssueRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      PatchAgentIssueRequestModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_labels() throws Exception {
+    PatchAgentIssueRequestModel value = PatchAgentIssueRequestModel.builder()
+      .title("test-value")
+      .qaComment("test-value")
+      .status(AgentIssueStatus.OPEN)
+      .assigneeUserId("test-value")
+      .priority(AgentIssuePriority.LOW)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    PatchAgentIssueRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      PatchAgentIssueRequestModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_labels() throws Exception {
+    PatchAgentIssueRequestModel value = PatchAgentIssueRequestModel.builder()
+      .title("test-value")
+      .qaComment("test-value")
+      .status(AgentIssueStatus.OPEN)
+      .assigneeUserId("test-value")
+      .priority(AgentIssuePriority.LOW)
+      .labels((java.util.List<String>) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     PatchAgentIssueRequestModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(

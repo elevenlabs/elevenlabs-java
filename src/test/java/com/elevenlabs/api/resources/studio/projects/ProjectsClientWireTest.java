@@ -673,7 +673,7 @@ class ProjectsClientWireTest {
 
     ConvertProjectResponseModel result = client.convert(
       "test-value",
-      ConvertProjectsRequest.builder().build()
+      ConvertProjectsRequest.builder().regenerateOutdated(true).build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
@@ -688,6 +688,7 @@ class ProjectsClientWireTest {
       true,
       recordedRequest.getPath().contains("/v1/studio/projects/test-value/convert")
     );
+    assertEquals(true, recordedRequest.getPath().contains("regenerate_outdated=true"));
   }
 
   @Test
@@ -710,7 +711,10 @@ class ProjectsClientWireTest {
     );
 
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
-      client.convert("test-value", ConvertProjectsRequest.builder().build())
+      client.convert(
+        "test-value",
+        ConvertProjectsRequest.builder().regenerateOutdated(true).build()
+      )
     );
     assertEquals(422, thrown.statusCode());
   }

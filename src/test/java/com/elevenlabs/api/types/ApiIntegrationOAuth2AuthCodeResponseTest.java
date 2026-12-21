@@ -61,6 +61,14 @@ class ApiIntegrationOAuth2AuthCodeResponseTest {
                 .build()
             )
           )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
+                .build()
+            )
+          )
           .build()
       )
       .status(AuthConnectionStatus.ACTIVE)
@@ -120,6 +128,14 @@ class ApiIntegrationOAuth2AuthCodeResponseTest {
                 .build()
             )
           )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
+                .build()
+            )
+          )
           .build()
       )
       .status(AuthConnectionStatus.ACTIVE)
@@ -176,6 +192,14 @@ class ApiIntegrationOAuth2AuthCodeResponseTest {
               DependentIntegrationConnectionIdentifier.builder()
                 .id("test-value")
                 .name("test-value")
+                .build()
+            )
+          )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
                 .build()
             )
           )
@@ -263,6 +287,14 @@ class ApiIntegrationOAuth2AuthCodeResponseTest {
                 .build()
             )
           )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
+                .build()
+            )
+          )
           .build()
       )
       .statusDetail("test-value")
@@ -322,6 +354,14 @@ class ApiIntegrationOAuth2AuthCodeResponseTest {
                 .build()
             )
           )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
+                .build()
+            )
+          )
           .build()
       )
       .status(AuthConnectionStatus.ACTIVE)
@@ -378,6 +418,14 @@ class ApiIntegrationOAuth2AuthCodeResponseTest {
               DependentIntegrationConnectionIdentifier.builder()
                 .id("test-value")
                 .name("test-value")
+                .build()
+            )
+          )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
                 .build()
             )
           )
@@ -441,6 +489,14 @@ class ApiIntegrationOAuth2AuthCodeResponseTest {
                 .build()
             )
           )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
+                .build()
+            )
+          )
           .build()
       )
       .status(AuthConnectionStatus.ACTIVE)
@@ -497,6 +553,14 @@ class ApiIntegrationOAuth2AuthCodeResponseTest {
               DependentIntegrationConnectionIdentifier.builder()
                 .id("test-value")
                 .name("test-value")
+                .build()
+            )
+          )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
                 .build()
             )
           )

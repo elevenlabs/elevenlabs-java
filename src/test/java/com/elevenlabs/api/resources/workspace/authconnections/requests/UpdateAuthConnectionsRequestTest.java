@@ -10,6 +10,8 @@ import com.elevenlabs.api.types.UpdateBasicAuthRequest;
 import com.elevenlabs.api.types.UpdateBasicAuthRequestAuthType;
 import com.elevenlabs.api.types.UpdateBearerAuthRequest;
 import com.elevenlabs.api.types.UpdateBearerAuthRequestAuthType;
+import com.elevenlabs.api.types.UpdateMtlsAuthRequest;
+import com.elevenlabs.api.types.UpdateMtlsAuthRequestAuthType;
 import com.elevenlabs.api.types.UpdateOAuth2ClientCredsRequest;
 import com.elevenlabs.api.types.UpdateOAuth2ClientCredsRequestAuthType;
 import com.elevenlabs.api.types.UpdateOAuth2JwtRequest;
@@ -101,6 +103,26 @@ class UpdateAuthConnectionsRequestTest {
         .jwtUsage(UpdateOAuth2JwtRequestJwtUsage.AUTHORIZATION_GRANT)
         .extraHeaders(java.util.Map.of("key", "test-value"))
         .secretKey("test-value")
+        .build()
+    );
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    UpdateAuthConnectionsRequest roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      UpdateAuthConnectionsRequest.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_branch_of4() throws Exception {
+    UpdateAuthConnectionsRequest value = UpdateAuthConnectionsRequest.of(
+      UpdateMtlsAuthRequest.builder()
+        .authType(UpdateMtlsAuthRequestAuthType.MTLS)
+        .provider("test-value")
+        .clientCertificate("test-value")
+        .clientKey("test-value")
+        .caCertificate("test-value")
+        .keyPassphrase("test-value")
         .build()
     );
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);

@@ -10,7 +10,7 @@ import com.elevenlabs.api.types.BinaryScoring;
 import com.elevenlabs.api.types.DataCollectionValueSchema;
 import com.elevenlabs.api.types.DataCollectionValueSchemaType;
 import com.elevenlabs.api.types.Llm;
-import com.elevenlabs.api.types.Type1_3;
+import com.elevenlabs.api.types.Type1_4;
 import com.elevenlabs.api.types.UserDataCollectionAnalysisItemInput;
 import com.elevenlabs.api.types.UserDataCollectionAnalysisItemInputKind;
 import com.elevenlabs.api.types.UserDataCollectionAnalysisItemInputSource;
@@ -55,7 +55,7 @@ class CreateAnalysisItemsRequestTest {
         .name("test-value")
         .valueSchema(
           DataCollectionValueSchema.builder()
-            .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+            .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
             .build()
         )
         .source(UserDataCollectionAnalysisItemInputSource.USER)

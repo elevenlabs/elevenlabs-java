@@ -4,24 +4,39 @@
 package com.elevenlabs.api.resources.studio.projects.requests;
 
 import com.elevenlabs.api.core.ModelConverter;
+import com.elevenlabs.api.core.Nullable;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 @JsonDeserialize(builder = ConvertProjectsRequest.Builder.class)
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 public final class ConvertProjectsRequest {
 
+  private final Optional<Boolean> regenerateOutdated;
   private final Map<String, Object> additionalProperties;
 
   private ConvertProjectsRequest(Builder builder) {
+    this.regenerateOutdated = builder.regenerateOutdated;
     this.additionalProperties = builder.additionalProperties;
+  }
+
+  /**
+   * @return Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
+   */
+  @JsonIgnore
+  public Optional<Boolean> getRegenerateOutdated() {
+    return regenerateOutdated == null ? Optional.empty() : regenerateOutdated;
   }
 
   @JsonAnyGetter
@@ -34,12 +49,12 @@ public final class ConvertProjectsRequest {
     if (this == other) return true;
     if (!(other instanceof ConvertProjectsRequest)) return false;
     ConvertProjectsRequest that = (ConvertProjectsRequest) other;
-    return true;
+    return Objects.equals(regenerateOutdated, that.regenerateOutdated);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(this.regenerateOutdated);
   }
 
   @java.lang.Override
@@ -54,12 +69,37 @@ public final class ConvertProjectsRequest {
   @JsonIgnoreProperties(ignoreUnknown = true)
   public static final class Builder {
 
+    private Optional<Boolean> regenerateOutdated = Optional.empty();
+
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
 
     private Builder() {}
 
     public Builder from(ConvertProjectsRequest other) {
+      regenerateOutdated(other.getRegenerateOutdated());
+      return this;
+    }
+
+    @JsonSetter(value = "regenerate_outdated", nulls = Nulls.SKIP)
+    public Builder regenerateOutdated(Optional<Boolean> regenerateOutdated) {
+      this.regenerateOutdated = regenerateOutdated;
+      return this;
+    }
+
+    public Builder regenerateOutdated(Boolean regenerateOutdated) {
+      this.regenerateOutdated = Optional.ofNullable(regenerateOutdated);
+      return this;
+    }
+
+    public Builder regenerateOutdated(Nullable<Boolean> regenerateOutdated) {
+      if (regenerateOutdated.isNull()) {
+        this.regenerateOutdated = null;
+      } else if (regenerateOutdated.isEmpty()) {
+        this.regenerateOutdated = Optional.empty();
+      } else {
+        this.regenerateOutdated = Optional.of(regenerateOutdated.get());
+      }
       return this;
     }
 

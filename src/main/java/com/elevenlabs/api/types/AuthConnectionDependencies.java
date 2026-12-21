@@ -28,12 +28,14 @@ public final class AuthConnectionDependencies {
   private final Optional<List<AuthConnectionDependenciesToolsItem>> tools;
   private final Optional<List<AuthConnectionDependenciesMcpServersItem>> mcpServers;
   private final Optional<List<DependentIntegrationConnectionIdentifier>> integrationConnections;
+  private final Optional<List<DependentEnvironmentVariableIdentifier>> environmentVariables;
   private final Map<String, Object> additionalProperties;
 
   private AuthConnectionDependencies(Builder builder) {
     this.tools = builder.tools;
     this.mcpServers = builder.mcpServers;
     this.integrationConnections = builder.integrationConnections;
+    this.environmentVariables = builder.environmentVariables;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -52,6 +54,11 @@ public final class AuthConnectionDependencies {
     return integrationConnections;
   }
 
+  @JsonProperty("environment_variables")
+  public Optional<List<DependentEnvironmentVariableIdentifier>> getEnvironmentVariables() {
+    return environmentVariables;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -65,13 +72,19 @@ public final class AuthConnectionDependencies {
     return (
       Objects.equals(tools, that.tools) &&
       Objects.equals(mcpServers, that.mcpServers) &&
-      Objects.equals(integrationConnections, that.integrationConnections)
+      Objects.equals(integrationConnections, that.integrationConnections) &&
+      Objects.equals(environmentVariables, that.environmentVariables)
     );
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.tools, this.mcpServers, this.integrationConnections);
+    return Objects.hash(
+      this.tools,
+      this.mcpServers,
+      this.integrationConnections,
+      this.environmentVariables
+    );
   }
 
   @java.lang.Override
@@ -90,6 +103,8 @@ public final class AuthConnectionDependencies {
     private Optional<List<AuthConnectionDependenciesMcpServersItem>> mcpServers = Optional.empty();
     private Optional<List<DependentIntegrationConnectionIdentifier>> integrationConnections =
       Optional.empty();
+    private Optional<List<DependentEnvironmentVariableIdentifier>> environmentVariables =
+      Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -100,6 +115,7 @@ public final class AuthConnectionDependencies {
       tools(other.getTools());
       mcpServers(other.getMcpServers());
       integrationConnections(other.getIntegrationConnections());
+      environmentVariables(other.getEnvironmentVariables());
       return this;
     }
 
@@ -137,6 +153,21 @@ public final class AuthConnectionDependencies {
       List<DependentIntegrationConnectionIdentifier> integrationConnections
     ) {
       this.integrationConnections = Optional.ofNullable(integrationConnections);
+      return this;
+    }
+
+    @JsonSetter(value = "environment_variables", nulls = Nulls.SKIP)
+    public Builder environmentVariables(
+      Optional<List<DependentEnvironmentVariableIdentifier>> environmentVariables
+    ) {
+      this.environmentVariables = environmentVariables;
+      return this;
+    }
+
+    public Builder environmentVariables(
+      List<DependentEnvironmentVariableIdentifier> environmentVariables
+    ) {
+      this.environmentVariables = Optional.ofNullable(environmentVariables);
       return this;
     }
 

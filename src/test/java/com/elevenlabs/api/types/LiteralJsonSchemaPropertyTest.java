@@ -18,7 +18,7 @@ class LiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     LiteralJsonSchemaProperty value = LiteralJsonSchemaProperty.builder()
-      .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+      .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
@@ -41,7 +41,7 @@ class LiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_omit_description() throws Exception {
     LiteralJsonSchemaProperty value = LiteralJsonSchemaProperty.builder()
-      .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+      .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
       .dynamicVariable("test-value")
@@ -63,7 +63,7 @@ class LiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_omit_enum() throws Exception {
     LiteralJsonSchemaProperty value = LiteralJsonSchemaProperty.builder()
-      .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+      .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
       .description("test-value")
       .isSystemProvided(true)
       .dynamicVariable("test-value")
@@ -85,7 +85,7 @@ class LiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_null_enum() throws Exception {
     LiteralJsonSchemaProperty value = LiteralJsonSchemaProperty.builder()
-      .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+      .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
       .description("test-value")
       .enum_((java.util.List<String>) null)
       .isSystemProvided(true)
@@ -108,7 +108,7 @@ class LiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_omit_isSystemProvided() throws Exception {
     LiteralJsonSchemaProperty value = LiteralJsonSchemaProperty.builder()
-      .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+      .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .dynamicVariable("test-value")
@@ -130,7 +130,7 @@ class LiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_omit_dynamicVariable() throws Exception {
     LiteralJsonSchemaProperty value = LiteralJsonSchemaProperty.builder()
-      .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+      .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
@@ -152,7 +152,7 @@ class LiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_omit_allowedValues() throws Exception {
     LiteralJsonSchemaProperty value = LiteralJsonSchemaProperty.builder()
-      .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+      .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
@@ -172,7 +172,7 @@ class LiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_null_allowedValues() throws Exception {
     LiteralJsonSchemaProperty value = LiteralJsonSchemaProperty.builder()
-      .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+      .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
@@ -193,7 +193,7 @@ class LiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_omit_allowedValuesDynamicVariable() throws Exception {
     LiteralJsonSchemaProperty value = LiteralJsonSchemaProperty.builder()
-      .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+      .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
@@ -215,7 +215,7 @@ class LiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_omit_constantValue() throws Exception {
     LiteralJsonSchemaProperty value = LiteralJsonSchemaProperty.builder()
-      .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+      .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
@@ -237,7 +237,7 @@ class LiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_null_constantValue() throws Exception {
     LiteralJsonSchemaProperty value = LiteralJsonSchemaProperty.builder()
-      .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+      .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)
@@ -260,7 +260,7 @@ class LiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_omit_isOmitted() throws Exception {
     LiteralJsonSchemaProperty value = LiteralJsonSchemaProperty.builder()
-      .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+      .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .isSystemProvided(true)

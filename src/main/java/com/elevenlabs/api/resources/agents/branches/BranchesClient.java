@@ -17,6 +17,7 @@ import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.agents.branches.requests.BodyCreateANewBranchV1ConvaiAgentsAgentIdBranchesPost;
 import com.elevenlabs.api.resources.agents.branches.requests.BodyMergeABranchIntoATargetBranchV1ConvaiAgentsAgentIdBranchesSourceBranchIdMergePost;
 import com.elevenlabs.api.resources.agents.branches.requests.BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost;
+import com.elevenlabs.api.resources.agents.branches.requests.BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost;
 import com.elevenlabs.api.resources.agents.branches.requests.BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch;
 import com.elevenlabs.api.resources.agents.branches.requests.GetBranchesRequest;
 import com.elevenlabs.api.resources.agents.branches.requests.ListBranchesRequest;
@@ -51,6 +52,7 @@ public class BranchesClient {
   private RequestConfig mergeConfig;
   private RequestConfig previewRebaseConfig;
   private RequestConfig rebaseConfig;
+  private RequestConfig revertConfig;
 
   /**
    * Constructs a new instance of BranchesClient.
@@ -214,6 +216,19 @@ public class BranchesClient {
    */
   public BranchesClient setRebaseConfig(RequestConfig config) {
     this.rebaseConfig = config;
+    return this;
+  }
+
+  /**
+   * Sets method-level configuration for {@code revert}.
+   * Method-level overrides take precedence over service-level configuration but are
+   * overridden by request-level configurations.
+   *
+   * @param config The configuration overrides to apply at the method level
+   * @return This service instance for method chaining
+   */
+  public BranchesClient setRevertConfig(RequestConfig config) {
+    this.revertConfig = config;
     return this;
   }
 
@@ -808,6 +823,70 @@ public class BranchesClient {
   }
 
   /**
+   * Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer <code>expected_tip_version_id</code>.
+   *
+   * @param agentId String The id of an agent. This is returned on agent creation.
+   * @param branchId String Unique identifier for the branch.
+   * @param bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost {@link BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost} Request Body
+   * @return response of {@code Object}
+   */
+  public Object revert(
+    String agentId,
+    String branchId,
+    BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost
+  ) {
+    return this.revert(
+        agentId,
+        branchId,
+        bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost,
+        null
+      );
+  }
+
+  /**
+   * Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer <code>expected_tip_version_id</code>.
+   *
+   * @param agentId String The id of an agent. This is returned on agent creation.
+   * @param branchId String Unique identifier for the branch.
+   * @param bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost {@link BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost} Request Body
+   * @return response of {@code Object}
+   */
+  public Object revert(
+    String agentId,
+    String branchId,
+    BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost,
+    RequestOptions requestOptions
+  ) {
+    return withRawResponse()
+      .revert(
+        agentId,
+        branchId,
+        bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost,
+        requestOptions
+      )
+      .getData();
+  }
+
+  private Request buildRevertRequest(
+    String agentId,
+    String branchId,
+    BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost,
+    RequestConfig resolvedConfig
+  ) {
+    return new RequestBuilder(
+      HttpMethod.POST,
+      resolveBaseUrl(resolvedConfig, Environment.DEFAULT),
+      "v1/convai/agents/{agent_id}/branches/{branch_id}/revert"
+    )
+      .setHeader("Accept", "application/json")
+      .setPathParameter("agent_id", agentId)
+      .setPathParameter("branch_id", branchId)
+      .applyRequestConfig(resolvedConfig)
+      .setJsonContent(bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost)
+      .build();
+  }
+
+  /**
    * Returns an accessor whose methods mirror this service but return the full HTTP response
    * (status code, headers, and raw body) wrapped alongside the parsed data.
    *
@@ -1365,6 +1444,63 @@ public class BranchesClient {
         new UnprocessableEntityError((HttpValidationError) body, rawResponse)
       );
       Request request = buildRebaseRequest(agentId, branchId, requestParameters, resolvedConfig);
+      Response response = execute(request, resolvedConfig);
+      byte[] bodyBytes = ModelConverter.readBytes(response);
+      return new ElevenlabsApiHttpResponse<>(
+        response,
+        bodyBytes,
+        ModelConverter.convert(bodyBytes, new TypeReference<Object>() {})
+      );
+    }
+
+    /**
+     * Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer <code>expected_tip_version_id</code>.
+     *
+     * @param agentId String The id of an agent. This is returned on agent creation.
+     * @param branchId String Unique identifier for the branch.
+     * @param bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost {@link BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<Object>}
+     */
+    public ElevenlabsApiHttpResponse<Object> revert(
+      String agentId,
+      String branchId,
+      BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost
+    ) {
+      return this.revert(
+          agentId,
+          branchId,
+          bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost,
+          null
+        );
+    }
+
+    /**
+     * Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer <code>expected_tip_version_id</code>.
+     *
+     * @param agentId String The id of an agent. This is returned on agent creation.
+     * @param branchId String Unique identifier for the branch.
+     * @param bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost {@link BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost} Request Body
+     * @return response of {@code ElevenlabsApiHttpResponse<Object>}
+     */
+    public ElevenlabsApiHttpResponse<Object> revert(
+      String agentId,
+      String branchId,
+      BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost,
+      RequestOptions requestOptions
+    ) {
+      RequestConfig resolvedConfig = getResolvedConfig(
+        revertConfig,
+        requestOptions == null ? null : requestOptions.toRequestConfig()
+      );
+      addErrorMapping(422, HttpValidationError.class, (message, code, body, rawResponse) ->
+        new UnprocessableEntityError((HttpValidationError) body, rawResponse)
+      );
+      Request request = buildRevertRequest(
+        agentId,
+        branchId,
+        bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost,
+        resolvedConfig
+      );
       Response response = execute(request, resolvedConfig);
       byte[] bodyBytes = ModelConverter.readBytes(response);
       return new ElevenlabsApiHttpResponse<>(

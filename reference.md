@@ -11625,7 +11625,7 @@ client.agents().issues().get(
 <dl>
 <dd>
 
-Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 
 </dd>
 </dl>
@@ -12331,7 +12331,7 @@ client.agents().triageTickets().get(
 <dl>
 <dd>
 
-**Deprecated.** Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+**Deprecated.** Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 
 </dd>
 </dl>
@@ -16721,6 +16721,81 @@ client.agents().branches().rebase(
 </dl>
 </details>
 
+<details><summary><code>client.agents.branches.revert(agentId, branchId, bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost) -> Object</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().branches().revert(
+    agentId,
+    branchId,
+    bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agentId:** `String` — The id of an agent. This is returned on agent creation.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**branchId:** `String` — Unique identifier for the branch.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**bodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost:** `BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost` — Request Body
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
 ## Agents Versions
 
 <details><summary><code>client.agents.versions.get(agentId, versionId, requestParameters) -> AgentVersionMetadata</code></summary>
@@ -19947,7 +20022,7 @@ client.agents().agentsUsers().findByIdentity(findAgentsUserByIdentityRequestMode
 
 ## Agents Realtime
 
-<details><summary><code>client.agents.realtime.listConversationGroups(requestParameters) -> RealtimeConversationGroupsResponseModel</code></summary>
+<details><summary><code>client.agents.realtime.listConversationGroups(requestParameters) -> ConversationGroupsResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -20002,7 +20077,7 @@ client.agents().realtime().listConversationGroups(requestParameters);
 </dl>
 </details>
 
-<details><summary><code>client.agents.realtime.createConversationGroup(createRealtimeConversationGroupRequestModel) -> RealtimeConversationGroupResponseModel</code></summary>
+<details><summary><code>client.agents.realtime.createConversationGroup(createConversationGroupRequestModel) -> ConversationGroupResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -20030,7 +20105,7 @@ Create a realtime conversation group owned by the current user.
 <dd>
 
 ```java
-client.agents().realtime().createConversationGroup(createRealtimeConversationGroupRequestModel);
+client.agents().realtime().createConversationGroup(createConversationGroupRequestModel);
 ```
 
 </dd>
@@ -20046,7 +20121,7 @@ client.agents().realtime().createConversationGroup(createRealtimeConversationGro
 <dl>
 <dd>
 
-**createRealtimeConversationGroupRequestModel:** `CreateRealtimeConversationGroupRequestModel` — Request Body
+**createConversationGroupRequestModel:** `CreateConversationGroupRequestModel` — Request Body
 
 </dd>
 </dl>
@@ -20057,7 +20132,7 @@ client.agents().realtime().createConversationGroup(createRealtimeConversationGro
 </dl>
 </details>
 
-<details><summary><code>client.agents.realtime.getConversationGroup(conversationGroupId, requestParameters) -> RealtimeConversationGroupResponseModel</code></summary>
+<details><summary><code>client.agents.realtime.getConversationGroup(conversationGroupId, requestParameters) -> ConversationGroupResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -20123,7 +20198,7 @@ client.agents().realtime().getConversationGroup(
 </dl>
 </details>
 
-<details><summary><code>client.agents.realtime.updateConversationGroup(conversationGroupId, updateRealtimeConversationGroupRequestModel) -> RealtimeConversationGroupResponseModel</code></summary>
+<details><summary><code>client.agents.realtime.updateConversationGroup(conversationGroupId, updateConversationGroupRequestModel) -> ConversationGroupResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -20153,7 +20228,7 @@ Rename or re-describe a realtime conversation group.
 ```java
 client.agents().realtime().updateConversationGroup(
     conversationGroupId,
-    updateRealtimeConversationGroupRequestModel
+    updateConversationGroupRequestModel
 );
 ```
 
@@ -20178,7 +20253,7 @@ client.agents().realtime().updateConversationGroup(
 <dl>
 <dd>
 
-**updateRealtimeConversationGroupRequestModel:** `UpdateRealtimeConversationGroupRequestModel` — Request Body
+**updateConversationGroupRequestModel:** `UpdateConversationGroupRequestModel` — Request Body
 
 </dd>
 </dl>
@@ -24699,7 +24774,7 @@ client.audioNative().updateContentFromUrl(bodyUpdateAudioNativeContentFromUrlV1A
 <dl>
 <dd>
 
-Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it. Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, or `failed`. The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it. Returns as soon as the job exists, before the media has been fetched. The job starts `preparing`, is `queued` until a lipsync worker picks it up, then `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`. The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
 
 </dd>
 </dl>
@@ -24754,7 +24829,7 @@ client.lipsync().create(bodyCreateLipsyncJobV1LipsyncPost);
 <dl>
 <dd>
 
-Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed` or was `rejected`, `error` says why.
 
 </dd>
 </dl>
@@ -25561,6 +25636,74 @@ client.reception().receptionists().rules().delete(
 <dd>
 
 **requestParameters:** `DeleteRulesRequest` — Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## Reception Receptionists Conversations
+
+<details><summary><code>client.reception.receptionists.conversations.list(agentId, requestParameters) -> ReceptionConversationsPage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Page through one receptionist's conversations, newest first.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().receptionists().conversations().list(
+    agentId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agentId:** `String` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `com.elevenlabs.api.resources.reception.receptionists.conversations.requests.ListConversationsRequest` — Request Parameters Object
 
 </dd>
 </dl>
@@ -26419,6 +26562,195 @@ client.reception().team().invites().cancel(requestParameters);
 <dd>
 
 **requestParameters:** `BodySmbCancelTeamInvite` — Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## Reception Conversations
+
+<details><summary><code>client.reception.conversations.list(requestParameters) -> ReceptionConversationsPage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Page through the workspace's receptionist conversations, newest first.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().conversations().list(requestParameters);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestParameters:** `com.elevenlabs.api.resources.reception.conversations.requests.ListConversationsRequest` — Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.conversations.get(conversationId, requestParameters) -> ReceptionConversationDetail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Read one conversation with its transcript, and the messages and knowledge gaps it left.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().conversations().get(
+    conversationId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `String` — ID of the conversation.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `com.elevenlabs.api.resources.reception.conversations.requests.GetConversationsRequest` — Request Parameters Object
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reception.conversations.getRecording(conversationId, requestParameters) -> InputStream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream the conversation's recording.
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.reception().conversations().getRecording(
+    conversationId,
+    requestParameters
+);
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `String` — ID of the conversation.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestParameters:** `GetRecordingConversationsRequest` — Request Parameters Object
 
 </dd>
 </dl>

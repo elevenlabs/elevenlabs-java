@@ -59,7 +59,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -68,7 +68,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -131,7 +131,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -140,7 +140,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -203,7 +203,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -212,7 +212,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -275,7 +275,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -284,7 +284,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -347,7 +347,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -356,7 +356,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -419,7 +419,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -428,7 +428,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -481,7 +481,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -490,7 +490,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -553,7 +553,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -562,7 +562,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -625,7 +625,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -634,7 +634,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -697,7 +697,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -706,7 +706,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -763,7 +763,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -772,7 +772,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -881,7 +881,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -890,7 +890,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -953,7 +953,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -962,7 +962,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -1023,7 +1023,7 @@ class ClientToolConfigOutputTest {
               "key",
               ObjectJsonSchemaPropertyOutputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -1032,7 +1032,7 @@ class ClientToolConfigOutputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyOutputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )

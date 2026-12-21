@@ -6,7 +6,7 @@ package com.elevenlabs.api.core;
 import com.elevenlabs.api.core.ListValidator;
 import com.elevenlabs.api.core.Violation;
 import com.elevenlabs.api.types.LlmLiteralJsonSchemaPropertyType;
-import com.elevenlabs.api.types.Type1_2;
+import com.elevenlabs.api.types.Type1_3;
 import java.util.List;
 
 /**
@@ -43,7 +43,7 @@ public class LlmLiteralJsonSchemaPropertyTypeValidator
     return llmLiteralJsonSchemaPropertyType.visit(
       new LlmLiteralJsonSchemaPropertyType.Visitor<Violation[]>() {
         @Override
-        public Violation[] visit(Type1_2 t) {
+        public Violation[] visit(Type1_3 t) {
           return new Violation[0];
         }
 

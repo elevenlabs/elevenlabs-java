@@ -11,21 +11,21 @@ import com.elevenlabs.api.core.ApiConfig;
 import com.elevenlabs.api.core.ObjectMappers;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.agents.realtime.requests.ClearConversationGroupRealtimeRequest;
-import com.elevenlabs.api.resources.agents.realtime.requests.CreateRealtimeConversationGroupRequestModel;
+import com.elevenlabs.api.resources.agents.realtime.requests.CreateConversationGroupRequestModel;
 import com.elevenlabs.api.resources.agents.realtime.requests.DeleteConversationGroupRealtimeRequest;
 import com.elevenlabs.api.resources.agents.realtime.requests.GetConversationGroupRealtimeRequest;
 import com.elevenlabs.api.resources.agents.realtime.requests.ListConversationGroupsRealtimeRequest;
 import com.elevenlabs.api.resources.agents.realtime.requests.SetConversationGroupRequestModel;
-import com.elevenlabs.api.resources.agents.realtime.requests.UpdateRealtimeConversationGroupRequestModel;
+import com.elevenlabs.api.resources.agents.realtime.requests.UpdateConversationGroupRequestModel;
 import com.elevenlabs.api.types.ClientSecretResponse;
+import com.elevenlabs.api.types.ConversationGroupResponseModel;
+import com.elevenlabs.api.types.ConversationGroupSharingSummary;
+import com.elevenlabs.api.types.ConversationGroupsResponseModel;
 import com.elevenlabs.api.types.CreateClientSecretRequest;
 import com.elevenlabs.api.types.ExpiresAfter;
 import com.elevenlabs.api.types.HttpValidationError;
 import com.elevenlabs.api.types.OpenAiSessionConfigInput;
 import com.elevenlabs.api.types.OpenAiSessionConfigOutput;
-import com.elevenlabs.api.types.RealtimeConversationGroupResponseModel;
-import com.elevenlabs.api.types.RealtimeConversationGroupSharingSummary;
-import com.elevenlabs.api.types.RealtimeConversationGroupsResponseModel;
 import com.elevenlabs.api.types.ResourceAccessInfo;
 import com.elevenlabs.api.types.ResourceAccessInfoRole;
 import com.elevenlabs.api.types.ValidationError;
@@ -75,10 +75,10 @@ class RealtimeClientWireTest {
         .setResponseCode(200)
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
-            RealtimeConversationGroupsResponseModel.builder()
+            ConversationGroupsResponseModel.builder()
               .conversationGroups(
                 java.util.List.of(
-                  RealtimeConversationGroupResponseModel.builder()
+                  ConversationGroupResponseModel.builder()
                     .id("test-value")
                     .title("test-value")
                     .accessInfo(
@@ -89,9 +89,7 @@ class RealtimeClientWireTest {
                         .role(ResourceAccessInfoRole.ADMIN)
                         .build()
                     )
-                    .sharing(
-                      RealtimeConversationGroupSharingSummary.builder().peopleCount(1).build()
-                    )
+                    .sharing(ConversationGroupSharingSummary.builder().peopleCount(1).build())
                     .createdAtUnixSecs(1)
                     .build()
                 )
@@ -104,7 +102,7 @@ class RealtimeClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    RealtimeConversationGroupsResponseModel result = client.listConversationGroups(
+    ConversationGroupsResponseModel result = client.listConversationGroups(
       ListConversationGroupsRealtimeRequest.builder()
         .pageSize(1)
         .search("test-value")
@@ -113,10 +111,10 @@ class RealtimeClientWireTest {
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        RealtimeConversationGroupsResponseModel.builder()
+        ConversationGroupsResponseModel.builder()
           .conversationGroups(
             java.util.List.of(
-              RealtimeConversationGroupResponseModel.builder()
+              ConversationGroupResponseModel.builder()
                 .id("test-value")
                 .title("test-value")
                 .accessInfo(
@@ -127,7 +125,7 @@ class RealtimeClientWireTest {
                     .role(ResourceAccessInfoRole.ADMIN)
                     .build()
                 )
-                .sharing(RealtimeConversationGroupSharingSummary.builder().peopleCount(1).build())
+                .sharing(ConversationGroupSharingSummary.builder().peopleCount(1).build())
                 .createdAtUnixSecs(1)
                 .build()
             )
@@ -184,7 +182,7 @@ class RealtimeClientWireTest {
         .setResponseCode(200)
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
-            RealtimeConversationGroupResponseModel.builder()
+            ConversationGroupResponseModel.builder()
               .id("test-value")
               .title("test-value")
               .accessInfo(
@@ -195,7 +193,7 @@ class RealtimeClientWireTest {
                   .role(ResourceAccessInfoRole.ADMIN)
                   .build()
               )
-              .sharing(RealtimeConversationGroupSharingSummary.builder().peopleCount(1).build())
+              .sharing(ConversationGroupSharingSummary.builder().peopleCount(1).build())
               .createdAtUnixSecs(1)
               .description("test-value")
               .build()
@@ -204,15 +202,15 @@ class RealtimeClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    RealtimeConversationGroupResponseModel result = client.createConversationGroup(
-      CreateRealtimeConversationGroupRequestModel.builder()
+    ConversationGroupResponseModel result = client.createConversationGroup(
+      CreateConversationGroupRequestModel.builder()
         .title("test-value")
         .description("test-value")
         .build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        RealtimeConversationGroupResponseModel.builder()
+        ConversationGroupResponseModel.builder()
           .id("test-value")
           .title("test-value")
           .accessInfo(
@@ -223,7 +221,7 @@ class RealtimeClientWireTest {
               .role(ResourceAccessInfoRole.ADMIN)
               .build()
           )
-          .sharing(RealtimeConversationGroupSharingSummary.builder().peopleCount(1).build())
+          .sharing(ConversationGroupSharingSummary.builder().peopleCount(1).build())
           .createdAtUnixSecs(1)
           .description("test-value")
           .build()
@@ -235,7 +233,7 @@ class RealtimeClientWireTest {
     assertEquals("POST", recordedRequest.getMethod());
     assertJsonEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        CreateRealtimeConversationGroupRequestModel.builder()
+        CreateConversationGroupRequestModel.builder()
           .title("test-value")
           .description("test-value")
           .build()
@@ -265,7 +263,7 @@ class RealtimeClientWireTest {
 
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
       client.createConversationGroup(
-        CreateRealtimeConversationGroupRequestModel.builder()
+        CreateConversationGroupRequestModel.builder()
           .title("test-value")
           .description("test-value")
           .build()
@@ -281,7 +279,7 @@ class RealtimeClientWireTest {
         .setResponseCode(200)
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
-            RealtimeConversationGroupResponseModel.builder()
+            ConversationGroupResponseModel.builder()
               .id("test-value")
               .title("test-value")
               .accessInfo(
@@ -292,7 +290,7 @@ class RealtimeClientWireTest {
                   .role(ResourceAccessInfoRole.ADMIN)
                   .build()
               )
-              .sharing(RealtimeConversationGroupSharingSummary.builder().peopleCount(1).build())
+              .sharing(ConversationGroupSharingSummary.builder().peopleCount(1).build())
               .createdAtUnixSecs(1)
               .description("test-value")
               .build()
@@ -301,13 +299,13 @@ class RealtimeClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    RealtimeConversationGroupResponseModel result = client.getConversationGroup(
+    ConversationGroupResponseModel result = client.getConversationGroup(
       "test-value",
       GetConversationGroupRealtimeRequest.builder().build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        RealtimeConversationGroupResponseModel.builder()
+        ConversationGroupResponseModel.builder()
           .id("test-value")
           .title("test-value")
           .accessInfo(
@@ -318,7 +316,7 @@ class RealtimeClientWireTest {
               .role(ResourceAccessInfoRole.ADMIN)
               .build()
           )
-          .sharing(RealtimeConversationGroupSharingSummary.builder().peopleCount(1).build())
+          .sharing(ConversationGroupSharingSummary.builder().peopleCount(1).build())
           .createdAtUnixSecs(1)
           .description("test-value")
           .build()
@@ -369,7 +367,7 @@ class RealtimeClientWireTest {
         .setResponseCode(200)
         .setBody(
           ObjectMappers.JSON_MAPPER.writeValueAsString(
-            RealtimeConversationGroupResponseModel.builder()
+            ConversationGroupResponseModel.builder()
               .id("test-value")
               .title("test-value")
               .accessInfo(
@@ -380,7 +378,7 @@ class RealtimeClientWireTest {
                   .role(ResourceAccessInfoRole.ADMIN)
                   .build()
               )
-              .sharing(RealtimeConversationGroupSharingSummary.builder().peopleCount(1).build())
+              .sharing(ConversationGroupSharingSummary.builder().peopleCount(1).build())
               .createdAtUnixSecs(1)
               .description("test-value")
               .build()
@@ -389,16 +387,16 @@ class RealtimeClientWireTest {
         .addHeader("Content-Type", "application/json")
     );
 
-    RealtimeConversationGroupResponseModel result = client.updateConversationGroup(
+    ConversationGroupResponseModel result = client.updateConversationGroup(
       "test-value",
-      UpdateRealtimeConversationGroupRequestModel.builder()
+      UpdateConversationGroupRequestModel.builder()
         .title("test-value")
         .description("test-value")
         .build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        RealtimeConversationGroupResponseModel.builder()
+        ConversationGroupResponseModel.builder()
           .id("test-value")
           .title("test-value")
           .accessInfo(
@@ -409,7 +407,7 @@ class RealtimeClientWireTest {
               .role(ResourceAccessInfoRole.ADMIN)
               .build()
           )
-          .sharing(RealtimeConversationGroupSharingSummary.builder().peopleCount(1).build())
+          .sharing(ConversationGroupSharingSummary.builder().peopleCount(1).build())
           .createdAtUnixSecs(1)
           .description("test-value")
           .build()
@@ -425,7 +423,7 @@ class RealtimeClientWireTest {
     );
     assertJsonEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
-        UpdateRealtimeConversationGroupRequestModel.builder()
+        UpdateConversationGroupRequestModel.builder()
           .title("test-value")
           .description("test-value")
           .build()
@@ -456,7 +454,7 @@ class RealtimeClientWireTest {
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
       client.updateConversationGroup(
         "test-value",
-        UpdateRealtimeConversationGroupRequestModel.builder()
+        UpdateConversationGroupRequestModel.builder()
           .title("test-value")
           .description("test-value")
           .build()
