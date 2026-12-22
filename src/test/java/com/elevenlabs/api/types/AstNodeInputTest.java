@@ -60,7 +60,7 @@ class AstNodeInputTest {
         AstllmNodeInputValueSchema.builder()
           .valueSchema(
             LlmLiteralJsonSchemaProperty.builder()
-              .type(LlmLiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
+              .type(LlmLiteralJsonSchemaPropertyType.of(Type1_3.BOOLEAN))
               .description("test-value")
               .build()
           )

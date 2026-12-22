@@ -1209,6 +1209,7 @@ class IssuesClientWireTest {
         .status(AgentIssueStatus.OPEN)
         .assigneeUserId("test-value")
         .priority(AgentIssuePriority.LOW)
+        .labels(java.util.List.of("test-value"))
         .build()
     );
     assertEquals(
@@ -1295,6 +1296,7 @@ class IssuesClientWireTest {
           .status(AgentIssueStatus.OPEN)
           .assigneeUserId("test-value")
           .priority(AgentIssuePriority.LOW)
+          .labels(java.util.List.of("test-value"))
           .build()
       ),
       recordedRequest.getBody().readUtf8()
@@ -1329,6 +1331,7 @@ class IssuesClientWireTest {
           .status(AgentIssueStatus.OPEN)
           .assigneeUserId("test-value")
           .priority(AgentIssuePriority.LOW)
+          .labels(java.util.List.of("test-value"))
           .build()
       )
     );

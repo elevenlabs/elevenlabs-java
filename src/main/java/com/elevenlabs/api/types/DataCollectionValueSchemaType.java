@@ -38,7 +38,7 @@ public final class DataCollectionValueSchemaType {
   @SuppressWarnings("unchecked")
   public <T> T visit(Visitor<T> visitor) {
     if (this.type == 0) {
-      return visitor.visit((Type1_3) this.value);
+      return visitor.visit((Type1_4) this.value);
     } else if (this.type == 1) {
       return visitor.visit((List<String>) this.value);
     }
@@ -68,7 +68,7 @@ public final class DataCollectionValueSchemaType {
     return String.valueOf(this.value);
   }
 
-  public static DataCollectionValueSchemaType of(Type1_3 value) {
+  public static DataCollectionValueSchemaType of(Type1_4 value) {
     return new DataCollectionValueSchemaType(value, 0);
   }
 
@@ -76,12 +76,12 @@ public final class DataCollectionValueSchemaType {
     return new DataCollectionValueSchemaType(value, 1);
   }
 
-  public boolean isType1_3() {
+  public boolean isType1_4() {
     return this.type == 0;
   }
 
-  public Optional<Type1_3> getType1_3() {
-    return isType1_3() ? Optional.ofNullable((Type1_3) this.value) : Optional.empty();
+  public Optional<Type1_4> getType1_4() {
+    return isType1_4() ? Optional.ofNullable((Type1_4) this.value) : Optional.empty();
   }
 
   public boolean isListOfString() {
@@ -94,7 +94,7 @@ public final class DataCollectionValueSchemaType {
   }
 
   public interface Visitor<T> {
-    T visit(Type1_3 value);
+    T visit(Type1_4 value);
 
     T visit(List<String> value);
   }
@@ -103,7 +103,7 @@ public final class DataCollectionValueSchemaType {
     Object value = p.readValueAs(Object.class);
     RuntimeException lastFailure = null;
     try {
-      return of(ModelConverter.convertValue(value, Type1_3.class));
+      return of(ModelConverter.convertValue(value, Type1_4.class));
     } catch (RuntimeException e) {
       lastFailure = e;
     }

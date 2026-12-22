@@ -15,17 +15,17 @@ import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.agents.realtime.requests.ClearConversationGroupRealtimeRequest;
-import com.elevenlabs.api.resources.agents.realtime.requests.CreateRealtimeConversationGroupRequestModel;
+import com.elevenlabs.api.resources.agents.realtime.requests.CreateConversationGroupRequestModel;
 import com.elevenlabs.api.resources.agents.realtime.requests.DeleteConversationGroupRealtimeRequest;
 import com.elevenlabs.api.resources.agents.realtime.requests.GetConversationGroupRealtimeRequest;
 import com.elevenlabs.api.resources.agents.realtime.requests.ListConversationGroupsRealtimeRequest;
 import com.elevenlabs.api.resources.agents.realtime.requests.SetConversationGroupRequestModel;
-import com.elevenlabs.api.resources.agents.realtime.requests.UpdateRealtimeConversationGroupRequestModel;
+import com.elevenlabs.api.resources.agents.realtime.requests.UpdateConversationGroupRequestModel;
 import com.elevenlabs.api.types.ClientSecretResponse;
+import com.elevenlabs.api.types.ConversationGroupResponseModel;
+import com.elevenlabs.api.types.ConversationGroupsResponseModel;
 import com.elevenlabs.api.types.CreateClientSecretRequest;
 import com.elevenlabs.api.types.HttpValidationError;
-import com.elevenlabs.api.types.RealtimeConversationGroupResponseModel;
-import com.elevenlabs.api.types.RealtimeConversationGroupsResponseModel;
 import com.fasterxml.jackson.core.type.TypeReference;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -223,18 +223,18 @@ public class AsyncRealtimeClient {
   /**
    * List the realtime conversation groups the current user can view.
    *
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupsResponseModel>}
+   * @return response of {@code CompletableFuture<ConversationGroupsResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupsResponseModel> listConversationGroups() {
+  public CompletableFuture<ConversationGroupsResponseModel> listConversationGroups() {
     return this.listConversationGroups(ListConversationGroupsRealtimeRequest.builder().build());
   }
 
   /**
    * List the realtime conversation groups the current user can view.
    *
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupsResponseModel>}
+   * @return response of {@code CompletableFuture<ConversationGroupsResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupsResponseModel> listConversationGroups(
+  public CompletableFuture<ConversationGroupsResponseModel> listConversationGroups(
     RequestOptions requestOptions
   ) {
     return this.listConversationGroups(
@@ -247,9 +247,9 @@ public class AsyncRealtimeClient {
    * List the realtime conversation groups the current user can view.
    *
    * @param requestParameters {@link ListConversationGroupsRealtimeRequest} Request Parameters Object
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupsResponseModel>}
+   * @return response of {@code CompletableFuture<ConversationGroupsResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupsResponseModel> listConversationGroups(
+  public CompletableFuture<ConversationGroupsResponseModel> listConversationGroups(
     ListConversationGroupsRealtimeRequest requestParameters
   ) {
     return this.listConversationGroups(requestParameters, null);
@@ -259,9 +259,9 @@ public class AsyncRealtimeClient {
    * List the realtime conversation groups the current user can view.
    *
    * @param requestParameters {@link ListConversationGroupsRealtimeRequest} Request Parameters Object
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupsResponseModel>}
+   * @return response of {@code CompletableFuture<ConversationGroupsResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupsResponseModel> listConversationGroups(
+  public CompletableFuture<ConversationGroupsResponseModel> listConversationGroups(
     ListConversationGroupsRealtimeRequest requestParameters,
     RequestOptions requestOptions
   ) {
@@ -290,32 +290,32 @@ public class AsyncRealtimeClient {
   /**
    * Create a realtime conversation group owned by the current user.
    *
-   * @param createRealtimeConversationGroupRequestModel {@link CreateRealtimeConversationGroupRequestModel} Request Body
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupResponseModel>}
+   * @param createConversationGroupRequestModel {@link CreateConversationGroupRequestModel} Request Body
+   * @return response of {@code CompletableFuture<ConversationGroupResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupResponseModel> createConversationGroup(
-    CreateRealtimeConversationGroupRequestModel createRealtimeConversationGroupRequestModel
+  public CompletableFuture<ConversationGroupResponseModel> createConversationGroup(
+    CreateConversationGroupRequestModel createConversationGroupRequestModel
   ) {
-    return this.createConversationGroup(createRealtimeConversationGroupRequestModel, null);
+    return this.createConversationGroup(createConversationGroupRequestModel, null);
   }
 
   /**
    * Create a realtime conversation group owned by the current user.
    *
-   * @param createRealtimeConversationGroupRequestModel {@link CreateRealtimeConversationGroupRequestModel} Request Body
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupResponseModel>}
+   * @param createConversationGroupRequestModel {@link CreateConversationGroupRequestModel} Request Body
+   * @return response of {@code CompletableFuture<ConversationGroupResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupResponseModel> createConversationGroup(
-    CreateRealtimeConversationGroupRequestModel createRealtimeConversationGroupRequestModel,
+  public CompletableFuture<ConversationGroupResponseModel> createConversationGroup(
+    CreateConversationGroupRequestModel createConversationGroupRequestModel,
     RequestOptions requestOptions
   ) {
     return withRawResponse()
-      .createConversationGroup(createRealtimeConversationGroupRequestModel, requestOptions)
+      .createConversationGroup(createConversationGroupRequestModel, requestOptions)
       .thenApply(response -> response.getData());
   }
 
   private Request buildCreateConversationGroupRequest(
-    CreateRealtimeConversationGroupRequestModel createRealtimeConversationGroupRequestModel,
+    CreateConversationGroupRequestModel createConversationGroupRequestModel,
     RequestConfig resolvedConfig
   ) {
     return new RequestBuilder(
@@ -325,7 +325,7 @@ public class AsyncRealtimeClient {
     )
       .setHeader("Accept", "application/json")
       .applyRequestConfig(resolvedConfig)
-      .setJsonContent(createRealtimeConversationGroupRequestModel)
+      .setJsonContent(createConversationGroupRequestModel)
       .build();
   }
 
@@ -333,9 +333,9 @@ public class AsyncRealtimeClient {
    * Get a realtime conversation group by id.
    *
    * @param conversationGroupId String The id of a realtime conversation group.
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupResponseModel>}
+   * @return response of {@code CompletableFuture<ConversationGroupResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupResponseModel> getConversationGroup(
+  public CompletableFuture<ConversationGroupResponseModel> getConversationGroup(
     String conversationGroupId
   ) {
     return this.getConversationGroup(
@@ -348,9 +348,9 @@ public class AsyncRealtimeClient {
    * Get a realtime conversation group by id.
    *
    * @param conversationGroupId String The id of a realtime conversation group.
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupResponseModel>}
+   * @return response of {@code CompletableFuture<ConversationGroupResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupResponseModel> getConversationGroup(
+  public CompletableFuture<ConversationGroupResponseModel> getConversationGroup(
     String conversationGroupId,
     RequestOptions requestOptions
   ) {
@@ -366,9 +366,9 @@ public class AsyncRealtimeClient {
    *
    * @param conversationGroupId String The id of a realtime conversation group.
    * @param requestParameters {@link GetConversationGroupRealtimeRequest} Request Parameters Object
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupResponseModel>}
+   * @return response of {@code CompletableFuture<ConversationGroupResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupResponseModel> getConversationGroup(
+  public CompletableFuture<ConversationGroupResponseModel> getConversationGroup(
     String conversationGroupId,
     GetConversationGroupRealtimeRequest requestParameters
   ) {
@@ -380,9 +380,9 @@ public class AsyncRealtimeClient {
    *
    * @param conversationGroupId String The id of a realtime conversation group.
    * @param requestParameters {@link GetConversationGroupRealtimeRequest} Request Parameters Object
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupResponseModel>}
+   * @return response of {@code CompletableFuture<ConversationGroupResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupResponseModel> getConversationGroup(
+  public CompletableFuture<ConversationGroupResponseModel> getConversationGroup(
     String conversationGroupId,
     GetConversationGroupRealtimeRequest requestParameters,
     RequestOptions requestOptions
@@ -412,14 +412,14 @@ public class AsyncRealtimeClient {
    * Rename or re-describe a realtime conversation group.
    *
    * @param conversationGroupId String The id of a realtime conversation group.
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupResponseModel>}
+   * @return response of {@code CompletableFuture<ConversationGroupResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupResponseModel> updateConversationGroup(
+  public CompletableFuture<ConversationGroupResponseModel> updateConversationGroup(
     String conversationGroupId
   ) {
     return this.updateConversationGroup(
         conversationGroupId,
-        UpdateRealtimeConversationGroupRequestModel.builder().build()
+        UpdateConversationGroupRequestModel.builder().build()
       );
   }
 
@@ -427,15 +427,15 @@ public class AsyncRealtimeClient {
    * Rename or re-describe a realtime conversation group.
    *
    * @param conversationGroupId String The id of a realtime conversation group.
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupResponseModel>}
+   * @return response of {@code CompletableFuture<ConversationGroupResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupResponseModel> updateConversationGroup(
+  public CompletableFuture<ConversationGroupResponseModel> updateConversationGroup(
     String conversationGroupId,
     RequestOptions requestOptions
   ) {
     return this.updateConversationGroup(
         conversationGroupId,
-        UpdateRealtimeConversationGroupRequestModel.builder().build(),
+        UpdateConversationGroupRequestModel.builder().build(),
         requestOptions
       );
   }
@@ -444,16 +444,16 @@ public class AsyncRealtimeClient {
    * Rename or re-describe a realtime conversation group.
    *
    * @param conversationGroupId String The id of a realtime conversation group.
-   * @param updateRealtimeConversationGroupRequestModel {@link UpdateRealtimeConversationGroupRequestModel} Request Body
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupResponseModel>}
+   * @param updateConversationGroupRequestModel {@link UpdateConversationGroupRequestModel} Request Body
+   * @return response of {@code CompletableFuture<ConversationGroupResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupResponseModel> updateConversationGroup(
+  public CompletableFuture<ConversationGroupResponseModel> updateConversationGroup(
     String conversationGroupId,
-    UpdateRealtimeConversationGroupRequestModel updateRealtimeConversationGroupRequestModel
+    UpdateConversationGroupRequestModel updateConversationGroupRequestModel
   ) {
     return this.updateConversationGroup(
         conversationGroupId,
-        updateRealtimeConversationGroupRequestModel,
+        updateConversationGroupRequestModel,
         null
       );
   }
@@ -462,18 +462,18 @@ public class AsyncRealtimeClient {
    * Rename or re-describe a realtime conversation group.
    *
    * @param conversationGroupId String The id of a realtime conversation group.
-   * @param updateRealtimeConversationGroupRequestModel {@link UpdateRealtimeConversationGroupRequestModel} Request Body
-   * @return response of {@code CompletableFuture<RealtimeConversationGroupResponseModel>}
+   * @param updateConversationGroupRequestModel {@link UpdateConversationGroupRequestModel} Request Body
+   * @return response of {@code CompletableFuture<ConversationGroupResponseModel>}
    */
-  public CompletableFuture<RealtimeConversationGroupResponseModel> updateConversationGroup(
+  public CompletableFuture<ConversationGroupResponseModel> updateConversationGroup(
     String conversationGroupId,
-    UpdateRealtimeConversationGroupRequestModel updateRealtimeConversationGroupRequestModel,
+    UpdateConversationGroupRequestModel updateConversationGroupRequestModel,
     RequestOptions requestOptions
   ) {
     return withRawResponse()
       .updateConversationGroup(
         conversationGroupId,
-        updateRealtimeConversationGroupRequestModel,
+        updateConversationGroupRequestModel,
         requestOptions
       )
       .thenApply(response -> response.getData());
@@ -481,7 +481,7 @@ public class AsyncRealtimeClient {
 
   private Request buildUpdateConversationGroupRequest(
     String conversationGroupId,
-    UpdateRealtimeConversationGroupRequestModel updateRealtimeConversationGroupRequestModel,
+    UpdateConversationGroupRequestModel updateConversationGroupRequestModel,
     RequestConfig resolvedConfig
   ) {
     return new RequestBuilder(
@@ -492,7 +492,7 @@ public class AsyncRealtimeClient {
       .setHeader("Accept", "application/json")
       .setPathParameter("conversation_group_id", conversationGroupId)
       .applyRequestConfig(resolvedConfig)
-      .setJsonContent(updateRealtimeConversationGroupRequestModel)
+      .setJsonContent(updateConversationGroupRequestModel)
       .build();
   }
 
@@ -779,10 +779,10 @@ public class AsyncRealtimeClient {
     /**
      * List the realtime conversation groups the current user can view.
      *
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupsResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupsResponseModel>
     > listConversationGroups() {
       return this.listConversationGroups(ListConversationGroupsRealtimeRequest.builder().build());
     }
@@ -790,10 +790,10 @@ public class AsyncRealtimeClient {
     /**
      * List the realtime conversation groups the current user can view.
      *
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupsResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupsResponseModel>
     > listConversationGroups(RequestOptions requestOptions) {
       return this.listConversationGroups(
           ListConversationGroupsRealtimeRequest.builder().build(),
@@ -805,10 +805,10 @@ public class AsyncRealtimeClient {
      * List the realtime conversation groups the current user can view.
      *
      * @param requestParameters {@link ListConversationGroupsRealtimeRequest} Request Parameters Object
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupsResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupsResponseModel>
     > listConversationGroups(ListConversationGroupsRealtimeRequest requestParameters) {
       return this.listConversationGroups(requestParameters, null);
     }
@@ -817,10 +817,10 @@ public class AsyncRealtimeClient {
      * List the realtime conversation groups the current user can view.
      *
      * @param requestParameters {@link ListConversationGroupsRealtimeRequest} Request Parameters Object
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupsResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupsResponseModel>
     > listConversationGroups(
       ListConversationGroupsRealtimeRequest requestParameters,
       RequestOptions requestOptions
@@ -839,10 +839,7 @@ public class AsyncRealtimeClient {
         return new ElevenlabsApiHttpResponse<>(
           response,
           bodyBytes,
-          ModelConverter.convert(
-            bodyBytes,
-            new TypeReference<RealtimeConversationGroupsResponseModel>() {}
-          )
+          ModelConverter.convert(bodyBytes, new TypeReference<ConversationGroupsResponseModel>() {})
         );
       });
     }
@@ -850,27 +847,27 @@ public class AsyncRealtimeClient {
     /**
      * Create a realtime conversation group owned by the current user.
      *
-     * @param createRealtimeConversationGroupRequestModel {@link CreateRealtimeConversationGroupRequestModel} Request Body
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>>}
+     * @param createConversationGroupRequestModel {@link CreateConversationGroupRequestModel} Request Body
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupResponseModel>
     > createConversationGroup(
-      CreateRealtimeConversationGroupRequestModel createRealtimeConversationGroupRequestModel
+      CreateConversationGroupRequestModel createConversationGroupRequestModel
     ) {
-      return this.createConversationGroup(createRealtimeConversationGroupRequestModel, null);
+      return this.createConversationGroup(createConversationGroupRequestModel, null);
     }
 
     /**
      * Create a realtime conversation group owned by the current user.
      *
-     * @param createRealtimeConversationGroupRequestModel {@link CreateRealtimeConversationGroupRequestModel} Request Body
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>>}
+     * @param createConversationGroupRequestModel {@link CreateConversationGroupRequestModel} Request Body
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupResponseModel>
     > createConversationGroup(
-      CreateRealtimeConversationGroupRequestModel createRealtimeConversationGroupRequestModel,
+      CreateConversationGroupRequestModel createConversationGroupRequestModel,
       RequestOptions requestOptions
     ) {
       RequestConfig resolvedConfig = getResolvedConfig(
@@ -881,7 +878,7 @@ public class AsyncRealtimeClient {
         new UnprocessableEntityError((HttpValidationError) body, rawResponse)
       );
       Request request = buildCreateConversationGroupRequest(
-        createRealtimeConversationGroupRequestModel,
+        createConversationGroupRequestModel,
         resolvedConfig
       );
       CompletableFuture<Response> futureResponse = executeAsync(request, resolvedConfig);
@@ -890,10 +887,7 @@ public class AsyncRealtimeClient {
         return new ElevenlabsApiHttpResponse<>(
           response,
           bodyBytes,
-          ModelConverter.convert(
-            bodyBytes,
-            new TypeReference<RealtimeConversationGroupResponseModel>() {}
-          )
+          ModelConverter.convert(bodyBytes, new TypeReference<ConversationGroupResponseModel>() {})
         );
       });
     }
@@ -902,10 +896,10 @@ public class AsyncRealtimeClient {
      * Get a realtime conversation group by id.
      *
      * @param conversationGroupId String The id of a realtime conversation group.
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupResponseModel>
     > getConversationGroup(String conversationGroupId) {
       return this.getConversationGroup(
           conversationGroupId,
@@ -917,10 +911,10 @@ public class AsyncRealtimeClient {
      * Get a realtime conversation group by id.
      *
      * @param conversationGroupId String The id of a realtime conversation group.
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupResponseModel>
     > getConversationGroup(String conversationGroupId, RequestOptions requestOptions) {
       return this.getConversationGroup(
           conversationGroupId,
@@ -934,10 +928,10 @@ public class AsyncRealtimeClient {
      *
      * @param conversationGroupId String The id of a realtime conversation group.
      * @param requestParameters {@link GetConversationGroupRealtimeRequest} Request Parameters Object
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupResponseModel>
     > getConversationGroup(
       String conversationGroupId,
       GetConversationGroupRealtimeRequest requestParameters
@@ -950,10 +944,10 @@ public class AsyncRealtimeClient {
      *
      * @param conversationGroupId String The id of a realtime conversation group.
      * @param requestParameters {@link GetConversationGroupRealtimeRequest} Request Parameters Object
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupResponseModel>
     > getConversationGroup(
       String conversationGroupId,
       GetConversationGroupRealtimeRequest requestParameters,
@@ -977,10 +971,7 @@ public class AsyncRealtimeClient {
         return new ElevenlabsApiHttpResponse<>(
           response,
           bodyBytes,
-          ModelConverter.convert(
-            bodyBytes,
-            new TypeReference<RealtimeConversationGroupResponseModel>() {}
-          )
+          ModelConverter.convert(bodyBytes, new TypeReference<ConversationGroupResponseModel>() {})
         );
       });
     }
@@ -989,14 +980,14 @@ public class AsyncRealtimeClient {
      * Rename or re-describe a realtime conversation group.
      *
      * @param conversationGroupId String The id of a realtime conversation group.
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupResponseModel>
     > updateConversationGroup(String conversationGroupId) {
       return this.updateConversationGroup(
           conversationGroupId,
-          UpdateRealtimeConversationGroupRequestModel.builder().build()
+          UpdateConversationGroupRequestModel.builder().build()
         );
     }
 
@@ -1004,14 +995,14 @@ public class AsyncRealtimeClient {
      * Rename or re-describe a realtime conversation group.
      *
      * @param conversationGroupId String The id of a realtime conversation group.
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>>}
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupResponseModel>
     > updateConversationGroup(String conversationGroupId, RequestOptions requestOptions) {
       return this.updateConversationGroup(
           conversationGroupId,
-          UpdateRealtimeConversationGroupRequestModel.builder().build(),
+          UpdateConversationGroupRequestModel.builder().build(),
           requestOptions
         );
     }
@@ -1020,18 +1011,18 @@ public class AsyncRealtimeClient {
      * Rename or re-describe a realtime conversation group.
      *
      * @param conversationGroupId String The id of a realtime conversation group.
-     * @param updateRealtimeConversationGroupRequestModel {@link UpdateRealtimeConversationGroupRequestModel} Request Body
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>>}
+     * @param updateConversationGroupRequestModel {@link UpdateConversationGroupRequestModel} Request Body
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupResponseModel>
     > updateConversationGroup(
       String conversationGroupId,
-      UpdateRealtimeConversationGroupRequestModel updateRealtimeConversationGroupRequestModel
+      UpdateConversationGroupRequestModel updateConversationGroupRequestModel
     ) {
       return this.updateConversationGroup(
           conversationGroupId,
-          updateRealtimeConversationGroupRequestModel,
+          updateConversationGroupRequestModel,
           null
         );
     }
@@ -1040,14 +1031,14 @@ public class AsyncRealtimeClient {
      * Rename or re-describe a realtime conversation group.
      *
      * @param conversationGroupId String The id of a realtime conversation group.
-     * @param updateRealtimeConversationGroupRequestModel {@link UpdateRealtimeConversationGroupRequestModel} Request Body
-     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>>}
+     * @param updateConversationGroupRequestModel {@link UpdateConversationGroupRequestModel} Request Body
+     * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<ConversationGroupResponseModel>>}
      */
     public CompletableFuture<
-      ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>
+      ElevenlabsApiHttpResponse<ConversationGroupResponseModel>
     > updateConversationGroup(
       String conversationGroupId,
-      UpdateRealtimeConversationGroupRequestModel updateRealtimeConversationGroupRequestModel,
+      UpdateConversationGroupRequestModel updateConversationGroupRequestModel,
       RequestOptions requestOptions
     ) {
       RequestConfig resolvedConfig = getResolvedConfig(
@@ -1059,7 +1050,7 @@ public class AsyncRealtimeClient {
       );
       Request request = buildUpdateConversationGroupRequest(
         conversationGroupId,
-        updateRealtimeConversationGroupRequestModel,
+        updateConversationGroupRequestModel,
         resolvedConfig
       );
       CompletableFuture<Response> futureResponse = executeAsync(request, resolvedConfig);
@@ -1068,10 +1059,7 @@ public class AsyncRealtimeClient {
         return new ElevenlabsApiHttpResponse<>(
           response,
           bodyBytes,
-          ModelConverter.convert(
-            bodyBytes,
-            new TypeReference<RealtimeConversationGroupResponseModel>() {}
-          )
+          ModelConverter.convert(bodyBytes, new TypeReference<ConversationGroupResponseModel>() {})
         );
       });
     }

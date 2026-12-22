@@ -14,6 +14,7 @@ import com.elevenlabs.api.core.RequestBuilder;
 import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
+import com.elevenlabs.api.resources.reception.receptionists.conversations.AsyncConversationsClient;
 import com.elevenlabs.api.resources.reception.receptionists.procedures.AsyncProceduresClient;
 import com.elevenlabs.api.resources.reception.receptionists.requests.ActivateReceptionistsRequest;
 import com.elevenlabs.api.resources.reception.receptionists.requests.ListReceptionistsRequest;
@@ -40,6 +41,7 @@ public class AsyncReceptionistsClient {
   private final ApiConfig config;
 
   private final AsyncRulesClient rulesClient;
+  private final AsyncConversationsClient conversationsClient;
   private final AsyncProceduresClient proceduresClient;
   private final AsyncTransferRulesClient transferRulesClient;
 
@@ -70,6 +72,7 @@ public class AsyncReceptionistsClient {
     this.config = config;
     this.baseService = new BaseService(httpClient, config);
     this.rulesClient = new AsyncRulesClient(httpClient, config, clientOptions);
+    this.conversationsClient = new AsyncConversationsClient(httpClient, config, clientOptions);
     this.proceduresClient = new AsyncProceduresClient(httpClient, config, clientOptions);
     this.transferRulesClient = new AsyncTransferRulesClient(httpClient, config, clientOptions);
   }
@@ -118,6 +121,11 @@ public class AsyncReceptionistsClient {
   /** Returns the nested AsyncRulesClient. */
   public AsyncRulesClient rules() {
     return this.rulesClient;
+  }
+
+  /** Returns the nested AsyncConversationsClient. */
+  public AsyncConversationsClient conversations() {
+    return this.conversationsClient;
   }
 
   /** Returns the nested AsyncProceduresClient. */

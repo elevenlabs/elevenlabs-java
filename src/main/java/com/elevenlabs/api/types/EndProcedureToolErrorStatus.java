@@ -16,6 +16,10 @@ public final class EndProcedureToolErrorStatus {
     Value.INVALID_ID,
     "invalid_id"
   );
+  public static final EndProcedureToolErrorStatus NOT_ACTIVE = new EndProcedureToolErrorStatus(
+    Value.NOT_ACTIVE,
+    "not_active"
+  );
 
   private final Value value;
 
@@ -56,6 +60,8 @@ public final class EndProcedureToolErrorStatus {
         return visitor.visitNotFound();
       case INVALID_ID:
         return visitor.visitInvalidId();
+      case NOT_ACTIVE:
+        return visitor.visitNotActive();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -72,6 +78,8 @@ public final class EndProcedureToolErrorStatus {
         return NOT_FOUND;
       case "invalid_id":
         return INVALID_ID;
+      case "not_active":
+        return NOT_ACTIVE;
       default:
         return new EndProcedureToolErrorStatus(Value.UNKNOWN, value);
     }
@@ -80,12 +88,14 @@ public final class EndProcedureToolErrorStatus {
   public enum Value {
     NOT_FOUND,
     INVALID_ID,
+    NOT_ACTIVE,
     UNKNOWN,
   }
 
   public interface Visitor<T> {
     T visitNotFound();
     T visitInvalidId();
+    T visitNotActive();
     T visitUnknown(String unknownType);
   }
 }

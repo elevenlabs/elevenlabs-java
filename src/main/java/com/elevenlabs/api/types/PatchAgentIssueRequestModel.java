@@ -16,6 +16,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -29,6 +30,7 @@ public final class PatchAgentIssueRequestModel {
   private final Optional<AgentIssueStatus> status;
   private final Optional<String> assigneeUserId;
   private final Optional<AgentIssuePriority> priority;
+  private final Optional<List<String>> labels;
   private final Map<String, Object> additionalProperties;
 
   private PatchAgentIssueRequestModel(Builder builder) {
@@ -37,6 +39,7 @@ public final class PatchAgentIssueRequestModel {
     this.status = builder.status;
     this.assigneeUserId = builder.assigneeUserId;
     this.priority = builder.priority;
+    this.labels = builder.labels;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -98,6 +101,20 @@ public final class PatchAgentIssueRequestModel {
     return priority;
   }
 
+  /**
+   * @return If provided, replaces the agent issue's labels with this list. Pass an empty list to remove them all. Omit to leave unchanged. Each label is trimmed and must be 1 to 50 characters; duplicates are dropped.
+   */
+  @JsonIgnore
+  public Optional<List<String>> getLabels() {
+    return labels == null ? Optional.empty() : labels;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("labels")
+  private Optional<List<String>> _getLabels() {
+    return labels;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -113,7 +130,8 @@ public final class PatchAgentIssueRequestModel {
       Objects.equals(qaComment, that.qaComment) &&
       Objects.equals(status, that.status) &&
       Objects.equals(assigneeUserId, that.assigneeUserId) &&
-      Objects.equals(priority, that.priority)
+      Objects.equals(priority, that.priority) &&
+      Objects.equals(labels, that.labels)
     );
   }
 
@@ -124,7 +142,8 @@ public final class PatchAgentIssueRequestModel {
       this.qaComment,
       this.status,
       this.assigneeUserId,
-      this.priority
+      this.priority,
+      this.labels
     );
   }
 
@@ -145,6 +164,7 @@ public final class PatchAgentIssueRequestModel {
     private Optional<AgentIssueStatus> status = Optional.empty();
     private Optional<String> assigneeUserId = Optional.empty();
     private Optional<AgentIssuePriority> priority = Optional.empty();
+    private Optional<List<String>> labels = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -157,6 +177,7 @@ public final class PatchAgentIssueRequestModel {
       status(other.getStatus());
       assigneeUserId(other.getAssigneeUserId());
       priority(other.getPriority());
+      labels(other.getLabels());
       return this;
     }
 
@@ -245,6 +266,28 @@ public final class PatchAgentIssueRequestModel {
 
     public Builder priority(AgentIssuePriority priority) {
       this.priority = Optional.ofNullable(priority);
+      return this;
+    }
+
+    @JsonSetter(value = "labels", nulls = Nulls.SKIP)
+    public Builder labels(Optional<List<String>> labels) {
+      this.labels = labels;
+      return this;
+    }
+
+    public Builder labels(List<String> labels) {
+      this.labels = Optional.ofNullable(labels);
+      return this;
+    }
+
+    public Builder labels(Nullable<List<String>> labels) {
+      if (labels.isNull()) {
+        this.labels = null;
+      } else if (labels.isEmpty()) {
+        this.labels = Optional.empty();
+      } else {
+        this.labels = Optional.of(labels.get());
+      }
       return this;
     }
 

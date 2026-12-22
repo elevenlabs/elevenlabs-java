@@ -7,7 +7,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * <code>processing</code> while the media is being prepared and lipsynced, <code>completed</code> once the lipsynced video is ready, or <code>failed</code>.
+ * <code>preparing</code> while the media is fetched and prepared, <code>queued</code> while it waits for a lipsync worker, <code>processing</code> while it is lipsynced, <code>completed</code> once the lipsynced video is ready, <code>rejected</code> when the source can't be lipsynced (too long, no audio, unreadable), or <code>failed</code>.
  */
 public final class LipsyncResponseStatus {
 
@@ -30,6 +30,10 @@ public final class LipsyncResponseStatus {
   public static final LipsyncResponseStatus FAILED = new LipsyncResponseStatus(
     Value.FAILED,
     "failed"
+  );
+  public static final LipsyncResponseStatus REJECTED = new LipsyncResponseStatus(
+    Value.REJECTED,
+    "rejected"
   );
 
   private final Value value;
@@ -77,6 +81,8 @@ public final class LipsyncResponseStatus {
         return visitor.visitCompleted();
       case FAILED:
         return visitor.visitFailed();
+      case REJECTED:
+        return visitor.visitRejected();
       case UNKNOWN:
       default:
         return visitor.visitUnknown(string);
@@ -99,6 +105,8 @@ public final class LipsyncResponseStatus {
         return COMPLETED;
       case "failed":
         return FAILED;
+      case "rejected":
+        return REJECTED;
       default:
         return new LipsyncResponseStatus(Value.UNKNOWN, value);
     }
@@ -110,6 +118,7 @@ public final class LipsyncResponseStatus {
     PROCESSING,
     COMPLETED,
     FAILED,
+    REJECTED,
     UNKNOWN,
   }
 
@@ -119,6 +128,7 @@ public final class LipsyncResponseStatus {
     T visitProcessing();
     T visitCompleted();
     T visitFailed();
+    T visitRejected();
     T visitUnknown(String unknownType);
   }
 }

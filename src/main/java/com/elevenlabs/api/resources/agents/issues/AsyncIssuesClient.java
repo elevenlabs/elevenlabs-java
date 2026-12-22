@@ -699,7 +699,7 @@ public class AsyncIssuesClient {
   }
 
   /**
-   * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+   * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param issueId String
    * @return response of {@code CompletableFuture<AgentIssueResponseModel>}
@@ -709,7 +709,7 @@ public class AsyncIssuesClient {
   }
 
   /**
-   * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+   * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param issueId String
    * @return response of {@code CompletableFuture<AgentIssueResponseModel>}
@@ -722,7 +722,7 @@ public class AsyncIssuesClient {
   }
 
   /**
-   * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+   * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param issueId String
    * @param patchAgentIssueRequestModel {@link PatchAgentIssueRequestModel} Request Body
@@ -736,7 +736,7 @@ public class AsyncIssuesClient {
   }
 
   /**
-   * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+   * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param issueId String
    * @param patchAgentIssueRequestModel {@link PatchAgentIssueRequestModel} Request Body
@@ -1365,7 +1365,7 @@ public class AsyncIssuesClient {
     }
 
     /**
-     * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+     * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
      *
      * @param issueId String
      * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<AgentIssueResponseModel>>}
@@ -1377,7 +1377,7 @@ public class AsyncIssuesClient {
     }
 
     /**
-     * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+     * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
      *
      * @param issueId String
      * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<AgentIssueResponseModel>>}
@@ -1390,7 +1390,7 @@ public class AsyncIssuesClient {
     }
 
     /**
-     * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+     * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
      *
      * @param issueId String
      * @param patchAgentIssueRequestModel {@link PatchAgentIssueRequestModel} Request Body
@@ -1404,7 +1404,7 @@ public class AsyncIssuesClient {
     }
 
     /**
-     * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+     * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
      *
      * @param issueId String
      * @param patchAgentIssueRequestModel {@link PatchAgentIssueRequestModel} Request Body

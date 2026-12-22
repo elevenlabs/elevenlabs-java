@@ -37,7 +37,7 @@ class SubAgentInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -46,7 +46,7 @@ class SubAgentInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -79,7 +79,7 @@ class SubAgentInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -88,7 +88,7 @@ class SubAgentInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -121,7 +121,7 @@ class SubAgentInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -130,7 +130,7 @@ class SubAgentInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -163,7 +163,7 @@ class SubAgentInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -172,7 +172,7 @@ class SubAgentInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )
@@ -206,7 +206,7 @@ class SubAgentInputTest {
               "key",
               ObjectJsonSchemaPropertyInputPropertiesValue.of(
                 LiteralJsonSchemaProperty.builder()
-                  .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                  .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                   .build()
               )
             )
@@ -215,7 +215,7 @@ class SubAgentInputTest {
           .additionalProperties(
             ObjectJsonSchemaPropertyInputAdditionalProperties.of(
               LiteralJsonSchemaProperty.builder()
-                .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+                .type(LiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
                 .build()
             )
           )

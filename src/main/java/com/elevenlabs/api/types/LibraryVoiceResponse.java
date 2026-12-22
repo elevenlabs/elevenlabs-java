@@ -58,6 +58,7 @@ public final class LibraryVoiceResponse {
   private final Optional<String> imageUrl;
   private final Optional<Boolean> isAddedByUser;
   private final Optional<Boolean> isBookmarked;
+  private final Optional<LibraryVoiceResponseAddBlockedReason> addBlockedReason;
   private final Map<String, Object> additionalProperties;
 
   private LibraryVoiceResponse(Builder builder) {
@@ -93,6 +94,7 @@ public final class LibraryVoiceResponse {
     this.imageUrl = builder.imageUrl;
     this.isAddedByUser = builder.isAddedByUser;
     this.isBookmarked = builder.isBookmarked;
+    this.addBlockedReason = builder.addBlockedReason;
     this.additionalProperties = builder.additionalProperties;
   }
 
@@ -442,6 +444,20 @@ public final class LibraryVoiceResponse {
     return isBookmarked;
   }
 
+  /**
+   * @return Set when a workspace setting stops the requesting workspace from adding this voice. Null does not guarantee that adding it succeeds. custom_rates_disabled_by_workspace: the voice has a custom rate and the workspace has turned off voices with custom rates.
+   */
+  @JsonIgnore
+  public Optional<LibraryVoiceResponseAddBlockedReason> getAddBlockedReason() {
+    return addBlockedReason == null ? Optional.empty() : addBlockedReason;
+  }
+
+  @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+  @JsonProperty("add_blocked_reason")
+  private Optional<LibraryVoiceResponseAddBlockedReason> _getAddBlockedReason() {
+    return addBlockedReason;
+  }
+
   @JsonAnyGetter
   public Map<String, Object> getAdditionalProperties() {
     return this.additionalProperties;
@@ -484,7 +500,8 @@ public final class LibraryVoiceResponse {
       Objects.equals(tiktokUsername, that.tiktokUsername) &&
       Objects.equals(imageUrl, that.imageUrl) &&
       Objects.equals(isAddedByUser, that.isAddedByUser) &&
-      Objects.equals(isBookmarked, that.isBookmarked)
+      Objects.equals(isBookmarked, that.isBookmarked) &&
+      Objects.equals(addBlockedReason, that.addBlockedReason)
     );
   }
 
@@ -522,7 +539,8 @@ public final class LibraryVoiceResponse {
       this.tiktokUsername,
       this.imageUrl,
       this.isAddedByUser,
-      this.isBookmarked
+      this.isBookmarked,
+      this.addBlockedReason
     );
   }
 
@@ -756,6 +774,12 @@ public final class LibraryVoiceResponse {
     _FinalStage isBookmarked(Boolean isBookmarked);
 
     _FinalStage isBookmarked(Nullable<Boolean> isBookmarked);
+
+    _FinalStage addBlockedReason(Optional<LibraryVoiceResponseAddBlockedReason> addBlockedReason);
+
+    _FinalStage addBlockedReason(LibraryVoiceResponseAddBlockedReason addBlockedReason);
+
+    _FinalStage addBlockedReason(Nullable<LibraryVoiceResponseAddBlockedReason> addBlockedReason);
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
@@ -812,6 +836,7 @@ public final class LibraryVoiceResponse {
     private Optional<String> imageUrl = Optional.empty();
     private Optional<Boolean> isAddedByUser = Optional.empty();
     private Optional<Boolean> isBookmarked = Optional.empty();
+    private Optional<LibraryVoiceResponseAddBlockedReason> addBlockedReason = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -851,6 +876,7 @@ public final class LibraryVoiceResponse {
       imageUrl(other.getImageUrl());
       isAddedByUser(other.getIsAddedByUser());
       isBookmarked(other.getIsBookmarked());
+      addBlockedReason(other.getAddBlockedReason());
       return this;
     }
 
@@ -1350,6 +1376,35 @@ public final class LibraryVoiceResponse {
         this.isBookmarked = Optional.empty();
       } else {
         this.isBookmarked = Optional.of(isBookmarked.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(value = "add_blocked_reason", nulls = Nulls.SKIP)
+    public _FinalStage addBlockedReason(
+      Optional<LibraryVoiceResponseAddBlockedReason> addBlockedReason
+    ) {
+      this.addBlockedReason = addBlockedReason;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage addBlockedReason(LibraryVoiceResponseAddBlockedReason addBlockedReason) {
+      this.addBlockedReason = Optional.ofNullable(addBlockedReason);
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage addBlockedReason(
+      Nullable<LibraryVoiceResponseAddBlockedReason> addBlockedReason
+    ) {
+      if (addBlockedReason.isNull()) {
+        this.addBlockedReason = null;
+      } else if (addBlockedReason.isEmpty()) {
+        this.addBlockedReason = Optional.empty();
+      } else {
+        this.addBlockedReason = Optional.of(addBlockedReason.get());
       }
       return this;
     }

@@ -23,15 +23,15 @@ class DataCollectionResultCommonModelTest {
       .name("test-value")
       .value((Object) null)
       .jsonSchema(
-        LiteralJsonSchemaProperty.builder()
-          .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+        DataCollectionJsonSchemaProperty.builder()
+          .type(DataCollectionJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
           .description("test-value")
           .enum_(java.util.List.of("test-value"))
           .isSystemProvided(true)
           .dynamicVariable("test-value")
           .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
           .allowedValuesDynamicVariable("test-value")
-          .constantValue(LiteralJsonSchemaPropertyConstantValue.of("test-value"))
+          .constantValue(DataCollectionJsonSchemaPropertyConstantValue.of("test-value"))
           .isOmitted(true)
           .build()
       )
@@ -51,15 +51,15 @@ class DataCollectionResultCommonModelTest {
       .rationale("test-value")
       .value((Object) null)
       .jsonSchema(
-        LiteralJsonSchemaProperty.builder()
-          .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+        DataCollectionJsonSchemaProperty.builder()
+          .type(DataCollectionJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
           .description("test-value")
           .enum_(java.util.List.of("test-value"))
           .isSystemProvided(true)
           .dynamicVariable("test-value")
           .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
           .allowedValuesDynamicVariable("test-value")
-          .constantValue(LiteralJsonSchemaPropertyConstantValue.of("test-value"))
+          .constantValue(DataCollectionJsonSchemaPropertyConstantValue.of("test-value"))
           .isOmitted(true)
           .build()
       )
@@ -80,15 +80,15 @@ class DataCollectionResultCommonModelTest {
       .name((String) null)
       .value((Object) null)
       .jsonSchema(
-        LiteralJsonSchemaProperty.builder()
-          .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+        DataCollectionJsonSchemaProperty.builder()
+          .type(DataCollectionJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
           .description("test-value")
           .enum_(java.util.List.of("test-value"))
           .isSystemProvided(true)
           .dynamicVariable("test-value")
           .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
           .allowedValuesDynamicVariable("test-value")
-          .constantValue(LiteralJsonSchemaPropertyConstantValue.of("test-value"))
+          .constantValue(DataCollectionJsonSchemaPropertyConstantValue.of("test-value"))
           .isOmitted(true)
           .build()
       )
@@ -108,15 +108,15 @@ class DataCollectionResultCommonModelTest {
       .rationale("test-value")
       .name("test-value")
       .jsonSchema(
-        LiteralJsonSchemaProperty.builder()
-          .type(LiteralJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
+        DataCollectionJsonSchemaProperty.builder()
+          .type(DataCollectionJsonSchemaPropertyType.of(Type1_1.BOOLEAN))
           .description("test-value")
           .enum_(java.util.List.of("test-value"))
           .isSystemProvided(true)
           .dynamicVariable("test-value")
           .allowedValues(AllowedValues.builder().dynamicVariable("test-value").build())
           .allowedValuesDynamicVariable("test-value")
-          .constantValue(LiteralJsonSchemaPropertyConstantValue.of("test-value"))
+          .constantValue(DataCollectionJsonSchemaPropertyConstantValue.of("test-value"))
           .isOmitted(true)
           .build()
       )
@@ -136,6 +136,23 @@ class DataCollectionResultCommonModelTest {
       .rationale("test-value")
       .name("test-value")
       .value((Object) null)
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    DataCollectionResultCommonModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      DataCollectionResultCommonModel.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_null_jsonSchema() throws Exception {
+    DataCollectionResultCommonModel value = DataCollectionResultCommonModel.builder()
+      .dataCollectionId("test-value")
+      .rationale("test-value")
+      .name("test-value")
+      .value((Object) null)
+      .jsonSchema((DataCollectionJsonSchemaProperty) null)
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     DataCollectionResultCommonModel roundTripped = ObjectMappers.JSON_MAPPER.readValue(

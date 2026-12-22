@@ -709,7 +709,7 @@ public class AsyncTriageTicketsClient {
   }
 
   /**
-   * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+   * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param agentqaTicketId String
    * @return response of {@code CompletableFuture<AgentIssueResponseModel>}
@@ -719,7 +719,7 @@ public class AsyncTriageTicketsClient {
   }
 
   /**
-   * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+   * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param agentqaTicketId String
    * @return response of {@code CompletableFuture<AgentIssueResponseModel>}
@@ -736,7 +736,7 @@ public class AsyncTriageTicketsClient {
   }
 
   /**
-   * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+   * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param agentqaTicketId String
    * @param patchAgentIssueRequestModel {@link PatchAgentIssueRequestModel} Request Body
@@ -750,7 +750,7 @@ public class AsyncTriageTicketsClient {
   }
 
   /**
-   * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+   * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param agentqaTicketId String
    * @param patchAgentIssueRequestModel {@link PatchAgentIssueRequestModel} Request Body
@@ -1395,7 +1395,7 @@ public class AsyncTriageTicketsClient {
     }
 
     /**
-     * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+     * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
      *
      * @param agentqaTicketId String
      * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<AgentIssueResponseModel>>}
@@ -1407,7 +1407,7 @@ public class AsyncTriageTicketsClient {
     }
 
     /**
-     * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+     * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
      *
      * @param agentqaTicketId String
      * @return response of {@code CompletableFuture<ElevenlabsApiHttpResponse<AgentIssueResponseModel>>}
@@ -1424,7 +1424,7 @@ public class AsyncTriageTicketsClient {
     }
 
     /**
-     * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+     * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
      *
      * @param agentqaTicketId String
      * @param patchAgentIssueRequestModel {@link PatchAgentIssueRequestModel} Request Body
@@ -1438,7 +1438,7 @@ public class AsyncTriageTicketsClient {
     }
 
     /**
-     * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+     * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
      *
      * @param agentqaTicketId String
      * @param patchAgentIssueRequestModel {@link PatchAgentIssueRequestModel} Request Body

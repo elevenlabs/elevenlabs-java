@@ -279,6 +279,10 @@ public class ChaptersClient {
       .setPathParameter("project_id", projectId)
       .setPathParameter("chapter_id", chapterId)
       .applyRequestConfig(resolvedConfig)
+      .setOptionalQueryParameter(
+        "regenerate_outdated",
+        requestParameters.getRegenerateOutdated().orElse(null)
+      )
       .build();
   }
 

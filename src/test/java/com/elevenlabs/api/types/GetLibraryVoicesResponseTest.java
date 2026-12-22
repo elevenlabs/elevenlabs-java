@@ -61,6 +61,9 @@ class GetLibraryVoicesResponseTest {
             .imageUrl("test-value")
             .isAddedByUser(true)
             .isBookmarked(true)
+            .addBlockedReason(
+              LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE
+            )
             .build()
         )
       )
@@ -121,6 +124,9 @@ class GetLibraryVoicesResponseTest {
             .imageUrl("test-value")
             .isAddedByUser(true)
             .isBookmarked(true)
+            .addBlockedReason(
+              LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE
+            )
             .build()
         )
       )
@@ -180,6 +186,9 @@ class GetLibraryVoicesResponseTest {
             .imageUrl("test-value")
             .isAddedByUser(true)
             .isBookmarked(true)
+            .addBlockedReason(
+              LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE
+            )
             .build()
         )
       )
@@ -239,6 +248,9 @@ class GetLibraryVoicesResponseTest {
             .imageUrl("test-value")
             .isAddedByUser(true)
             .isBookmarked(true)
+            .addBlockedReason(
+              LibraryVoiceResponseAddBlockedReason.CUSTOM_RATES_DISABLED_BY_WORKSPACE
+            )
             .build()
         )
       )

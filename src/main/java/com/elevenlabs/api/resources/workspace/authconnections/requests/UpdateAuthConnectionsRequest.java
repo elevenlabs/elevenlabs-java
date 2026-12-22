@@ -6,6 +6,7 @@ package com.elevenlabs.api.resources.workspace.authconnections.requests;
 import com.elevenlabs.api.core.ModelConverter;
 import com.elevenlabs.api.types.UpdateBasicAuthRequest;
 import com.elevenlabs.api.types.UpdateBearerAuthRequest;
+import com.elevenlabs.api.types.UpdateMtlsAuthRequest;
 import com.elevenlabs.api.types.UpdateOAuth2ClientCredsRequest;
 import com.elevenlabs.api.types.UpdateOAuth2JwtRequest;
 import com.fasterxml.jackson.annotation.JsonValue;
@@ -51,6 +52,8 @@ public final class UpdateAuthConnectionsRequest {
       return visitor.visit((UpdateBearerAuthRequest) this.value);
     } else if (this.type == 3) {
       return visitor.visit((UpdateOAuth2JwtRequest) this.value);
+    } else if (this.type == 4) {
+      return visitor.visit((UpdateMtlsAuthRequest) this.value);
     }
     throw new IllegalStateException("Failed to visit value. This should never happen.");
   }
@@ -94,6 +97,10 @@ public final class UpdateAuthConnectionsRequest {
     return new UpdateAuthConnectionsRequest(value, 3);
   }
 
+  public static UpdateAuthConnectionsRequest of(UpdateMtlsAuthRequest value) {
+    return new UpdateAuthConnectionsRequest(value, 4);
+  }
+
   public boolean isUpdateOAuth2ClientCredsRequest() {
     return this.type == 0;
   }
@@ -134,6 +141,16 @@ public final class UpdateAuthConnectionsRequest {
       : Optional.empty();
   }
 
+  public boolean isUpdateMtlsAuthRequest() {
+    return this.type == 4;
+  }
+
+  public Optional<UpdateMtlsAuthRequest> getUpdateMtlsAuthRequest() {
+    return isUpdateMtlsAuthRequest()
+      ? Optional.ofNullable((UpdateMtlsAuthRequest) this.value)
+      : Optional.empty();
+  }
+
   public interface Visitor<T> {
     T visit(UpdateOAuth2ClientCredsRequest value);
 
@@ -142,6 +159,8 @@ public final class UpdateAuthConnectionsRequest {
     T visit(UpdateBearerAuthRequest value);
 
     T visit(UpdateOAuth2JwtRequest value);
+
+    T visit(UpdateMtlsAuthRequest value);
   }
 
   private static UpdateAuthConnectionsRequest fromJson(JsonParser p) throws IOException {
@@ -220,6 +239,23 @@ public final class UpdateAuthConnectionsRequest {
         lastFailure = e;
       }
     }
+    if (
+      value instanceof Map<?, ?> &&
+      (((Map<?, ?>) value).containsKey("auth_type") ||
+        ((Map<?, ?>) value).containsKey("provider") ||
+        ((Map<?, ?>) value).containsKey("client_certificate") ||
+        ((Map<?, ?>) value).containsKey("client_key") ||
+        ((Map<?, ?>) value).containsKey("ca_certificate") ||
+        ((Map<?, ?>) value).containsKey("key_passphrase")) &&
+      (!((Map<?, ?>) value).containsKey("auth_type") ||
+        "mtls".equals(((Map<?, ?>) value).get("auth_type")))
+    ) {
+      try {
+        return of(ModelConverter.convertValue(value, UpdateMtlsAuthRequest.class));
+      } catch (RuntimeException e) {
+        lastFailure = e;
+      }
+    }
 
     // Retried without their key guards, for a payload that omits a required property or
     // carries none of any member's keys.
@@ -263,6 +299,17 @@ public final class UpdateAuthConnectionsRequest {
     ) {
       try {
         return of(ModelConverter.convertValue(value, UpdateOAuth2JwtRequest.class));
+      } catch (RuntimeException e) {
+        lastFailure = e;
+      }
+    }
+    if (
+      value instanceof Map<?, ?> &&
+      (!((Map<?, ?>) value).containsKey("auth_type") ||
+        "mtls".equals(((Map<?, ?>) value).get("auth_type")))
+    ) {
+      try {
+        return of(ModelConverter.convertValue(value, UpdateMtlsAuthRequest.class));
       } catch (RuntimeException e) {
         lastFailure = e;
       }

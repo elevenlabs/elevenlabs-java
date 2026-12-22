@@ -21,7 +21,7 @@ class UserDataCollectionAnalysisItemOutputTest {
       .name("test-value")
       .valueSchema(
         DataCollectionValueSchema.builder()
-          .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+          .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
           .description("test-value")
           .enum_(java.util.List.of("test-value"))
           .isSystemProvided(true)
@@ -49,7 +49,7 @@ class UserDataCollectionAnalysisItemOutputTest {
       .name("test-value")
       .valueSchema(
         DataCollectionValueSchema.builder()
-          .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+          .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
           .description("test-value")
           .enum_(java.util.List.of("test-value"))
           .isSystemProvided(true)
@@ -76,7 +76,7 @@ class UserDataCollectionAnalysisItemOutputTest {
       .name("test-value")
       .valueSchema(
         DataCollectionValueSchema.builder()
-          .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+          .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
           .description("test-value")
           .enum_(java.util.List.of("test-value"))
           .isSystemProvided(true)

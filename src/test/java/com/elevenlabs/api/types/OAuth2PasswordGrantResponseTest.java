@@ -59,6 +59,14 @@ class OAuth2PasswordGrantResponseTest {
                 .build()
             )
           )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
+                .build()
+            )
+          )
           .build()
       )
       .status(AuthConnectionStatus.ACTIVE)
@@ -113,6 +121,14 @@ class OAuth2PasswordGrantResponseTest {
               DependentIntegrationConnectionIdentifier.builder()
                 .id("test-value")
                 .name("test-value")
+                .build()
+            )
+          )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
                 .build()
             )
           )
@@ -196,6 +212,14 @@ class OAuth2PasswordGrantResponseTest {
                 .build()
             )
           )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
+                .build()
+            )
+          )
           .build()
       )
       .statusDetail("test-value")
@@ -253,6 +277,14 @@ class OAuth2PasswordGrantResponseTest {
                 .build()
             )
           )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
+                .build()
+            )
+          )
           .build()
       )
       .status(AuthConnectionStatus.ACTIVE)
@@ -307,6 +339,14 @@ class OAuth2PasswordGrantResponseTest {
               DependentIntegrationConnectionIdentifier.builder()
                 .id("test-value")
                 .name("test-value")
+                .build()
+            )
+          )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
                 .build()
             )
           )
@@ -368,6 +408,14 @@ class OAuth2PasswordGrantResponseTest {
                 .build()
             )
           )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
+                .build()
+            )
+          )
           .build()
       )
       .status(AuthConnectionStatus.ACTIVE)
@@ -422,6 +470,14 @@ class OAuth2PasswordGrantResponseTest {
               DependentIntegrationConnectionIdentifier.builder()
                 .id("test-value")
                 .name("test-value")
+                .build()
+            )
+          )
+          .environmentVariables(
+            java.util.List.of(
+              DependentEnvironmentVariableIdentifier.builder()
+                .id("test-value")
+                .label("test-value")
                 .build()
             )
           )

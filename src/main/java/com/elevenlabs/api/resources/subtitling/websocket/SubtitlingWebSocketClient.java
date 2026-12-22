@@ -130,10 +130,10 @@ public class SubtitlingWebSocketClient implements AutoCloseable {
       requestBuilder.header("X-Fern-SDK-Name", "io.elevenlabs:elevenlabs-java");
     }
     if (!containsHeader(handshakeHeaders, "X-Fern-SDK-Version")) {
-      requestBuilder.header("X-Fern-SDK-Version", "1.5.0");
+      requestBuilder.header("X-Fern-SDK-Version", "1.6.0");
     }
     if (!containsHeader(handshakeHeaders, "User-Agent")) {
-      requestBuilder.header("User-Agent", "io.elevenlabs:elevenlabs-java/1.5.0");
+      requestBuilder.header("User-Agent", "io.elevenlabs:elevenlabs-java/1.6.0");
     }
     connectHeaders.forEach((name, value) -> {
       if (value == null) {

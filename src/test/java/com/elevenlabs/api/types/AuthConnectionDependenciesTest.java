@@ -50,6 +50,14 @@ class AuthConnectionDependenciesTest {
             .build()
         )
       )
+      .environmentVariables(
+        java.util.List.of(
+          DependentEnvironmentVariableIdentifier.builder()
+            .id("test-value")
+            .label("test-value")
+            .build()
+        )
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     AuthConnectionDependencies roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -82,6 +90,14 @@ class AuthConnectionDependenciesTest {
             .build()
         )
       )
+      .environmentVariables(
+        java.util.List.of(
+          DependentEnvironmentVariableIdentifier.builder()
+            .id("test-value")
+            .label("test-value")
+            .build()
+        )
+      )
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
     AuthConnectionDependencies roundTripped = ObjectMappers.JSON_MAPPER.readValue(
@@ -111,6 +127,14 @@ class AuthConnectionDependenciesTest {
           DependentIntegrationConnectionIdentifier.builder()
             .id("test-value")
             .name("test-value")
+            .build()
+        )
+      )
+      .environmentVariables(
+        java.util.List.of(
+          DependentEnvironmentVariableIdentifier.builder()
+            .id("test-value")
+            .label("test-value")
             .build()
         )
       )
@@ -148,6 +172,58 @@ class AuthConnectionDependenciesTest {
               .accessLevel(DependentAvailableMcpServerIdentifierAccessLevel.ADMIN)
               .build()
           )
+        )
+      )
+      .environmentVariables(
+        java.util.List.of(
+          DependentEnvironmentVariableIdentifier.builder()
+            .id("test-value")
+            .label("test-value")
+            .build()
+        )
+      )
+      .build();
+    String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
+    AuthConnectionDependencies roundTripped = ObjectMappers.JSON_MAPPER.readValue(
+      json,
+      AuthConnectionDependencies.class
+    );
+    assertEquals(value, roundTripped);
+  }
+
+  @Test
+  void roundTrips_omit_environmentVariables() throws Exception {
+    AuthConnectionDependencies value = AuthConnectionDependencies.builder()
+      .tools(
+        java.util.List.of(
+          AuthConnectionDependenciesToolsItem.available(
+            DependentAvailableToolIdentifier.builder()
+              .id("test-value")
+              .name("test-value")
+              .createdAtUnixSecs(1)
+              .accessLevel(DependentAvailableToolIdentifierAccessLevel.ADMIN)
+              .build()
+          )
+        )
+      )
+      .mcpServers(
+        java.util.List.of(
+          AuthConnectionDependenciesMcpServersItem.available(
+            DependentAvailableMcpServerIdentifier.builder()
+              .id("test-value")
+              .name("test-value")
+              .createdAtUnixSecs(1)
+              .accessLevel(DependentAvailableMcpServerIdentifierAccessLevel.ADMIN)
+              .build()
+          )
+        )
+      )
+      .integrationConnections(
+        java.util.List.of(
+          DependentIntegrationConnectionIdentifier.builder()
+            .id("test-value")
+            .name("test-value")
+            .build()
         )
       )
       .build();

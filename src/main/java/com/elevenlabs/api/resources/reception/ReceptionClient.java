@@ -12,6 +12,7 @@ import com.elevenlabs.api.resources.reception.assets.AssetsClient;
 import com.elevenlabs.api.resources.reception.billing.BillingClient;
 import com.elevenlabs.api.resources.reception.bulkoperations.BulkOperationsClient;
 import com.elevenlabs.api.resources.reception.businessprofile.BusinessProfileClient;
+import com.elevenlabs.api.resources.reception.conversations.ConversationsClient;
 import com.elevenlabs.api.resources.reception.emailbranding.EmailBrandingClient;
 import com.elevenlabs.api.resources.reception.holidays.HolidaysClient;
 import com.elevenlabs.api.resources.reception.knowledgesources.KnowledgeSourcesClient;
@@ -44,6 +45,7 @@ public class ReceptionClient {
 
   private final ReceptionistsClient receptionistsClient;
   private final TeamClient teamClient;
+  private final ConversationsClient conversationsClient;
   private final PhoneNumbersClient phoneNumbersClient;
   private final AssetsClient assetsClient;
   private final WorkspacesClient workspacesClient;
@@ -82,6 +84,7 @@ public class ReceptionClient {
     this.baseService = new BaseService(httpClient, config);
     this.receptionistsClient = new ReceptionistsClient(httpClient, config, clientOptions);
     this.teamClient = new TeamClient(httpClient, config, clientOptions);
+    this.conversationsClient = new ConversationsClient(httpClient, config, clientOptions);
     this.phoneNumbersClient = new PhoneNumbersClient(httpClient, config, clientOptions);
     this.assetsClient = new AssetsClient(httpClient, config, clientOptions);
     this.workspacesClient = new WorkspacesClient(httpClient, config, clientOptions);
@@ -109,6 +112,11 @@ public class ReceptionClient {
   /** Returns the nested TeamClient. */
   public TeamClient team() {
     return this.teamClient;
+  }
+
+  /** Returns the nested ConversationsClient. */
+  public ConversationsClient conversations() {
+    return this.conversationsClient;
   }
 
   /** Returns the nested PhoneNumbersClient. */

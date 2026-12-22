@@ -43,7 +43,7 @@ class AnalysisItemResponseModelDefinitionTest {
         .name("test-value")
         .valueSchema(
           DataCollectionValueSchema.builder()
-            .type(DataCollectionValueSchemaType.of(Type1_3.BOOLEAN))
+            .type(DataCollectionValueSchemaType.of(Type1_4.BOOLEAN))
             .build()
         )
         .source(UserDataCollectionAnalysisItemOutputSource.USER)

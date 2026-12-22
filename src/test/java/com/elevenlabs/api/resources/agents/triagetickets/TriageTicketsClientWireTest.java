@@ -1223,6 +1223,7 @@ class TriageTicketsClientWireTest {
         .status(AgentIssueStatus.OPEN)
         .assigneeUserId("test-value")
         .priority(AgentIssuePriority.LOW)
+        .labels(java.util.List.of("test-value"))
         .build()
     );
     assertEquals(
@@ -1309,6 +1310,7 @@ class TriageTicketsClientWireTest {
           .status(AgentIssueStatus.OPEN)
           .assigneeUserId("test-value")
           .priority(AgentIssuePriority.LOW)
+          .labels(java.util.List.of("test-value"))
           .build()
       ),
       recordedRequest.getBody().readUtf8()
@@ -1343,6 +1345,7 @@ class TriageTicketsClientWireTest {
           .status(AgentIssueStatus.OPEN)
           .assigneeUserId("test-value")
           .priority(AgentIssuePriority.LOW)
+          .labels(java.util.List.of("test-value"))
           .build()
       )
     );

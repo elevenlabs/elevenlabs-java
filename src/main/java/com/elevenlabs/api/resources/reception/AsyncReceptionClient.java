@@ -12,6 +12,7 @@ import com.elevenlabs.api.resources.reception.assets.AsyncAssetsClient;
 import com.elevenlabs.api.resources.reception.billing.AsyncBillingClient;
 import com.elevenlabs.api.resources.reception.bulkoperations.AsyncBulkOperationsClient;
 import com.elevenlabs.api.resources.reception.businessprofile.AsyncBusinessProfileClient;
+import com.elevenlabs.api.resources.reception.conversations.AsyncConversationsClient;
 import com.elevenlabs.api.resources.reception.emailbranding.AsyncEmailBrandingClient;
 import com.elevenlabs.api.resources.reception.holidays.AsyncHolidaysClient;
 import com.elevenlabs.api.resources.reception.knowledgesources.AsyncKnowledgeSourcesClient;
@@ -44,6 +45,7 @@ public class AsyncReceptionClient {
 
   private final AsyncReceptionistsClient receptionistsClient;
   private final AsyncTeamClient teamClient;
+  private final AsyncConversationsClient conversationsClient;
   private final AsyncPhoneNumbersClient phoneNumbersClient;
   private final AsyncAssetsClient assetsClient;
   private final AsyncWorkspacesClient workspacesClient;
@@ -86,6 +88,7 @@ public class AsyncReceptionClient {
     this.baseService = new BaseService(httpClient, config);
     this.receptionistsClient = new AsyncReceptionistsClient(httpClient, config, clientOptions);
     this.teamClient = new AsyncTeamClient(httpClient, config, clientOptions);
+    this.conversationsClient = new AsyncConversationsClient(httpClient, config, clientOptions);
     this.phoneNumbersClient = new AsyncPhoneNumbersClient(httpClient, config, clientOptions);
     this.assetsClient = new AsyncAssetsClient(httpClient, config, clientOptions);
     this.workspacesClient = new AsyncWorkspacesClient(httpClient, config, clientOptions);
@@ -121,6 +124,11 @@ public class AsyncReceptionClient {
   /** Returns the nested AsyncTeamClient. */
   public AsyncTeamClient team() {
     return this.teamClient;
+  }
+
+  /** Returns the nested AsyncConversationsClient. */
+  public AsyncConversationsClient conversations() {
+    return this.conversationsClient;
   }
 
   /** Returns the nested AsyncPhoneNumbersClient. */

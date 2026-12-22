@@ -18,7 +18,7 @@ class LlmLiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_fully_populated() throws Exception {
     LlmLiteralJsonSchemaProperty value = LlmLiteralJsonSchemaProperty.builder()
-      .type(LlmLiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
+      .type(LlmLiteralJsonSchemaPropertyType.of(Type1_3.BOOLEAN))
       .description("test-value")
       .enum_(java.util.List.of("test-value"))
       .build();
@@ -33,7 +33,7 @@ class LlmLiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_omit_enum() throws Exception {
     LlmLiteralJsonSchemaProperty value = LlmLiteralJsonSchemaProperty.builder()
-      .type(LlmLiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
+      .type(LlmLiteralJsonSchemaPropertyType.of(Type1_3.BOOLEAN))
       .description("test-value")
       .build();
     String json = ObjectMappers.JSON_MAPPER.writeValueAsString(value);
@@ -47,7 +47,7 @@ class LlmLiteralJsonSchemaPropertyTest {
   @Test
   void roundTrips_null_enum() throws Exception {
     LlmLiteralJsonSchemaProperty value = LlmLiteralJsonSchemaProperty.builder()
-      .type(LlmLiteralJsonSchemaPropertyType.of(Type1_2.BOOLEAN))
+      .type(LlmLiteralJsonSchemaPropertyType.of(Type1_3.BOOLEAN))
       .description("test-value")
       .enum_((java.util.List<String>) null)
       .build();

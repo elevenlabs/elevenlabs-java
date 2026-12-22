@@ -12,17 +12,17 @@ import com.elevenlabs.api.core.RequestConfig;
 import com.elevenlabs.api.core.RequestOptions;
 import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.agents.realtime.requests.ClearConversationGroupRealtimeRequest;
-import com.elevenlabs.api.resources.agents.realtime.requests.CreateRealtimeConversationGroupRequestModel;
+import com.elevenlabs.api.resources.agents.realtime.requests.CreateConversationGroupRequestModel;
 import com.elevenlabs.api.resources.agents.realtime.requests.DeleteConversationGroupRealtimeRequest;
 import com.elevenlabs.api.resources.agents.realtime.requests.GetConversationGroupRealtimeRequest;
 import com.elevenlabs.api.resources.agents.realtime.requests.ListConversationGroupsRealtimeRequest;
 import com.elevenlabs.api.resources.agents.realtime.requests.SetConversationGroupRequestModel;
-import com.elevenlabs.api.resources.agents.realtime.requests.UpdateRealtimeConversationGroupRequestModel;
+import com.elevenlabs.api.resources.agents.realtime.requests.UpdateConversationGroupRequestModel;
 import com.elevenlabs.api.types.ClientSecretResponse;
+import com.elevenlabs.api.types.ConversationGroupResponseModel;
+import com.elevenlabs.api.types.ConversationGroupsResponseModel;
 import com.elevenlabs.api.types.CreateClientSecretRequest;
 import com.elevenlabs.api.types.HttpValidationError;
-import com.elevenlabs.api.types.RealtimeConversationGroupResponseModel;
-import com.elevenlabs.api.types.RealtimeConversationGroupsResponseModel;
 import com.fasterxml.jackson.core.type.TypeReference;
 import okhttp3.Request;
 import okhttp3.Response;
@@ -48,20 +48,18 @@ public class RawRealtimeClient {
   /**
    * List the realtime conversation groups the current user can view.
    *
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel>}
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupsResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<
-    RealtimeConversationGroupsResponseModel
-  > listConversationGroups() {
+  public ElevenlabsApiHttpResponse<ConversationGroupsResponseModel> listConversationGroups() {
     return this.listConversationGroups(ListConversationGroupsRealtimeRequest.builder().build());
   }
 
   /**
    * List the realtime conversation groups the current user can view.
    *
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel>}
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupsResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel> listConversationGroups(
+  public ElevenlabsApiHttpResponse<ConversationGroupsResponseModel> listConversationGroups(
     RequestOptions requestOptions
   ) {
     return this.listConversationGroups(
@@ -74,9 +72,9 @@ public class RawRealtimeClient {
    * List the realtime conversation groups the current user can view.
    *
    * @param requestParameters {@link ListConversationGroupsRealtimeRequest} Request Parameters Object
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel>}
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupsResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel> listConversationGroups(
+  public ElevenlabsApiHttpResponse<ConversationGroupsResponseModel> listConversationGroups(
     ListConversationGroupsRealtimeRequest requestParameters
   ) {
     return this.listConversationGroups(requestParameters, null);
@@ -86,9 +84,9 @@ public class RawRealtimeClient {
    * List the realtime conversation groups the current user can view.
    *
    * @param requestParameters {@link ListConversationGroupsRealtimeRequest} Request Parameters Object
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel>}
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupsResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<RealtimeConversationGroupsResponseModel> listConversationGroups(
+  public ElevenlabsApiHttpResponse<ConversationGroupsResponseModel> listConversationGroups(
     ListConversationGroupsRealtimeRequest requestParameters,
     RequestOptions requestOptions
   ) {
@@ -98,38 +96,35 @@ public class RawRealtimeClient {
   /**
    * Create a realtime conversation group owned by the current user.
    *
-   * @param createRealtimeConversationGroupRequestModel {@link CreateRealtimeConversationGroupRequestModel} Request Body
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>}
+   * @param createConversationGroupRequestModel {@link CreateConversationGroupRequestModel} Request Body
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel> createConversationGroup(
-    CreateRealtimeConversationGroupRequestModel createRealtimeConversationGroupRequestModel
+  public ElevenlabsApiHttpResponse<ConversationGroupResponseModel> createConversationGroup(
+    CreateConversationGroupRequestModel createConversationGroupRequestModel
   ) {
-    return this.createConversationGroup(createRealtimeConversationGroupRequestModel, null);
+    return this.createConversationGroup(createConversationGroupRequestModel, null);
   }
 
   /**
    * Create a realtime conversation group owned by the current user.
    *
-   * @param createRealtimeConversationGroupRequestModel {@link CreateRealtimeConversationGroupRequestModel} Request Body
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>}
+   * @param createConversationGroupRequestModel {@link CreateConversationGroupRequestModel} Request Body
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel> createConversationGroup(
-    CreateRealtimeConversationGroupRequestModel createRealtimeConversationGroupRequestModel,
+  public ElevenlabsApiHttpResponse<ConversationGroupResponseModel> createConversationGroup(
+    CreateConversationGroupRequestModel createConversationGroupRequestModel,
     RequestOptions requestOptions
   ) {
-    return delegate.createConversationGroup(
-      createRealtimeConversationGroupRequestModel,
-      requestOptions
-    );
+    return delegate.createConversationGroup(createConversationGroupRequestModel, requestOptions);
   }
 
   /**
    * Get a realtime conversation group by id.
    *
    * @param conversationGroupId String The id of a realtime conversation group.
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>}
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel> getConversationGroup(
+  public ElevenlabsApiHttpResponse<ConversationGroupResponseModel> getConversationGroup(
     String conversationGroupId
   ) {
     return this.getConversationGroup(
@@ -142,9 +137,9 @@ public class RawRealtimeClient {
    * Get a realtime conversation group by id.
    *
    * @param conversationGroupId String The id of a realtime conversation group.
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>}
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel> getConversationGroup(
+  public ElevenlabsApiHttpResponse<ConversationGroupResponseModel> getConversationGroup(
     String conversationGroupId,
     RequestOptions requestOptions
   ) {
@@ -160,9 +155,9 @@ public class RawRealtimeClient {
    *
    * @param conversationGroupId String The id of a realtime conversation group.
    * @param requestParameters {@link GetConversationGroupRealtimeRequest} Request Parameters Object
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>}
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel> getConversationGroup(
+  public ElevenlabsApiHttpResponse<ConversationGroupResponseModel> getConversationGroup(
     String conversationGroupId,
     GetConversationGroupRealtimeRequest requestParameters
   ) {
@@ -174,9 +169,9 @@ public class RawRealtimeClient {
    *
    * @param conversationGroupId String The id of a realtime conversation group.
    * @param requestParameters {@link GetConversationGroupRealtimeRequest} Request Parameters Object
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>}
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel> getConversationGroup(
+  public ElevenlabsApiHttpResponse<ConversationGroupResponseModel> getConversationGroup(
     String conversationGroupId,
     GetConversationGroupRealtimeRequest requestParameters,
     RequestOptions requestOptions
@@ -188,14 +183,14 @@ public class RawRealtimeClient {
    * Rename or re-describe a realtime conversation group.
    *
    * @param conversationGroupId String The id of a realtime conversation group.
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>}
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel> updateConversationGroup(
+  public ElevenlabsApiHttpResponse<ConversationGroupResponseModel> updateConversationGroup(
     String conversationGroupId
   ) {
     return this.updateConversationGroup(
         conversationGroupId,
-        UpdateRealtimeConversationGroupRequestModel.builder().build()
+        UpdateConversationGroupRequestModel.builder().build()
       );
   }
 
@@ -203,15 +198,15 @@ public class RawRealtimeClient {
    * Rename or re-describe a realtime conversation group.
    *
    * @param conversationGroupId String The id of a realtime conversation group.
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>}
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel> updateConversationGroup(
+  public ElevenlabsApiHttpResponse<ConversationGroupResponseModel> updateConversationGroup(
     String conversationGroupId,
     RequestOptions requestOptions
   ) {
     return this.updateConversationGroup(
         conversationGroupId,
-        UpdateRealtimeConversationGroupRequestModel.builder().build(),
+        UpdateConversationGroupRequestModel.builder().build(),
         requestOptions
       );
   }
@@ -220,16 +215,16 @@ public class RawRealtimeClient {
    * Rename or re-describe a realtime conversation group.
    *
    * @param conversationGroupId String The id of a realtime conversation group.
-   * @param updateRealtimeConversationGroupRequestModel {@link UpdateRealtimeConversationGroupRequestModel} Request Body
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>}
+   * @param updateConversationGroupRequestModel {@link UpdateConversationGroupRequestModel} Request Body
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel> updateConversationGroup(
+  public ElevenlabsApiHttpResponse<ConversationGroupResponseModel> updateConversationGroup(
     String conversationGroupId,
-    UpdateRealtimeConversationGroupRequestModel updateRealtimeConversationGroupRequestModel
+    UpdateConversationGroupRequestModel updateConversationGroupRequestModel
   ) {
     return this.updateConversationGroup(
         conversationGroupId,
-        updateRealtimeConversationGroupRequestModel,
+        updateConversationGroupRequestModel,
         null
       );
   }
@@ -238,17 +233,17 @@ public class RawRealtimeClient {
    * Rename or re-describe a realtime conversation group.
    *
    * @param conversationGroupId String The id of a realtime conversation group.
-   * @param updateRealtimeConversationGroupRequestModel {@link UpdateRealtimeConversationGroupRequestModel} Request Body
-   * @return response of {@code ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel>}
+   * @param updateConversationGroupRequestModel {@link UpdateConversationGroupRequestModel} Request Body
+   * @return response of {@code ElevenlabsApiHttpResponse<ConversationGroupResponseModel>}
    */
-  public ElevenlabsApiHttpResponse<RealtimeConversationGroupResponseModel> updateConversationGroup(
+  public ElevenlabsApiHttpResponse<ConversationGroupResponseModel> updateConversationGroup(
     String conversationGroupId,
-    UpdateRealtimeConversationGroupRequestModel updateRealtimeConversationGroupRequestModel,
+    UpdateConversationGroupRequestModel updateConversationGroupRequestModel,
     RequestOptions requestOptions
   ) {
     return delegate.updateConversationGroup(
       conversationGroupId,
-      updateRealtimeConversationGroupRequestModel,
+      updateConversationGroupRequestModel,
       requestOptions
     );
   }

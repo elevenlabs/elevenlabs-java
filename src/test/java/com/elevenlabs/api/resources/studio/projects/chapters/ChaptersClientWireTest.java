@@ -85,7 +85,7 @@ class ChaptersClientWireTest {
     ConvertChapterResponseModel result = client.convert(
       "test-value",
       "test-value",
-      ConvertChaptersRequest.builder().build()
+      ConvertChaptersRequest.builder().regenerateOutdated(true).build()
     );
     assertEquals(
       ObjectMappers.JSON_MAPPER.writeValueAsString(
@@ -102,6 +102,7 @@ class ChaptersClientWireTest {
         .getPath()
         .contains("/v1/studio/projects/test-value/chapters/test-value/convert")
     );
+    assertEquals(true, recordedRequest.getPath().contains("regenerate_outdated=true"));
   }
 
   @Test
@@ -124,7 +125,11 @@ class ChaptersClientWireTest {
     );
 
     UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
-      client.convert("test-value", "test-value", ConvertChaptersRequest.builder().build())
+      client.convert(
+        "test-value",
+        "test-value",
+        ConvertChaptersRequest.builder().regenerateOutdated(true).build()
+      )
     );
     assertEquals(422, thrown.statusCode());
   }

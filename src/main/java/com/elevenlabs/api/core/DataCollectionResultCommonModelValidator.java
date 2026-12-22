@@ -40,7 +40,7 @@ public class DataCollectionResultCommonModelValidator
   ) {
     return new ViolationAggregator()
       .add(
-        new LiteralJsonSchemaPropertyValidator("jsonSchema")
+        new DataCollectionJsonSchemaPropertyValidator("jsonSchema")
           .optional()
           .validate(dataCollectionResultCommonModel.getJsonSchema().orElse(null))
       )

@@ -13,6 +13,7 @@ import com.elevenlabs.api.errors.UnprocessableEntityError;
 import com.elevenlabs.api.resources.agents.branches.requests.BodyCreateANewBranchV1ConvaiAgentsAgentIdBranchesPost;
 import com.elevenlabs.api.resources.agents.branches.requests.BodyMergeABranchIntoATargetBranchV1ConvaiAgentsAgentIdBranchesSourceBranchIdMergePost;
 import com.elevenlabs.api.resources.agents.branches.requests.BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost;
+import com.elevenlabs.api.resources.agents.branches.requests.BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost;
 import com.elevenlabs.api.resources.agents.branches.requests.BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch;
 import com.elevenlabs.api.resources.agents.branches.requests.GetBranchesRequest;
 import com.elevenlabs.api.resources.agents.branches.requests.ListBranchesRequest;
@@ -1150,6 +1151,77 @@ class BranchesClientWireTest {
           )
           .branchTipId("test-value")
           .sourceTipId("test-value")
+          .build()
+      )
+    );
+    assertEquals(422, thrown.statusCode());
+  }
+
+  @Test
+  void revert_sendsExpectedRequest() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(200)
+        .setBody(ObjectMappers.JSON_MAPPER.writeValueAsString(null))
+        .addHeader("Content-Type", "application/json")
+    );
+
+    Object result = client.revert(
+      "test-value",
+      "test-value",
+      BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost.builder()
+        .versionId("test-value")
+        .expectedTipVersionId("test-value")
+        .build()
+    );
+    assertEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(null),
+      ObjectMappers.JSON_MAPPER.writeValueAsString(result)
+    );
+
+    RecordedRequest recordedRequest = server.takeRequest();
+    assertEquals("POST", recordedRequest.getMethod());
+    assertEquals(
+      true,
+      recordedRequest.getPath().contains("/v1/convai/agents/test-value/branches/test-value/revert")
+    );
+    assertJsonEquals(
+      ObjectMappers.JSON_MAPPER.writeValueAsString(
+        BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost.builder()
+          .versionId("test-value")
+          .expectedTipVersionId("test-value")
+          .build()
+      ),
+      recordedRequest.getBody().readUtf8()
+    );
+  }
+
+  @Test
+  void revert_throwsOnErrorResponse() throws Exception {
+    server.enqueue(
+      new MockResponse()
+        .setResponseCode(422)
+        .setBody(
+          ObjectMappers.JSON_MAPPER.writeValueAsString(
+            HttpValidationError.builder()
+              .detail(
+                java.util.List.of(
+                  ValidationError.builder().msg("test-value").type("test-value").build()
+                )
+              )
+              .build()
+          )
+        )
+        .addHeader("Content-Type", "application/json")
+    );
+
+    UnprocessableEntityError thrown = assertThrows(UnprocessableEntityError.class, () ->
+      client.revert(
+        "test-value",
+        "test-value",
+        BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost.builder()
+          .versionId("test-value")
+          .expectedTipVersionId("test-value")
           .build()
       )
     );

@@ -145,9 +145,9 @@ public class LipsyncClient {
   /**
    * Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (<code>audio_file</code> or <code>audio_url</code>) that replaces it.
    *
-   * Returns as soon as the job exists, before the media has been fetched. The job starts <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, or <code>failed</code>.
+   * Returns as soon as the job exists, before the media has been fetched. The job starts <code>preparing</code>, is <code>queued</code> until a lipsync worker picks it up, then <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, <code>rejected</code> if the source can't be lipsynced, or <code>failed</code>.
    *
-   * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+   * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
    *
    * @return response of {@code LipsyncResponse}
    */
@@ -158,9 +158,9 @@ public class LipsyncClient {
   /**
    * Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (<code>audio_file</code> or <code>audio_url</code>) that replaces it.
    *
-   * Returns as soon as the job exists, before the media has been fetched. The job starts <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, or <code>failed</code>.
+   * Returns as soon as the job exists, before the media has been fetched. The job starts <code>preparing</code>, is <code>queued</code> until a lipsync worker picks it up, then <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, <code>rejected</code> if the source can't be lipsynced, or <code>failed</code>.
    *
-   * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+   * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
    *
    * @return response of {@code LipsyncResponse}
    */
@@ -171,9 +171,9 @@ public class LipsyncClient {
   /**
    * Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (<code>audio_file</code> or <code>audio_url</code>) that replaces it.
    *
-   * Returns as soon as the job exists, before the media has been fetched. The job starts <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, or <code>failed</code>.
+   * Returns as soon as the job exists, before the media has been fetched. The job starts <code>preparing</code>, is <code>queued</code> until a lipsync worker picks it up, then <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, <code>rejected</code> if the source can't be lipsynced, or <code>failed</code>.
    *
-   * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+   * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
    *
    * @param bodyCreateLipsyncJobV1LipsyncPost {@link BodyCreateLipsyncJobV1LipsyncPost} Request Body
    * @return response of {@code LipsyncResponse}
@@ -187,9 +187,9 @@ public class LipsyncClient {
   /**
    * Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (<code>audio_file</code> or <code>audio_url</code>) that replaces it.
    *
-   * Returns as soon as the job exists, before the media has been fetched. The job starts <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, or <code>failed</code>.
+   * Returns as soon as the job exists, before the media has been fetched. The job starts <code>preparing</code>, is <code>queued</code> until a lipsync worker picks it up, then <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, <code>rejected</code> if the source can't be lipsynced, or <code>failed</code>.
    *
-   * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+   * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
    *
    * @param bodyCreateLipsyncJobV1LipsyncPost {@link BodyCreateLipsyncJobV1LipsyncPost} Request Body
    * @return response of {@code LipsyncResponse}
@@ -257,7 +257,7 @@ public class LipsyncClient {
   }
 
   /**
-   * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code>, <code>error</code> says why.
+   * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code> or was <code>rejected</code>, <code>error</code> says why.
    *
    * @param lipsyncId String Identifier of the lipsync job to fetch.
    * @return response of {@code LipsyncResponse}
@@ -267,7 +267,7 @@ public class LipsyncClient {
   }
 
   /**
-   * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code>, <code>error</code> says why.
+   * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code> or was <code>rejected</code>, <code>error</code> says why.
    *
    * @param lipsyncId String Identifier of the lipsync job to fetch.
    * @return response of {@code LipsyncResponse}
@@ -277,7 +277,7 @@ public class LipsyncClient {
   }
 
   /**
-   * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code>, <code>error</code> says why.
+   * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code> or was <code>rejected</code>, <code>error</code> says why.
    *
    * @param lipsyncId String Identifier of the lipsync job to fetch.
    * @param requestParameters {@link GetLipsyncRequest} Request Parameters Object
@@ -288,7 +288,7 @@ public class LipsyncClient {
   }
 
   /**
-   * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code>, <code>error</code> says why.
+   * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code> or was <code>rejected</code>, <code>error</code> says why.
    *
    * @param lipsyncId String Identifier of the lipsync job to fetch.
    * @param requestParameters {@link GetLipsyncRequest} Request Parameters Object
@@ -398,9 +398,9 @@ public class LipsyncClient {
     /**
      * Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (<code>audio_file</code> or <code>audio_url</code>) that replaces it.
      *
-     * Returns as soon as the job exists, before the media has been fetched. The job starts <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, or <code>failed</code>.
+     * Returns as soon as the job exists, before the media has been fetched. The job starts <code>preparing</code>, is <code>queued</code> until a lipsync worker picks it up, then <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, <code>rejected</code> if the source can't be lipsynced, or <code>failed</code>.
      *
-     * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+     * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
      *
      * @return response of {@code ElevenlabsApiHttpResponse<LipsyncResponse>}
      */
@@ -411,9 +411,9 @@ public class LipsyncClient {
     /**
      * Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (<code>audio_file</code> or <code>audio_url</code>) that replaces it.
      *
-     * Returns as soon as the job exists, before the media has been fetched. The job starts <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, or <code>failed</code>.
+     * Returns as soon as the job exists, before the media has been fetched. The job starts <code>preparing</code>, is <code>queued</code> until a lipsync worker picks it up, then <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, <code>rejected</code> if the source can't be lipsynced, or <code>failed</code>.
      *
-     * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+     * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
      *
      * @return response of {@code ElevenlabsApiHttpResponse<LipsyncResponse>}
      */
@@ -424,9 +424,9 @@ public class LipsyncClient {
     /**
      * Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (<code>audio_file</code> or <code>audio_url</code>) that replaces it.
      *
-     * Returns as soon as the job exists, before the media has been fetched. The job starts <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, or <code>failed</code>.
+     * Returns as soon as the job exists, before the media has been fetched. The job starts <code>preparing</code>, is <code>queued</code> until a lipsync worker picks it up, then <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, <code>rejected</code> if the source can't be lipsynced, or <code>failed</code>.
      *
-     * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+     * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
      *
      * @param bodyCreateLipsyncJobV1LipsyncPost {@link BodyCreateLipsyncJobV1LipsyncPost} Request Body
      * @return response of {@code ElevenlabsApiHttpResponse<LipsyncResponse>}
@@ -440,9 +440,9 @@ public class LipsyncClient {
     /**
      * Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (<code>audio_file</code> or <code>audio_url</code>) that replaces it.
      *
-     * Returns as soon as the job exists, before the media has been fetched. The job starts <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, or <code>failed</code>.
+     * Returns as soon as the job exists, before the media has been fetched. The job starts <code>preparing</code>, is <code>queued</code> until a lipsync worker picks it up, then <code>processing</code>; fetch it until it is <code>completed</code>, when <code>outputs.synced_video</code> holds the lipsynced video, <code>rejected</code> if the source can't be lipsynced, or <code>failed</code>.
      *
-     * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+     * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
      *
      * @param bodyCreateLipsyncJobV1LipsyncPost {@link BodyCreateLipsyncJobV1LipsyncPost} Request Body
      * @return response of {@code ElevenlabsApiHttpResponse<LipsyncResponse>}
@@ -469,7 +469,7 @@ public class LipsyncClient {
     }
 
     /**
-     * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code>, <code>error</code> says why.
+     * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code> or was <code>rejected</code>, <code>error</code> says why.
      *
      * @param lipsyncId String Identifier of the lipsync job to fetch.
      * @return response of {@code ElevenlabsApiHttpResponse<LipsyncResponse>}
@@ -479,7 +479,7 @@ public class LipsyncClient {
     }
 
     /**
-     * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code>, <code>error</code> says why.
+     * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code> or was <code>rejected</code>, <code>error</code> says why.
      *
      * @param lipsyncId String Identifier of the lipsync job to fetch.
      * @return response of {@code ElevenlabsApiHttpResponse<LipsyncResponse>}
@@ -492,7 +492,7 @@ public class LipsyncClient {
     }
 
     /**
-     * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code>, <code>error</code> says why.
+     * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code> or was <code>rejected</code>, <code>error</code> says why.
      *
      * @param lipsyncId String Identifier of the lipsync job to fetch.
      * @param requestParameters {@link GetLipsyncRequest} Request Parameters Object
@@ -506,7 +506,7 @@ public class LipsyncClient {
     }
 
     /**
-     * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code>, <code>error</code> says why.
+     * Get a lipsync job's status. Once it is <code>completed</code>, <code>outputs.synced_video</code> holds a signed download URL for the lipsynced video; if it <code>failed</code> or was <code>rejected</code>, <code>error</code> says why.
      *
      * @param lipsyncId String Identifier of the lipsync job to fetch.
      * @param requestParameters {@link GetLipsyncRequest} Request Parameters Object
