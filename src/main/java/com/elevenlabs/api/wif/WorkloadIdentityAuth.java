@@ -37,6 +37,11 @@ public final class WorkloadIdentityAuth {
     return new TokenManager(new Exchanger(baseUrl, credentials, transport), logger);
   }
 
+  /** ELEVENLABS_API_KEY, read the way {@link #resolve} reads it; null when unset or empty. */
+  public static String environmentApiKey() {
+    return Env.get(API_KEY_ENV);
+  }
+
   /**
    * Applies the credential precedence: an API key or WIF credentials passed to the builder, then
    * ELEVENLABS_API_KEY, then the config file ELEVENLABS_WIF_CONFIG names. Returns the credentials to use, or

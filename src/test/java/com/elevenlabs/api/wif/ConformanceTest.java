@@ -159,7 +159,7 @@ class ConformanceTest extends WifTestSupport {
       builder.workloadIdentity(WorkloadIdentityCredentials.fromFile(configPath));
     }
     // With env_config and no explicit client, the client must find ELEVENLABS_WIF_CONFIG on its own, so the
-    // environment precedence is what runs (as in the JS driver).
+    // environment precedence is what runs (as in the JS driver). ELEVENLABS_API_KEY comes from the same lookup.
     try (ElevenLabsClient client = builder.build()) {
       for (JsonNode step : driver.path("steps")) {
         String expected = step.has("expect")

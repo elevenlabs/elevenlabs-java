@@ -249,6 +249,7 @@ class WorkloadIdentityClientTest extends WifTestSupport {
     }
     assertEquals(0, exchanges.size());
     assertNull(apiCalls.get(0).getHeader("Authorization"));
+    assertEquals("env-key", apiCalls.get(0).getHeader("xi-api-key"));
   }
 
   @Test

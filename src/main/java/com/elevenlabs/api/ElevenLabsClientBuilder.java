@@ -128,6 +128,13 @@ public class ElevenLabsClientBuilder extends ElevenlabsApiClientBuilder {
       workloadIdentity,
       logger
     );
+    if (!credentials.isPresent() && !apiKeyPassed) {
+      // Send the key the precedence check saw: one lookup decides both which credential and which key.
+      String key = WorkloadIdentityAuth.environmentApiKey();
+      if (key != null) {
+        super.apiKey(key);
+      }
+    }
     wif = null;
     ownedTransport = null;
     if (credentials.isPresent()) {
