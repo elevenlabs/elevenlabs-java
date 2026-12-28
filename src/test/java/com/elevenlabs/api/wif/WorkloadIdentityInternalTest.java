@@ -573,6 +573,34 @@ class WorkloadIdentityInternalTest extends WifTestSupport {
   }
 
   @Test
+  void subMillisecondPollingDoesNotSpeedTheClockUp() {
+    // Both clocks run at real speed; the wall clock only ticks in whole milliseconds. Read every 100 µs for 1 s.
+    long[] nanos = { 5_000_000_000L };
+    WifClock.nanoTime = () -> nanos[0];
+    WifClock.wallMillis = () -> 1_700_000_000_000L + (nanos[0] - 5_000_000_000L) / 1_000_000L;
+    WifClock.reset();
+    double start = WifClock.suspendAwareNow();
+    double end = start;
+    for (int i = 0; i < 10_000; i++) {
+      nanos[0] += 100_000;
+      end = WifClock.suspendAwareNow();
+    }
+    assertEquals(1.0, end - start, 0.002);
+  }
+
+  @Test
+  void aSuspendAfterASetBackIsStillSeen() {
+    fakeClocks(
+      new double[] { 100, 5000 },
+      new double[] { 101, 3000 }, // The wall clock was set back by 2001 s.
+      new double[] { 102, 3601 } // Then the host slept for 10 minutes.
+    );
+    WifClock.suspendAwareNow();
+    assertEquals(101, WifClock.suspendAwareNow());
+    assertEquals(702, WifClock.suspendAwareNow());
+  }
+
+  @Test
   void aTokenIsRefreshedAfterTheHostWasSuspendedPastItsExpiry() throws IOException {
     double[][] readings = new double[20][];
     readings[0] = new double[] { 0, 1000 };
