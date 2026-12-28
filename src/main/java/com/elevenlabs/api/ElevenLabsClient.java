@@ -8,6 +8,7 @@ import com.elevenlabs.api.core.Logger;
 import com.elevenlabs.api.core.LoggingInterceptor;
 import com.elevenlabs.api.core.RetryInterceptor;
 import com.elevenlabs.api.speechengine.SpeechEngineClientWrapper;
+import com.elevenlabs.api.wif.WorkloadIdentityAuth;
 import java.util.concurrent.TimeUnit;
 import okhttp3.OkHttpClient;
 
@@ -34,10 +35,19 @@ public class ElevenLabsClient extends ElevenlabsApiClient {
   private final ApiConfig speechEngineConfig;
   private final SpeechEngineClientWrapper speechEngineClient;
   private final AgentsClientWrapper agentsClient;
+  private final WorkloadIdentityAuth wif;
+  private final Runnable onClose;
 
   /** Constructs the client from client options; most callers use {@link #builder()}. */
   public ElevenLabsClient(ClientOptions clientOptions) {
+    this(clientOptions, null, null);
+  }
+
+  /** {@code wif} is set in WIF mode; {@code onClose} releases what the builder created (the WIF transport). */
+  ElevenLabsClient(ClientOptions clientOptions, WorkloadIdentityAuth wif, Runnable onClose) {
     super(clientOptions);
+    this.wif = wif;
+    this.onClose = onClose;
     // One config and HTTP client for the hand-written wrappers, built like the generated root's.
     this.speechEngineConfig = clientOptions.toSdkConfig();
     OkHttpClient wrapperHttpClient = sdkHttpClient(speechEngineConfig);
@@ -71,7 +81,23 @@ public class ElevenLabsClient extends ElevenlabsApiClient {
   }
 
   @Override
+  public void close() {
+    super.close();
+    if (onClose != null) {
+      onClose.run();
+    }
+  }
+
+  /**
+   * Also moves workload identity federation to the new URL: the token exchange follows it, and its origin gets the
+   * token. Under WIF, throws config_invalid and changes nothing unless the URL is https (plain http only on
+   * loopback). {@link #setEnvironment} comes here too.
+   */
+  @Override
   public void setBaseUrl(String baseUrl) {
+    if (wif != null) {
+      wif.rebind(baseUrl);
+    }
     super.setBaseUrl(baseUrl);
     // The wrappers have their own config (see the constructor), so it must follow the change too.
     this.speechEngineConfig.setBaseUrl(baseUrl);

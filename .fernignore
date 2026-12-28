@@ -80,3 +80,10 @@ src/test/java/com/elevenlabs/api/webhooks/
 # generated clients' withRawResponse(), the only path that exposes the Retry-After header.
 src/main/java/com/elevenlabs/api/flows/wait/
 src/test/java/com/elevenlabs/api/flows/wait/
+
+# Hand-written workload identity federation (WIF): token sources, the token exchange, the in-memory token cache,
+# and the OkHttp interceptor and WebSocket factory that send the token. ElevenLabsClientBuilder.workloadIdentity()
+# wires it in. Behavior follows the JS, Python and Go SDKs (see AGENTS.md in the SDK workspace); ConformanceTest runs
+# the shared conformance scenarios when the wif-conformance repo and Go are available.
+src/main/java/com/elevenlabs/api/wif/
+src/test/java/com/elevenlabs/api/wif/
