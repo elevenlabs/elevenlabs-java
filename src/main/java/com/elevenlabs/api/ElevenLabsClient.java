@@ -34,10 +34,17 @@ public class ElevenLabsClient extends ElevenlabsApiClient {
   private final ApiConfig speechEngineConfig;
   private final SpeechEngineClientWrapper speechEngineClient;
   private final AgentsClientWrapper agentsClient;
+  private final Runnable onClose;
 
   /** Constructs the client from client options; most callers use {@link #builder()}. */
   public ElevenLabsClient(ClientOptions clientOptions) {
+    this(clientOptions, null);
+  }
+
+  /** {@code onClose} releases what the builder created for this client (the WIF transport). */
+  ElevenLabsClient(ClientOptions clientOptions, Runnable onClose) {
     super(clientOptions);
+    this.onClose = onClose;
     // One config and HTTP client for the hand-written wrappers, built like the generated root's.
     this.speechEngineConfig = clientOptions.toSdkConfig();
     OkHttpClient wrapperHttpClient = sdkHttpClient(speechEngineConfig);
@@ -68,6 +75,14 @@ public class ElevenLabsClient extends ElevenlabsApiClient {
   @Override
   public AgentsClientWrapper agents() {
     return this.agentsClient;
+  }
+
+  @Override
+  public void close() {
+    super.close();
+    if (onClose != null) {
+      onClose.run();
+    }
   }
 
   @Override

@@ -468,6 +468,71 @@ To point the client somewhere else, such as a proxy, pass a base URL with
 `builder().url("https://proxy.example.com")` or `environment(Environment.custom("https://proxy.example.com"))`.
 Calling `environment(...)` clears a URL set earlier with `url(...)`.
 
+## Workload identity federation
+
+Instead of storing an API key, a workload running on GitHub Actions, Google Cloud, Azure, AWS or
+any platform that issues OIDC ID tokens can exchange its own ID token for a short-lived ElevenLabs
+token. Set up a workload identity pool and assign it an API key in the ElevenLabs dashboard, then
+save the JSON config the dashboard shows for the pool:
+
+```json
+{
+  "type": "elevenlabs_workload_identity_federation",
+  "version": 1,
+  "pool": "urn:elevenlabs-xi:workload_identity_federation:<pool id>",
+  "resource": "urn:elevenlabs-xi:api_key:<api key id>",
+  "token_source": { "type": "github_actions" }
+}
+```
+
+Point `ELEVENLABS_WIF_CONFIG` at it, or pass the credentials explicitly:
+
+```java
+import com.elevenlabs.api.ElevenLabsClient;
+import com.elevenlabs.api.wif.WorkloadIdentityCredentials;
+
+// Reads the file named by ELEVENLABS_WIF_CONFIG when neither apiKey(...) nor ELEVENLABS_API_KEY is set
+ElevenLabsClient client = ElevenLabsClient.builder().build();
+
+// Or explicitly, from a file or with your own token source
+ElevenLabsClient fromFile = ElevenLabsClient.builder()
+  .workloadIdentity(WorkloadIdentityCredentials.fromFile("wif.json"))
+  .build();
+ElevenLabsClient fromCallback = ElevenLabsClient.builder()
+  .workloadIdentity(
+    WorkloadIdentityCredentials.builder()
+      .pool("urn:elevenlabs-xi:workload_identity_federation:<pool id>")
+      .resource("urn:elevenlabs-xi:api_key:<api key id>")
+      .tokenSource(() -> fetchMyIdToken())
+      .build()
+  )
+  .build();
+```
+
+`token_source.type` is one of `github_actions`, `gcp`, `azure` (optional `client_id`), `aws`,
+`file` (`path`, and `format: "json"` with `json_field` for a JSON file) or `env` (`name`). The
+cloud sources take an optional `audience`, which defaults to the pool URN. An optional top-level
+`scope` narrows the token to some of the key's permissions. In code, `TokenSource` has the same
+sources as factories (`TokenSource.githubActions()`, `TokenSource.aws()`, `TokenSource.file(path)`, ...).
+
+The client picks its credential in this order: an explicit `apiKey(...)` or `workloadIdentity(...)`
+(passing both is an error), then `ELEVENLABS_API_KEY`, then `ELEVENLABS_WIF_CONFIG`. Tokens are
+refreshed before they expire, and requests and WebSocket handshakes send them as
+`Authorization: Bearer`. Failures throw `WorkloadIdentityException`: `build()` throws it directly
+for a bad config, and a request that fails throws `ElevenlabsApiException` with it as the cause.
+Use `WorkloadIdentityException.find(e)` to get it, and branch on its `category()`
+(`CONFIG_INVALID`, `SOURCE_TOKEN_UNAVAILABLE`, `EXCHANGE_REJECTED`, `EXCHANGE_UNAVAILABLE`,
+`TOKEN_REJECTED`), not on the message.
+
+- Requests to the token endpoint go through your `httpClient(...)` if you pass one (its proxy,
+  TLS and interceptors apply), without following redirects. The cloud sources' own requests honor
+  the JVM's proxy settings, except metadata endpoints, which are always called directly.
+- A callback `tokenSource` has 10 seconds per call; after that it is interrupted and retried.
+- If the realtime server rejects a WebSocket's token with `auth_error`, the client drops the token,
+  so the next connection, including an automatic reconnect, exchanges a new one.
+- Warnings go through the client's `logging(...)` option, which is silent by default.
+- The Speech Engine server still verifies incoming connections with an API key.
+
 ## Exception Handling
 
 When the API returns a non-success status code (4xx or 5xx), the SDK throws a
