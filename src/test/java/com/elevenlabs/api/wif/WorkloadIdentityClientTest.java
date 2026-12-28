@@ -440,4 +440,49 @@ class WorkloadIdentityClientTest extends WifTestSupport {
     assertEquals("Bearer access-1", apiCalls.get(0).getHeader("Authorization"));
     assertNull(apiCalls.get(0).getHeader("xi-api-key"));
   }
+
+  @Test
+  void aNewBaseUrlMovesTheExchangeAndTheTokenWithIt() throws Exception {
+    MockWebServer other = new MockWebServer();
+    other.setDispatcher(
+      new Dispatcher() {
+        @Override
+        public MockResponse dispatch(RecordedRequest request) {
+          return "/v1/oidc/token".equals(request.getRequestUrl().encodedPath())
+            ? tokenResponse("other-access", 3600)
+            : json(200, "{}");
+        }
+      }
+    );
+    other.start();
+    try (ElevenLabsClient client = client(staticCredentials())) {
+      callUser(client, null);
+      client.setBaseUrl(other.url("/").toString());
+      callUser(client, null);
+      RecordedRequest exchange = other.takeRequest();
+      assertEquals("/v1/oidc/token", exchange.getPath());
+      RecordedRequest call = other.takeRequest();
+      assertEquals("/v1/user", call.getPath());
+      // The first host's token stays with the first host.
+      assertEquals("Bearer other-access", call.getHeader("Authorization"));
+      assertEquals(1, exchanges.size());
+    } finally {
+      other.shutdown();
+    }
+  }
+
+  @Test
+  void aPlainHttpBaseUrlSetLaterIsRefusedAndChangesNothing() {
+    try (ElevenLabsClient client = client(staticCredentials())) {
+      WorkloadIdentityException e = expectWif(WorkloadIdentityException.Category.CONFIG_INVALID, () ->
+        client.setEnvironment(com.elevenlabs.api.core.Environment.custom("http://api.example.com/"))
+      );
+      assertEquals(
+        "ElevenLabs WIF config_invalid: the client base URL must be https (plain http only on loopback)",
+        e.getMessage()
+      );
+      callUser(client, null);
+    }
+    assertEquals("Bearer access-1", apiCalls.get(0).getHeader("Authorization"));
+  }
 }

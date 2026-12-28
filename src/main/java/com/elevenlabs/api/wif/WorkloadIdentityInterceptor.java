@@ -19,33 +19,52 @@ final class WorkloadIdentityInterceptor implements Interceptor {
   private static final String INVALID_WIF_TOKEN = "invalid_wif_token";
   private static final long MAX_UNAUTHORIZED_PEEK = 64 * 1024;
 
-  private final HttpUrl baseUrl;
-  private final TokenManager manager;
+  /** The base URL whose origin gets the token, and that base URL's token cache; replaced together. */
+  static final class Binding {
+
+    final HttpUrl baseUrl;
+    final TokenManager manager;
+
+    Binding(HttpUrl baseUrl, TokenManager manager) {
+      this.baseUrl = baseUrl;
+      this.manager = manager;
+    }
+  }
+
+  private volatile Binding binding;
 
   WorkloadIdentityInterceptor(HttpUrl baseUrl, TokenManager manager) {
-    this.baseUrl = baseUrl;
-    this.manager = manager;
+    this.binding = new Binding(baseUrl, manager);
+  }
+
+  Binding binding() {
+    return binding;
+  }
+
+  void rebind(Binding binding) {
+    this.binding = binding;
   }
 
   TokenManager manager() {
-    return manager;
+    return binding.manager;
   }
 
   @Override
   public Response intercept(Chain chain) throws IOException {
     Request request = chain.request();
+    Binding current = binding; // one binding per request, even if the base URL changes meanwhile
     // Only the API's own origin gets the token: the same client may reach other hosts.
-    if (!Urls.sameOrigin(request.url(), baseUrl)) {
+    if (!Urls.sameOrigin(request.url(), current.baseUrl)) {
       return chain.proceed(request);
     }
     try {
-      return send(chain, request);
+      return send(chain, request, current.manager);
     } catch (WorkloadIdentityException e) {
       throw new WifIOException(e);
     }
   }
 
-  private Response send(Chain chain, Request request) throws IOException {
+  private Response send(Chain chain, Request request, TokenManager manager) throws IOException {
     // Checked on every request, not only the base URL: the token must never go out in cleartext.
     if (!Urls.isHttpsOrLoopback(request.url())) {
       throw WorkloadIdentityException.configInvalid("the request URL must be https (plain http only on loopback)");

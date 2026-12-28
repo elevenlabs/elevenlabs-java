@@ -14,12 +14,27 @@ public final class WorkloadIdentityAuth {
 
   static final String API_KEY_ENV = "ELEVENLABS_API_KEY";
 
+  private final WorkloadIdentityCredentials credentials;
+  private final OkHttpClient transport;
+  private final Logger logger;
   private final OkHttpClient httpClient;
   private final WorkloadIdentityInterceptor interceptor;
 
-  private WorkloadIdentityAuth(OkHttpClient httpClient, WorkloadIdentityInterceptor interceptor) {
-    this.httpClient = httpClient;
-    this.interceptor = interceptor;
+  private WorkloadIdentityAuth(
+    WorkloadIdentityCredentials credentials,
+    OkHttpClient transport,
+    Logger logger,
+    HttpUrl baseUrl
+  ) {
+    this.credentials = credentials;
+    this.transport = transport;
+    this.logger = logger;
+    this.interceptor = new WorkloadIdentityInterceptor(baseUrl, newManager(baseUrl));
+    this.httpClient = transport.newBuilder().addInterceptor(interceptor).build();
+  }
+
+  private TokenManager newManager(HttpUrl baseUrl) {
+    return new TokenManager(new Exchanger(baseUrl, credentials, transport), logger);
   }
 
   /**
@@ -66,11 +81,21 @@ public final class WorkloadIdentityAuth {
     Logger logger
   ) {
     Urls.requireHttpsOrLoopback(baseUrl, "the client base URL");
-    HttpUrl base = HttpUrl.parse(baseUrl);
     logger.debug("ElevenLabs credentials: " + credentials.origin() + " (pool " + credentials.pool() + ")");
-    TokenManager manager = new TokenManager(new Exchanger(base, credentials, transport), logger);
-    WorkloadIdentityInterceptor interceptor = new WorkloadIdentityInterceptor(base, manager);
-    return new WorkloadIdentityAuth(transport.newBuilder().addInterceptor(interceptor).build(), interceptor);
+    return new WorkloadIdentityAuth(credentials, transport, logger, HttpUrl.parse(baseUrl));
+  }
+
+  /**
+   * Moves WIF to a new base URL: the exchange goes to its host and only its origin gets the token. A different base
+   * URL starts an empty token cache, so a token from one host never goes to another. Throws config_invalid, changing
+   * nothing, unless the URL is https (plain http only on loopback).
+   */
+  public synchronized void rebind(String baseUrl) {
+    Urls.requireHttpsOrLoopback(baseUrl, "the client base URL");
+    HttpUrl base = HttpUrl.parse(baseUrl);
+    if (!base.equals(interceptor.binding().baseUrl)) {
+      interceptor.rebind(new WorkloadIdentityInterceptor.Binding(base, newManager(base)));
+    }
   }
 
   /** The transport with the WIF interceptor added. */

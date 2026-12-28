@@ -147,7 +147,7 @@ public class ElevenLabsClientBuilder extends ElevenlabsApiClientBuilder {
       wif = WorkloadIdentityAuth.bind(credentials.get(), baseUrl, transport, logger);
     }
     OkHttpClient owned = ownedTransport;
-    return new ElevenLabsClient(buildClientOptions(), owned == null ? null : () -> shutdown(owned));
+    return new ElevenLabsClient(buildClientOptions(), wif, owned == null ? null : () -> shutdown(owned));
   }
 
   /** In WIF mode, sends no API key: the interceptor adds the token. */
