@@ -85,6 +85,7 @@ final class WorkloadIdentityInterceptor implements Interceptor {
     response = chain.proceed(withToken(request, token));
     if (isInvalidWifToken(response)) {
       response.close();
+      manager.invalidate(token); // so the next request exchanges again instead of sending it
       throw WorkloadIdentityException.tokenRejected("the API rejected a fresh token");
     }
     return response;

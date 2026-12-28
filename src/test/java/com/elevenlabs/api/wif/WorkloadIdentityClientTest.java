@@ -169,6 +169,18 @@ class WorkloadIdentityClientTest extends WifTestSupport {
   }
 
   @Test
+  void theNextRequestDoesNotResendARejectedFreshToken() throws Exception {
+    apiAnswers.add(invalidWifToken());
+    apiAnswers.add(invalidWifToken());
+    OkHttpClient http = bind(new OkHttpClient()).httpClient();
+    Request request = new Request.Builder().url(server.url("/v1/user")).build();
+    expectWif(WorkloadIdentityException.Category.TOKEN_REJECTED, () -> http.newCall(request).execute().close());
+    http.newCall(request).execute().close();
+    assertEquals(3, exchanges.size());
+    assertEquals("Bearer access-3", apiCalls.get(2).getHeader("Authorization"));
+  }
+
+  @Test
   void aBodyThatCannotBeReplayedIsTokenRejected() {
     apiAnswers.add(invalidWifToken());
     OkHttpClient http = bind(new OkHttpClient()).httpClient();
