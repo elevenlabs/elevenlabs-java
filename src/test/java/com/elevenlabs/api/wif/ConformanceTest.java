@@ -155,9 +155,11 @@ class ConformanceTest extends WifTestSupport {
     ElevenLabsClientBuilder builder = ElevenLabsClient.builder().url(setup.get("base_url").asText()).logging(logConfig());
     if ("api_key_arg".equals(driver.path("client").asText())) {
       builder.apiKey(driver.path("api_key").asText());
-    } else {
+    } else if (!driver.path("env_config").asBoolean(false)) {
       builder.workloadIdentity(WorkloadIdentityCredentials.fromFile(configPath));
     }
+    // With env_config and no explicit client, the client must find ELEVENLABS_WIF_CONFIG on its own, so the
+    // environment precedence is what runs (as in the JS driver).
     try (ElevenLabsClient client = builder.build()) {
       for (JsonNode step : driver.path("steps")) {
         String expected = step.has("expect")
