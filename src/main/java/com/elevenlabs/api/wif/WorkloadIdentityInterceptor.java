@@ -2,6 +2,9 @@ package com.elevenlabs.api.wif;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import okhttp3.HttpUrl;
 import okhttp3.Interceptor;
 import okhttp3.Request;
@@ -19,7 +22,7 @@ final class WorkloadIdentityInterceptor implements Interceptor {
   private static final String INVALID_WIF_TOKEN = "invalid_wif_token";
   private static final long MAX_UNAUTHORIZED_PEEK = 64 * 1024;
 
-  /** The base URL whose origin gets the token, and that base URL's token cache; replaced together. */
+  /** A base URL whose origin gets the token, and that base URL's own token cache. */
   static final class Binding {
 
     final HttpUrl baseUrl;
@@ -31,34 +34,63 @@ final class WorkloadIdentityInterceptor implements Interceptor {
     }
   }
 
-  private volatile Binding binding;
+  /**
+   * Every base URL the client was bound to, the current one first. Earlier ones stay: the generated WebSocket
+   * clients keep the URL the client was built with, so its origin still needs its token after setBaseUrl.
+   */
+  private volatile List<Binding> bindings;
 
   WorkloadIdentityInterceptor(HttpUrl baseUrl, TokenManager manager) {
-    this.binding = new Binding(baseUrl, manager);
+    this.bindings = Collections.singletonList(new Binding(baseUrl, manager));
   }
 
-  Binding binding() {
-    return binding;
+  /** The binding for {@code baseUrl}, if the client was ever bound to it. */
+  Binding find(HttpUrl baseUrl) {
+    for (Binding binding : bindings) {
+      if (binding.baseUrl.equals(baseUrl)) {
+        return binding;
+      }
+    }
+    return null;
   }
 
+  /** Makes {@code binding} the current one; called with the owner's lock held. */
   void rebind(Binding binding) {
-    this.binding = binding;
+    List<Binding> next = new ArrayList<>();
+    next.add(binding);
+    for (Binding earlier : bindings) {
+      if (!earlier.baseUrl.equals(binding.baseUrl)) {
+        next.add(earlier);
+      }
+    }
+    this.bindings = Collections.unmodifiableList(next);
   }
 
   TokenManager manager() {
-    return binding.manager;
+    return bindings.get(0).manager;
+  }
+
+  /** The token cache for requests to {@code url}'s origin; the current base URL wins when several match. */
+  TokenManager managerFor(HttpUrl url) {
+    for (Binding binding : bindings) {
+      if (Urls.sameOrigin(url, binding.baseUrl)) {
+        return binding.manager;
+      }
+    }
+    return null;
   }
 
   @Override
   public Response intercept(Chain chain) throws IOException {
     Request request = chain.request();
-    Binding current = binding; // one binding per request, even if the base URL changes meanwhile
-    // Only the API's own origin gets the token: the same client may reach other hosts.
-    if (!Urls.sameOrigin(request.url(), current.baseUrl)) {
+    // Only the API's own origins get the token: the same client may reach other hosts. One cache per request, even
+    // if the base URL changes meanwhile.
+    TokenManager manager = managerFor(request.url());
+    if (manager == null) {
       return chain.proceed(request);
     }
     try {
-      return send(chain, request, current.manager);
+      return send(chain, request, manager);
     } catch (WorkloadIdentityException e) {
       throw new WifIOException(e);
     }

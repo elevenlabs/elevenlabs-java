@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import com.elevenlabs.api.resources.speechtotext.websocket.SpeechToTextWebSocketClient;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Protocol;
@@ -497,5 +498,38 @@ class WorkloadIdentityClientTest extends WifTestSupport {
       callUser(client, null);
     }
     assertEquals("Bearer access-1", apiCalls.get(0).getHeader("Authorization"));
+  }
+
+  @Test
+  void webSocketsStillGetTheOriginalHostsTokenAfterABaseUrlChange() throws Exception {
+    server.setDispatcher(socketDispatcher("{\"message_type\":\"session_started\"}"));
+    MockWebServer other = new MockWebServer();
+    List<RecordedRequest> otherCalls = Collections.synchronizedList(new ArrayList<>());
+    other.setDispatcher(
+      new Dispatcher() {
+        @Override
+        public MockResponse dispatch(RecordedRequest request) {
+          otherCalls.add(request);
+          return "/v1/oidc/token".equals(request.getRequestUrl().encodedPath())
+            ? tokenResponse("other-access", 3600)
+            : json(200, "{}");
+        }
+      }
+    );
+    other.start();
+    try (ElevenLabsClient client = client(staticCredentials())) {
+      client.setBaseUrl(other.url("/").toString());
+      callUser(client, null);
+      // The generated realtime client still connects to the URL the client was built with.
+      SpeechToTextWebSocketClient socket = client.speechToText().speechToTextWebSocket();
+      socket.realtime().get(10, TimeUnit.SECONDS);
+      socket.close();
+    } finally {
+      other.shutdown();
+    }
+    assertEquals("Bearer access-1", apiCalls.get(0).getHeader("Authorization"));
+    assertEquals("/v1/speech-to-text/realtime", apiCalls.get(0).getRequestUrl().encodedPath());
+    assertEquals("Bearer other-access", otherCalls.get(1).getHeader("Authorization"));
+    assertEquals(1, exchanges.size());
   }
 }

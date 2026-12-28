@@ -91,16 +91,15 @@ public final class WorkloadIdentityAuth {
   }
 
   /**
-   * Moves WIF to a new base URL: the exchange goes to its host and only its origin gets the token. A different base
-   * URL starts an empty token cache, so a token from one host never goes to another. Throws config_invalid, changing
-   * nothing, unless the URL is https (plain http only on loopback).
+   * Moves WIF to a new base URL: its exchange goes to that host, with its own token cache, so a token from one host
+   * never goes to another. Earlier base URLs keep their tokens: the WebSocket clients still use the one the client
+   * was built with. Throws config_invalid, changing nothing, unless the URL is https (plain http only on loopback).
    */
   public synchronized void rebind(String baseUrl) {
     Urls.requireHttpsOrLoopback(baseUrl, "the client base URL");
     HttpUrl base = HttpUrl.parse(baseUrl);
-    if (!base.equals(interceptor.binding().baseUrl)) {
-      interceptor.rebind(new WorkloadIdentityInterceptor.Binding(base, newManager(base)));
-    }
+    WorkloadIdentityInterceptor.Binding known = interceptor.find(base);
+    interceptor.rebind(known != null ? known : new WorkloadIdentityInterceptor.Binding(base, newManager(base)));
   }
 
   /** The transport with the WIF interceptor added. */
@@ -110,7 +109,11 @@ public final class WorkloadIdentityAuth {
 
   /** Opens WebSockets through {@link #httpClient()}, dropping the token when the server answers auth_error. */
   public WebSocketFactory webSocketFactory() {
-    return (request, listener) -> httpClient.newWebSocket(request, new AuthErrorWatcher(listener, interceptor.manager()));
+    return (request, listener) -> {
+      // ws/wss URLs: OkHttp maps them to http/https, and so does the origin check.
+      TokenManager manager = interceptor.managerFor(request.url());
+      return httpClient.newWebSocket(request, manager == null ? listener : new AuthErrorWatcher(listener, manager));
+    };
   }
 
   TokenManager manager() {
