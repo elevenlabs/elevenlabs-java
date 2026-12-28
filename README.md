@@ -472,8 +472,8 @@ Calling `environment(...)` clears a URL set earlier with `url(...)`.
 
 Instead of storing an API key, a workload running on GitHub Actions, Google Cloud, Azure, AWS or
 any platform that issues OIDC ID tokens can exchange its own ID token for a short-lived ElevenLabs
-token. Set up a workload identity pool and assign it an API key in the ElevenLabs dashboard, then
-save the JSON config the dashboard shows for the pool:
+token. Set up a workload identity pool and assign it to a service account in the ElevenLabs
+dashboard, then save the JSON config the dashboard shows for the pool:
 
 ```json
 {
@@ -509,11 +509,7 @@ ElevenLabsClient fromCallback = ElevenLabsClient.builder()
   .build();
 ```
 
-`token_source.type` is one of `github_actions`, `gcp`, `azure` (optional `client_id`), `aws`,
-`file` (`path`, and `format: "json"` with `json_field` for a JSON file) or `env` (`name`). The
-cloud sources take an optional `audience`, which defaults to the pool URN. An optional top-level
-`scope` narrows the token to some of the key's permissions. In code, `TokenSource` has the same
-sources as factories (`TokenSource.githubActions()`, `TokenSource.aws()`, `TokenSource.file(path)`, ...).
+For the supported token types, refer to the official docs.
 
 The client picks its credential in this order: an explicit `apiKey(...)` or `workloadIdentity(...)`
 (passing both is an error), then `ELEVENLABS_API_KEY`, then `ELEVENLABS_WIF_CONFIG`. Tokens are
